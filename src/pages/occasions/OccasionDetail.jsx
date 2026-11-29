@@ -17,13 +17,17 @@ import { ALL_INDIAN_CITIES, SERVICED_CITIES } from "../../data/indianCities";
 import { FUN_ACTIVITIES } from "../../data/funActivitiesData";
 import { saveResumeUrl } from "../../utils/planningResume";
 import { fetchPriceBenchmark, blendWithBenchmark } from "../../utils/priceEstimator";
-import { getRealPricedRows, formatRealPrice } from "../../utils/occasionPricingLookup";
+import { priceRangeOf, approxCost } from "../../utils/occasionPricingLookup";
+import { recommendPackageTier, rankRecommendedCategories, getCategoryDataConfidence, getEvidenceBackedCategories } from "../../utils/occasionRecommendationEngine";
+import packageCalibration from "../../data/packageCalibration.json";
+import packageContentCalibration from "../../data/packageContentCalibration.json";
 import HamburgerNav from "../../components/HamburgerNav";
 import SEO from "../../components/SEO";
 import tendrLogoImg from "../../assets/logos/tendr-logo-secondary.png";
 import PerformerSuggestions from "../../components/PerformerSuggestions";
 import DecorAnalyzer from "../../components/DecorAnalyzer";
 import EntryExperiences, { getEntryExperienceSuggestions } from "../../components/EntryExperiences";
+import { useRecommendationTracking } from "../../hooks/useRecommendationTracking";
 
 /* ── tokens ── */
 const font  = "'Outfit', sans-serif";
@@ -84,7 +88,6 @@ const ALL_VENDORS = [
   "Decorator","Caterer","DJ","Photographer","Videographer",
   "Florist","Entertainer","Photo Booth","Live Band","Emcee / Host",
   "Lighting Setup","Sound System","Balloon Artist","Cake Artist",
-  "AV Setup",
 ];
 
 // Pre-written quick-pick options shown in the notes prompt before either planning
@@ -126,7 +129,6 @@ const SERVICE_CARD_INFO = {
   "Sound System":   { emoji:"🔊", props:["🎚️","🎵","📢"], description:"Clear, powerful audio for speeches, music and announcements." },
   "Balloon Artist": { emoji:"🎈", props:["🎊","🎀","✨"], description:"Balloon decor, arches and sculptures for a festive look." },
   "Cake Artist":    { emoji:"🎂", props:["🍰","🍫","✨"], description:"Custom cakes and desserts designed around your theme." },
-  "AV Setup":       { emoji:"📽️", props:["🖥️","🔌","✨"], description:"Screens, projectors and AV support for presentations or visuals." },
 };
 
 /* catering service styles — shown inside the Caterer tip card */
@@ -905,42 +907,50 @@ function giftEmoji(name="", desc=""){
 }
 
 /* ── vendor recommendations based on theme + age groups + venue ── */
-function getRecommended(occasion, theme, ageGroups, venueType) {
-  const recs = new Set(occasion.vendorCategories||[]);
+// Checks that a single extra category's estimated cost doesn't eat an unreasonable
+// chunk of the customer's total budget before it gets auto-suggested — a category
+// that alone would consume most of the budget isn't a good recommendation regardless
+// of how strong the evidence behind it is. Never blocks when budget/guests/cost can't
+// be estimated yet (early in the flow, before those are set) — it only tightens the
+// suggestion once there's actually something to compare against.
+function categoryFitsBudget(category, occasionName, budget, guests, venueType, theme, ageGroups) {
+  if (!budget || !guests) return true;
+  const cost = estimateCategoryCost(category, occasionName, { guests, venueType, theme, ageGroups });
+  if (cost == null) return true;
+  return cost <= budget * 0.4;
+}
+
+// The real-data-backed foundation that replaces the old hardcoded per-occasion
+// category list: whichever of the 5 "always core" categories (Caterer, Decorator,
+// Photographer, Videographer, DJ — see occasionCategoryEvidence.json) have
+// confirmed real-world evidence for this specific occasion. A custom ("My Event")
+// occasion has no evidence-dataset entry at all — there's no fixed name to look
+// up — so it keeps using its own free-text keyword match (getCustomRecommended(),
+// stored on occasion.vendorCategories for that one case only) instead of falling
+// through to an empty foundation.
+function getEssentialCategories(occasion) {
+  if (occasion.id === "custom") return occasion.vendorCategories || [];
+  return getEvidenceBackedCategories(occasion.name).core.filter(c => ALL_VENDORS.includes(c));
+}
+
+// Birthday-type occasions where Balloon Artist is kept in the recommended tier
+// by explicit product decision, not real data — research (strict guest-matched
+// pricing and standard/default-inclusion checks) came back empty for this
+// category everywhere, since the real market sells balloon décor by setup
+// size/enquiry, never tied to a guest count or treated as a default inclusion.
+const BALLOON_RECOMMENDED_OCCASIONS = new Set(["birthday-party","first-birthday","baby-shower","kitty-party"]);
+
+function getRecommended(occasion, theme, ageGroups, venueType, budget, guests) {
+  const recs = new Set(getEssentialCategories(occasion));
+  if(BALLOON_RECOMMENDED_OCCASIONS.has(occasion.id)) recs.add("Balloon Artist");
   const venue=(venueType||"").toLowerCase();
-  if(theme) {
-    const t=(theme.tags||[]).join(" ").toLowerCase();
-    if(t.includes("floral")||t.includes("garden")||t.includes("nature")) recs.add("Florist");
-    if(t.includes("neon")||t.includes("glow")||t.includes("teen")||t.includes("dance")||t.includes("fun")) recs.add("DJ");
-    if(t.includes("bollywood")||t.includes("indian")||t.includes("colourful")) recs.add("Emcee / Host");
-    if(t.includes("gold")||t.includes("elegant")||t.includes("glam")) { recs.add("Lighting Setup"); }
-    if(t.includes("photo")||t.includes("memories")||t.includes("red-carpet")) recs.add("Photo Booth");
-    if(t.includes("corporate")||t.includes("professional")||t.includes("modern")||t.includes("minimal")) {
-      recs.add("AV Setup"); recs.add("Photo Booth");
-    }
-    // Baby-shower-specific theme tags
-    if(t.includes("pastel")||t.includes("nursery")||t.includes("baby")||t.includes("pink")) {
-      recs.add("Florist"); recs.add("Cake Artist");
-    }
-    if(t.includes("jungle")||t.includes("safari")||t.includes("animal")) {
-      recs.add("Florist"); recs.add("Entertainer");
-    }
-    if(t.includes("teddy")||t.includes("bear")||t.includes("plush")||t.includes("cute")) {
-      recs.add("Balloon Artist"); recs.add("Cake Artist");
-    }
-    if(t.includes("stars")||t.includes("twinkle")||t.includes("sky")||t.includes("dreamy")) {
-      recs.add("Lighting Setup");
-    }
-    if(t.includes("royal")) {
-      recs.add("Lighting Setup");
-    }
-  }
-  if(occasion.id==="office-party") { recs.add("AV Setup"); recs.add("Emcee / Host"); }
   if(venue.includes("garden")||venue.includes("outdoor")||venue.includes("farmhouse")||venue.includes("rooftop")) {
     recs.add("Lighting Setup");
+    recs.add("Sound System"); // open-air needs amplification, not just lighting
   }
-  if(venue.includes("banquet")||venue.includes("hall")) {
+  if(venue.includes("banquet")||venue.includes("hall")||venue.includes("community")) {
     recs.add("Sound System");
+    recs.add("Lighting Setup"); // enclosed hall-type venues benefit from both, not just audio
   }
   // Age group conflict: Kids + Seniors together → quiet activities, no DJ
   const hasKids  = ageGroups.includes("Kids")||ageGroups.includes("Toddlers");
@@ -954,21 +964,77 @@ function getRecommended(occasion, theme, ageGroups, venueType) {
   }
   if(hasTeen && !hasSenior) { recs.add("DJ"); recs.add("Photo Booth"); }
   if(hasSenior && !hasKids) { recs.add("Live Band"); }
-  // Always ensure at least some items in the "recommended" tier (middle tier)
-  // so there are never fewer than 3 tiers in the services step
-  const essential=occasion.vendorCategories||[];
-  if(!recs.has("Photographer")&&!essential.includes("Photographer")) recs.add("Photographer");
-  if(occasion.id!=="office-party"&&!recs.has("Cake Artist")&&!essential.includes("Cake Artist")) recs.add("Cake Artist");
+
+  // Real-data-backed expansion: a category not already in the real-evidence
+  // foundation above still deserves a spot here when actual guest-banded
+  // research found a real vendor pricing exactly this occasion+category
+  // combination (getCategoryDataConfidence==="strong" — a row with a real
+  // numeric guest band, not just any thin/unverified row). Additive only —
+  // never drops a category already picked — so the recommended SET itself,
+  // not just its later ranking, grows as more research gets imported, with
+  // zero code changes needed here.
+  ALL_VENDORS.forEach(cat=>{
+    if(recs.has(cat)) return;
+    if(getCategoryDataConfidence(occasion.name, cat)!=="strong") return;
+    if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
+  });
+
+  // "Commonly chosen" expansion: a stricter middle tier (occasionCategoryEvidence.json,
+  // "commonly-chosen") reserved for categories backed by 2+ independent real sources
+  // specifically calling them popular/frequently booked for this exact occasion — not
+  // just "available" (too weak, promotes almost everything) and not a bundled default
+  // (too strict, almost nothing qualifies). Research pass 2026-11-27 found only 3
+  // pairs that clear this bar so far; more can be added later with zero code changes.
+  getEvidenceBackedCategories(occasion.name).commonlyChosen.forEach(cat=>{
+    if(!ALL_VENDORS.includes(cat)||recs.has(cat)) return;
+    // The one sourced caveat from that research: Navratri/Garba lighting recommendations
+    // were found for organised society/community/college events, not small home setups.
+    if(occasion.name==="Navratri / Garba Night" && cat==="Lighting Setup" && venue.includes("home")) return;
+    if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
+  });
+
   return recs;
 }
 
-function getSmartVendors(occasion, theme, ageGroups, venueType, budget, max=7) {
-  const recs = getRecommended(occasion, theme, ageGroups, venueType);
-  const base = occasion.vendorCategories || [];
-  // Limit pre-selected vendors by budget — tight budgets can't cover too many
+function getSmartVendors(occasion, theme, ageGroups, venueType, budget, guests, max=7) {
+  const recs = getRecommended(occasion, theme, ageGroups, venueType, budget, guests);
+  const base = getEssentialCategories(occasion);
+  // Essential categories always come first; among the extra recommended ones, real
+  // guest-matched pricing data decides which gets picked first when the real-cost
+  // affordability check below only leaves room for a few — falls back to
+  // getRecommended()'s own order when no real data distinguishes them.
+  const recsOnly = [...recs].filter(v => !base.includes(v));
+  const rankedRecs = rankRecommendedCategories(occasion.name, new Set(recsOnly), guests);
   const b = Number(budget)||0;
-  const limit = b>0 ? (b<20000?3 : b<40000?4 : b<80000?5 : max) : max;
-  return [...new Set([...base, ...recs])].slice(0, limit);
+  if (b<=0) return [...new Set([...base, ...rankedRecs])].slice(0, max);
+
+  // Real-cost-affordability selection: replaces the old fixed 3/4/5/7 budget-size
+  // guess with a number this budget can actually afford at this guest count.
+  // Essentials are always kept (never optional, unlike the old slice() which could
+  // silently cut them if they outnumbered the ladder's limit); extra recommended
+  // categories are added, in the same real-data-ranked order as above, for as long
+  // as the running real/estimated cost (estimateCategoryCost — real pricing where
+  // it exists, the synthetic Standard tier otherwise) still fits the budget. At
+  // least one extra category is always added even on a very tight budget (parity
+  // with the old ladder's floor of 3 total), then adding stops once the budget's
+  // genuinely spent — improves automatically as more categories/occasions get real
+  // pricing data imported, no code changes needed here.
+  const opts = {guests, venueType, theme, ageGroups};
+  let spent = base.reduce((s,v)=>s+(estimateCategoryCost(v, occasion.name, opts)||0),0);
+  const picked = [...base];
+  let addedExtra = false;
+  for (const v of rankedRecs) {
+    if (picked.length >= max) break;
+    const cost = estimateCategoryCost(v, occasion.name, opts) || 0;
+    if (spent + cost <= b || !addedExtra) {
+      spent += cost;
+      picked.push(v);
+      addedExtra = true;
+    } else {
+      break;
+    }
+  }
+  return picked.slice(0, max);
 }
 
 /* ── vendor tips (what to actually ask for) ── */
@@ -1192,23 +1258,6 @@ function getVendorTips(type, {theme, venueType, ageGroups, cateringType, budget,
     };
   }
 
-  if(type==="AV Setup") {
-    const isCorp=tags.includes("corporate")||tags.includes("professional")||tags.includes("minimal")||tags.includes("modern");
-    return {
-      heading:"What to confirm with your AV vendor",
-      items:[
-        "Projector + screen OR LED display (confirm hall size first)",
-        `${isCorp?"2 lapel mics (CEO + speaker) + 1 handheld for emcee":"Mics for speeches, awards and emcee"}`,
-        "HDMI and USB-C adaptors for all presenter laptops",
-        "Click presenter / wireless slide remote",
-        "On-site technician for the full event duration",
-        isCorp?"Live streaming setup if remote employees will join":"Backup speaker/mic in case of failure",
-        "Walk-through / tech rehearsal 1 hour before guests arrive",
-      ],
-      tip:`Tip: Share the hall dimensions, ceiling height, and laptop model upfront — screen size and cable needs depend on these. ${isCorp?"For award ceremonies, ask them to pre-load the presentation so there's zero delay.":""}`,
-    };
-  }
-
   // generic
   return {
     heading:"What to discuss when you call",
@@ -1218,7 +1267,7 @@ function getVendorTips(type, {theme, venueType, ageGroups, cateringType, budget,
 }
 
 /* ── vendor packages (3 tiers per vendor type) ── */
-function getVendorPackages(type, {guests=20, venueType="", theme=null, ageGroups=[]}) {
+function getVendorPackagesRaw(type, {guests=20, venueType="", theme=null, ageGroups=[]}) {
   const g=guests;
   const venue=venueType.toLowerCase();
   const tags=(theme?.tags||[]).join(" ").toLowerCase();
@@ -1228,7 +1277,7 @@ function getVendorPackages(type, {guests=20, venueType="", theme=null, ageGroups
   const hasKids=ages.includes("Kids")||ages.includes("Toddlers");
   // Guest-count scaling — applied only to categories whose real-world cost tracks
   // venue/material size (more backdrop area, more centrepieces, bigger cake, bigger
-  // sound coverage): Decorator, Florist, Cake Artist, AV Setup. Deliberately NOT
+  // sound coverage): Decorator, Florist, Cake Artist. Deliberately NOT
   // applied to DJ/Photographer/Videographer/Entertainer/Emcee/Photo Booth — those
   // are priced by hours/crew in reality, not headcount, so scaling them would make
   // the estimate less honest, not more.
@@ -1408,23 +1457,157 @@ function getVendorPackages(type, {guests=20, venueType="", theme=null, ageGroups
       note:"Bespoke luxury cake piece"},
   ]);
 
-  if(type==="AV Setup") return scaleTiers([
-    {label:"Essential",price:"₹8K–14K",
-      items:["Projector + 8ft screen","2 wireless mics","Basic sound system","HDMI cables"],
-      note:"Clear audio and visuals for speeches"},
-    {label:"Standard",price:"₹18K–28K",popular:true,
-      items:["LED display or 12ft screen","4 wireless mics (lapel + handheld)","Mixing board","Click presenter","On-site technician"],
-      note:"Full AV for awards + presentations — most popular"},
-    {label:"Premium",price:"₹35K+",
-      items:["Dual LED screens","6+ mics + in-ear monitors","Live streaming to remote guests","Custom presentation loading + rehearsal","Dedicated AV engineer full event"],
-      note:"Broadcast-quality setup — nothing goes wrong"},
-  ]);
-
   return [
     {label:"Essential",price:"Budget-friendly",items:["Basic service package","Standard setup"],note:"Gets the job done"},
     {label:"Standard",price:"Mid-range",popular:true,items:["Full service package","Customisation available","On-site support"],note:"Best value for most events"},
     {label:"Premium",price:"Full-service",items:["Premium setup","Dedicated coordinator","Priority booking"],note:"Top-tier experience"},
   ];
+}
+
+// Tendr's own learned price ranges — computed once (see scripts/ used to build
+// src/data/packageCalibration.json) from ~240 real vendor prices researched across
+// Delhi NCR, never shown to the customer with a vendor name or source attached. Each
+// occasion+category combo with real data behind it gets its own calibrated range
+// (e.g. Retirement Party's Decorator tiers are grounded in what retirement-party decor
+// actually costs, not a generic one-size-fits-all guess); combos with no occasion-
+// specific data fall back to the category's own real-data median (packageCalibration
+// .json's "_default" entries) — still grounded in reality, just not occasion-tuned yet.
+// This replaces showing a specific vendor's listing as if it were a live offer: the
+// research becomes training signal for Tendr's own estimate, not a scraped quote.
+function calibratedPrice(type, occasionName, tierLabel) {
+  const calib = (occasionName && packageCalibration[occasionName]?.[type]) || packageCalibration._default[type];
+  if (!calib) return null;
+  if (tierLabel === "Essential") return calib.essential;
+  if (tierLabel === "Premium") return calib.premium;
+  return calib.standard;
+}
+
+// Tendr's own learned "what's included" bullets — see src/data/packageContentCalibration
+// .json's header for how these were written (synthesized from real low/mid/high-price
+// vendor includes text per category, never a direct quote of any one vendor). Category-
+// level only, not per-occasion — unlike price, there isn't yet enough real data per
+// occasion to rewrite this reliably at that granularity. Falls back to
+// getVendorPackagesRaw's original hand-written items when a category has no calibrated
+// content (shouldn't happen for the 14 ALL_VENDORS categories, but keeps non-vendor
+// package types like Gift Hamper working unchanged).
+function calibratedItems(type, tierLabel) {
+  const calib = packageContentCalibration[type];
+  if (!calib) return null;
+  if (tierLabel === "Essential") return calib.essential;
+  if (tierLabel === "Premium") return calib.premium;
+  return calib.standard;
+}
+
+// These categories' getVendorPackagesRaw items include a venue-type/theme/age-group
+// conditional bullet (e.g. Decorator: "String lights overhead" outdoor vs. "Balloon
+// ceiling" indoor; DJ: a theme-matched playlist line) — real data has no venue/theme
+// tagging to learn that dimension from yet, so swapping items wholesale for the learned
+// category-level list would silently drop that situational accuracy. Instead, for just
+// these categories, the raw (situation-aware) items are kept and the learned content is
+// layered in alongside them, deduped — real-pattern content AND venue/theme accuracy,
+// rather than picking one. Every other category has no such conditional, so the learned
+// list replaces the raw one outright with no loss.
+const CATEGORIES_WITH_SITUATIONAL_ITEMS = new Set([
+  "Decorator", "Caterer", "DJ", "Florist", "Entertainer", "Live Band", "Lighting Setup", "Sound System",
+]);
+
+/* ── vendor packages (3 tiers), with Tendr's own learned pricing + inclusion lists
+   applied on top of getVendorPackagesRaw's labels/notes. This is the function every
+   call site uses. ── */
+function getVendorPackages(type, opts={}) {
+  const tiers = getVendorPackagesRaw(type, opts);
+  const g = opts.guests || 20;
+  const sizeFactor = g > 150 ? 1.6 : g > 50 ? 1.25 : 1;
+  const scalePriceStr = (str) => (!str || sizeFactor === 1) ? str :
+    str.replace(/(\d+(?:\.\d+)?)K/g, (_m, n) => `${Math.round(parseFloat(n) * sizeFactor)}K`);
+  // Occasion-specific enrichment: real occasion-tailored vendor packages (research
+  // passes 2026-11-26/27 — see packageContentCalibration.json's per-category
+  // "_xEnrichment" blocks) add a couple of genuinely sourced extra bullets when this
+  // occasion or the customer's theme tags match one of those real examples — on top
+  // of, never instead of, the base items above. Started with Decorator, now also
+  // covers Caterer, DJ and Photographer (the categories with enough real
+  // occasion-tagged package evidence to go beyond a flat category-level description).
+  const ENRICHMENT_KEY_BY_CATEGORY = {
+    "Decorator": "_decoratorEnrichment",
+    "Caterer": "_catererEnrichment",
+    "DJ": "_djEnrichment",
+    "Photographer": "_photographerEnrichment",
+    "Sound System": "_soundSystemEnrichment",
+    "Lighting Setup": "_lightingSetupEnrichment",
+    "Live Band": "_liveBandEnrichment",
+    "Cake Artist": "_cakeArtistEnrichment",
+    "Balloon Artist": "_balloonArtistEnrichment",
+    "Videographer": "_videographerEnrichment",
+    "Entertainer": "_entertainerEnrichment",
+    "Florist": "_floristEnrichment",
+    "Photo Booth": "_photoBoothEnrichment",
+    "Emcee / Host": "_emceeHostEnrichment",
+  };
+  const enrichment = packageContentCalibration[ENRICHMENT_KEY_BY_CATEGORY[type]];
+  let extraItems = [];
+  if (enrichment) {
+    const byOccasion = opts.occasionName && enrichment.byOccasion[opts.occasionName];
+    if (byOccasion) extraItems.push(...byOccasion);
+    const tagsStr = (opts.theme?.tags || []).join(" ").toLowerCase();
+    const isOutdoor = (opts.venueType || "").toLowerCase().match(/garden|outdoor|farmhouse|rooftop|terrace/);
+    Object.entries(enrichment.byTag || {}).forEach(([tag, extra]) => {
+      if ((tag === "outdoor" && isOutdoor) || tagsStr.includes(tag)) extraItems.push(...extra);
+    });
+    // Age-group-specific content: real vendor package differences by crowd age
+    // (research pass 2026-11-27) — currently Caterer (kids/teens/seniors menu splits,
+    // corroborated by 2-3 independent caterers each) and Entertainer (kids-format magic
+    // show, corroborated by 3 independent performers). Additive on top of the existing
+    // hasKids-only raw hardcoded split, never a replacement. No "adults" key — the
+    // mechanism only fires on a tag's presence, and the non-kids case is already covered
+    // by the raw items; teens/seniors Entertainer content was researched but came back
+    // with no distinct confirmed format, so no entry was added there.
+    const ag = opts.ageGroups || [];
+    const ageFlags = { kids: ag.includes("Kids") || ag.includes("Toddlers"), teens: ag.includes("Teens"), seniors: ag.includes("Seniors") };
+    Object.entries(enrichment.byAgeGroup || {}).forEach(([key, extra]) => {
+      if (ageFlags[key]) extraItems.push(...extra);
+    });
+    // Guest-count-scaled content: real vendor package families where what's included
+    // genuinely changes with headcount (research pass 2026-11-27), not just price.
+    // Only applied when the customer's actual guest count falls INSIDE a real stated
+    // band — never interpolated/extrapolated between bands, per the source's own
+    // caution. Gated to a specific occasion when the source data was occasion-locked
+    // (e.g. Decorator's Little Celebrations data is Birthday-Party-only); null means
+    // the real package family wasn't occasion-specific. A band can also be gated to
+    // indoor/outdoor (DJ's Book My Balloons line publishes different capacities per
+    // venue for the same tier) — reuses the same outdoor-venue detection as byTag.
+    const gb = enrichment.byGuestBand;
+    if (gb && (gb.occasion == null || gb.occasion === opts.occasionName)) {
+      const guestCount = Number(opts.guests) || 0;
+      const band = gb.bands.find(b =>
+        (b.minGuests == null || guestCount >= b.minGuests) &&
+        (b.maxGuests == null || guestCount <= b.maxGuests) &&
+        (b.venue == null || (b.venue === "outdoor") === !!isOutdoor)
+      );
+      if (band) extraItems.push(...band.items);
+    }
+  }
+
+  return tiers.map((t) => {
+    const learnedPrice = calibratedPrice(type, opts.occasionName, t.label);
+    const learnedItems = calibratedItems(type, t.label);
+    let items = t.items;
+    if (learnedItems) {
+      items = CATEGORIES_WITH_SITUATIONAL_ITEMS.has(type)
+        ? [...new Set([...learnedItems, ...t.items])]
+        : learnedItems;
+    }
+    // Only the Premium tier gets the extra real theme/occasion bullets — that's the
+    // tier meant to show the fullest, most specific picture; Essential/Standard stay
+    // concise.
+    if (extraItems.length && t.label === "Premium") {
+      items = [...new Set([...items, ...extraItems])];
+    }
+    return {
+      ...t,
+      price: learnedPrice ? scalePriceStr(learnedPrice) : t.price,
+      items,
+    };
+  });
 }
 
 /* ── build WhatsApp Baat Karo message ── */
@@ -1735,26 +1918,59 @@ function buildTimeline(dateStr, vendors) {
   return {days,phases};
 }
 
-/* ── budget split — recalculates based on selected vendors ── */
-function buildBudgetSplit(total, vendors=[]) {
+// Shared helper: the real-or-synthetic guest-scaled estimated cost of one vendor
+// category's chosen (or, when none is chosen yet, its default Standard/popular)
+// package tier. buildBudgetSplit (real budget-pie slices) and getSmartVendors
+// (real budget-affordability selection) both need to turn "which categories"
+// into "how much," using whatever pricing data — real or synthetic —
+// getVendorPackagesWithReal already resolves for this occasion+category.
+function estimateCategoryCost(category, occasionName, opts, tierIndex) {
+  const pkgs = getVendorPackagesWithReal(category, occasionName, opts);
+  if (!pkgs?.length) return null;
+  const pkg = typeof tierIndex === "number" ? pkgs[tierIndex] : (pkgs.find(p=>p.popular) || pkgs[1] || pkgs[0]);
+  if (!pkg) return null;
+  return approxCost(pkg.price, opts?.guests || 20);
+}
+
+/* ── budget split — recalculates based on selected vendors. Each bucket's slice
+   is the REAL guest-scaled estimated cost of its selected categories once at
+   least one of them has an actual package tier chosen (estimateCategoryCost
+   reads whatever real-or-synthetic pricing exists for this occasion+category
+   right now); a bucket with no priced category yet falls back to the original
+   28/32/14/12/8/6% historical weight (converted to the same rupee scale so it
+   blends cleanly with the real buckets next to it). This upgrades bucket-by-
+   bucket as the customer picks tiers and as more research gets imported, and
+   is byte-for-byte identical to the old fixed split before anything's
+   selected/priced — no regression for a plan that hasn't gotten that far yet. ── */
+function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
   const n=Number(total);
   if(!n||n<=0) return null;
   const anySelected = vendors.length > 0;
-  const hasDecor    = !anySelected || vendors.some(v=>["Decorator","Florist","Lighting Setup","Balloon Artist"].includes(v));
-  const hasCatering = !anySelected || vendors.includes("Caterer");
-  const hasPhoto    = !anySelected || vendors.some(v=>["Photographer","Videographer"].includes(v));
-  const hasEntertain= !anySelected || vendors.some(v=>["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host","AV Setup"].includes(v));
-  const hasCake     = !anySelected || vendors.includes("Cake Artist");
-  const cats=[
-    {label:"Décor & Setup",  w:hasDecor?28:0,    color:"#C47A2E"},
-    {label:"Catering",       w:hasCatering?32:0,  color:"#D4A848"},
-    {label:"Photography",    w:hasPhoto?14:0,     color:"#B8956A"},
-    {label:"Entertainment",  w:hasEntertain?12:0, color:"#9B7450"},
-    {label:"Cake & Sweets",  w:hasCake?8:0,       color:"#8B6545"},
-    {label:"Miscellaneous",  w:6,                 color:"#7A5535"},
-  ].filter(c=>c.w>0);
-  const sum=cats.reduce((s,c)=>s+c.w,0);
-  return cats.map(c=>({...c,pct:Math.round(c.w*100/sum),amt:Math.round(n*c.w/sum)}));
+  const mainVendors = vendors.filter(v=>ALL_VENDORS.includes(v));
+  const BUCKETS=[
+    {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
+    {label:"Catering",       color:"#D4A848", cats:["Caterer"],                                                         priorW:32},
+    {label:"Photography",    color:"#B8956A", cats:["Photographer","Videographer"],                                    priorW:14},
+    {label:"Entertainment",  color:"#9B7450", cats:["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host"], priorW:12},
+    {label:"Cake & Sweets",  color:"#8B6545", cats:["Cake Artist"],                                                     priorW:8},
+  ];
+  const weighted=BUCKETS.map(b=>{
+    const sel=b.cats.filter(c=>mainVendors.includes(c));
+    if(anySelected&&!sel.length) return null;
+    let realCost=0, pricedCount=0;
+    sel.forEach(c=>{
+      const pi=vendorPackages[c];
+      if(pi===undefined) return;
+      const cost=estimateCategoryCost(c, opts.occasionName, opts, typeof pi==="number"?pi:undefined);
+      if(cost!=null){ realCost+=cost; pricedCount++; }
+    });
+    const cost=pricedCount>0?realCost:n*b.priorW/100;
+    return {label:b.label,color:b.color,cost};
+  }).filter(Boolean);
+  weighted.push({label:"Miscellaneous",color:"#7A5535",cost:n*6/100});
+  const costSum=weighted.reduce((s,c)=>s+c.cost,0);
+  if(!costSum) return null;
+  return weighted.map(c=>({...c,pct:Math.round(c.cost*100/costSum),amt:Math.round(n*c.cost/costSum)}));
 }
 
 /* ── gift personalization score ── */
@@ -1806,55 +2022,14 @@ function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=n
    strings into a real {min,max}, guest-scaling "/head" items automatically.
    approxCost (budget matching) just needs the midpoint; the Quick Plan budget
    summary (computeSelectedVendorsBudget) needs the full range. ── */
-function priceRangeOf(priceStr, guests) {
-  if(!priceStr) return null;
-  const isPerHead=/head/i.test(priceStr);
-  const nums=priceStr.replace(/[₹+, ]/g,"").replace(/K/g,"000").match(/\d+/g)?.map(Number)||[];
-  if(!nums.length) return null;
-  const min=nums[0], max=nums[nums.length-1]||nums[0];
-  return isPerHead?{min:min*guests,max:max*guests}:{min,max};
-}
-function approxCost(priceStr, guests) {
-  const r=priceRangeOf(priceStr, guests);
-  return r?(r.min+r.max)/2:null;
-}
 
-/* ── blends a real sourced price (src/data/occasionVendorPricing.json, via getRealPricedRows)
-   into the synthetic tier it's numerically closest to — that tier's displayed/selected/saved
-   price becomes the real number instead of the hand-written estimate, tagged `sourced:true` so
-   the UI/PDF can label it. Prefers a "Platform-verified" row (a real, admin-confirmed price
-   from an actual completed Tendr booking — see exportPlatformVerifiedPricing.mjs) over a
-   "Reliable" one (scraped from a public vendor listing) when both exist, since a real
-   transaction beats a published price. Quote-first rows are deliberately never promoted this
-   way (only shown in the existing reference box below the tiers) since they're explicitly not
-   a confirmed number yet. Returns the tiers unchanged (just tagged `sourced:false`) when
-   neither a Platform-verified nor a Reliable row exists. ── */
-function attachRealPricing(packages, realRows, guests) {
-  const reliable=(realRows||[]).find(r=>r.confidence==="Platform-verified"&&r.minPrice!=null)
-    ||(realRows||[]).find(r=>r.confidence==="Reliable"&&r.minPrice!=null);
-  if(!reliable) return packages.map(p=>({...p,sourced:false}));
-  const realMid=reliable.maxPrice!=null?(reliable.minPrice+reliable.maxPrice)/2:reliable.minPrice;
-  let bestIdx=0, bestDist=Infinity;
-  packages.forEach((p,i)=>{
-    const r=priceRangeOf(p.price,guests);
-    if(!r) return;
-    const dist=Math.abs((r.min+r.max)/2-realMid);
-    if(dist<bestDist){bestDist=dist;bestIdx=i;}
-  });
-  return packages.map((p,i)=>i===bestIdx
-    ?{...p,price:formatRealPrice(reliable),sourced:true,sourceLabel:reliable.source}
-    :{...p,sourced:false});
-}
-
-// Drop-in replacement for getVendorPackages(type,{...}) that also blends in real sourced
-// pricing for this occasion+category when a confident match exists. `occasionName` is
-// `occasion.name` from src/data/occasions.js (the exact string occasionVendorPricing.json
-// rows are keyed on).
+// Drop-in replacement for getVendorPackages(type,{...}) scoped to a specific occasion.
+// `occasionName` is `occasion.name` from src/data/occasions.js — getVendorPackages uses it
+// to look up Tendr's own learned price range for this occasion+category (see
+// calibratedPrice / packageCalibration.json above). Real vendor data informs these ranges
+// at calibration time; it's never shown to the customer as a specific vendor's listing.
 function getVendorPackagesWithReal(type, occasionName, opts) {
-  const packages=getVendorPackages(type, opts);
-  if(!ALL_VENDORS.includes(type)) return packages;
-  const realRows=getRealPricedRows(occasionName, type, {guests:opts?.guests});
-  return attachRealPricing(packages, realRows, opts?.guests||20);
+  return getVendorPackages(type, { ...opts, occasionName });
 }
 
 /* ── resolves a gift name back to {name,desc,price} — checks the real gift-hamper
@@ -1991,8 +2166,8 @@ function buildPlanGroups(occasion, {catVendors=[], vendorPackages={}, guests=20,
         .map(g=>({...g, items:g.items.map(name=>({name, ...estimateDecorQty(name,guests)}))}))
       :null;
     const meta=v==="Caterer"?`Serves ${guests} guests`:null;
-    const status=!hasPkg?"Quote required":pkg?.sourced?"Sourced price":"Selected";
-    return{key:`v-${v}`,icon:"🛠️",title:v,sub:pkgLabel,status,price:pkgPrice,meta,items:locationGroups?null:(pkg?.items||null),locationGroups,note:pkg?.sourced?`${pkg.note||""}${pkg.note?" — ":""}Real price from ${pkg.sourceLabel}`.trim():(pkg?.note||null)};
+    const status=!hasPkg?"Quote required":"Selected";
+    return{key:`v-${v}`,icon:"🛠️",title:v,sub:pkgLabel,status,price:pkgPrice,meta,items:locationGroups?null:(pkg?.items||null),locationGroups,note:pkg?.note||null};
   });
   if(theme) serviceRows.push({key:"theme",icon:"🎨",title:theme.name,sub:"Decor style",status:"Selected",price:null});
 
@@ -2346,6 +2521,14 @@ export default function OccasionDetail(){
   const quickPlanSessionIdRef=useRef(null);
   const quickPlanSnapshotRef=useRef(null); // null | { activities:string[], entryExperiences:string[], gifts:string[] }
 
+  // Real-customer tracking for vendor-category recommendations — the same
+  // RecommendationSession/RecommendationItem system EventPlanning.jsx already uses.
+  // This is the long-term fix for thin category-recommendation data: once this page's
+  // real pick/ignore/booked behavior accumulates, it becomes the ground truth for
+  // "which categories do real customers actually choose for this occasion" — far
+  // stronger than inferring popularity from vendor marketing copy.
+  const { startSession, trackClick, trackSelect, trackDeselect, trackIgnored } = useRecommendationTracking();
+
   // Nudges a fixed-formula score using this occasion's own quick-plan history —
   // conservative on purpose (same shape as the Price Estimator's benchmark
   // blending): only kicks in once a pick has enough checked samples, capped so a
@@ -2491,7 +2674,7 @@ export default function OccasionDetail(){
     if(d.includes("video")||d.includes("film")||d.includes("reel")) r.push("Videographer");
     if(d.includes("dj")||d.includes("music")||d.includes("dance")) r.push("DJ");
     if(d.includes("anchor")||d.includes("host")||d.includes("emcee")||d.includes("mc")||d.includes("ceremony")||d.includes("farewell")||d.includes("convocation")) r.push("Emcee / Host");
-    if(d.includes("av")||d.includes("sound")||d.includes("screen")||d.includes("projector")||d.includes("stage")||d.includes("led")||d.includes("convocation")||d.includes("conference")||d.includes("seminar")) r.push("AV Setup");
+    if(d.includes("sound")||d.includes("stage")||d.includes("conference")||d.includes("seminar")) r.push("Sound System");
     if(d.includes("cake")||d.includes("dessert")) r.push("Cake");
     if(d.includes("gift")||d.includes("hamper")) r.push("Gift Hamper");
     if(d.includes("magic")||d.includes("comedian")||d.includes("entertain")||d.includes("perform")) r.push("Magician / Entertainer");
@@ -2665,7 +2848,22 @@ export default function OccasionDetail(){
   const border = themed ? `rgba(${goldRgb},0.2)` : BRAND_BORDER;
   const occAccent = themed ? gold : (OCC_ACCENT[slug]||gold);
   const equipment=getEquipment(slug,guests);
-  const recommended=getRecommended(occasion,theme,ageGroups,venueType);
+  const recommended=getRecommended(occasion,theme,ageGroups,venueType,budget,guests);
+
+  // Fire the real-customer tracking session once the customer actually reaches the
+  // Services step (step 3) — same "shown" moment EventPlanning.jsx uses. Guarded
+  // inside the hook itself against re-firing for the same eventType on re-renders.
+  useEffect(()=>{
+    if(step!==3||!occasion?.name) return;
+    startSession({
+      eventType: occasion.name,
+      guestCount: Number(guests)||0,
+      budgetRange: budget ? String(budget) : "",
+      city: city||"",
+      userId: null,
+      recommendedServices: [...recommended],
+    });
+  },[step, occasion?.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Theme gallery grid — superseded by the upfront carousel overlay (above) for normal
      navigation; next()/back() no longer route through step 2, so this only still renders
@@ -2765,9 +2963,9 @@ export default function OccasionDetail(){
   };
   const tasksDone=Object.values(checked).filter(Boolean).length;
   const tasksTotal=(occasion.checklist||[]).length;
-  const catVendors=vendors.filter(v=>(occasion.vendorCategories||[]).includes(v)||ALL_VENDORS.includes(v));
+  const catVendors=vendors.filter(v=>ALL_VENDORS.includes(v));
   const timeline=buildTimeline(date,vendors);
-  const budgetSplit=buildBudgetSplit(budget, vendors);
+  const budgetSplit=buildBudgetSplit(budget, vendors, vendorPackages, {guests, venueType, theme, ageGroups, occasionName:occasion.name});
 
   /* vendor link URL */
   const vendorUrl=(cat)=>{
@@ -2928,7 +3126,7 @@ export default function OccasionDetail(){
     };
   };
 
-  const smartVendors=getSmartVendors(occasion,theme,ageGroups,venueType,budget);
+  const smartVendors=getSmartVendors(occasion,theme,ageGroups,venueType,budget,guests);
   const mainVendors=vendors.filter(v=>ALL_VENDORS.includes(v));
   const allVendorsChosen=mainVendors.length>0&&mainVendors.every(v=>vendorPackages[v]!==undefined&&vendorPackages[v]!==null);
   // per-vendor budget allocation (used for package tier highlighting)
@@ -3026,7 +3224,7 @@ export default function OccasionDetail(){
     // the legacy embedded theme step.
     if(step===1){setStep(3);return;}
     if(step===2){setStep(3);return;}
-    if(step===3){setStep(4);return;}
+    if(step===3){trackIgnored(vendors);setStep(4);return;}
     if(step===4){
       if(selectedEntryExperiences.length===0) setEntryExperiencesSkipped(true);
       setStep(5);
@@ -3092,7 +3290,17 @@ export default function OccasionDetail(){
     return tips.slice(0,2);
   };
 
-  const toggleVendor=c=>setVendors(v=>v.includes(c)?v.filter(x=>x!==c):[...v,c]);
+  const toggleVendor=c=>{
+    const isRec=recommended.has(c);
+    setVendors(v=>{
+      if(v.includes(c)){
+        if(isRec) trackDeselect(c);
+        return v.filter(x=>x!==c);
+      }
+      if(isRec){ trackClick(c); trackSelect(c); }
+      return [...v,c];
+    });
+  };
   const toggleGift=n=>{
     const already=gifts.includes(n);
     const product=ghProducts.find(p=>p.name===n);
@@ -3136,7 +3344,7 @@ export default function OccasionDetail(){
   // picks), then shows the building overlay before jumping to the step 7 reveal. The
   // customer can still Back into any step afterward and change what was auto-picked.
   const startQuickPlan=()=>{
-    const svc=[...new Set([...(occasion.vendorCategories||[]),...notesKeywords])];
+    const svc=[...new Set([...getEssentialCategories(occasion),...notesKeywords])];
     if(svc.length) setVendors(svc);
 
     // Pick a real package for each quick-plan service too — the "Standard"/most-
@@ -3147,6 +3355,10 @@ export default function OccasionDetail(){
       if(!ALL_VENDORS.includes(v)) return;
       const pkgs=getVendorPackagesWithReal(v,occasion.name,{guests,venueType,theme,ageGroups});
       if(!pkgs?.length) return;
+      // Real guest-banded pricing picks the tier when it actually matches this guest
+      // count; otherwise falls back to the popular/Standard tier exactly as before.
+      const dataPick=recommendPackageTier(pkgs,occasion.name,v,guests);
+      if(dataPick.sourced){ svcPackages[v]=dataPick.tierIndex; return; }
       const popularIdx=pkgs.findIndex(p=>p.popular);
       svcPackages[v]=popularIdx>=0?popularIdx:Math.min(1,pkgs.length-1);
     });
@@ -3284,12 +3496,11 @@ export default function OccasionDetail(){
                         <span style={{display:"flex",alignItems:"center",gap:6}}>
                           <span style={{fontSize:13.5,fontWeight:800,color:ink}}>{pkg.label}</span>
                           {pkg.popular&&<span style={{fontSize:9,fontWeight:800,color:"#fff",background:gold,borderRadius:100,padding:"2px 7px"}}>Popular</span>}
-                          {pkg.sourced&&<span style={{fontSize:9,fontWeight:800,color:"#fff",background:"#16a34a",borderRadius:100,padding:"2px 7px"}}>✓ Sourced price</span>}
                         </span>
                         <span style={{fontSize:13,fontWeight:800,color:gold}}>{pkg.price}</span>
                       </div>
                       {pkg.note&&<div style={{fontSize:11,color:muted,marginBottom:selected?8:0}}>{pkg.note}</div>}
-                      {!pkg.sourced&&<div style={{fontSize:10,color:"rgba(28,9,0,0.35)",marginBottom:selected?6:0}}>Estimated — confirm with vendor</div>}
+                      <div style={{fontSize:10,color:"rgba(28,9,0,0.35)",marginBottom:selected?6:0}}>Estimated — confirm with vendor</div>
                       {selected&&(
                         <ul style={{margin:"8px 0 0",paddingLeft:18,display:"flex",flexDirection:"column",gap:3}}>
                           {pkg.items.map((it,ii)=>(
@@ -3301,28 +3512,6 @@ export default function OccasionDetail(){
                   );
                 })}
               </div>
-
-              {(()=>{
-                // Reliable rows get absorbed straight into the tier above (see
-                // getVendorPackagesWithReal) — this box only needs to show the
-                // Quote-first ones, so nothing appears twice.
-                const realRows=getRealPricedRows(occasion.name,v,{guests}).filter(r=>r.confidence!=="Reliable"&&r.confidence!=="Platform-verified").slice(0,3);
-                if(!realRows.length) return null;
-                return(
-                  <div style={{marginBottom:canCustomize?16:4,padding:"10px 12px",borderRadius:10,background:"rgba(196,122,46,0.04)",border:"1px dashed rgba(196,122,46,0.25)"}}>
-                    <div style={{fontSize:10,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:6}}>Real prices we found nearby</div>
-                    {realRows.map((r,ri)=>(
-                      <div key={ri} style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:12,color:muted,padding:"3px 0"}}>
-                        <span style={{flex:1,minWidth:0}}>
-                          {r.service}
-                          {r.confidence==="Quote-first"&&<span style={{marginLeft:6,fontSize:9,fontWeight:700,color:"#9B7450",background:"rgba(196,122,46,0.1)",borderRadius:100,padding:"1px 6px"}}>Quote-first</span>}
-                        </span>
-                        <span style={{fontWeight:700,color:ink,flexShrink:0}}>{formatRealPrice(r)}</span>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
 
               {canCustomize&&(
                 <button onClick={()=>{setStep(3);setExpandedVendor(v);if(v==="Decorator")setShowDecorBuilder(true);if(v==="Caterer")setShowCateringBuilder(true);setEditingService(null);}}
@@ -4181,7 +4370,6 @@ export default function OccasionDetail(){
               <span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"4px 10px"}}>{guests} guests</span>
               {venueType&&<span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"4px 10px"}}>{venueType}</span>}
               {city&&<span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"4px 10px"}}>{city}</span>}
-              {budget&&Number(budget)>0&&<span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"4px 10px"}}>₹{Number(budget).toLocaleString("en-IN")} budget</span>}
               {ageGroups.length>0&&<span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"4px 10px"}}>{ageGroups.join(", ")}</span>}
               {theme&&<span style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11,fontWeight:700,color:gold,background:"rgba(196,122,46,0.07)",border:`1px solid rgba(196,122,46,0.18)`,borderRadius:100,padding:"4px 10px"}}>
                 <div style={{width:8,height:8,borderRadius:"50%",background:themeColor(theme.tags),flexShrink:0}}/>{theme.name}
@@ -4206,7 +4394,6 @@ export default function OccasionDetail(){
                 tips.push({icon:"💐",text:"Florist for table centrepieces — makes a big visual difference in a banquet or garden."});
               } else if(occ==="office-party"){
                 tips.push({icon:"🎤",text:"Corporate Emcee — awards nights without an anchor feel flat."});
-                tips.push({icon:"📽️",text:"AV Setup for presentations and awards — non-negotiable for large venues."});
                 tips.push({icon:"📸",text:"Photo Booth — team candids are better engagement than posed group photos."});
               } else if(occ==="housewarming"||occ==="get-together"){
                 tips.push({icon:"🍽️",text:"Caterer with live counters — chaat or mocktail bar gets guests mingling fast."});
@@ -4263,8 +4450,12 @@ export default function OccasionDetail(){
 
             {/* ── Service picker — 3 tiers ── */}
             {(()=>{
-              const essential=occasion.vendorCategories||[];
-              const recOnly=[...recommended].filter(v=>!essential.includes(v));
+              const essential=getEssentialCategories(occasion);
+              // Real guest-banded pricing surfaces data-backed categories first within
+              // this tier. getRecommended() itself now also adds any category with strong
+              // real pricing evidence for this occasion even when the hand-written rules
+              // didn't, so the candidate set grows with real data too, not just its order.
+              const recOnly=rankRecommendedCategories(occasion.name,recommended,guests).filter(v=>!essential.includes(v));
               const addOns=ALL_VENDORS.filter(v=>!essential.includes(v)&&!recOnly.includes(v));
               const tierLabel=(label,color,sub)=>(
                 <div style={{marginBottom:8,marginTop:4}}>
@@ -4283,6 +4474,7 @@ export default function OccasionDetail(){
                 const byVenue=venueCovers.includes(v);
                 if(byVenue) return null;
                 const isRec=recommended.has(v);
+                const dataBacked=getCategoryDataConfidence(occasion.name,v)==="strong";
                 const info=SERVICE_CARD_INFO[v]||{};
                 const isSmall=size==="small";
                 const imgH=isSmall?46:112;
@@ -4311,6 +4503,7 @@ export default function OccasionDetail(){
                             </div>
                           : isRec&&<div style={{position:"absolute",top:4,right:4,fontSize:isSmall?6:8.5,fontWeight:800,color:"#fff",background:gold,borderRadius:100,padding:isSmall?"1px 3px":"2px 5px",boxShadow:"0 2px 6px rgba(0,0,0,0.2)"}}>✦</div>
                         }
+                        {dataBacked&&!isSmall&&<div title="Based on real sourced prices for your guest count" style={{position:"absolute",top:4,left:4,fontSize:8.5,fontWeight:800,color:"#fff",background:"rgba(28,9,0,0.55)",borderRadius:100,padding:"2px 5px",boxShadow:"0 2px 6px rgba(0,0,0,0.2)"}}>📊 Real prices</div>}
                       </div>
                       {!isSmall&&info.description&&(
                         <div style={{padding:"9px 12px 11px"}}>
@@ -4970,22 +5163,26 @@ export default function OccasionDetail(){
                           <div style={{display:"flex",flexDirection:"column",gap:8}}>
                             {pkgs.slice(0,3).map((pkg,pi)=>{
                               const sel=chosen===pi;
+                              // No price is shown while building the plan — only a quiet fit
+                              // signal against the budget the customer already set in step 1,
+                              // so a recommended tier never surprises them with a number that
+                              // might later read differently once real pricing/benchmark data
+                              // blends in at the final reveal. Full real prices are shown there.
                               const cost=approxCost(pkg.price,guests);
                               const budgetFit=perVendorBudget&&cost?(cost<=perVendorBudget*1.25?"fits":cost<=perVendorBudget*2?"stretch":"over"):null;
+                              const fitLabel={fits:"Fits your budget",stretch:"Might stretch it",over:"Over budget"}[budgetFit];
+                              const fitStyle={fits:{color:"#16a34a",bg:"rgba(34,197,94,0.1)"},stretch:{color:"#B45309",bg:"rgba(180,83,9,0.1)"},over:{color:"#dc2626",bg:"rgba(220,38,38,0.1)"}}[budgetFit];
                               const paragraph=buildGenericPackageParagraph(v,pkg,{occasionName:occasion.name,guests,venueType});
                               return(
                                 <button key={pkg.label} onClick={()=>setVendorPackages(vp=>({...vp,[v]:pi}))}
                                   style={{textAlign:"left",padding:"13px 14px",borderRadius:12,border:`1.5px solid ${sel?gold:budgetFit==="fits"?"rgba(34,197,94,0.35)":"rgba(196,122,46,0.14)"}`,background:sel?`rgba(${goldRgb},0.07)`:"#FAFAF8",cursor:"pointer",fontFamily:font,transition:"all 0.18s",display:"flex",flexDirection:"column",gap:7}}>
                                   <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
                                     <span style={{fontSize:14.5,fontWeight:700,color:sel?gold:ink,flex:1,minWidth:80}}>{pkg.label}</span>
-                                    <span style={{fontSize:13,fontWeight:700,color:sel?gold:muted}}>{pkg.price}</span>
-                                    {budgetFit==="fits"&&!sel&&<span style={{fontSize:9,fontWeight:800,color:"#16a34a",background:"rgba(34,197,94,0.1)",borderRadius:100,padding:"2px 7px",flexShrink:0}}>✓ Budget</span>}
+                                    {fitLabel&&<span style={{fontSize:9,fontWeight:800,color:fitStyle.color,background:fitStyle.bg,borderRadius:100,padding:"2px 7px",flexShrink:0}}>{fitLabel}</span>}
                                     {pkg.popular&&!sel&&<span style={{fontSize:9,fontWeight:800,color:gold,background:"rgba(196,122,46,0.12)",borderRadius:100,padding:"2px 7px",flexShrink:0}}>Recommended</span>}
-                                    {pkg.sourced&&<span style={{fontSize:9,fontWeight:800,color:"#fff",background:"#16a34a",borderRadius:100,padding:"2px 7px",flexShrink:0}}>✓ Sourced price</span>}
                                     {sel&&<span style={{fontSize:9,fontWeight:800,color:gold,background:"rgba(196,122,46,0.12)",borderRadius:100,padding:"2px 7px",flexShrink:0}}>✓ Selected</span>}
                                   </div>
                                   <div style={{fontSize:13.5,color:sel?"#4A2810":muted,lineHeight:1.65}}>{paragraph}</div>
-                                  {!pkg.sourced&&<div style={{fontSize:10,color:"rgba(28,9,0,0.35)",marginTop:-4}}>Estimated — confirm with vendor</div>}
                                   {sel&&(
                                     <div style={{marginTop:2,paddingTop:10,borderTop:"1px solid rgba(196,122,46,0.14)",display:"flex",flexDirection:"column",gap:5}}>
                                       <div style={{fontSize:10.5,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:3}}>What's included</div>
@@ -5000,30 +5197,6 @@ export default function OccasionDetail(){
                               );
                             })}
                           </div>
-                          {(()=>{
-                            // Real, sourced vendor prices found for this occasion+category
-                            // (see src/utils/occasionPricingLookup.js). A Reliable-confidence
-                            // match already got absorbed straight into the tier above (see
-                            // getVendorPackagesWithReal), so this box only needs the
-                            // Quote-first ones — nothing shows up twice.
-                            const realRows=getRealPricedRows(occasion.name,v,{guests}).filter(r=>r.confidence!=="Reliable"&&r.confidence!=="Platform-verified").slice(0,3);
-                            if(!realRows.length) return null;
-                            return(
-                              <div style={{marginTop:10,padding:"10px 12px",borderRadius:10,background:"rgba(196,122,46,0.04)",border:"1px dashed rgba(196,122,46,0.25)"}}>
-                                <div style={{fontSize:10,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:6}}>Real prices we found nearby</div>
-                                {realRows.map((r,ri)=>(
-                                  <div key={ri} style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:12,color:muted,padding:"3px 0"}}>
-                                    <span style={{flex:1,minWidth:0}}>
-                                      {r.service}
-                                      {r.confidence==="Quote-first"&&<span style={{marginLeft:6,fontSize:9,fontWeight:700,color:"#9B7450",background:"rgba(196,122,46,0.1)",borderRadius:100,padding:"1px 6px"}}>Quote-first</span>}
-                                    </span>
-                                    <span style={{fontWeight:700,color:ink,flexShrink:0}}>{formatRealPrice(r)}</span>
-                                  </div>
-                                ))}
-                                <div style={{fontSize:9.5,color:muted,marginTop:4}}>From real vendor listings — final price confirmed when you book.</div>
-                              </div>
-                            );
-                          })()}
                           {typeof chosen==="number"&&renderCrossSell(v)}
                         </div>
                       )}
@@ -5276,38 +5449,34 @@ export default function OccasionDetail(){
           <div className="os">
             <p style={{fontFamily:serif,fontSize:"clamp(1.4rem,3.5vw,1.9rem)",color:ink,lineHeight:1.3,marginBottom:6}}>Any gifts?</p>
             <p style={{fontSize:13,color:muted,marginBottom:16,lineHeight:1.6}}>
-              {[theme&&`Curated for ${theme.name}`,ageGroups.length>0&&`tailored for ${ageGroups.join(" & ")}`,budget&&Number(budget)>0&&`within ₹${Math.round(Number(budget)*0.12).toLocaleString("en-IN")} gift budget`].filter(Boolean).join(" · ")||"Pick gifts to add to your plan."}
-              {(theme||ageGroups.length>0||budget)&&" — ranked for your event."}
+              {[theme&&`Curated for ${theme.name}`,ageGroups.length>0&&`tailored for ${ageGroups.join(" & ")}`].filter(Boolean).join(" · ")||"Pick gifts to add to your plan."}
+              {(theme||ageGroups.length>0)&&" — ranked for your event."}
             </p>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
               {theme&&<span style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11,fontWeight:700,color:gold,background:"rgba(196,122,46,0.07)",border:`1px solid rgba(196,122,46,0.18)`,borderRadius:100,padding:"3px 10px"}}>
                 <div style={{width:7,height:7,borderRadius:"50%",background:themeColor(theme.tags)}}/>{theme.name}
               </span>}
               {ageGroups.map(ag=><span key={ag} style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"3px 10px"}}>{ag}</span>)}
-              {budget&&Number(budget)>0&&<span style={{fontSize:11,fontWeight:600,color:muted,background:"rgba(28,9,0,0.05)",borderRadius:100,padding:"3px 10px"}}>₹{Number(budget).toLocaleString("en-IN")} total</span>}
             </div>
-            {/* Gift budget tracker — estimate only, never claims exact precision since
-                prices are free-text ranges, not numbers */}
+            {/* Gift budget tracker — no ₹ figures shown while building the plan (see
+                the step-3 package picker's budgetFit signal for why), just a quiet
+                fits/over-budget signal against the 12% gift allocation of the budget
+                set in step 1. Full real amounts are shown at the final reveal. */}
             {(()=>{
               const giftBudgetAlloc=budget&&Number(budget)>0?Number(budget)*0.12:null;
               const estimatedGiftSpend=computeGiftSpend(gifts,giftQuantities,sortedGifts,guests);
-              if(!gifts.length&&!giftBudgetAlloc) return null;
-              const pct=giftBudgetAlloc?Math.min(100,Math.round((estimatedGiftSpend/giftBudgetAlloc)*100)):0;
-              const over=giftBudgetAlloc&&estimatedGiftSpend>giftBudgetAlloc;
+              if(!gifts.length||!giftBudgetAlloc) return null;
+              const pct=Math.min(100,Math.round((estimatedGiftSpend/giftBudgetAlloc)*100));
+              const over=estimatedGiftSpend>giftBudgetAlloc;
               return(
                 <div style={{marginBottom:16,borderRadius:12,border:`1px solid ${over?"rgba(239,68,68,0.3)":border}`,background:over?"rgba(239,68,68,0.04)":"#fff",padding:"12px 14px"}}>
-                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:giftBudgetAlloc?8:0}}>
-                    <span style={{fontSize:11.5,fontWeight:700,color:ink}}>
-                      ~₹{Math.round(estimatedGiftSpend).toLocaleString("en-IN")}{giftBudgetAlloc&&` of ~₹${Math.round(giftBudgetAlloc).toLocaleString("en-IN")} gift budget`}
-                    </span>
-                    {over&&<span style={{fontSize:10.5,fontWeight:700,color:"#dc2626"}}>Over estimate</span>}
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:8}}>
+                    <span style={{fontSize:11.5,fontWeight:700,color:over?"#dc2626":"#16a34a"}}>{over?"Over your gift budget":"Within your gift budget"}</span>
                   </div>
-                  {giftBudgetAlloc&&(
-                    <div style={{height:6,borderRadius:100,background:"rgba(28,9,0,0.06)",overflow:"hidden"}}>
-                      <div style={{height:"100%",width:`${pct}%`,borderRadius:100,background:over?"#dc2626":gold,transition:"width 0.25s"}}/>
-                    </div>
-                  )}
-                  <div style={{fontSize:10,color:muted,marginTop:6}}>Estimated from typical price ranges — exact cost depends on the vendor you choose.</div>
+                  <div style={{height:6,borderRadius:100,background:"rgba(28,9,0,0.06)",overflow:"hidden"}}>
+                    <div style={{height:"100%",width:`${pct}%`,borderRadius:100,background:over?"#dc2626":gold,transition:"width 0.25s"}}/>
+                  </div>
+                  <div style={{fontSize:10,color:muted,marginTop:6}}>Full estimate shown at the end of your plan.</div>
                 </div>
               );
             })()}
@@ -5374,8 +5543,7 @@ export default function OccasionDetail(){
                       </div>
                       <div style={{padding:"9px 11px 4px"}}>
                         {g.reason&&!sel&&<div style={{marginBottom:5}}><span style={{fontSize:9,fontWeight:700,color:g.reason.includes("Budget")||g.reason.includes("budget")?"#16a34a":gold,background:g.reason.includes("Budget")||g.reason.includes("budget")?"rgba(34,197,94,0.09)":"rgba(196,122,46,0.08)",borderRadius:100,padding:"2px 8px"}}>{g.reason}</span></div>}
-                        <div style={{fontSize:11,color:muted,lineHeight:1.5,marginBottom:6}}>{(g.desc||"").slice(0,70)}{(g.desc||"").length>70?"…":""}</div>
-                        <div style={{fontSize:11.5,fontWeight:700,color:ink}}>{g.price}</div>
+                        <div style={{fontSize:11,color:muted,lineHeight:1.5}}>{(g.desc||"").slice(0,70)}{(g.desc||"").length>70?"…":""}</div>
                       </div>
                     </button>
                     {sel&&(

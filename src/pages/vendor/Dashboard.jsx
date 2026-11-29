@@ -7,6 +7,7 @@ import PageTour from '../../components/PageTour';
 import logo from '../../assets/logos/tendr-logo-secondary.png';
 import { DOC_THEMES, generateQuote, generateStandaloneInvoicePDF, generateContractPDF } from '../../utils/vendorDocs';
 import { performanceLabel } from '../../constants/performerCategories';
+import { TendrBookingsTab, DirectMessagesTab } from '../../components/vendor/ChatLists';
 const FlyerBuilderLazy    = lazy(() => import('./FlyerBuilder'));
 const LinktreeBuilderLazy = lazy(() => import('./LinktreeBuilder'));
 
@@ -31,7 +32,7 @@ function LockedFeaturePanel({ label, onUpgrade, upgrading, upgradeError }) {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:6 }}>{label} is a Paid plan feature</div>
-      <div style={{ fontSize:13, color:'#9B7450', lineHeight:1.55, marginBottom:18 }}>Upgrade to Tendr Business Dashboard to unlock {label.toLowerCase()} and everything else that comes with it.</div>
+      <div style={{ fontSize:13, color:'#9B7450', lineHeight:1.55, marginBottom:18 }}>Manage all your gigs in one place — including outside bookings at 0% commission. Upgrade to Tendr Business Dashboard to unlock {label.toLowerCase()} and everything else that comes with it.</div>
       {upgradeError && <div style={{ fontSize:11.5, color:'#DC2626', background:'rgba(220,38,38,0.06)', border:'1px solid rgba(220,38,38,0.15)', borderRadius:8, padding:'8px 10px', marginBottom:12 }}>{upgradeError}</div>}
       <button onClick={onUpgrade} disabled={upgrading}
         style={{ padding:'12px 28px', borderRadius:11, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:800, cursor:upgrading?'wait':'pointer', boxShadow:'0 3px 14px rgba(196,122,46,0.3)', opacity:upgrading?0.75:1 }}>
@@ -100,7 +101,7 @@ const REMINDER_PRESETS = [
   { label: '1 week before', days: 7 },
   { label: '2 weeks before', days: 14 },
 ];
-const ENTERTAINMENT_TYPES = ['DJ', 'Emcee/Host', 'Anchor', 'AV Setup', 'Band', 'Singer', 'Musician', 'Performer', 'Stand-up Comedian', 'Magician', 'Choreographer'];
+const ENTERTAINMENT_TYPES = ['DJ', 'Emcee/Host', 'Anchor', 'Band', 'Singer', 'Musician', 'Performer', 'Stand-up Comedian', 'Magician', 'Choreographer'];
 
 // Per-type dashboard config
 const TYPE_CONFIG = {
@@ -220,19 +221,6 @@ const TYPE_CONFIG = {
     ],
     quickTips:['Close-up magic photos work better than text descriptions','Mention whether you work with kids, adults or corporate groups'],
     emptyGigMsg:'No shows logged yet — start tracking your magic bookings.',
-  },
-  'AV Setup': {
-    isArtist:false, modules:['equipment'], emoji:'📽️', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:'📽️',
-    invCats:['Projector','LED Screen','PA Speaker','Amplifier','Mixer','Microphone','Laptop','HDMI / Cables','Truss / Stand','Generator','Other'],
-    invPlaceholder:'e.g. Christie 12000L Projector',
-    profileTools:[
-      { label:'Setup Photos',          sub:'Past installations & setups',     icon:<><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></> },
-      { label:'Service List',          sub:'AV, LED wall, live streaming…',   icon:<><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/></> },
-      { label:'Technical Specs',       sub:'Equipment brands & capacity',     icon:<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></> },
-      { label:'Social Links',          sub:'Instagram, LinkedIn',             icon:<><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></> },
-    ],
-    quickTips:['Setup photos with crowd reaction build the most trust','List your PA wattage & screen sizes — clients ask every time'],
-    emptyGigMsg:'No jobs logged yet — start tracking your AV installation bookings.',
   },
   // ── Vendors ──
   'Decorator': {
@@ -1420,13 +1408,6 @@ const QUOTE_TYPE_ITEMS = {
     { desc:'Travel & Logistics', qty:1, rate:'' },
     { desc:'Miscellaneous', qty:1, rate:'' },
   ],
-  'AV Setup': [
-    { desc:'Audio System (per day)', qty:1, rate:'' },
-    { desc:'LED / Projector Screen', qty:1, rate:'' },
-    { desc:'Lighting Rig', qty:1, rate:'' },
-    { desc:'Operator / Technician', qty:'', rate:'' },
-    { desc:'Transport & Delivery', qty:1, rate:'' },
-  ],
 };
 const QUOTE_ITEMS_FALLBACK = [
   { desc:'Service Fee',      qty:1, rate:'' },
@@ -1523,6 +1504,117 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
   );
 }
 
+// ── View the quote/invoice already sent for a gig — read-only from here;
+// revising it (which replaces it everywhere) only happens from inside the
+// chat, same rule the plan settled on.
+function ViewDocModal({ kind, doc, job, onClose, onOpenChat }) {
+  const items = doc.items || [];
+  const total = kind === 'quote'
+    ? items.reduce((s, it) => s + (Number(it.qty) || 1) * (Number(it.rate) || 0), 0) - (Number(doc.discount) || 0)
+    : Number(doc.total || 0);
+  return (
+    <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
+      <div style={{ width:'100%', maxWidth:440, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, maxHeight:'88vh', display:'flex', flexDirection:'column' }} onClick={e => e.stopPropagation()}>
+        <div style={{ padding:'16px 20px 14px', borderBottom:'1px solid rgba(196,122,46,0.12)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
+          <div>
+            <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Quote' : 'Invoice'} already sent</div>
+            <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>To revise it, open the chat — it'll replace this one everywhere.</div>
+          </div>
+          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+        </div>
+        <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:10, flex:1 }}>
+          <div style={{ fontSize:14, fontWeight:700, color:ink }}>{doc.clientName}</div>
+          {kind === 'invoice' && (
+            <span style={{ alignSelf:'flex-start', fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:doc.status==='Paid'?'rgba(22,163,74,0.1)':'rgba(217,119,6,0.1)', color:doc.status==='Paid'?'#166534':'#92400E' }}>
+              {doc.status === 'Paid' ? '✓ Paid' : 'Unpaid'}
+            </span>
+          )}
+          <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
+            {items.map((it, i) => (
+              <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'8px 12px', borderTop:i>0?'1px solid rgba(196,122,46,0.08)':'none', fontSize:13, color:ink }}>
+                <span>{it.desc || 'Item'}{Number(it.qty) > 1 ? ` ×${it.qty}` : ''}</span>
+                <span style={{ fontWeight:700 }}>₹{((Number(it.qty)||1)*(Number(it.rate)||0)).toLocaleString('en-IN')}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ display:'flex', justifyContent:'space-between', fontSize:14, fontWeight:800, color:ink, padding:'4px 2px' }}>
+            <span>Total</span><span>₹{total.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+        <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', gap:10, flexShrink:0 }}>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
+          <button onClick={() => { onOpenChat(job); onClose(); }} disabled={!job.conversationId}
+            style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default' }}>
+            💬 Open Chat to Revise
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Send Quote / Send Invoice picker, from any Jobs row ────────────────────────
+function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
+  const isTendr = job._source === 'Tendr Explore';
+  const [clientName]  = useState(isTendr ? (job.customerName || '') : (job.clientName || ''));
+  const [items, setItems] = useState([{ desc: '', qty: 1, rate: job.amount && kind === 'invoice' ? job.amount : '' }]);
+  const setItem = (i, k, v) => setItems(its => its.map((it, idx) => idx === i ? { ...it, [k]: v } : it));
+  const addItem = () => setItems(its => [...its, { desc: '', qty: 1, rate: '' }]);
+  const removeItem = (i) => setItems(its => its.filter((_, idx) => idx !== i));
+  const total = items.reduce((s, it) => s + (Number(it.qty) || 1) * (Number(it.rate) || 0), 0);
+  const inp = { width:'100%', padding:'8px 11px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#FFFCF5', boxSizing:'border-box' };
+  const noChat = !job.conversationId;
+  return (
+    <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
+      <div style={{ width:'100%', maxWidth:480, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, maxHeight:'92vh', display:'flex', flexDirection:'column' }} onClick={e => e.stopPropagation()}>
+        <div style={{ padding:'16px 20px 14px', borderBottom:'1px solid rgba(196,122,46,0.12)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
+          <div>
+            <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Send Quote' : 'Send Invoice'}</div>
+            <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>To {clientName || 'this client'} — posts straight into your chat</div>
+          </div>
+          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+        </div>
+        <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:11, flex:1 }}>
+          {noChat && (
+            <div style={{ fontSize:12, color:'#DC2626', background:'rgba(220,38,38,0.06)', border:'1px solid rgba(220,38,38,0.15)', borderRadius:8, padding:'8px 10px' }}>
+              No chat thread is linked to this {job._source === 'Manual' ? 'manually-logged entry' : 'gig'} yet, so this will be saved but not sent anywhere. Open a conversation with this client first if you want it delivered.
+            </div>
+          )}
+          <div>
+            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8 }}>
+              <label style={{ fontSize:11, fontWeight:700, color:'#6B3A1F' }}>Line Items</label>
+              <button onClick={addItem} style={{ padding:'4px 11px', borderRadius:7, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ Add Item</button>
+            </div>
+            <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>
+                <span>Description</span><span style={{ textAlign:'center' }}>Qty</span><span style={{ textAlign:'right' }}>Rate (₹)</span><span />
+              </div>
+              {items.map((it, i) => (
+                <div key={i} style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', gap:4, padding:'7px 10px', borderTop:'1px solid rgba(196,122,46,0.08)', alignItems:'center' }}>
+                  <input value={it.desc} onChange={e => setItem(i,'desc',e.target.value)} placeholder={`Item ${i+1}`} style={{ ...inp, padding:'6px 8px', fontSize:12.5 }} />
+                  <input type="number" min="1" value={it.qty} onChange={e => setItem(i,'qty',e.target.value)} style={{ ...inp, padding:'6px 4px', fontSize:12.5, textAlign:'center' }} />
+                  <input type="number" min="0" value={it.rate} onChange={e => setItem(i,'rate',e.target.value)} placeholder="0" style={{ ...inp, padding:'6px 8px', fontSize:12.5, textAlign:'right' }} />
+                  <button onClick={() => removeItem(i)} disabled={items.length === 1} style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:items.length===1?'default':'pointer', fontSize:13, opacity:items.length===1?0.3:1 }}>×</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ display:'flex', justifyContent:'space-between', fontSize:14, fontWeight:800, color:ink, padding:'4px 2px' }}>
+            <span>Total</span><span>₹{total.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+        <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', gap:10, flexShrink:0 }}>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={() => onSubmit({ clientName, items, total })} disabled={saving || !total}
+            style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving||!total?'default':'pointer', opacity:saving||!total?0.6:1 }}>
+            {saving ? 'Sending…' : kind === 'quote' ? 'Send Quote' : 'Send Invoice'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── Booking card (Tendr) ───────────────────────────────────────────────────────
 function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
   const sc = STATUS_COLOR[b.status] || STATUS_COLOR.Pending;
@@ -1600,6 +1692,63 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
             )}
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+// ── Enquiry card — a chat with no price agreed yet, either source ──────────────
+// Deliberately lighter than BookingCard/OutsideOrderCard: no edit/delete/status
+// actions, since there's no real record behind it yet to act on — just enough
+// to see who's asking and when, with the real date the pre-chat form captured.
+function EnquiryCard({ e, font: fnt }) {
+  return (
+    <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1.5px dashed rgba(196,122,46,0.25)' }}>
+      <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
+        <div style={{ width:38, height:38, borderRadius:10, background:'rgba(124,58,237,0.08)', display:'flex', alignItems:'center', justifyContent:'center', color:'#7C3AED', fontWeight:800, fontSize:15, flexShrink:0 }}>
+          {(e.customerName || e.clientName || '?').charAt(0).toUpperCase()}
+        </div>
+        <div style={{ flex:1, minWidth:0 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
+            <span style={{ fontWeight:700, color:ink, fontSize:14 }}>{e.customerName || e.clientName}</span>
+            <span style={{ fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(124,58,237,0.1)', color:'#7C3AED' }}>Enquiry — no price agreed yet</span>
+          </div>
+          <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
+            {e.eventType && <span>{e.eventType}</span>}
+            {e.eventDate && <span>{new Date(e.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
+            {e.guestCount && <span>{e.guestCount} guests</span>}
+            {e.customerPhone && <span>{e.customerPhone}</span>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Uniform 5-action bar for any Jobs row, regardless of source ────────────────
+// Tendr Explore / Profile Share / Manual all end up here with the same five
+// actions — only what's actually meaningful for the row's current state is
+// shown (a still-pending Request has nothing to invoice or mark paid yet).
+const PAY_TAG_COLOR = { Unpaid: { bg:'rgba(220,38,38,0.08)', color:'#DC2626' }, Partial: { bg:'rgba(124,58,237,0.1)', color:'#7C3AED' }, Paid: { bg:'rgba(22,163,74,0.1)', color:'#16A34A' } };
+function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, onRemindPayment, onMarkPaymentStatus }) {
+  const isTendr = j._source === 'Tendr Explore';
+  // A pending Request or a mere enquiry (either source) has no price/payment
+  // yet — nothing to invoice, remind on, or mark paid until something's agreed.
+  const isCommitted = j._type !== 'enquiry' && (!isTendr || j._type === 'booking');
+  const payStatus = j.paymentStatus || 'Pending';
+  const payTag = PAY_TAG_COLOR[payStatus] || PAY_TAG_COLOR.Unpaid;
+  const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
+  return (
+    <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
+      <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default' }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}>💬 Open Chat</button>
+      <button style={btn} onClick={() => onSendQuote(j)}>📋 Send Quote</button>
+      {isCommitted && <button style={btn} onClick={() => onSendInvoice(j)}>🧾 Send Invoice</button>}
+      {isCommitted && <button style={btn} onClick={() => onRemindPayment(j)}>🔔 Remind Payment</button>}
+      {isCommitted && (
+        <select value={payStatus === 'Pending' ? 'Unpaid' : payStatus} onChange={(e) => onMarkPaymentStatus(j, e.target.value)}
+          style={{ padding:'5px 9px', borderRadius:8, border:'none', background:payTag.bg, color:payTag.color, fontFamily:fnt, fontSize:11.5, fontWeight:700, cursor:'pointer', outline:'none' }}>
+          {['Unpaid','Partial','Paid'].map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
       )}
     </div>
   );
@@ -2110,7 +2259,7 @@ const [tab, setTab] = useState('home');
   // ── Dashboard-feature plan (free|paid, set at registration / upgradeable here) ──
   // Distinct from the vendor's search-visibility subscriptionTier — see Vendor.js comment.
   const isPro = user?.plan === 'paid';
-  const PLAN_GATED_TABS = ['money', 'tools', 'clients', 'inventory', 'insights', 'market'];
+  const PLAN_GATED_TABS = ['money', 'tools', 'inventory', 'insights', 'market'];
   const tabLocked = PLAN_GATED_TABS.includes(tab) && !isPro;
   const [upgrading, setUpgrading] = useState(false);
   const [upgradeError, setUpgradeError] = useState('');
@@ -2171,6 +2320,10 @@ const [tab, setTab] = useState('home');
   // Data
   const [bookings, setBookings]       = useState([]);
   const [outsideOrders, setOutside]   = useState([]);
+  // Chats that haven't become a real gig yet — no price agreed, so these
+  // never touch Money/Clients/the Availability calendar, but they're real
+  // prospective dates worth showing on the right Jobs tab.
+  const [enquiries, setEnquiries]     = useState({ tendr: [], outside: [] });
   const [stats, setStats]             = useState(null);
   const [loading, setLoading]         = useState(true);
   const [outsideLoading, setOL]       = useState(false);
@@ -2265,12 +2418,9 @@ const [tab, setTab] = useState('home');
   };
 
   // Work tab sub-tab
-  const [workSubTab, setWorkSubTab] = useState('jobs'); // 'jobs' (Tendr + Outside merged) | 'calendar' | 'quotes' | 'clients'
+  const [workSubTab, setWorkSubTab] = useState('tendr'); // 'tendr' | 'outside' | 'manual' | 'clients' | 'review'
+  const [chatSubTab, setChatSubTab] = useState('tendr'); // 'tendr' | 'direct'
   const [moneySubTab, setMoneySubTab] = useState('pl'); // 'pl' | 'stats'
-
-  // Calendar month navigation
-  const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
-  const [calYear, setCalYear]   = useState(() => new Date().getFullYear());
 
   // Payment request modal (UPI)
   const [vendorUPI, setVendorUPI] = useState('');
@@ -2281,10 +2431,6 @@ const [tab, setTab] = useState('home');
       await fetch(`${BASE}/vendors/me/upi`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ upiId: upi }) });
     } catch {}
   };
-
-  // Client CRM (backend-aggregated from OutsideOrders)
-  const [crmClients, setCrmClients] = useState([]);
-  const [crmLoading, setCrmLoading] = useState(false);
 
   // Quotes (backend-persisted)
   const [quotes, setQuotes] = useState([]);
@@ -2332,6 +2478,151 @@ const [tab, setTab] = useState('home');
       const d = await r.json();
       if (r.ok) setQuotes(d.quotes);
     } catch {}
+  };
+  // Turns a quote into a real gig (OutsideOrder) without retyping its line
+  // items — the backend folds them into the new order's notes and turns any
+  // advance into an already-paid milestone. The quote stays listed as
+  // 'Converted' rather than disappearing.
+  const convertQuoteToOrder = async (quote) => {
+    const advanceStr = window.prompt(`Convert "${quote.clientName}"'s quote into a gig.\n\nHas the client paid an advance? Enter the amount (or leave blank for ₹0):`, '');
+    if (advanceStr === null) return;
+    try {
+      const r = await fetch(`${BASE}/vendors/me/quotes/${quote.id}/convert`, { method: 'POST', headers: authHeaders(token), body: JSON.stringify({ advancePaid: Number(advanceStr) || 0 }) });
+      const d = await r.json();
+      if (!r.ok) { showToast(d.error || 'Failed to convert quote', false); return; }
+      setQuotes(d.quotes);
+      setOutside(os => [d.order, ...os]);
+      showToast('Quote converted to a gig!');
+      setTab('work'); setWorkSubTab(d.order?.source === 'Tendr Profile' ? 'outside' : 'manual');
+    } catch { showToast('Failed to convert quote', false); }
+  };
+
+  // Invoices (backend-persisted) — the finalized, payable document for any
+  // gig (Tendr booking or outside order). Line items lock once Paid; the
+  // Paid/Unpaid tag itself can flip from here, from the Jobs row, or from
+  // an in-chat invoice card — all three read/write this same list.
+  const [invoices, setInvoices] = useState([]);
+  const setInvoiceStatus = async (id, status) => {
+    try {
+      const r = await fetch(`${BASE}/vendors/me/invoices/${id}`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ status }) });
+      const d = await r.json();
+      if (r.ok) { setInvoices(d.invoices); showToast(status === 'Paid' ? 'Marked as paid' : 'Marked as unpaid'); }
+      else showToast(d.error || 'Failed to update invoice', false);
+    } catch { showToast('Failed to update invoice', false); }
+  };
+
+  // Drops a quote/invoice "card" into a chat thread — works for any
+  // conversation this vendor owns (Tendr marketplace or Direct Message
+  // alike). Encodes the structured payload after a plain-text summary line,
+  // same [img:...]-style convention the chat already uses, so a client that
+  // doesn't parse the marker yet still sees something readable.
+  // Send Quote / Send Invoice picker, opened from any Jobs row
+  const [docModal, setDocModal] = useState(null); // null | { kind:'quote'|'invoice', job }
+  const [viewDocModal, setViewDocModal] = useState(null); // null | { kind, doc, job } — already sent, view-only
+  const [docSaving, setDocSaving] = useState(false);
+
+  const submitGigDoc = async ({ clientName, items, total }) => {
+    const { kind, job } = docModal;
+    const isTendr = job._source === 'Tendr Explore';
+    const clientPhone = isTendr ? job.customerPhone : job.clientPhone;
+    const gigType = isTendr ? 'booking' : 'outsideOrder';
+    setDocSaving(true);
+    try {
+      // Same one-per-gig upsert the in-chat composer uses — this fallback is
+      // only reached when the row has no linked chat at all (a plain Manual
+      // entry), so there's nowhere to actually send it, but it's still the
+      // one live quote/invoice record for this gig either way.
+      const endpoint = kind === 'quote' ? 'quotes' : 'invoices';
+      const body = kind === 'quote'
+        ? { gigType, gigId: job._id, clientName, clientPhone, eventType: job.eventType || job.serviceType || '', eventDate: job.eventDate || '', items, discount: '', notes: '', sent: true }
+        : { gigType, gigId: job._id, clientName, clientPhone, items, total, sent: true };
+      const r = await fetch(`${BASE}/vendors/me/${endpoint}/for-gig`, { method: 'POST', headers: authHeaders(token), body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) { showToast(d.error || `Failed to save ${kind}`, false); return; }
+      if (kind === 'quote') setQuotes(qs => [...qs.filter(q => !(q.gigType === gigType && q.gigId === job._id)), d.quote]);
+      else setInvoices(is => [...is.filter(i => !(i.gigType === gigType && i.gigId === job._id)), d.invoice]);
+      showToast(`${kind === 'quote' ? 'Quote' : 'Invoice'} saved — no chat is linked to this entry yet, so it wasn't sent anywhere`);
+      setDocModal(null);
+    } catch { showToast(`Failed to send ${kind}`, false); }
+    finally { setDocSaving(false); }
+  };
+
+  const openGigChat = (j, openComposer) => {
+    if (!j.conversationId) return;
+    // An enquiry's `_id` is the Conversation itself, not a real Booking/
+    // OutsideOrder — only pass gigId once there's an actual gig to attach a
+    // quote/invoice to; the composer falls back to matching by conversation
+    // alone until then (see the for-gig endpoints' dual-key lookup).
+    const gigId = j._type === 'enquiry' ? undefined : j._id;
+    if (j._source === 'Tendr Explore') {
+      navigate('/vendor/chat', { state: { chatId: j.conversationId, customerName: j.customerName, eventType: j.eventType || j.serviceType, eventDate: j.eventDate, customerPhone: j.customerPhone, gigId, openComposer } });
+    } else {
+      navigate(`/vendor/direct-chat/${j.conversationId}`, { state: { openComposer, gigId } });
+    }
+  };
+
+  // Send Quote/Invoice: when the row has a live chat thread, jump straight
+  // into it with the real PDF composer open (same one already built for
+  // Direct Message chats — theme picker, line items, persists the record).
+  // Without a thread (a plain Manual log with no chat), fall back to the
+  // lighter GigDocModal below, which just saves the record for tracking.
+  // If a quote/invoice already exists and was actually SENT for this gig,
+  // clicking the Jobs-row button shows it (view-only — sending/revising only
+  // happens from inside the chat). An unsent draft just resumes straight
+  // into the chat composer, same as having nothing yet.
+  const sendGigDoc = async (j, kind) => {
+    const isTendr = j._source === 'Tendr Explore';
+    const gigType = j._type === 'enquiry' ? '' : (isTendr ? 'booking' : 'outsideOrder');
+    const gigId = j._type === 'enquiry' ? '' : j._id;
+    try {
+      const params = new URLSearchParams();
+      if (gigId) { params.set('gigType', gigType); params.set('gigId', gigId); }
+      else if (j.conversationId) params.set('conversationId', j.conversationId);
+      if (params.toString()) {
+        const r = await fetch(`${BASE}/vendors/me/${kind}s/for-gig?${params}`, { headers: authHeaders(token) });
+        if (r.ok) {
+          const d = await r.json();
+          const doc = d[kind];
+          const isSent = doc && (kind === 'quote' ? doc.status !== 'Draft' : doc.sent);
+          if (isSent) { setViewDocModal({ kind, doc, job: j }); return; }
+        }
+      }
+    } catch { /* fall through to the normal compose flow on any lookup failure */ }
+    if (j.conversationId) openGigChat(j, kind);
+    else setDocModal({ kind, job: j });
+  };
+
+  const openGigPaymentReminder = (j) => {
+    const isTendr = j._source === 'Tendr Explore';
+    const order = isTendr ? { clientName: j.customerName, clientPhone: j.customerPhone, eventType: j.eventType || j.serviceType } : j;
+    const pendingAmt = Math.max(0, (j.amount || 0) - (j.paidAmount || 0));
+    setPayReqModal({ order, pendingAmt });
+  };
+
+  // One tag, settable from the Jobs row, the Quotes & Invoices tab, or an
+  // in-chat invoice card — same underlying Booking/OutsideOrder record.
+  const markGigPaymentStatus = async (j, status) => {
+    let paidAmount;
+    if (status === 'Unpaid') paidAmount = 0;
+    else if (status === 'Paid') paidAmount = j.amount || 0;
+    else {
+      const amtStr = window.prompt(`How much has ${j.clientName || j.customerName || 'the client'} paid so far? (Total: ₹${(j.amount || 0).toLocaleString('en-IN')})`, String(j.paidAmount || ''));
+      if (amtStr === null) return;
+      paidAmount = Number(amtStr) || 0;
+    }
+    try {
+      if (j._source === 'Tendr Explore') {
+        const r = await fetch(`${BASE}/vendors/bookings/${j._id}/payment-status`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ paymentStatus: status, paidAmount }) });
+        const d = await r.json();
+        if (r.ok) { setBookings(bs => bs.map(b => b._id === j._id ? { ...b, paymentStatus: d.paymentStatus, paidAmount: d.paidAmount } : b)); showToast(`Marked ${status}`); }
+        else showToast(d.error || 'Failed to update', false);
+      } else {
+        const r = await fetch(`${BASE}/vendors/outside-orders/${j._id}`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ paidAmount }) });
+        const d = await r.json();
+        if (r.ok) { setOutside(os => os.map(o => o._id === j._id ? d.order : o)); showToast(`Marked ${status}`); }
+        else showToast(d.error || 'Failed to update', false);
+      }
+    } catch { showToast('Failed to update payment status', false); }
   };
 
   // Reviews
@@ -2451,7 +2742,7 @@ const [tab, setTab] = useState('home');
 
   // Sync open sidebar group when tab changes (e.g. from tour or quick actions)
   useEffect(() => {
-    const groupMap = { EVENTS:['home','work','orders','calendar'], MONEY:['money'], MANAGE:['packages','reviews','tools','clients','portfolio','reminders','expenses','inventory','profile','gig-profile'], GROW:['market','insights'] };
+    const groupMap = { EVENTS:['home','work','chat','calendar'], MONEY:['money'], MANAGE:['packages','tools','docs','portfolio','reminders','expenses','inventory','profile','gig-profile'], GROW:['market','insights'] };
     const found = Object.entries(groupMap).find(([,keys]) => keys.includes(tab));
     if (found) setOpenGroup(found[0]);
   }, [tab]); // eslint-disable-line
@@ -2510,6 +2801,16 @@ const [tab, setTab] = useState('home');
       .finally(() => setLoading(false));
   }, [token]);
 
+  // Load pending enquiries (chats with no price agreed yet) — split the same
+  // way Jobs splits everything else: Tendr vs Outside Tendr.
+  useEffect(() => {
+    if (!token) return;
+    fetch(`${BASE}/vendors/me/enquiries`, { headers: authHeaders(token) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d) setEnquiries({ tendr: d.tendr || [], outside: d.outside || [] }); })
+      .catch(() => {});
+  }, [token]);
+
   // Load outside orders
   const loadOutside = () => {
     if (!token) return;
@@ -2530,20 +2831,22 @@ const [tab, setTab] = useState('home');
       .then(r => r.ok ? r.json() : null).then(d => { if (d) setInventory(d.inventory || []); }).catch(() => {});
     fetch(`${BASE}/vendors/me/quotes`, { headers: authHeaders(token) })
       .then(r => r.ok ? r.json() : null).then(d => { if (d) setQuotes(d.quotes || []); }).catch(() => {});
+    fetch(`${BASE}/vendors/me/invoices`, { headers: authHeaders(token) })
+      .then(r => r.ok ? r.json() : null).then(d => { if (d) setInvoices(d.invoices || []); }).catch(() => {});
     fetch(`${BASE}/vendors/me/dashboard`, { headers: authHeaders(token) })
       .then(r => r.ok ? r.json() : null).then(d => { if (d?.vendor?.upiId) setVendorUPI(d.vendor.upiId); }).catch(() => {});
   }, [token]); // eslint-disable-line
 
   // Lazy-load reviews when tab opened
   useEffect(() => {
-    if (tab !== 'reviews' || !token || !vendorId || vendorReviews.length > 0) return;
+    if (tab !== 'work' || workSubTab !== 'review' || !token || !vendorId || vendorReviews.length > 0) return;
     setReviewsLoading(true);
     fetch(`${BASE}/vendors/${vendorId}/reviews`, { headers: authHeaders(token) })
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setVendorReviews(d.reviews || d || []); })
       .catch(() => {})
       .finally(() => setReviewsLoading(false));
-  }, [tab, token, vendorId]); // eslint-disable-line
+  }, [tab, workSubTab, token, vendorId]); // eslint-disable-line
 
   // Seed performance draft from user profile when tab opened
   useEffect(() => {
@@ -2575,17 +2878,6 @@ const [tab, setTab] = useState('home');
     if (tab === 'profile' && user?.setlist && !setlistDraft) setSetlistDraft(user.setlist || '');
   }, [tab, user]); // eslint-disable-line
 
-  // Lazy-load CRM clients when the tab is first opened
-  useEffect(() => {
-    if (tab !== 'clients' || !token || crmClients.length > 0) return;
-    setCrmLoading(true);
-    fetch(`${BASE}/vendors/me/clients`, { headers: authHeaders(token) })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) setCrmClients(d.clients || []); })
-      .catch(() => {})
-      .finally(() => setCrmLoading(false));
-  }, [tab, token]); // eslint-disable-line
-
   useEffect(() => {
     const h = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', h);
@@ -2598,7 +2890,9 @@ const [tab, setTab] = useState('home');
   const outsideRevenue   = outsideOrders.reduce((s, o) => s + (o.amount || 0), 0);
   const outsideCollected = outsideOrders.reduce((s, o) => s + (o.paidAmount || 0), 0);
   const tendrRevenue     = bookings.reduce((s, b) => s + (b.amount || 0), 0);
-  const tendrCollected   = bookings.filter(b => ['Completed','Confirmed'].includes(b.status)).reduce((s, b) => s + (b.amount || 0), 0);
+  // Real per-booking collected amount (vendor-marked paymentStatus/paidAmount)
+  // rather than assuming confirmed/completed == fully paid.
+  const tendrCollected   = bookings.reduce((s, b) => s + (b.paidAmount || 0), 0);
   const pendingCount     = outsideOrders.filter(o => o.status === 'Pending').length;
 
   const now = new Date();
@@ -2619,8 +2913,16 @@ const [tab, setTab] = useState('home');
   const allJobs = [
     ...bookings.map(b => ({ ...b, _source: 'Tendr Explore', _sortDate: b.eventDate || b.createdAt })),
     ...outsideOrders.map(o => ({ ...o, _source: o.source === 'Tendr Profile' ? 'Profile Share' : 'Manual', _sortDate: o.eventDate || o.createdAt })),
+    // Enquiries — no price agreed yet, so no `amount`/payment fields; kept
+    // out of Money/Clients, just shown on the right Jobs tab with whatever
+    // real event date the pre-chat form captured.
+    ...enquiries.tendr.map(e => ({ ...e, _source: 'Tendr Explore', _type: 'enquiry', status: 'Enquiry', amount: null, _sortDate: e.eventDate || e.createdAt })),
+    ...enquiries.outside.map(e => ({ ...e, _source: 'Profile Share', _type: 'enquiry', status: 'Enquiry', amount: null, _sortDate: e.eventDate || e.createdAt })),
   ].sort((a, b) => new Date(b._sortDate || 0) - new Date(a._sortDate || 0));
-  const visibleJobs = allJobs
+  // Work's three order tabs each scope to one source, then apply the same
+  // status/search filters that used to apply to the single merged list.
+  const jobsBySource = (sourceName) => allJobs
+    .filter(j => j._source === sourceName)
     .filter(j => oFilter === 'all' ? true : j.status === oFilter)
     .filter(j => !oSearch || (j.customerName || j.clientName)?.toLowerCase().includes(oSearch.toLowerCase()) || j.eventType?.toLowerCase().includes(oSearch.toLowerCase()) || j.clientPhone?.includes(oSearch));
 
@@ -2788,17 +3090,35 @@ const [tab, setTab] = useState('home');
   });
   const heatMax = Math.max(...heatMap.map(m=>m.count), 1);
 
-  // Client history — derived from outside orders, grouped by phone
+  // Client history — grouped by phone (falling back to name), merged across
+  // both outside orders and Tendr-brokered bookings so a client shows up as
+  // one person regardless of which side they booked through. Tendr gigs are
+  // always fully paid (totalPaid = totalSpent for those) since money for them
+  // moves through Tendr's own payment rails, not the vendor directly.
   const clientMap = {};
   outsideOrders.forEach(o => {
     const key = (o.clientPhone||'').replace(/\D/g,'') || (o.clientName||'').toLowerCase().trim() || 'unknown';
     if (!clientMap[key]) clientMap[key] = { clientName:o.clientName, clientPhone:o.clientPhone, gigs:[], totalSpent:0, totalPaid:0, lastEventDate:null, lastEventType:'' };
-    clientMap[key].gigs.push(o);
+    // Same 3-way split Jobs already uses: a 'Tendr Profile' order came in through
+    // the vendor's own shared profile link (customer filled the enquiry form
+    // themselves) — everything else is the vendor typing it in by hand.
+    clientMap[key].gigs.push({ ...o, _src: o.source === 'Tendr Profile' ? 'Profile Share' : 'Manual' });
     clientMap[key].totalSpent += (o.amount||0);
     clientMap[key].totalPaid  += (o.paidAmount||0);
     if (o.eventDate && (!clientMap[key].lastEventDate || o.eventDate > clientMap[key].lastEventDate)) {
       clientMap[key].lastEventDate = o.eventDate;
       clientMap[key].lastEventType = o.eventType;
+    }
+  });
+  bookings.forEach(b => {
+    const key = (b.customerPhone||'').replace(/\D/g,'') || (b.customerName||'').toLowerCase().trim() || `tendr-${b._id}`;
+    if (!clientMap[key]) clientMap[key] = { clientName:b.customerName, clientPhone:b.customerPhone, gigs:[], totalSpent:0, totalPaid:0, lastEventDate:null, lastEventType:'' };
+    clientMap[key].gigs.push({ ...b, _src:'Tendr Explore', eventType: b.eventType || 'Tendr booking' });
+    clientMap[key].totalSpent += (b.amount||0);
+    clientMap[key].totalPaid  += (b.amount||0);
+    if (b.eventDate && (!clientMap[key].lastEventDate || b.eventDate > clientMap[key].lastEventDate)) {
+      clientMap[key].lastEventDate = b.eventDate;
+      clientMap[key].lastEventType = b.eventType || 'Tendr booking';
     }
   });
   const clientList = Object.values(clientMap).sort((a,b) => b.totalSpent - a.totalSpent);
@@ -2868,12 +3188,11 @@ const [tab, setTab] = useState('home');
   const NAV_ITEMS = [
     { key: 'home',        group: 'EVENTS',   label: t('navHome'),                                                         icon: dsic(<><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>) },
     { key: 'work',        group: 'EVENTS',   label: isArtist ? t(terms==='Shows'?'navShows':'navGigs') : t('navWork'), icon: dsic(<><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>) },
-    { key: 'orders',      group: 'EVENTS',   label: isArtist ? (terms==='Shows'?'My Shows':'My Gigs') : 'My Orders',     icon: dsic(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></>) },
+    { key: 'chat',        group: 'EVENTS',   label: 'Chat',                                                               icon: dsic(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>) },
     { key: 'money',       group: 'MONEY',    label: 'Money',                                                              icon: dsic(<><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>) },
     { key: 'packages',    group: 'MANAGE',   label: 'Packages',                                                           icon: dsic(<><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></>) },
-    { key: 'reviews',     group: 'MANAGE',   label: 'Reviews',                                                            icon: dsic(<><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></>) },
     { key: 'tools',       group: 'MANAGE',   label: 'Tools',                                                              icon: dsic(<><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>) },
-    { key: 'clients',     group: 'MANAGE',   label: 'Clients',                                                            icon: dsic(<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>) },
+    { key: 'docs',        group: 'MANAGE',   label: 'Quotes & Invoices',                                                  icon: dsic(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></>) },
     { key: 'portfolio',   group: 'MANAGE',   label: 'Portfolio',                                                          icon: dsic(<><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></>) },
     { key: 'reminders',   group: 'MANAGE',   label: 'Reminders',                                                          icon: dsic(<><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></>) },
     { key: 'expenses',    group: 'MANAGE',   label: 'Expenses',                                                           icon: dsic(<><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>) },
@@ -2903,7 +3222,7 @@ const [tab, setTab] = useState('home');
       target: '#tour-nav-work',
       placement: isMobile ? 'top' : 'right',
       title: 'My Work',
-      content: 'All your bookings in one place — Tendr bookings, outside gigs, a combined calendar, quote builder, and client list. Manage invoices and contracts right from each order.',
+      content: 'Every order, split by how it reached you — Tendr, your shared profile, or logged by hand — plus your clients and reviews. Send quotes, invoices, and payment reminders right from each card.',
     },
     {
       target: '#tour-nav-money',
@@ -2981,9 +3300,7 @@ const [tab, setTab] = useState('home');
         const activeBadge = (key) => {
           if (key==='home' && todaysGigs.length>0) return <span style={{ fontSize:9, fontWeight:700, background:'rgba(22,163,74,0.15)', color:'#16A34A', borderRadius:100, padding:'1px 5px' }}>{todaysGigs.length}</span>;
           if (key==='work' && (pendingCount+bookings.filter(b=>b.status==='Pending').length)>0) return <span style={{ fontSize:9, fontWeight:700, background:'rgba(220,38,38,0.12)', color:'#DC2626', borderRadius:100, padding:'1px 5px' }}>{pendingCount+bookings.filter(b=>b.status==='Pending').length}</span>;
-          if (key==='reviews' && vendorReviews.filter(r=>!r.vendorResponse).length>0) return <span style={{ fontSize:9, fontWeight:700, background:'rgba(196,122,46,0.15)', color:'#C47A2E', borderRadius:100, padding:'1px 5px' }}>{vendorReviews.filter(r=>!r.vendorResponse).length}</span>;
           if (key==='inventory' && inventory.filter(i=>i.condition==='Needs Service'||i.condition==='Out of Order').length>0) return <span style={{ fontSize:9, fontWeight:700, background:'rgba(220,38,38,0.1)', color:'#DC2626', borderRadius:100, padding:'1px 5px' }}>!</span>;
-          if (key==='clients' && crmClients.filter(c=>(c.bookingCount||0)>1).length>0) return <span style={{ fontSize:9, fontWeight:700, background:'rgba(124,58,237,0.1)', color:'#7C3AED', borderRadius:100, padding:'1px 5px' }}>{crmClients.filter(c=>(c.bookingCount||0)>1).length}</span>;
           return null;
         };
 
@@ -3077,8 +3394,8 @@ const [tab, setTab] = useState('home');
                 {t('langToggle')}
               </button>
             )}
-            {tab==='work' && workSubTab==='jobs' && <button onClick={() => setModal('add')}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ {terms==='Shows'?t('addShow'):t('addGig')}</button>}
-            {tab==='work' && workSubTab==='quotes'   && <button onClick={() => { setEditQuote(null); setQuoteModal(true); }}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('newQuote')}</button>}
+            {tab==='work' && ['outside','manual'].includes(workSubTab) && <button onClick={() => setModal('add')}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ {terms==='Shows'?t('addShow'):t('addGig')}</button>}
+            {tab==='docs'   && <button onClick={() => { setEditQuote(null); setQuoteModal(true); }}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('newQuote')}</button>}
             {tab==='inventory' && !tabLocked && <button onClick={() => setInvModal(true)}  style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('addItem')}</button>}
             {tab==='profile'   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
               style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>}
@@ -3093,7 +3410,7 @@ const [tab, setTab] = useState('home');
               const tomorrowGigs = outsideOrders.filter(o => (o.eventDate||'').slice(0,10) === tomorrowStr);
               const notifs = [
                 ...pendingBookings.map(b => ({ type:'booking', icon:'🎯', title:`New booking — ${b.customerName||'Customer'}`, sub:`${b.eventType||''} · ${b.eventDate ? new Date(b.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}`, action:() => { setTab('work'); setNotifOpen(false); } })),
-                ...unansweredReviews.map(r => ({ type:'review', icon:'⭐', title:`Review from ${r.customerName||'Customer'}`, sub:r.rating ? `${r.rating}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('reviews'); setNotifOpen(false); } })),
+                ...unansweredReviews.map(r => ({ type:'review', icon:'⭐', title:`Review from ${r.customerName||'Customer'}`, sub:r.rating ? `${r.rating}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('work'); setWorkSubTab('review'); setNotifOpen(false); } })),
                 ...tomorrowGigs.map(g => ({ type:'tomorrow', icon:'📅', title:`Tomorrow: ${g.clientName||g.eventType||'Event'}`, sub:g.eventType||'', action:() => { setTab('work'); setNotifOpen(false); } })),
                 ...unpaidOrders.slice(0,3).map(o => ({ type:'payment', icon:'💸', title:`Payment pending — ${o.clientName||'Client'}`, sub:`₹${((o.amount||0)-(o.paidAmount||0)).toLocaleString('en-IN')} outstanding`, action:() => { setTab('money'); setNotifOpen(false); } })),
               ];
@@ -3430,7 +3747,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ fontSize:13, fontWeight:700, color:'#1D4ED8', marginBottom:2 }}>{staleQuotes.length} quote{staleQuotes.length!==1?'s':''} awaiting a reply</div>
                     <div style={{ fontSize:12, color:'#9B7450' }}>Sent 3+ days ago with no response — a follow-up often closes it.</div>
                   </div>
-                  <button onClick={() => { setTab('tools'); setToolSection('quotes'); }} style={{ fontSize:12, fontWeight:700, color:'#2563EB', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0 }}>View →</button>
+                  <button onClick={() => setTab('docs')} style={{ fontSize:12, fontWeight:700, color:'#2563EB', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0 }}>View →</button>
                 </div>
               )}
 
@@ -3538,10 +3855,11 @@ const [tab, setTab] = useState('home');
               {/* Main sub-tab row */}
               <div style={{ display:'flex', gap:2, marginBottom:16, borderBottom:'2px solid rgba(196,122,46,0.1)', overflowX:'auto' }}>
                 {[
-                  ['jobs',    lang==='hi'?'काम':'Jobs',                                        (tendrCount+outsideCount)>0?(tendrCount+outsideCount):''],
-                  ['calendar',lang==='hi'?'कैलेंडर':'Calendar',                                ''],
-                  ['quotes',  lang==='hi'?'कोटेशन':'Quotes',                                   quotes.length > 0 ? String(quotes.length) : '+'],
-                  ['clients', lang==='hi'?'क्लाइंट':'Clients',                                 clientList.length>0?clientList.length:''],
+                  ['tendr',   'Tendr Orders',  allJobs.filter(j=>j._source==='Tendr Explore').length || ''],
+                  ['outside', 'Outside Tendr', allJobs.filter(j=>j._source==='Profile Share').length || ''],
+                  ['manual',  'Manual Orders', allJobs.filter(j=>j._source==='Manual').length || ''],
+                  ['clients', lang==='hi'?'क्लाइंट':'Clients', clientList.length>0?clientList.length:''],
+                  ['review',  'Reviews', vendorReviews.filter(r=>!r.vendorResponse).length || ''],
                 ].map(([key,label,badge]) => (
                   <button key={key} onClick={() => { setWorkSubTab(key); setOSearch(''); setOFilter('all'); }}
                     style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:workSubTab===key?700:500, color:workSubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:workSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', display:'flex', alignItems:'center', gap:5, whiteSpace:'nowrap', flexShrink:0 }}>
@@ -3551,256 +3869,104 @@ const [tab, setTab] = useState('home');
                 ))}
               </div>
 
-              {/* ── CALENDAR VIEW ── */}
-              {workSubTab === 'calendar' && (() => {
-                const allGigsForCal = [
-                  ...bookings.map(b => ({...b, _src:'tendr'})),
-                  ...outsideOrders.map(o => ({...o, _src:'outside'}))
-                ];
-                const firstDay = new Date(calYear, calMonth, 1).getDay();
-                const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-                const cells = Array.from({ length: Math.ceil((firstDay + daysInMonth) / 7) * 7 }, (_, i) => {
-                  const day = i - firstDay + 1;
-                  if (day < 1 || day > daysInMonth) return null;
-                  const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-                  const dayGigs = allGigsForCal.filter(g => g.eventDate && new Date(g.eventDate).toISOString().split('T')[0] === dateStr);
-                  return { day, dateStr, gigs: dayGigs };
-                });
-                const todayStr2 = new Date().toISOString().split('T')[0];
-                const monthName = new Date(calYear, calMonth, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+              {/* ── ORDERS — one source per tab (Tendr / Outside Tendr / Manual), same
+                  card + 5-action bar on every row ── */}
+              {['tendr','outside','manual'].includes(workSubTab) && (() => {
+                const SOURCE_BY_KEY = { tendr: 'Tendr Explore', outside: 'Profile Share', manual: 'Manual' };
+                const sourceName = SOURCE_BY_KEY[workSubTab];
+                const sourceJobs = allJobs.filter(j => j._source === sourceName);
+                const visible = jobsBySource(sourceName);
+                const isTendrTab = sourceName === 'Tendr Explore';
+                const rev = sourceJobs.reduce((s,j) => s + (j.amount||0), 0);
+                const col = sourceJobs.reduce((s,j) => s + (j.paidAmount||0), 0);
                 return (
                   <div>
-                    <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
-                        <button onClick={() => { const d = new Date(calYear, calMonth-1, 1); setCalMonth(d.getMonth()); setCalYear(d.getFullYear()); }}
-                          style={{ width:32, height:32, borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', cursor:'pointer', color:'#9B7450', fontSize:16 }}>‹</button>
-                        <div style={{ fontSize:15, fontWeight:800, color:ink }}>{monthName}</div>
-                        <button onClick={() => { const d = new Date(calYear, calMonth+1, 1); setCalMonth(d.getMonth()); setCalYear(d.getFullYear()); }}
-                          style={{ width:32, height:32, borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', cursor:'pointer', color:'#9B7450', fontSize:16 }}>›</button>
+                    {!isTendrTab && (
+                      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:10 }}>
+                        <div style={{ fontSize:12, color:'#9B7450' }}>
+                          {workSubTab==='outside' ? 'Booked through your own shared profile link — no Tendr commission.' : 'Logged by you — WhatsApp, Instagram, referrals, walk-ins.'}
+                        </div>
+                        {sourceJobs.length>0 && <button onClick={exportCSV} style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', gap:5, flexShrink:0 }}>{dsic(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>)} CSV</button>}
                       </div>
-                      <div style={{ display:'grid', gridTemplateColumns:'repeat(7,1fr)', gap:2, marginBottom:6 }}>
-                        {['S','M','T','W','T','F','S'].map((d,i) => (
-                          <div key={i} style={{ textAlign:'center', fontSize:10.5, fontWeight:700, color:'#9B7450', padding:'4px 0', textTransform:'uppercase', letterSpacing:'0.06em' }}>{d}</div>
-                        ))}
+                    )}
+                    {gigConflicts.size>0 && sourceJobs.some(j=>gigConflicts.has(j._id)) && (
+                      <div style={{ padding:'10px 14px', borderRadius:12, background:'rgba(220,38,38,0.05)', border:'1.5px solid rgba(220,38,38,0.18)', marginBottom:12, display:'flex', alignItems:'center', gap:10 }}>
+                        <span style={{ color:'#DC2626' }}>{dsic(<><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>)}</span>
+                        <span style={{ fontSize:12.5, color:'#DC2626', fontWeight:600 }}>{gigConflicts.size} time conflict{gigConflicts.size!==1?'s':''} detected</span>
                       </div>
-                      <div style={{ display:'grid', gridTemplateColumns:'repeat(7,1fr)', gap:3 }}>
-                        {cells.map((cell, i) => {
-                          if (!cell) return <div key={i} />;
-                          const isToday = cell.dateStr === todayStr2;
-                          const tendrGigs = cell.gigs.filter(g => g._src==='tendr');
-                          const outsideGigs = cell.gigs.filter(g => g._src==='outside');
+                    )}
+                    {workSubTab==='manual' && (
+                      <button onClick={() => setModal('add')} style={{ display:'flex', alignItems:'center', gap:10, width:'100%', padding:'12px 16px', borderRadius:12, border:'1.5px dashed rgba(37,211,102,0.45)', background:'rgba(37,211,102,0.06)', cursor:'pointer', fontFamily:font, marginBottom:12, textAlign:'left' }}>
+                        <span style={{ fontSize:20 }}>📲</span>
+                        <div style={{ flex:1 }}>
+                          <div style={{ fontSize:13, fontWeight:700, color:'#15803D' }}>Log a WhatsApp / Direct Booking</div>
+                          <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Record bookings from WhatsApp, Instagram, referrals or walk-ins</div>
+                        </div>
+                        <span style={{ fontSize:14, color:'#15803D', fontWeight:700 }}>+</span>
+                      </button>
+                    )}
+                    {sourceJobs.length>0 && (
+                      <div style={{ display:'flex', gap:8, marginBottom:12, flexWrap:'wrap' }}>
+                        {['all','Pending','Confirmed','Completed','Cancelled'].map(s => {
+                          const n = s==='all' ? sourceJobs.length : sourceJobs.filter(j=>j.status===s).length;
+                          if (s!=='all' && n===0) return null;
+                          const active = oFilter===s||(s==='all'&&oFilter==='all');
                           return (
-                            <div key={i} style={{ minHeight:52, borderRadius:9, padding:'5px 6px', background:isToday?`rgba(196,122,46,0.09)`:cell.gigs.length>0?'rgba(196,122,46,0.03)':'transparent', border:isToday?`1.5px solid ${gold}`:`1px solid ${cell.gigs.length>0?'rgba(196,122,46,0.15)':'rgba(196,122,46,0.07)'}`, cursor:cell.gigs.length>0?'default':'default', position:'relative' }}>
-                              <div style={{ fontSize:12, fontWeight:isToday?800:500, color:isToday?gold:cell.day===0?'#DC2626':'#6B4A2A', marginBottom:3 }}>{cell.day}</div>
-                              {tendrGigs.length > 0 && <div style={{ fontSize:9.5, fontWeight:700, background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', borderRadius:4, padding:'1px 4px', marginBottom:2, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{tendrGigs.length} T</div>}
-                              {outsideGigs.length > 0 && <div style={{ fontSize:9.5, fontWeight:700, background:'rgba(124,58,237,0.15)', color:'#7C3AED', borderRadius:4, padding:'1px 4px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{outsideGigs.length} O</div>}
-                            </div>
+                            <button key={s} onClick={() => setOFilter(s==='all'?'all':s)}
+                              style={{ padding:'5px 13px', borderRadius:100, fontSize:12, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?gold:'rgba(196,122,46,0.2)', background:active?gold:'#fff', color:active?'#fff':'#9B7450', transition:'all 0.15s' }}>
+                              {s==='all'?'All':s} ({n})
+                            </button>
                           );
                         })}
                       </div>
-                      <div style={{ display:'flex', gap:16, marginTop:14, paddingTop:10, borderTop:'1px solid rgba(196,122,46,0.08)' }}>
-                        <div style={{ display:'flex', alignItems:'center', gap:5, fontSize:11.5, color:'#9B7450' }}><span style={{ width:12, height:12, borderRadius:3, background:`linear-gradient(135deg,${gold},${goldLt})`, display:'inline-block' }} />Tendr</div>
-                        <div style={{ display:'flex', alignItems:'center', gap:5, fontSize:11.5, color:'#9B7450' }}><span style={{ width:12, height:12, borderRadius:3, background:'rgba(124,58,237,0.3)', display:'inline-block' }} />Outside</div>
+                    )}
+                    <input value={oSearch} onChange={e => setOSearch(e.target.value)} placeholder="Search by name, event type, or phone…"
+                      style={{ width:'100%', maxWidth:380, padding:'9px 14px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:14 }} />
+                    {(loading || outsideLoading) ? <div style={{ textAlign:'center', padding:'24px', color:'#9B7450' }}>Loading…</div>
+                    : visible.length===0 ? (
+                      <div style={{ background:'#fff', borderRadius:16, padding:'40px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
+                        <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
+                        <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>{sourceJobs.length===0?`No ${terms.toLowerCase()} yet`:`No ${terms.toLowerCase()} match`}</div>
+                        {sourceJobs.length===0 && isTendrTab && <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto' }}>Clients browsing Tendr will book you here automatically.</div>}
+                        {sourceJobs.length===0 && !isTendrTab && <>
+                          <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:300, margin:'0 auto 16px' }}>{workSubTab==='outside' ? 'Share your Tendr profile link — enquiries land here automatically.' : 'Log a WhatsApp, Instagram, referral or walk-in booking to track it here.'}</div>
+                          <button onClick={() => setModal('add')} style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>+ Log Your First {term}</button>
+                        </>}
                       </div>
-                    </div>
-                    {/* Upcoming in this month */}
-                    {(() => {
-                      const thisMonthGigs = allGigsForCal.filter(g => {
-                        if (!g.eventDate) return false;
-                        const d = new Date(g.eventDate);
-                        return d.getMonth()===calMonth && d.getFullYear()===calYear && g.status!=='Cancelled';
-                      }).sort((a,b) => new Date(a.eventDate)-new Date(b.eventDate));
-                      if (thisMonthGigs.length === 0) return null;
-                      return (
-                        <div style={{ marginTop:14, background:'#fff', borderRadius:16, padding:'14px 18px', border:'1px solid rgba(196,122,46,0.1)' }}>
-                          <div style={{ fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>{thisMonthGigs.length} {terms} this month</div>
-                          <div style={{ display:'flex', flexDirection:'column', gap:7 }}>
-                            {thisMonthGigs.map((g,i) => (
-                              <div key={g._id||i} style={{ display:'flex', alignItems:'center', gap:10 }}>
-                                <div style={{ width:36, height:36, borderRadius:9, background:'rgba(196,122,46,0.07)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-                                  <div style={{ fontSize:13, fontWeight:800, color:gold, lineHeight:1 }}>{new Date(g.eventDate).getDate()}</div>
-                                  <div style={{ fontSize:8.5, fontWeight:700, color:'#9B7450', textTransform:'uppercase' }}>{new Date(g.eventDate).toLocaleDateString('en-IN',{month:'short'})}</div>
-                                </div>
-                                <div style={{ flex:1, minWidth:0 }}>
-                                  <div style={{ fontSize:13, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{g.customerName||g.clientName}</div>
-                                  <div style={{ fontSize:11, color:'#9B7450' }}>{[g.eventType, g.startTime&&`${g.startTime}${g.endTime?`–${g.endTime}`:''}`].filter(Boolean).join(' · ')}</div>
-                                </div>
-                                <span style={{ fontSize:9.5, fontWeight:700, padding:'2px 6px', borderRadius:100, background:g._src==='tendr'?'rgba(196,122,46,0.1)':'rgba(124,58,237,0.1)', color:g._src==='tendr'?gold:'#7C3AED', flexShrink:0 }}>{g._src==='tendr'?'Tendr':'Outside'}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })()}
-                  </div>
-                );
-              })()}
-
-              {/* ── QUOTES VIEW ── */}
-              {workSubTab === 'quotes' && (
-                <div>
-                  {quotes.length === 0 ? (
-                    <div style={{ background:'#fff', borderRadius:18, padding:'48px 24px', textAlign:'center', border:'1px solid rgba(196,122,46,0.1)' }}>
-                      <div style={{ fontSize:40, marginBottom:12 }}>📋</div>
-                      <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:8 }}>No quotes yet</div>
-                      <div style={{ fontSize:13, color:'#9B7450', marginBottom:18, maxWidth:340, margin:'0 auto 18px' }}>
-                        Create estimates for clients before they confirm. A professional quote converts enquiries into bookings.
-                      </div>
-                      <button onClick={() => { setEditQuote(null); setQuoteModal(true); }} style={{ padding:'11px 24px', borderRadius:12, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:700, cursor:'pointer', boxShadow:'0 4px 14px rgba(196,122,46,0.35)' }}>
-                        + Create First Quote
-                      </button>
-                    </div>
-                  ) : (
-                    <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
-                      {quotes.map(q => {
-                        const qtotal = (() => {
-                          const sub = (q.items||[]).reduce((s,i) => s+(Number(i.qty)||1)*(Number(i.rate)||0), 0);
-                          return sub - (Number(q.discount)||0);
-                        })();
-                        const QSTATUS = { Draft:{ bg:'rgba(156,163,175,0.12)', color:'#6B7280', dot:'#9CA3AF' }, Sent:{ bg:'rgba(59,130,246,0.1)', color:'#1D4ED8', dot:'#3B82F6' }, Accepted:{ bg:'rgba(22,163,74,0.1)', color:'#166534', dot:'#16A34A' }, Declined:{ bg:'rgba(220,38,38,0.08)', color:'#991B1B', dot:'#EF4444' } };
-                        const qs = QSTATUS[q.status] || QSTATUS.Draft;
-                        return (
-                          <div key={q.id} style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                            <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
-                              <div style={{ width:38, height:38, borderRadius:10, background:'rgba(196,122,46,0.07)', display:'flex', alignItems:'center', justifyContent:'center', color:gold, fontWeight:800, fontSize:15, flexShrink:0 }}>
-                                {(q.clientName||'?').charAt(0).toUpperCase()}
-                              </div>
-                              <div style={{ flex:1, minWidth:0 }}>
-                                <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
-                                  <span style={{ fontWeight:700, color:ink, fontSize:14 }}>{q.clientName}</span>
-                                  <span style={{ fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:qs.bg, color:qs.color }}>{q.status||'Draft'}</span>
-                                </div>
-                                <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
-                                  {q.eventType && <span>{q.eventType}</span>}
-                                  {q.eventDate && <span>{new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
-                                  {q.clientPhone && <span>{q.clientPhone}</span>}
-                                </div>
-                              </div>
-                              <div style={{ textAlign:'right', flexShrink:0 }}>
-                                <div style={{ fontSize:16, fontWeight:800, color:ink }}>₹{qtotal.toLocaleString('en-IN')}</div>
-                                <div style={{ fontSize:10, color:'#9B7450', marginTop:1 }}>{(q.items||[]).length} item{(q.items||[]).length!==1?'s':''}</div>
-                              </div>
-                            </div>
-                            <div style={{ display:'flex', gap:6, marginTop:10, flexWrap:'wrap' }}>
-                              <button onClick={() => generateQuote(q, vendorName, serviceType)}
-                                style={{ padding:'5px 12px', borderRadius:8, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>
-                                Print / PDF
-                              </button>
-                              {q.clientPhone && (
-                                <a href={`https://wa.me/91${q.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${q.clientName}, please find your estimate for the ${q.eventType||'event'}: Total ₹${qtotal.toLocaleString('en-IN')}. Contact me for full details. — ${vendorName}`)}`}
-                                  target="_blank" rel="noopener noreferrer"
-                                  style={{ padding:'5px 12px', borderRadius:8, border:'none', background:'#25D366', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none' }}>
-                                  WhatsApp
-                                </a>
-                              )}
-                              {['Sent','Accepted','Declined'].filter(s => s !== q.status).map(s => (
-                                <button key={s} onClick={() => updateQuoteStatus(q.id, s)}
-                                  style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
-                                  → {s}
-                                </button>
-                              ))}
-                              <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
-                                style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
-                                Edit
-                              </button>
-                              <button onClick={() => { if (window.confirm('Delete this quote?')) deleteQuote(q.id); }}
-                                style={{ padding:'5px 10px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
-                                ×
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* ── JOBS (Tendr + Outside, unified) ── */}
-              {workSubTab === 'jobs' && (
-                <div>
-                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:10 }}>
-                    <div style={{ fontSize:12, color:'#9B7450' }}>Everything that's come your way — through Tendr, your shared profile, or on your own — in one list</div>
-                    {outsideOrders.length>0 && <button onClick={exportCSV} style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', gap:5, flexShrink:0 }}>{dsic(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>)} CSV</button>}
-                  </div>
-                  {gigConflicts.size>0 && (
-                    <div style={{ padding:'10px 14px', borderRadius:12, background:'rgba(220,38,38,0.05)', border:'1.5px solid rgba(220,38,38,0.18)', marginBottom:12, display:'flex', alignItems:'center', gap:10 }}>
-                      <span style={{ color:'#DC2626' }}>{dsic(<><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>)}</span>
-                      <span style={{ fontSize:12.5, color:'#DC2626', fontWeight:600 }}>{gigConflicts.size} time conflict{gigConflicts.size!==1?'s':''} detected</span>
-                    </div>
-                  )}
-                  <button onClick={() => setModal('add')} style={{ display:'flex', alignItems:'center', gap:10, width:'100%', padding:'12px 16px', borderRadius:12, border:'1.5px dashed rgba(37,211,102,0.45)', background:'rgba(37,211,102,0.06)', cursor:'pointer', fontFamily:font, marginBottom:12, textAlign:'left' }}>
-                    <span style={{ fontSize:20 }}>📲</span>
-                    <div style={{ flex:1 }}>
-                      <div style={{ fontSize:13, fontWeight:700, color:'#15803D' }}>Log a WhatsApp / Direct Booking</div>
-                      <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Record bookings from WhatsApp, Instagram, referrals or walk-ins</div>
-                    </div>
-                    <span style={{ fontSize:14, color:'#15803D', fontWeight:700 }}>+</span>
-                  </button>
-                  {/* Status pills — across both Tendr and Outside */}
-                  {allJobs.length>0 && (
-                    <div style={{ display:'flex', gap:8, marginBottom:12, flexWrap:'wrap' }}>
-                      {['all','Pending','Confirmed','Completed','Cancelled'].map(s => {
-                        const n = s==='all' ? allJobs.length : allJobs.filter(j=>j.status===s).length;
-                        if (s!=='all' && n===0) return null;
-                        const active = oFilter===s||(s==='all'&&oFilter==='all');
-                        return (
-                          <button key={s} onClick={() => setOFilter(s==='all'?'all':s)}
-                            style={{ padding:'5px 13px', borderRadius:100, fontSize:12, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?gold:'rgba(196,122,46,0.2)', background:active?gold:'#fff', color:active?'#fff':'#9B7450', transition:'all 0.15s' }}>
-                            {s==='all'?'All':s} ({n})
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                  <input value={oSearch} onChange={e => setOSearch(e.target.value)} placeholder="Search by name, event type, or phone…"
-                    style={{ width:'100%', maxWidth:380, padding:'9px 14px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:14 }} />
-                  {(loading || outsideLoading) ? <div style={{ textAlign:'center', padding:'24px', color:'#9B7450' }}>Loading…</div>
-                  : visibleJobs.length===0 ? (
-                    <div style={{ background:'#fff', borderRadius:16, padding:'40px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                      <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
-                      <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>{allJobs.length===0?`No ${terms.toLowerCase()} yet`:`No ${terms.toLowerCase()} match`}</div>
-                      {allJobs.length===0 && <>
-                        <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:300, margin:'0 auto 16px' }}>Clients browsing Tendr will book you here automatically — or log a WhatsApp, Instagram, referral or walk-in booking yourself to track it too.</div>
-                        <button onClick={() => setModal('add')} style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>+ Log Your First {term}</button>
-                      </>}
-                    </div>
-                  ) : (
-                    <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                      {visibleJobs.map(j => {
-                        const badge = {
-                          'Tendr Explore': { label: '🔷 Tendr Explore', bg: 'rgba(196,122,46,0.14)', color: gold },
-                          'Profile Share': { label: '🔗 Profile Share', bg: 'rgba(14,165,233,0.14)', color: '#0284C7' },
-                          'Manual':        { label: '✍️ Manual',        bg: 'rgba(37,211,102,0.14)', color: '#15803D' },
-                        }[j._source];
-                        return (
+                    ) : (
+                      <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+                        {visible.map(j => (
                           <div key={`${j._source}-${j._id||j.id}`}>
-                            <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:5, paddingLeft:2 }}>
-                              <span style={{ fontSize:10, fontWeight:800, padding:'2px 9px', borderRadius:100, textTransform:'uppercase', letterSpacing:'0.04em', background: badge.bg, color: badge.color }}>
-                                {badge.label}
-                              </span>
-                            </div>
-                            {j._source==='Tendr Explore' ? (
+                            {j._type === 'enquiry' ? (
+                              <EnquiryCard e={j} font={font} />
+                            ) : isTendrTab ? (
                               <BookingCard b={j} font={font} vendorName={vendorName} onDispute={bk => { setDisputeModal(bk); setDisputeText(''); setDisputeReason('Payment issue'); }} />
                             ) : (
                               <div style={{ outline:gigConflicts.has(j._id)?'2px solid #DC2626':'none', borderRadius:14 }}>
                                 <OutsideOrderCard order={j} onEdit={setModal} onDelete={deleteOrder} onStatus={setOrderStatus} onRequestPayment={setPayReqModal} vendorName={vendorName} profileUrl={`${window.location.origin}/vendor/${vendorId}`} token={token} serviceType={serviceType} />
                               </div>
                             )}
+                            <GigActionBar j={j} font={font}
+                              onOpenChat={(job) => openGigChat(job)}
+                              onSendQuote={(job) => sendGigDoc(job, 'quote')}
+                              onSendInvoice={(job) => sendGigDoc(job, 'invoice')}
+                              onRemindPayment={openGigPaymentReminder}
+                              onMarkPaymentStatus={markGigPaymentStatus}
+                            />
                           </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                  {allJobs.length>0 && (
-                    <div style={{ display:'flex', gap:20, padding:'14px 18px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.1)', marginTop:16, flexWrap:'wrap' }}>
-                      <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{(outsideRevenue+tendrRevenue).toLocaleString('en-IN')}</div></div>
-                      <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Collected</div><div style={{ fontSize:18, fontWeight:800, color:'#16A34A' }}>₹{(outsideCollected+tendrCollected).toLocaleString('en-IN')}</div></div>
-                      <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Pending</div><div style={{ fontSize:18, fontWeight:800, color:'#D97706' }}>₹{Math.max(0,(outsideRevenue+tendrRevenue)-(outsideCollected+tendrCollected)).toLocaleString('en-IN')}</div></div>
-                    </div>
-                  )}
-                </div>
-              )}
+                        ))}
+                      </div>
+                    )}
+                    {sourceJobs.length>0 && (
+                      <div style={{ display:'flex', gap:20, padding:'14px 18px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.1)', marginTop:16, flexWrap:'wrap' }}>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{rev.toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Collected</div><div style={{ fontSize:18, fontWeight:800, color:'#16A34A' }}>₹{col.toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Pending</div><div style={{ fontSize:18, fontWeight:800, color:'#D97706' }}>₹{Math.max(0,rev-col).toLocaleString('en-IN')}</div></div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
               {/* ── CLIENTS VIEW ── */}
               {workSubTab === 'clients' && (
                 <div>
@@ -3809,7 +3975,7 @@ const [tab, setTab] = useState('home');
                       <div style={{ fontSize:40, marginBottom:12 }}>👥</div>
                       <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:8 }}>No clients yet</div>
                       <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto 18px' }}>Log outside bookings and your client history will build up automatically.</div>
-                      <button onClick={() => { setWorkSubTab('jobs'); setModal('add'); }}
+                      <button onClick={() => { setWorkSubTab('manual'); setModal('add'); }}
                         style={{ padding:'11px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
                         + Log First {term}
                       </button>
@@ -3838,6 +4004,20 @@ const [tab, setTab] = useState('home');
                               <div style={{ flex:1, minWidth:0 }}>
                                 <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
                                   <span style={{ fontSize:14, fontWeight:800, color:ink }}>{c.clientName}</span>
+                                  {(() => {
+                                    // Same 3-way split as Jobs: Tendr Explore (platform-brokered),
+                                    // Profile Share (customer booked via the vendor's own shared
+                                    // link), Manual (vendor typed the whole thing in by hand).
+                                    const srcs = new Set(c.gigs.map(g => g._src));
+                                    const SRC_TAG = {
+                                      'Tendr Explore': { label:'Tendr',          bg:'rgba(196,122,46,0.1)', color:gold },
+                                      'Profile Share':  { label:'Outside gigs',   bg:'rgba(14,165,233,0.12)', color:'#0284C7' },
+                                      'Manual':         { label:'Manually added', bg:'rgba(124,58,237,0.1)', color:'#7C3AED' },
+                                    };
+                                    return [...srcs].map(s => SRC_TAG[s]).filter(Boolean).map((tag,ti) => (
+                                      <span key={ti} style={{ fontSize:9, fontWeight:700, color:tag.color, background:tag.bg, borderRadius:6, padding:'2px 7px', textTransform:'uppercase', letterSpacing:'0.03em' }}>{tag.label}</span>
+                                    ));
+                                  })()}
                                   {c.gigs.length > 1 && (
                                     <span style={{ fontSize:9.5, fontWeight:700, background:'rgba(196,122,46,0.1)', color:gold, borderRadius:100, padding:'2px 7px' }}>
                                       {c.gigs.length}× repeat
@@ -3898,7 +4078,7 @@ const [tab, setTab] = useState('home');
                                     {[g.eventType, g.eventDate&&new Date(g.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})].filter(Boolean).join(' · ')}
                                   </div>
                                   <div style={{ fontSize:11.5, fontWeight:700, color:ink }}>₹{(g.amount||0).toLocaleString('en-IN')}</div>
-                                  <button onClick={() => setModal(g)} style={{ fontSize:10.5, fontWeight:600, color:gold, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>View →</button>
+                                  <button onClick={() => g._src!=='Tendr Explore' ? setModal(g) : (() => { setWorkSubTab('tendr'); setOSearch(c.clientPhone || c.clientName || ''); })()} style={{ fontSize:10.5, fontWeight:600, color:gold, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>View →</button>
                                 </div>
                               ))}
                               {c.gigs.length > 3 && (
@@ -3922,6 +4102,24 @@ const [tab, setTab] = useState('home');
               label={{money:'Money & P&L tracking',tools:'Quotes, invoices & contracts',clients:'Client CRM',inventory:isArtist?'Equipment tracker':'Inventory tracker',insights:'Analytics & Insights',market:'Grow (Flyer Builder & promoted placement)'}[tab] || 'This'}
               onUpgrade={handleUpgradePlan} upgrading={upgrading} upgradeError={upgradeError}
             />
+          )}
+
+          {/* ── CHAT ── */}
+          {tab === 'chat' && (
+            <div>
+              <div style={{ display:'flex', gap:2, marginBottom:16, borderBottom:'2px solid rgba(196,122,46,0.1)' }}>
+                {[['tendr','Tendr Bookings'],['direct','Direct Messages']].map(([key,label]) => (
+                  <button key={key} onClick={() => setChatSubTab(key)}
+                    style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:chatSubTab===key?700:500, color:chatSubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:chatSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s' }}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div style={{ background:'#fff', borderRadius:16, border:'1px solid rgba(196,122,46,0.1)', overflow:'hidden' }}>
+                {chatSubTab === 'tendr'  && <TendrBookingsTab  token={token} />}
+                {chatSubTab === 'direct' && <DirectMessagesTab token={token} />}
+              </div>
+            </div>
           )}
 
           {/* ── EARNINGS / P&L ── */}
@@ -4530,7 +4728,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ fontSize:12, color:'#9B7450', marginBottom:12 }}>Customers who book through Tendr can leave reviews on your profile. Respond to build trust.</div>
                   <div style={{ display:'flex', gap:8 }}>
                     <a href={profileUrl} target="_blank" rel="noopener noreferrer" style={{ padding:'9px 16px', borderRadius:10, border:`1.5px solid ${gold}`, color:gold, fontFamily:font, fontSize:13, fontWeight:700, textDecoration:'none' }}>View Public Profile →</a>
-                    <button onClick={() => setTab('reviews')} style={{ padding:'9px 16px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>Manage Reviews</button>
+                    <button onClick={() => { setTab('work'); setWorkSubTab('review'); }} style={{ padding:'9px 16px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>Manage Reviews</button>
                   </div>
                 </div>
 
@@ -4696,65 +4894,6 @@ const [tab, setTab] = useState('home');
           })()}
 
           {/* ── OUTSIDE ORDERS TAB ── */}
-          {tab === 'orders' && (() => {
-            const visibleOrders = outsideOrders.filter(o => {
-              const q = oSearch.toLowerCase();
-              return !q || (o.clientName||'').toLowerCase().includes(q) || (o.eventType||'').toLowerCase().includes(q);
-            }).filter(o => oFilter === 'all' || o.status === oFilter);
-            return (
-              <div>
-                {/* Stats */}
-                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10, marginBottom:20 }}>
-                  <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)', textAlign:'center' }}>
-                    <div style={{ fontSize:20, fontWeight:800, color:ink }}>{outsideOrders.length}</div>
-                    <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Total {terms}</div>
-                  </div>
-                  <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)', textAlign:'center' }}>
-                    <div style={{ fontSize:20, fontWeight:800, color:ink }}>₹{outsideRevenue.toLocaleString('en-IN')}</div>
-                    <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Total Value</div>
-                  </div>
-                  <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)', textAlign:'center' }}>
-                    <div style={{ fontSize:20, fontWeight:800, color:'#DC2626' }}>₹{Math.max(0,outsideRevenue-outsideCollected).toLocaleString('en-IN')}</div>
-                    <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Pending</div>
-                  </div>
-                </div>
-
-                {/* Search + filter + add */}
-                <div style={{ display:'flex', gap:8, marginBottom:16, flexWrap:'wrap' }}>
-                  <input value={oSearch} onChange={e => setOSearch(e.target.value)} placeholder={`Search ${terms.toLowerCase()}…`}
-                    style={{ flex:1, minWidth:160, padding:'9px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#fff' }} />
-                  <select value={oFilter} onChange={e => setOFilter(e.target.value)}
-                    style={{ padding:'9px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:13, color:ink, background:'#fff', outline:'none' }}>
-                    <option value="all">All</option>
-                    {['Pending','Confirmed','Completed','Cancelled'].map(s => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                  <button onClick={() => setModal('add')} style={{ padding:'9px 18px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' }}>
-                    + Add {term}
-                  </button>
-                </div>
-
-                {/* Orders list */}
-                {visibleOrders.length === 0 ? (
-                  <div style={{ textAlign:'center', padding:'40px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
-                    <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No {terms.toLowerCase()} yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450', marginBottom:16 }}>Log bookings from WhatsApp, referrals, direct calls — track everything in one place.</div>
-                    <button onClick={() => setModal('add')} style={{ padding:'11px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
-                      + Log first {term.toLowerCase()}
-                    </button>
-                  </div>
-                ) : (
-                  <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                    {visibleOrders.map(o => (
-                      <div key={o._id} style={{ outline:gigConflicts.has(o._id)?'2px solid #DC2626':'none', borderRadius:14 }}>
-                        <OutsideOrderCard order={o} onEdit={setModal} onDelete={deleteOrder} onStatus={setOrderStatus} onRequestPayment={setPayReqModal} vendorName={vendorName} profileUrl={`${window.location.origin}/vendor/${vendorId}`} token={token} serviceType={serviceType} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
 
           {/* ── REMINDERS TAB ── */}
           {tab === 'reminders' && (() => {
@@ -4948,92 +5087,6 @@ const [tab, setTab] = useState('home');
             );
           })()}
 
-          {/* ── CLIENT CRM (now inside Work tab → clients sub-tab) ── */}
-          {tab === 'clients' && !tabLocked && (() => {
-            const fmtAmt = n => n > 0 ? `₹${n.toLocaleString('en-IN')}` : '₹0';
-            const fmtDate = d => d ? new Date(d).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
-            const pending = (c) => Math.max(0, (c.totalAmount||0) - (c.paidAmount||0));
-            return (
-              <div>
-                <div style={{ fontSize:13, color:'#9B7450', marginBottom:16 }}>
-                  {crmClients.length > 0
-                    ? `${crmClients.length} client${crmClients.length!==1?'s':''} · ${crmClients.reduce((s,c)=>s+(c.bookingCount||0),0)} total bookings`
-                    : t('crmEmpty')}
-                </div>
-
-                {crmLoading && (
-                  <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
-                    {[1,2,3].map(i => (
-                      <div key={i} style={{ height:96, borderRadius:16, background:'linear-gradient(90deg,#f0ebe3 25%,#faf5ee 50%,#f0ebe3 75%)', backgroundSize:'200% 100%', animation:'shimmer 1.4s infinite' }} />
-                    ))}
-                  </div>
-                )}
-
-                {!crmLoading && crmClients.length === 0 && (
-                  <div style={{ textAlign:'center', padding:'48px 24px', background:'#fff', borderRadius:18, border:'1px solid rgba(196,122,46,0.1)' }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>👥</div>
-                    <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No clients yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450' }}>Log your first outside booking — your clients will appear here automatically.</div>
-                  </div>
-                )}
-
-                {!crmLoading && crmClients.length > 0 && (
-                  <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                    {crmClients.map((c, i) => {
-                      const initial = (c.clientName || '?').charAt(0).toUpperCase();
-                      const isRepeat = (c.bookingCount || 0) > 1;
-                      const pend = pending(c);
-                      const types = (c.eventTypes || []).filter(Boolean).slice(0, 3).join(', ');
-                      return (
-                        <div key={i} style={{ background:'#fff', borderRadius:16, border:'1px solid rgba(196,122,46,0.12)', padding:'14px 16px', display:'flex', gap:14, alignItems:'flex-start' }}>
-                          {/* Avatar */}
-                          <div style={{ width:44, height:44, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${goldLt})`, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:800, fontSize:18, flexShrink:0 }}>{initial}</div>
-                          {/* Info */}
-                          <div style={{ flex:1, minWidth:0 }}>
-                            <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', marginBottom:2 }}>
-                              <span style={{ fontSize:14.5, fontWeight:800, color:ink }}>{c.clientName || 'Unknown'}</span>
-                              {isRepeat && <span style={{ fontSize:10, fontWeight:700, color:gold, background:'rgba(196,122,46,0.1)', borderRadius:6, padding:'2px 7px' }}>{t('crmRepeat')}</span>}
-                              <span style={{ fontSize:11, color:'#9B7450', marginLeft:'auto' }}>{c.bookingCount} {t('crmBookings')}</span>
-                            </div>
-                            {types && <div style={{ fontSize:12, color:'#9B7450', marginBottom:6 }}>{types}</div>}
-                            <div style={{ display:'flex', gap:16, flexWrap:'wrap' }}>
-                              <div>
-                                <div style={{ fontSize:10, color:'#BDA282', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.04em' }}>{t('crmTotal')}</div>
-                                <div style={{ fontSize:14, fontWeight:700, color:ink }}>{fmtAmt(c.totalAmount)}</div>
-                              </div>
-                              <div>
-                                <div style={{ fontSize:10, color:'#BDA282', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.04em' }}>{t('crmPaid')}</div>
-                                <div style={{ fontSize:14, fontWeight:700, color:'#16A34A' }}>{fmtAmt(c.paidAmount)}</div>
-                              </div>
-                              {pend > 0 && (
-                                <div>
-                                  <div style={{ fontSize:10, color:'#BDA282', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.04em' }}>{t('crmPending')}</div>
-                                  <div style={{ fontSize:14, fontWeight:700, color:'#DC2626' }}>{fmtAmt(pend)}</div>
-                                </div>
-                              )}
-                              <div>
-                                <div style={{ fontSize:10, color:'#BDA282', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.04em' }}>{t('crmLastEvent')}</div>
-                                <div style={{ fontSize:12, fontWeight:600, color:'#6B3A1F' }}>{fmtDate(c.lastEventDate)}</div>
-                              </div>
-                            </div>
-                          </div>
-                          {/* WhatsApp quick action */}
-                          {c.clientPhone && (
-                            <a href={`https://wa.me/91${c.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${c.clientName || 'there'}, following up from Tendr!`)}`}
-                              target="_blank" rel="noopener noreferrer"
-                              style={{ flexShrink:0, padding:'7px 10px', borderRadius:9, background:'#25D366', color:'#fff', fontSize:11, fontWeight:700, textDecoration:'none', display:'flex', alignItems:'center', gap:4 }}>
-                              WA
-                            </a>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
-
           {/* ── AVAILABILITY ── */}
           {tab === 'calendar' && (
             <div>
@@ -5044,8 +5097,8 @@ const [tab, setTab] = useState('home');
             </div>
           )}
 
-          {/* ── REVIEWS ── */}
-          {tab === 'reviews' && (
+          {/* ── REVIEWS (Work → Review) ── */}
+          {tab === 'work' && workSubTab === 'review' && (
             <div>
               {reviewsLoading ? (
                 <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
@@ -5307,13 +5360,21 @@ const [tab, setTab] = useState('home');
                                 <div style={{ fontSize:11.5, color:'#9B7450', marginTop:2 }}>{q.eventType || ''}{q.eventDate ? ' · ' + new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}</div>
                               </div>
                               <div style={{ fontSize:16, fontWeight:800, color:'#7C3AED' }}>₹{qTotal.toLocaleString('en-IN')}</div>
-                              <div style={{ display:'flex', gap:8 }}>
-                                <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
-                                  style={{ padding:'6px 12px', borderRadius:8, border:'1.5px solid rgba(124,58,237,0.25)', background:'transparent', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>Edit</button>
-                                <button disabled={rowBusy} onClick={() => runQuote(false)}
-                                  style={{ padding:'6px 12px', borderRadius:8, border:'none', background:'rgba(124,58,237,0.12)', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:rowBusy?'default':'pointer', opacity:rowBusy?0.6:1 }}>{rowBusy?'…':'Download ↓'}</button>
-                                <button disabled={rowBusy} onClick={() => runQuote(true)}
-                                  style={{ padding:'6px 12px', borderRadius:8, border:'1.5px solid rgba(124,58,237,0.25)', background:'transparent', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:rowBusy?'default':'pointer', opacity:rowBusy?0.6:1 }}>Share</button>
+                              <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
+                                {q.status === 'Converted' ? (
+                                  <span style={{ fontSize:12, fontWeight:700, color:'#16A34A' }}>✓ Converted to a gig</span>
+                                ) : (
+                                  <>
+                                    <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
+                                      style={{ padding:'6px 12px', borderRadius:8, border:'1.5px solid rgba(124,58,237,0.25)', background:'transparent', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>Edit</button>
+                                    <button disabled={rowBusy} onClick={() => runQuote(false)}
+                                      style={{ padding:'6px 12px', borderRadius:8, border:'none', background:'rgba(124,58,237,0.12)', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:rowBusy?'default':'pointer', opacity:rowBusy?0.6:1 }}>{rowBusy?'…':'Download ↓'}</button>
+                                    <button disabled={rowBusy} onClick={() => runQuote(true)}
+                                      style={{ padding:'6px 12px', borderRadius:8, border:'1.5px solid rgba(124,58,237,0.25)', background:'transparent', color:'#7C3AED', fontFamily:font, fontSize:12, fontWeight:700, cursor:rowBusy?'default':'pointer', opacity:rowBusy?0.6:1 }}>Share</button>
+                                    <button onClick={() => convertQuoteToOrder(q)}
+                                      style={{ padding:'6px 12px', borderRadius:8, border:'none', background:'#16A34A', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>Convert to Invoice</button>
+                                  </>
+                                )}
                               </div>
                             </div>
                           );
@@ -5438,6 +5499,121 @@ const [tab, setTab] = useState('home');
             );
           })()}
 
+          {/* ── QUOTES & INVOICES ── */}
+          {tab === 'docs' && (() => {
+            const INV_STATUS_COLOR = { Unpaid: { bg:'rgba(217,119,6,0.1)', color:'#92400E' }, Paid: { bg:'rgba(22,163,74,0.1)', color:'#166534' } };
+            const QSTATUS = { Draft:{ bg:'rgba(156,163,175,0.12)', color:'#6B7280' }, Sent:{ bg:'rgba(59,130,246,0.1)', color:'#1D4ED8' }, Accepted:{ bg:'rgba(22,163,74,0.1)', color:'#166534' }, Declined:{ bg:'rgba(220,38,38,0.08)', color:'#991B1B' }, Converted:{ bg:'rgba(22,163,74,0.14)', color:'#15803D' } };
+            return (
+              <div>
+                <div style={{ fontSize:13, color:'#9B7450', marginBottom:18 }}>Every quote and invoice you've sent, across Tendr chats, Direct Messages, and anything you've logged manually — all in one place.</div>
+
+                <div style={{ fontSize:13, fontWeight:800, color:ink, marginBottom:10 }}>Quotes ({quotes.length})</div>
+                {quotes.length === 0 ? (
+                  <div style={{ background:'#fff', borderRadius:18, padding:'40px 24px', textAlign:'center', border:'1px solid rgba(196,122,46,0.1)', marginBottom:24 }}>
+                    <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
+                    <div style={{ fontSize:15, fontWeight:800, color:ink, marginBottom:6 }}>No quotes yet</div>
+                    <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:320, margin:'0 auto 16px' }}>
+                      Create estimates for clients before they confirm. A professional quote converts enquiries into bookings.
+                    </div>
+                    <button onClick={() => { setEditQuote(null); setQuoteModal(true); }} style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
+                      + Create First Quote
+                    </button>
+                  </div>
+                ) : (
+                  <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:24 }}>
+                    {quotes.map(q => {
+                      const qtotal = (q.items||[]).reduce((s,i) => s+(Number(i.qty)||1)*(Number(i.rate)||0), 0) - (Number(q.discount)||0);
+                      const qs = QSTATUS[q.status] || QSTATUS.Draft;
+                      return (
+                        <div key={q.id} style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)' }}>
+                          <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
+                            <div style={{ width:38, height:38, borderRadius:10, background:'rgba(196,122,46,0.07)', display:'flex', alignItems:'center', justifyContent:'center', color:gold, fontWeight:800, fontSize:15, flexShrink:0 }}>
+                              {(q.clientName||'?').charAt(0).toUpperCase()}
+                            </div>
+                            <div style={{ flex:1, minWidth:0 }}>
+                              <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
+                                <span style={{ fontWeight:700, color:ink, fontSize:14 }}>{q.clientName}</span>
+                                <span style={{ fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:qs.bg, color:qs.color }}>{q.status||'Draft'}</span>
+                              </div>
+                              <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
+                                {q.eventType && <span>{q.eventType}</span>}
+                                {q.eventDate && <span>{new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
+                                {q.clientPhone && <span>{q.clientPhone}</span>}
+                              </div>
+                            </div>
+                            <div style={{ textAlign:'right', flexShrink:0 }}>
+                              <div style={{ fontSize:16, fontWeight:800, color:ink }}>₹{qtotal.toLocaleString('en-IN')}</div>
+                              <div style={{ fontSize:10, color:'#9B7450', marginTop:1 }}>{(q.items||[]).length} item{(q.items||[]).length!==1?'s':''}</div>
+                            </div>
+                          </div>
+                          <div style={{ display:'flex', gap:6, marginTop:10, flexWrap:'wrap' }}>
+                            <button onClick={() => generateQuote(q, vendorName, serviceType)}
+                              style={{ padding:'5px 12px', borderRadius:8, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>
+                              Print / PDF
+                            </button>
+                            {q.clientPhone && (
+                              <a href={`https://wa.me/91${q.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${q.clientName}, please find your estimate for the ${q.eventType||'event'}: Total ₹${qtotal.toLocaleString('en-IN')}. Contact me for full details. — ${vendorName}`)}`}
+                                target="_blank" rel="noopener noreferrer"
+                                style={{ padding:'5px 12px', borderRadius:8, border:'none', background:'#25D366', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none' }}>
+                                WhatsApp
+                              </a>
+                            )}
+                            {q.status !== 'Converted' && ['Sent','Accepted','Declined'].filter(s => s !== q.status).map(s => (
+                              <button key={s} onClick={() => updateQuoteStatus(q.id, s)}
+                                style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                                → {s}
+                              </button>
+                            ))}
+                            {q.status === 'Converted' ? (
+                              <span style={{ padding:'5px 12px', borderRadius:8, fontSize:12, fontWeight:700, color:'#16A34A' }}>✓ Converted to a gig</span>
+                            ) : (
+                              <button onClick={() => convertQuoteToOrder(q)}
+                                style={{ padding:'5px 12px', borderRadius:8, border:'none', background:'#16A34A', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>
+                                Convert to Invoice
+                              </button>
+                            )}
+                            {q.status !== 'Converted' && <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
+                              style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                              Edit
+                            </button>}
+                            {q.status !== 'Converted' && <button onClick={() => { if (window.confirm('Delete this quote?')) deleteQuote(q.id); }}
+                              style={{ padding:'5px 10px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                              ×
+                            </button>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div style={{ fontSize:13, fontWeight:800, color:ink, marginBottom:10 }}>Invoices ({invoices.length})</div>
+                {invoices.length === 0 ? (
+                  <div style={{ background:'#fff', borderRadius:14, padding:'24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)', color:'#9B7450', fontSize:13 }}>No invoices yet — send one from a Jobs row or a chat.</div>
+                ) : (
+                  <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
+                    {invoices.slice().reverse().map(inv => {
+                      const is = INV_STATUS_COLOR[inv.status] || INV_STATUS_COLOR.Unpaid;
+                      return (
+                        <div key={inv.id} style={{ background:'#fff', borderRadius:12, border:'1px solid rgba(196,122,46,0.12)', padding:'11px 14px', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
+                          <div style={{ flex:1, minWidth:120 }}>
+                            <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{inv.clientName || 'Client'}</div>
+                            <div style={{ fontSize:11, color:'#9B7450' }}>{inv.gigType === 'booking' ? '🔷 Tendr booking' : '📋 Outside gig'}</div>
+                          </div>
+                          <div style={{ fontSize:14, fontWeight:800, color:ink }}>₹{Number(inv.total||0).toLocaleString('en-IN')}</div>
+                          <select value={inv.status} onChange={(e) => setInvoiceStatus(inv.id, e.target.value)}
+                            style={{ padding:'5px 10px', borderRadius:8, border:'none', background:is.bg, color:is.color, fontFamily:font, fontSize:11.5, fontWeight:700, cursor:'pointer', outline:'none' }}>
+                            {['Unpaid','Paid'].map(s => <option key={s} value={s}>{s}</option>)}
+                          </select>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
           {/* ── PACKAGES ── */}
           {tab === 'packages' && (
             <div>
@@ -5549,7 +5725,6 @@ const [tab, setTab] = useState('home');
               Performer:           { label:'Performer Profile',    sub:'Act type, style, and showcase links', styleOpts:['Stage Act','Walk Act','Flash Mob','Stunt','Dance','Comedy','Circus'] },
               'Stand-up Comedian': { label:'Comedy Profile',       sub:'Comedy style, set material, and socials', styleOpts:['Stand-Up','Roast','Mimicry','Improv','Corporate Safe','Open Mic'], showLangs:true },
               Magician:            { label:'Magic Show Profile',   sub:'Show type and demo reel', showMagic:true },
-              'AV Setup':          { label:'AV Setup Profile',     sub:'Equipment inventory and setup capabilities', showAV:true },
             };
             const cfg = TYPE_CFG[svc] || { label:'Performance Profile', sub:'Tell event planners about your act' };
 
@@ -5585,7 +5760,7 @@ const [tab, setTab] = useState('home');
             const row = (label, children) => <div>{lbl(label)}{children}</div>;
 
             const setlistLabel = performanceLabel(svc);
-            const setlistPlaceholder = svc === 'Magician' ? 'Describe your show — acts included, duration, audience interaction...' : svc === 'AV Setup' ? 'Describe special capabilities, past big events, typical setup notes...' : ['Emcee/Host','Anchor'].includes(svc) ? 'e.g. Welcome address, Games, Couple Q&A, Award rounds, Closing...' : 'List songs, sets, or themes you perform — helps event planners book you faster';
+            const setlistPlaceholder = svc === 'Magician' ? 'Describe your show — acts included, duration, audience interaction...' : ['Emcee/Host','Anchor'].includes(svc) ? 'e.g. Welcome address, Games, Couple Q&A, Award rounds, Closing...' : 'List songs, sets, or themes you perform — helps event planners book you faster';
 
             const savePerfDetails = async () => {
               setPerfSaving(true);
@@ -5713,12 +5888,6 @@ const [tab, setTab] = useState('home');
                     {row('Props / Stage Setup Needed?', <ToggleRow field="propsNeeded" opts={['Yes','No']}/>)}
                   </>)}
 
-                  {/* AV Setup: Equipment + Scale */}
-                  {cfg.showAV && (<>
-                    {row('Equipment Available', <ChipRow field="equipmentArr" opts={['Projectors','LED Screen','LED Wall','Sound System','Stage Lighting','Truss Structure','Live Streaming','Video Mixing']}/>)}
-                    {row('Setup Scale', <ToggleRow field="setupType" opts={['Basic','Standard','Premium','Full Production']}/>)}
-                  </>)}
-
                   {/* Setlist / description */}
                   <div>
                     {lbl(setlistLabel)}
@@ -5732,7 +5901,7 @@ const [tab, setTab] = useState('home');
                   {/* Social */}
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
                     {row('Instagram Handle', inp('instagram', '@yourhandle'))}
-                    {row(svc === 'AV Setup' ? 'Website' : 'YouTube Channel', inp('youtube', svc === 'AV Setup' ? 'yourwebsite.com' : 'YouTube channel URL'))}
+                    {row('YouTube Channel', inp('youtube', 'YouTube channel URL'))}
                   </div>
 
                   <button disabled={perfSaving} onClick={savePerfDetails}
@@ -6244,6 +6413,26 @@ const [tab, setTab] = useState('home');
           onSave={addOrUpdateQuote}
           onClose={() => { setQuoteModal(false); setEditQuote(null); }}
           serviceType={serviceType}
+        />
+      )}
+
+      {docModal && (
+        <GigDocModal
+          kind={docModal.kind}
+          job={docModal.job}
+          saving={docSaving}
+          onSubmit={submitGigDoc}
+          onClose={() => setDocModal(null)}
+        />
+      )}
+
+      {viewDocModal && (
+        <ViewDocModal
+          kind={viewDocModal.kind}
+          doc={viewDocModal.doc}
+          job={viewDocModal.job}
+          onOpenChat={(job) => openGigChat(job, viewDocModal.kind)}
+          onClose={() => setViewDocModal(null)}
         />
       )}
 

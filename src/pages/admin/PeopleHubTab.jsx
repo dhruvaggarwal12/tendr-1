@@ -9,7 +9,7 @@ const CARD = "#FFFCF5";
 // (alongside Caterer/Decorator/Photographer), per explicit instruction.
 const ARTIST_SERVICE_TYPES = [
   "Anchor", "Emcee/Host", "Band", "Singer", "Musician",
-  "Performer", "Stand-up Comedian", "Magician", "AV Setup",
+  "Performer", "Stand-up Comedian", "Magician",
 ];
 
 // Performer types used for filtering the registered-vendor stats (same

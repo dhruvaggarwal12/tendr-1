@@ -83,7 +83,7 @@ const EVENT_TYPES = {
   corporate: {
     label: "Corporate Event", icon: "🏢",
     cats: [
-      { name: "Venue & AV Setup", pct: 35, color: "#C47A2E" },
+      { name: "Venue & Setup", pct: 35, color: "#C47A2E" },
       { name: "Food & Catering",  pct: 28, color: "#10B981" },
       { name: "Marketing & Brand",pct: 12, color: "#3B82F6" },
       { name: "Photography",      pct: 10, color: "#8B5CF6" },

@@ -235,7 +235,7 @@ export const ENTRY_EXPERIENCES = [
     exclusions: ["Branding/logo design is not included — artwork must be supplied", "Badge printing beyond the confirmed headcount is charged extra"],
     setupDuration: "45 min setup before doors open",
     safetyNotes: [],
-    requiredVendorCategories: ["AV Setup", "Decorator"],
+    requiredVendorCategories: ["Decorator"],
     pricingComponents: [
       { label: "Branded backdrop + stand", range: "₹3,000–6,000" },
       { label: "Welcome desk + name badges", range: "₹1,500–3,000" },

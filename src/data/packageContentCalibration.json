@@ -1,0 +1,296 @@
+{
+  "_meta": {
+    "generatedAt": "2026-11-26",
+    "note": "Tendr's own 'what's included' bullet lists, rewritten per category from patterns observed across real vendor includes/excludes text collected in occasionVendorPricing.json (grouped by low/mid/high real price). Never a direct quote of any one vendor — a synthesis of what low vs. mid vs. high-priced real packages in that category typically contain. Category-level only (not per-occasion) given the data volume needed to do this reliably per occasion."
+  },
+  "_decoratorEnrichment": {
+    "_note": "Decorator-only venue/theme enrichment, synthesized from real theme-specific vendor packages (research pass 2026-11-26) — the one category with enough real theme/venue evidence (14 of 18 occasions) to go beyond a flat category-level description. byOccasion is checked first (most specific real evidence); byTag adds broader cross-occasion accents when the customer's theme tags match. Both are additive layers on top of the base Decorator items, never a replacement.",
+    "byOccasion": {
+      "Baby Shower": ["Marigolds, diyas and rangoli accents for a traditional setup"],
+      "Housewarming": ["Natural garlands, mango-leaf rows and flower-adorned lamps for ritual-style decor"],
+      "Anniversary Celebration": ["Round stand with flower bunches, white fabric draping and gold accent cages"],
+      "Naming Ceremony": ["Personalized name-reveal panel with family photos and a pastel balloon arch"],
+      "Newborn Welcome": ["Whimsical cutout shapes with soft pastel balloon clusters"],
+      "First Birthday": ["Milestone photo bunting (month-by-month photos) with a floral balloon arch"],
+      "Farewell Party": ["Personalized tribute flex with metallic gold stars and a large balloon arch"],
+      "Retirement Party": ["Black-and-gold rosettes with milestone-year balloon numerals"],
+      "Bachelorette / Bachelor Party": ["Celebratory silver or metallic balloon clusters with LED lighting accents"],
+      "Diwali Party": ["Festive themed styling (card-night or lantern motifs) with pixel lighting accents"],
+      "Holi Party": ["Multicolour paper lanterns and foil curtain styling — best suited indoors, as delicate frills don't hold up as well outdoors"],
+      "Navratri / Garba Night": ["Marigolds, lanterns and mirror-work styling for a traditional Garba setup"]
+    },
+    "byTag": {
+      "neon": ["Neon signage with disco lighting accents", "Metallic balloon clusters in bold colours"],
+      "glow": ["Neon signage with disco lighting accents"],
+      "outdoor": ["Cabana or canopy styling with ambient string or pixel lighting", "Boho accents like pampas stems and satin drapes for terrace setups"]
+    },
+    "byGuestBand": {
+      "_note": "Real guest-count-scaled Decorator content (research pass 2026-11-27, Little Celebrations 'Party Arty' theme — ages 4-12, Birthday Party only). Content genuinely changes by headcount, not just price, so this is matched by the customer's actual guest count falling inside the stated band — never interpolated between bands, per the source's own caution.",
+      "occasion": "Birthday Party",
+      "bands": [
+        { "maxGuests": 40, "items": ["Essential setup: 12x8ft main backdrop, 4x8ft entrance, 6x3ft cake backdrop, 8x8ft photo zone, 2 extra backdrops, 8 flat cutouts, 500 decor balloons and 50 helium balloons"] },
+        { "minGuests": 41, "maxGuests": 70, "items": ["Deluxe setup: 16x8ft main backdrop, 8x8ft entrance, 8x3ft cake backdrop, 16x8ft photo zone, 4 extra backdrops, 16 flat + 6 3D cutouts, 1,500 decor balloons and 100 helium balloons"] },
+        { "minGuests": 101, "items": ["Premium setup: 20x8ft main backdrop, 12x8ft entrance, 12x3ft cake backdrop, 20x8ft photo zone, 8 extra backdrops, 24 flat + 12 3D cutouts, 3,500 decor balloons, 150 helium balloons, plus table decor and linen"] }
+      ]
+    }
+  },
+  "_catererEnrichment": {
+    "_note": "Caterer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Caterer items, Premium tier only — same pattern as _decoratorEnrichment. byAgeGroup added 2026-11-27 from 3 independent birthday caterers (Eden Caterers, Bengaluru; Shree Ram Caterers, Noida; Shree Radhe Caterers, Ahmedabad): all three corroborate a separate kids' food counter, 2 of 3 corroborate a distinct teen-oriented spread, and Eden publishes a full elders' menu (directionally corroborated by Shree Ram's 'reduce spice, more traditional dishes' note, though Shree Ram has no fixed menu). Applied in addition to the existing kids-vs-adults raw hardcoded swap, never a replacement.",
+    "byOccasion": {
+      "Housewarming": ["Gruhapravesam-style breakfast with pongal and sweet pongal, banana-leaf lunch, vadai and sweets — caterer brings own cooking vessels so the new kitchen isn't used first"],
+      "Baby Shower": ["Seemantham/Valaikappu-style menu — banana-leaf lunch, payasam, vadai and sweets, with an afternoon tiffin and coffee round"],
+      "Kitty Party": ["Live chaat/papdi counter with kadhai paneer, seasonal sabzi and gulab jamun or kheer, served as a reserved sit-down luncheon"],
+      "Holi Party": ["Festival spread with gujiya and dry snacks added alongside the usual starters, mains and dessert"],
+      "Diwali Party": ["Festival spread with dry-fruit garnish and premium mithai added alongside the usual starters, mains and dessert"]
+    },
+    "byAgeGroup": {
+      "kids": ["Dedicated kids' food counter — mini burgers, pizza bites, fries and pasta"],
+      "teens": ["Teen-focused spread with a mocktail bar, street-food/chaat counter and a dessert station"],
+      "seniors": ["Milder, traditional menu for an elders-majority crowd — soft idli, mild kurma or stew, phulka and curd rice, with reduced spice level"]
+    },
+    "byTag": {},
+    "byGuestBand": {
+      "_note": "Real guest-count-scaled Caterer content (research pass 2026-11-27, Clove Catering, Mumbai/Thane — confirmed vendor package family, not occasion-locked despite the vendor's own illustrative examples). Matched by the customer's actual guest count falling inside the stated band — never interpolated, per the source's own caution.",
+      "occasion": null,
+      "bands": [
+        { "minGuests": 45, "maxGuests": 55, "items": ["One regional main with rice, dal, one vegetable and chapati/bhakri, plus one dessert — bulk-packed and delivered"] },
+        { "minGuests": 90, "maxGuests": 110, "items": ["Two regional mains with rice, dal, two vegetables and a choice of breads, plus two desserts — staffed buffet service"] },
+        { "minGuests": 225, "maxGuests": 275, "items": ["Live dosa station, three mains, two vegetables, full bread selection and three desserts — with an event captain, staff, crockery and cleanup included"] }
+      ]
+    }
+  },
+  "_djEnrichment": {
+    "_note": "DJ occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base DJ items, Premium tier only — same pattern as _decoratorEnrichment.",
+    "byOccasion": {
+      "Birthday Party": ["Music adapted for both kids and adults, with dedicated moments built in for cake-cutting, the birthday song and games"],
+      "Holi Party": ["Festival rain-dance mixes blending Bollywood and psy-trance, with CO2 jets and confetti available as festival add-ons"],
+      "Navratri / Garba Night": ["Dandiya set blending Gujarati folk (Titoda, Sanedo) with Bollywood for continuous circular dancing", "Extended festival performance with Afrobeat/fusion elements and technical coordination for open-air sound"]
+    },
+    "byTag": {},
+    "byGuestBand": {
+      "_note": "Real guest-count-scaled DJ equipment (research pass 2026-11-27, Book My Balloons, Bengaluru — confirmed Silver/Gold/Platinum product line, not occasion-locked). Capacity differs by indoor vs outdoor venue for the same tier, so each band is also venue-gated using the same outdoor-venue detection used elsewhere (garden/outdoor/farmhouse/rooftop/terrace). Matched only when the guest count falls inside a stated band for the matching venue type — never interpolated.",
+      "occasion": null,
+      "bands": [
+        { "venue": "indoor", "maxGuests": 200, "items": ["Silver setup: 1 DJ with 2 top speakers, 2 subs, 8 LED PAR cans, smoke machine, strobe and laser, 2 mics — 4-hour set"] },
+        { "venue": "indoor", "minGuests": 201, "maxGuests": 300, "items": ["Gold setup: 1 DJ with 4 top speakers, 2 subs, 8 LED PAR cans, 2 Sharpy beams, smoke, strobe and laser, 2 mics"] },
+        { "venue": "indoor", "minGuests": 301, "maxGuests": 500, "items": ["Platinum setup: 1 DJ with 6 top speakers, 2 subs, 2 stage monitors, 12 LED PAR cans, 4 Sharpy beams with controller, smoke, strobe and laser, 2 mics"] },
+        { "venue": "outdoor", "maxGuests": 100, "items": ["Silver setup: 1 DJ with 2 top speakers, 2 subs, 8 LED PAR cans, smoke machine, strobe and laser, 2 mics — 4-hour set"] },
+        { "venue": "outdoor", "minGuests": 101, "maxGuests": 200, "items": ["Gold setup: 1 DJ with 4 top speakers, 2 subs, 8 LED PAR cans, 2 Sharpy beams, smoke, strobe and laser, 2 mics"] },
+        { "venue": "outdoor", "minGuests": 201, "maxGuests": 400, "items": ["Platinum setup: 1 DJ with 6 top speakers, 2 subs, 2 stage monitors, 12 LED PAR cans, 4 Sharpy beams with controller, smoke, strobe and laser, 2 mics"] }
+      ]
+    }
+  },
+  "_soundSystemEnrichment": {
+    "_note": "Sound System enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line spanning Birthday Party through large festivals/corporate events; no venue split stated for this family. Matched only when the guest count falls inside a stated band — never interpolated; there is a genuine, unmatched gap between 200 and 300 guests in the source data, left as a gap rather than invented. byTag.outdoor added 2026-11-27 from two independent AV vendors (INDIATECH247, Delhi NCR and Pani Productions, Bengaluru) documenting real outdoor-specific equipment/setup changes, not just price. Florist, Entertainer and Live Band were also researched for an indoor/outdoor content split this round but returned nothing usable (wedding-mandap-specific design practices, logistics-only adaptation with no stated content change, and stage-size technical riders respectively) — no enrichment added for those.",
+    "byOccasion": {},
+    "byTag": {
+      "outdoor": ["Weather-rated (IP-rated) speaker cabinets with generator backup for exposed outdoor spaces, plus directional line-array aiming and cardioid subwoofer placement to manage sound spill"]
+    },
+    "byGuestBand": {
+      "occasion": null,
+      "bands": [
+        { "minGuests": 100, "maxGuests": 200, "items": ["Basic rig: 2-4 powered speakers, 2 wireless handheld mics, basic mixer"] },
+        { "minGuests": 300, "maxGuests": 700, "items": ["Professional rig: 4-8 line-array speakers, powered subs, 4-6 wireless mic systems, digital mixer, with an on-site sound engineer"] },
+        { "minGuests": 1000, "items": ["Premium rig: 8-16+ line-array speakers, multiple sub arrays, 32+ channel digital mixer, effectively unlimited wireless mic systems, plus backup gear"] }
+      ]
+    }
+  },
+  "_lightingSetupEnrichment": {
+    "_note": "Lighting Setup enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line, same family as _soundSystemEnrichment. Matched only when the guest count falls inside a stated band — never interpolated; same unmatched 200-300 guest gap as Sound System. byTag.outdoor added 2026-11-27, primarily from INDIATECH247 (Delhi NCR) — truss mounting, weather-rated fixtures and pole-mounted LED bars added outdoors vs. the indoor PAR-can/moving-head/profile-spot baseline; the weatherproofing detail is corroborated by a second vendor (S S Sound & Events), though no matching indoor rig from that vendor was found for full comparison.",
+    "byOccasion": {},
+    "byTag": {
+      "outdoor": ["Outdoor rig adds truss mounting and weather-rated (IP-rated) fixtures for monsoon exposure, plus pole-mounted LED bars for audience-area illumination"]
+    },
+    "byGuestBand": {
+      "occasion": null,
+      "bands": [
+        { "minGuests": 100, "maxGuests": 200, "items": ["Basic rig: 4-8 PAR fixtures, light controller, cables and stands, with basic setup assistance"] },
+        { "minGuests": 300, "maxGuests": 700, "items": ["Professional rig: 8-12 moving heads, 20-30 LED PAR/wash fixtures, DMX, truss and haze, with a lighting technician"] },
+        { "minGuests": 1000, "items": ["Premium rig: 20-40+ moving heads, LED wash and spots, LED wall and truss effects, with a dedicated 3-5 person production crew"] }
+      ]
+    }
+  },
+  "_photographerEnrichment": {
+    "_note": "Photographer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Photographer items, Premium tier only — same pattern as _decoratorEnrichment.",
+    "byOccasion": {
+      "Birthday Party": ["Pre-arrival shots of the themed backdrop, cake table and return gifts, plus dedicated cake-cutting and games coverage"],
+      "Baby Shower": ["Mother-to-be getting-ready shots in saree and jewellery, plus the bangle ceremony, aarthi and family portraits"],
+      "Housewarming": ["Full ritual coverage from lamp-lighting through poornahuti and milk-boiling, plus the home itself shot before guests arrive"],
+      "Naming Ceremony": ["Decorated cradle, the naming ritual itself, baby hands/feet detail shots and multi-generation portraits — quiet, no-flash coverage near the baby"],
+      "Office Party": ["Award presentations, leadership portraits and branding/product displays alongside candid networking shots"],
+      "First Birthday": ["Numeral-balloon and themed-decor shots, plus candid cake-reaction moments with breaks built in for the child"]
+    },
+    "byTag": {}
+  },
+  "_liveBandEnrichment": {
+    "_note": "Live Band occasion-agnostic guest-count enrichment (research pass 2026-11-27, Magnevents agency booking menu, India — single source; the one other candidate, Yogi Music/SoulStrings, had internally conflicting labels/instrument counts and was rejected). Agency package, not an artist-specific contract — capacity bands as published overlap at their boundaries (30-100/100-500/500+); the shared boundary guest count is resolved to the richer/higher tier. No indoor/outdoor split published. Entertainer, Photo Booth, Florist and Emcee/Host returned no usable guest-band family this round (single conflicting source or occasion-format-only differences, not capacity) — left without enrichment rather than forcing weak evidence.",
+    "byOccasion": {},
+    "byTag": {},
+    "byGuestBand": {
+      "occasion": null,
+      "bands": [
+        { "minGuests": 30, "maxGuests": 99, "items": ["3-piece live band (vocals, guitar, percussion) with acoustic PA, up to 2.5 hours"] },
+        { "minGuests": 100, "maxGuests": 499, "items": ["5-piece live band lineup with digital sound mixing, up to 3 hours"] },
+        { "minGuests": 500, "items": ["6-8 piece headline band with line-array sound system and performance rider coordination"] }
+      ]
+    }
+  },
+  "_cakeArtistEnrichment": {
+    "_note": "Cake Artist enrichment. byGuestBand combines two independent vendors (research pass 2026-11-27): FNP (10-12 and 20-24 servings) and YummyCake, Delhi NCR (25-30, 35-40, 45-50 servings) — vendor-specific serving counts, non-overlapping; gaps between stated bands (13-19, 31-34, 41-44 servings, and above 50) intentionally left unfilled. byOccasion added 2026-11-27 from TheBakers, Gurgaon and Delhi — design-only differences (occasion-specific decoration/motif), not occasion-specific flavours; their general online menu's flavour range is unrelated to occasion.",
+    "byOccasion": {
+      "Baby Shower": ["Cake decorated with a baby bottle and baby shoes design"],
+      "Anniversary Celebration": ["Floral cake design for milestone 25th/50th anniversaries, or a cake featuring a couple's portrait"]
+    },
+    "byTag": {},
+    "byGuestBand": {
+      "occasion": null,
+      "bands": [
+        { "minGuests": 10, "maxGuests": 12, "items": ["1 kg round vanilla cream cake (~22.5 cm diameter)"] },
+        { "minGuests": 20, "maxGuests": 24, "items": ["2 kg round vanilla cream cake (~30 cm diameter)"] },
+        { "minGuests": 25, "maxGuests": 30, "items": ["3 kg double-tier cake, choice of flavour"] },
+        { "minGuests": 35, "maxGuests": 40, "items": ["4 kg double-tier cake, choice of flavour"] },
+        { "minGuests": 45, "maxGuests": 50, "items": ["5 kg double-tier cake, choice of flavour"] }
+      ]
+    }
+  },
+  "_balloonArtistEnrichment": {
+    "_note": "Balloon Artist enrichment. byGuestBand sourced 2026-11-27 from Little Celebrations, Noida — a bespoke full-party package vendor, not a balloon-only decorator; only the balloon-count/backdrop-size portions of their package were extracted, the rest (host, cake, games) is out of scope for this category. byOccasion added 2026-11-27 from CherishX, Delhi NCR — a genuine balloon-installation vendor, occasion-specific physical inclusions (not just a generic 'Balloon Surprise' with selectable colours).",
+    "byOccasion": {
+      "First Birthday": ["White-and-gold balloon arch, a month 1-12 photo bunting and 12 printed photos"],
+      "Newborn Welcome": ["Balloon pillars with baby-face, shoe, pram and toe foil balloons, plus silver WELCOME letters"]
+    },
+    "byTag": {},
+    "byGuestBand": {
+      "occasion": "Birthday Party",
+      "bands": [
+        { "maxGuests": 40, "items": ["500 decor balloons and 50 helium balloons, with an 8x8ft selfie/photo backdrop area"] },
+        { "minGuests": 41, "maxGuests": 70, "items": ["1,500 decor balloons and 100 helium balloons, with a 16x8ft backdrop area"] },
+        { "minGuests": 101, "items": ["3,500 decor balloons and 150 helium balloons, with a 20x8ft backdrop area"] }
+      ]
+    }
+  },
+  "_videographerEnrichment": {
+    "_note": "Videographer occasion-specific enrichment (research pass 2026-11-27, MyShoot, Chennai — single-vendor occasion booking pages). The coverage duration and edited-video deliverable are shared across occasions; only the ceremony/ritual coverage itself changes, which is what's captured here. No separate video-only shot list is published (the source describes overall event coverage).",
+    "byOccasion": {
+      "Baby Shower": ["Coverage of elders placing bangles on the mother-to-be, the Seemantham puja steps and the aarthi"],
+      "Housewarming": ["Coverage of the homam ritual through to the final offering, the family's first entry into the home and the ceremonial milk-boiling"]
+    },
+    "byTag": {}
+  },
+  "_entertainerEnrichment": {
+    "_note": "Entertainer occasion-specific enrichment (research pass 2026-11-27), two independent sources: Party Point, Delhi NCR (Birthday Party) and Illusionist Rajan's marketplace profile (Office Party cross-check). Same base magic-trick repertoire, but occasion changes format and emphasis — a dedicated birthday-child trick vs. corporate mentalism with a paid logo/product-reveal add-on. byAgeGroup.kids added 2026-11-27, corroborated by 3 independent performers (Rahul Krishnan/Aarav Events, Hyderabad; Magician Zenia; Pradeep Tyson) — all confirm a visual/interactive kids' magic format with balloon twisting, mascot or bubble-making as separate add-ons, versus an adult mind-reading/mentalism format (already reflected in the existing non-kids raw items). Teens and Seniors were researched but returned no distinct confirmed entertainer format (Party Point's kids/teens game-zone package is single-vendor and doesn't show a teen-specific difference) — no entry added for those.",
+    "byOccasion": {
+      "Birthday Party": ["45-60 minute interactive magic show with audience participation and a dedicated trick for the birthday child"],
+      "Office Party": ["Comedy magic, mentalism and mind-reading suited to a corporate crowd, with a company logo or product reveal available as a paid add-on"]
+    },
+    "byAgeGroup": {
+      "kids": ["Interactive, colourful magic show with visual tricks, plus balloon twisting, mascot appearances or bubble-making as add-ons"]
+    },
+    "byTag": {}
+  },
+  "_floristEnrichment": {
+    "_note": "Florist occasion-specific enrichment (research pass 2026-11-27, Chintu Party and Events, Bengaluru — single vendor, but three distinct occasion installations with no generic floral baseline listed).",
+    "byOccasion": {
+      "Housewarming": ["Fresh flower garlands down both sides of the main door, with a mixed-flower garland above it"],
+      "Baby Shower": ["Marigolds on an 8x8ft backdrop with banana leaves, a floor flower rangoli and a lotus urli (subject to availability)"],
+      "Naming Ceremony": ["Eight floral ring hangings, a ceremony name board and a half-moon cradle decorated with fresh flowers"]
+    },
+    "byTag": {}
+  },
+  "_emceeHostEnrichment": {
+    "_note": "Emcee/Host enrichment (research pass 2026-11-27) — this category had come back empty in every prior round (occasion in the first batch, guest-count in the second, venue in the third) until this dedicated pass. byOccasion: Birthday Party, Baby Shower, Anniversary Celebration and Retirement Party are each corroborated by 2 independent hosts; Office Party, Diwali Party, Holi Party and Navratri/Garba Night are each corroborated by 2 independent hosts with different named segments per festival. Kitty Party and Housewarming are single-vendor (Mithila Events and Saurav Suryansh respectively) but internally clean. Farewell Party is single-vendor (Saurav) and explicitly sourced from a school/college farewell format (outgoing-student speeches, teacher messages) — may read as school-specific rather than a general adult farewell; kept with this caveat rather than dropped, same approach used for the earlier Farewell Party/Photo Booth commonly-chosen evidence. byTag.outdoor corroborated by 2 providers (Jatin, Mithila) — a genuine difference in crew size and games equipment for larger/outdoor/banquet spaces vs. smaller indoor ones; explicitly NOT a mic/PA equipment split (checked — no vendor publishes a venue-based AV equipment difference, only the activity/crew format changes).",
+    "byOccasion": {
+      "Birthday Party": ["Kids' games (treasure hunt, freeze dance, age-grouped relays) with cake-cutting and return-gift cues built into the script"],
+      "Kitty Party": ["Tambola/Housie with tickets and prizes"],
+      "Baby Shower": ["Baby-photo matching or a parents-to-be quiz, with cues for gift-opening and blessings"],
+      "Anniversary Celebration": ["A how-well-do-you-know-each-other couple's game, plus family memories, tributes and toast cues"],
+      "Retirement Party": ["Career-milestone script with colleague and family appreciation, tributes and toast cues"],
+      "Farewell Party": ["Outgoing-member speeches, a memory-video segment and a Mr./Miss Farewell-style award"],
+      "Housewarming": ["Ritual cues coordinated with the priest, with a home-introduction segment leading into family blessings"],
+      "Office Party": ["Fun Friday-style timed team games, or an awards-night format with leadership welcomes, winner calls, walk-up music cues and stage-photo management"],
+      "Diwali Party": ["Festival trivia, charades, a rangoli relay and a diya race, with a lucky-draw segment"],
+      "Holi Party": ["A Holi carnival box challenge building up to a colour-play segment with a countdown"],
+      "Navratri / Garba Night": ["Best-dressed and best-dancer contests, cueing the DJ/band between Garba rounds"]
+    },
+    "byTag": {
+      "outdoor": ["Larger/outdoor or banquet format adds a helper and games equipment (cones, ropes, balls, hoops, scoreboard) for bigger group games like tug-of-war and relays, with louder delivery and live commentary — versus a solo host running smaller seated/standing games indoors"]
+    }
+  },
+  "_photoBoothEnrichment": {
+    "_note": "Photo Booth occasion-specific enrichment (research pass 2026-11-27), two independent sources corroborating the same Office Party pattern: Rockstar Events, Hyderabad and Magik Moments (India-wide). Their general prop menus (glasses, hats, masks, message boards) are selectable configurations, not occasion-specific; only the Office Party corporate-branding option is a genuine stated content difference. Birthday Party and Baby Shower listings named no occasion-specific items, so no enrichment added for those.",
+    "byOccasion": {
+      "Office Party": ["Company-logo backdrop wall with branded props, prints and digital overlays for a corporate crowd"]
+    },
+    "byTag": {}
+  },
+  "Decorator": {
+    "essential": ["Balloon décor and foil banner at the entry", "Simple backdrop or wall styling", "Basic table accents (ribbons, candles or runners)"],
+    "standard": ["Themed backdrop with balloon arch", "Ring or stand setup with fairy lights and props", "Professional installation and teardown"],
+    "premium": ["Full venue transformation with stage/backdrop styling", "Photo corner or selfie point included", "Design consultation and on-site coordinator"]
+  },
+  "Caterer": {
+    "essential": ["Vegetarian curry, dal, rice and bread", "Basic serving disposables", "Simple 3-4 item menu"],
+    "standard": ["Starters, mains, dal, rice, breads and dessert", "Service staff, crockery and buffet setup", "One live counter option"],
+    "premium": ["Welcome drinks and a wider multi-cuisine menu", "Premium desserts and live counters", "Uniformed waitstaff, equipment and full cleanup"]
+  },
+  "Photographer": {
+    "essential": ["Up to 2 hours of candid coverage", "Basic edited digital photos", "Single photographer"],
+    "standard": ["3-4 hours coverage with 150-200 edited photos", "Candid and posed family portraits", "One dedicated photographer"],
+    "premium": ["4-6+ hours, multiple locations", "250+ edited high-resolution photos with raw data transfer", "Full-day or festival-length coverage available"]
+  },
+  "DJ": {
+    "essential": ["DJ with console, speakers and mic", "Basic party lighting", "Setup and installation included"],
+    "standard": ["Open-format live performance, 3-4 hours", "Controller, laptop and cabling included", "Local travel included"],
+    "premium": ["4+ hour commercial-grade set", "Full sound and lighting rig included", "Artist/manager transport included"]
+  },
+  "Emcee / Host": {
+    "essential": ["Entry-level host for small gatherings", "Basic script and announcements"],
+    "standard": ["Up to 3 hours hosting with consultation", "Scripted games and themed audience engagement"],
+    "premium": ["4+ hours with VIP introductions and toasts", "Stage hosting for awards and supplier coordination"]
+  },
+  "Live Band": {
+    "essential": ["Compact live act (duo/trio)", "Acoustic or unplugged set"],
+    "standard": ["Full band for dinners and private gatherings", "Around 2 hours of performance"],
+    "premium": ["Full Bollywood/rock band lineup", "Extended performance suited to large parties"]
+  },
+  "Videographer": {
+    "essential": ["Up to 2 hours of event video coverage", "Basic edited clip"],
+    "standard": ["2-4 hours coverage with edited highlights reel"],
+    "premium": ["Cinematic short film with professional edit", "Multi-camera coverage where available"]
+  },
+  "Sound System": {
+    "essential": ["Basic Bluetooth speaker rental"],
+    "standard": ["2 speakers, amplifier, mixer and wireless mics with technician"],
+    "premium": ["Powered speaker stacks with cordless mics", "Full setup and on-site technician"]
+  },
+  "Entertainer": {
+    "essential": ["Guided craft or art activity session, 2-3 hours", "Materials included"],
+    "standard": ["60-minute interactive magic show with games"],
+    "premium": ["Extended workshop or performance with instructor and materials"]
+  },
+  "Florist": {
+    "essential": ["Garlands and a simple draped backdrop", "Marigold or seasonal floral accents"],
+    "standard": ["Floral backdrop with stage/entry styling", "Deity seating or selfie point included"],
+    "premium": ["Large-scale floral canopy and entrance tunnel", "Themed photo wall installation"]
+  },
+  "Photo Booth": {
+    "essential": ["4-hour booth hire with attendant", "Instant printing and digital sharing"],
+    "standard": ["Custom frames and multiple print formats", "WhatsApp/QR digital delivery"],
+    "premium": ["Full-day hire (up to 10 hours), unlimited prints", "AI/classic photo styles with branded frames"]
+  },
+  "Lighting Setup": {
+    "essential": ["Basic LED PAR light package"],
+    "standard": ["Ambient LED lighting for mid-size gatherings"],
+    "premium": ["Moving heads and truss rigging for larger setups"]
+  },
+  "Balloon Artist": {
+    "essential": ["Foil letters and balloon bunches"],
+    "standard": ["Balloon arch with frills, foil lettering and cutouts", "Ring backdrop with LED sign"],
+    "premium": ["Shimmer wall with spotlights", "Arch, neon signage and photo corner"]
+  },
+  "Cake Artist": {
+    "essential": ["Eggless sponge cake with a simple finish", "Knife and candles included"],
+    "standard": ["Themed buttercream or ganache cake", "Edible print or fondant accent details"],
+    "premium": ["Hand-carved fondant with sugar-paste figures", "Multi-tier luxury design"]
+  }
+}

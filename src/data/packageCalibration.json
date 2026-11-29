@@ -1,0 +1,856 @@
+{
+  "_default": {
+    "Balloon Artist": {
+      "essential": "₹1.3K–2K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹5K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Cake Artist": {
+      "essential": "₹1K–1.7K",
+      "standard": "₹2K–2.5K",
+      "premium": "₹4K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Decorator": {
+      "essential": "₹1.7K–3K",
+      "standard": "₹3K–4.5K",
+      "premium": "₹6.5K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "DJ": {
+      "essential": "₹9K–15K",
+      "standard": "₹17K–23K",
+      "premium": "₹36K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Emcee / Host": {
+      "essential": "₹8.5K–14K",
+      "standard": "₹16K–22K",
+      "premium": "₹34K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Live Band": {
+      "essential": "₹18K–30K",
+      "standard": "₹34K–46K",
+      "premium": "₹70K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Photographer": {
+      "essential": "₹5K–8.5K",
+      "standard": "₹9.5K–13K",
+      "premium": "₹20K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Sound System": {
+      "essential": "₹1.6K–2.5K",
+      "standard": "₹3K–4K",
+      "premium": "₹6.5K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Videographer": {
+      "essential": "₹2.5K–4K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹9.5K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Caterer": {
+      "essential": "₹9.5K–16K",
+      "standard": "₹18K–24K",
+      "premium": "₹38K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Entertainer": {
+      "essential": "₹1.5K–2.5K",
+      "standard": "₹3K–4K",
+      "premium": "₹6K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Florist": {
+      "essential": "₹9.5K–16K",
+      "standard": "₹18K–24K",
+      "premium": "₹37K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Photo Booth": {
+      "essential": "₹25K–41K",
+      "standard": "₹47K–65K",
+      "premium": "₹100K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 0,
+      "basis": "category-median-fallback"
+    }
+  },
+  "_meta": {
+    "generatedAt": "2026-11-26",
+    "sourceRowCount": 238
+  },
+  "Anniversary Celebration": {
+    "Balloon Artist": {
+      "essential": "₹900–1.3K",
+      "standard": "₹1.3K–3K",
+      "premium": "₹4K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.8K–2.5K",
+      "standard": "₹2.5K–3K",
+      "premium": "₹4K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹2K–3K",
+      "standard": "₹3.5K–4K",
+      "premium": "₹4.5K+",
+      "n": 7,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹3.5K–6K",
+      "standard": "₹7K–9K",
+      "premium": "₹14K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹14K–23K",
+      "standard": "₹26K–36K",
+      "premium": "₹55K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Live Band": {
+      "essential": "₹11K–15K",
+      "standard": "₹15K–50K",
+      "premium": "₹65K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹3.5K–5K",
+      "standard": "₹5K–16K",
+      "premium": "₹21K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹700–1.1K",
+      "standard": "₹1.3K–1.7K",
+      "premium": "₹2.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹2.5K–4K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹9.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Baby Shower": {
+    "Balloon Artist": {
+      "essential": "₹1.3K–2K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.6K–2.5K",
+      "standard": "₹2.5K–2.5K",
+      "premium": "₹3K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹2K–2K",
+      "standard": "₹2.5K–2.5K",
+      "premium": "₹5K+",
+      "n": 3,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹15K–25K",
+      "standard": "₹28K–38K",
+      "premium": "₹60K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹2K–3.5K",
+      "standard": "₹4K–5K",
+      "premium": "₹8K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6.5K–9K",
+      "standard": "₹9K–14K",
+      "premium": "₹18K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹4.5K–7.5K",
+      "standard": "₹8.5K–12K",
+      "premium": "₹18K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Florist": {
+      "essential": "₹9.5K–16K",
+      "standard": "₹18K–24K",
+      "premium": "₹37K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Bachelorette / Bachelor Party": {
+    "Decorator": {
+      "essential": "₹4K–6.5K",
+      "standard": "₹7.5K–10K",
+      "premium": "₹16K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹19K–32K",
+      "standard": "₹36K–49K",
+      "premium": "₹75K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹25K–41K",
+      "standard": "₹47K–65K",
+      "premium": "₹100K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Birthday Party": {
+    "Balloon Artist": {
+      "essential": "₹1.3K–1.5K",
+      "standard": "₹2K–3K",
+      "premium": "₹3K+",
+      "n": 9,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹800–1.6K",
+      "standard": "₹1.9K–2.5K",
+      "premium": "₹3K+",
+      "n": 5,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹1.5K–3.5K",
+      "standard": "₹3.5K–17K",
+      "premium": "₹25K+",
+      "n": 19,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹6K–10K",
+      "standard": "₹14K–50K",
+      "premium": "₹50K+",
+      "n": 4,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹5.5K–7.5K",
+      "standard": "₹7.5K–19K",
+      "premium": "₹25K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Live Band": {
+      "essential": "₹11K–15K",
+      "standard": "₹15K–130K",
+      "premium": "₹170K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹7.5K–7.5K",
+      "standard": "₹15K–15K",
+      "premium": "₹16K+",
+      "n": 3,
+      "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹1.8K–2.5K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹4.5K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹2K–3.5K",
+      "standard": "₹4K–5K",
+      "premium": "₹8K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6K–6K",
+      "standard": "₹12K–12K",
+      "premium": "₹14K+",
+      "n": 3,
+      "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹900–3.5K",
+      "standard": "₹3.5K–5K",
+      "premium": "₹6K+",
+      "n": 10,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹7K–11K",
+      "standard": "₹13K–17K",
+      "premium": "₹27K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Diwali Party": {
+    "DJ": {
+      "essential": "₹12K–21K",
+      "standard": "₹23K–32K",
+      "premium": "₹50K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹9.5K–16K",
+      "standard": "₹18K–24K",
+      "premium": "₹38K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Florist": {
+      "essential": "₹5.5K–7.5K",
+      "standard": "₹7.5K–23K",
+      "premium": "₹30K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Farewell Party": {
+    "Balloon Artist": {
+      "essential": "₹900–1.5K",
+      "standard": "₹1.7K–2.5K",
+      "premium": "₹3.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹8K–13K",
+      "standard": "₹15K–20K",
+      "premium": "₹32K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹8K–13K",
+      "standard": "₹15K–20K",
+      "premium": "₹32K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹4.5K–7.5K",
+      "standard": "₹8.5K–12K",
+      "premium": "₹18K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹2.5K–4K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹9.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹20K–29K",
+      "standard": "₹29K–29K",
+      "premium": "₹37K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹25K–41K",
+      "standard": "₹47K–65K",
+      "premium": "₹100K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "First Birthday": {
+    "Balloon Artist": {
+      "essential": "₹3K–5K",
+      "standard": "₹6K–8K",
+      "premium": "₹13K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹1.8K–2.5K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹4.5K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹7.5K–11K",
+      "standard": "₹11K–35K",
+      "premium": "₹46K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹9K–15K",
+      "standard": "₹17K–23K",
+      "premium": "₹36K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹1.5K–2.5K",
+      "standard": "₹3K–4K",
+      "premium": "₹6K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Gender Reveal": {
+    "Decorator": {
+      "essential": "₹2.5K–3.5K",
+      "standard": "₹3.5K–5.5K",
+      "premium": "₹7K+",
+      "n": 2,
+      "basis": "real-data"
+    }
+  },
+  "Get-Together / House Party": {
+    "DJ": {
+      "essential": "₹18K–25K",
+      "standard": "₹25K–28K",
+      "premium": "₹36K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Live Band": {
+      "essential": "₹7K–10K",
+      "standard": "₹10K–40K",
+      "premium": "₹50K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹7K–10K",
+      "standard": "₹10K–16K",
+      "premium": "₹21K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹700–1.1K",
+      "standard": "₹1.3K–1.7K",
+      "premium": "₹2.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹21K–21K",
+      "standard": "₹21K–21K",
+      "premium": "₹29K+",
+      "n": 3,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Graduation Celebration": {
+    "Cake Artist": {
+      "essential": "₹700–1.2K",
+      "standard": "₹1.4K–1.8K",
+      "premium": "₹3K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹5K–8.5K",
+      "standard": "₹10K–13K",
+      "premium": "₹21K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹9K–15K",
+      "standard": "₹17K–23K",
+      "premium": "₹36K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹8K–13K",
+      "standard": "₹15K–20K",
+      "premium": "₹32K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹2.5K–4K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹9.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹25K–41K",
+      "standard": "₹47K–65K",
+      "premium": "₹100K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Holi Party": {
+    "Balloon Artist": {
+      "essential": "₹1K–1.7K",
+      "standard": "₹2K–2.5K",
+      "premium": "₹4K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹2K–3K",
+      "standard": "₹3.5K–8K",
+      "premium": "₹8K+",
+      "n": 4,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹10K–17K",
+      "standard": "₹19K–25K",
+      "premium": "₹40K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹10K–16K",
+      "standard": "₹19K–22K",
+      "premium": "₹23K+",
+      "n": 6,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Housewarming": {
+    "Decorator": {
+      "essential": "₹3K–5K",
+      "standard": "₹5.5K–7.5K",
+      "premium": "₹12K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹4.5K–8K",
+      "standard": "₹9K–12K",
+      "premium": "₹19K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹4.5K–4.5K",
+      "standard": "₹14K–14K",
+      "premium": "₹14K+",
+      "n": 3,
+      "basis": "real-data"
+    },
+    "Florist": {
+      "essential": "₹6K–8.5K",
+      "standard": "₹8.5K–10K",
+      "premium": "₹13K+",
+      "n": 2,
+      "basis": "real-data"
+    }
+  },
+  "Kitty Party": {
+    "Cake Artist": {
+      "essential": "₹400–700",
+      "standard": "₹800–1K",
+      "premium": "₹1.6K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹2K–3.5K",
+      "standard": "₹4K–5.5K",
+      "premium": "₹9K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6.5K–9K",
+      "standard": "₹9K–47K",
+      "premium": "₹60K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹900–900",
+      "standard": "₹1K–1K",
+      "premium": "₹1.2K+",
+      "n": 3,
+      "basis": "real-data"
+    }
+  },
+  "Naming Ceremony": {
+    "Balloon Artist": {
+      "essential": "₹3K–5K",
+      "standard": "₹6K–8K",
+      "premium": "₹13K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹4K–5.5K",
+      "standard": "₹5.5K–8K",
+      "premium": "₹11K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹3.5K–5K",
+      "standard": "₹5K–11K",
+      "premium": "₹14K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6.5K–11K",
+      "standard": "₹12K–16K",
+      "premium": "₹25K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹1.3K–2K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹5.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Florist": {
+      "essential": "₹7.5K–12K",
+      "standard": "₹14K–19K",
+      "premium": "₹30K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Navratri / Garba Night": {
+    "Florist": {
+      "essential": "₹16K–23K",
+      "standard": "₹23K–65K",
+      "premium": "₹85K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹1.1K–1.9K",
+      "standard": "₹2K–3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Newborn Welcome": {
+    "Balloon Artist": {
+      "essential": "₹1.3K–2K",
+      "standard": "₹2.5K–3.5K",
+      "premium": "₹5.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹800–1.3K",
+      "standard": "₹1.5K–2K",
+      "premium": "₹3K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹1.6K–2.5K",
+      "standard": "₹3K–4K",
+      "premium": "₹6.5K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  },
+  "Office Party": {
+    "Balloon Artist": {
+      "essential": "₹2.5K–4K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹9K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹49K–70K",
+      "standard": "₹70K–90K",
+      "premium": "₹120K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹14K–20K",
+      "standard": "₹20K–22K",
+      "premium": "₹28K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Live Band": {
+      "essential": "₹25K–30K",
+      "standard": "₹40K–50K",
+      "premium": "₹50K+",
+      "n": 4,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹11K–15K",
+      "standard": "₹15K–30K",
+      "premium": "₹39K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹4K–6K",
+      "standard": "₹6K–325K",
+      "premium": "₹425K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹9K–15K",
+      "standard": "₹17K–23K",
+      "premium": "₹36K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹10K–25K",
+      "standard": "₹26K–29K",
+      "premium": "₹32K+",
+      "n": 12,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹14K–20K",
+      "standard": "₹20K–32K",
+      "premium": "₹41K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹2.5K–2.5K",
+      "standard": "₹27K–27K",
+      "premium": "₹325K+",
+      "n": 3,
+      "basis": "real-data"
+    }
+  },
+  "Retirement Party": {
+    "Decorator": {
+      "essential": "₹1.2K–1.8K",
+      "standard": "₹3K–4.5K",
+      "premium": "₹7K+",
+      "n": 5,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹9K–15K",
+      "standard": "₹17K–23K",
+      "premium": "₹36K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Emcee / Host": {
+      "essential": "₹8K–13K",
+      "standard": "₹15K–20K",
+      "premium": "₹32K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹3.5K–6K",
+      "standard": "₹7K–9K",
+      "premium": "₹14K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6.5K–11K",
+      "standard": "₹12K–16K",
+      "premium": "₹25K+",
+      "n": 1,
+      "basis": "real-data"
+    }
+  }
+}

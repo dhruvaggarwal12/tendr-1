@@ -60,24 +60,30 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
 
   const isPast = (ds) => ds < todayStr;
 
+  // The backend always stores/returns this as the string 'available' /
+  // 'booked' / 'held' (see applyAvailabilitySync + GET /vendors/:id/availability
+  // on the server) — checking `!== false` here meant a synced 'booked' string
+  // was never actually false, so every auto-synced booking silently displayed
+  // as "available" regardless of what the backend had just written.
+  const isBookedValue = (v) => v === false || v === "booked";
+
   const getSlot = (ds, slot) => {
     if (isPast(ds)) return "past";
     const day = availability[ds];
     if (!day) return "available";
     if (day[slot] === "held") return "held";
-    return day[slot] !== false ? "available" : "booked";
+    return isBookedValue(day[slot]) ? "booked" : "available";
   };
 
   const toggleSlot = async (ds, slot, e) => {
     if (!isVendorView || isPast(ds)) return;
-    const current = availability[ds]?.[slot] ?? true;
-    const newVal  = !current;
+    const makeAvailable = isBookedValue(availability[ds]?.[slot]);
     setAvailability(prev => ({
       ...prev,
-      [ds]: { slot1: true, slot2: true, ...(prev[ds] || {}), [slot]: newVal },
+      [ds]: { slot1: "available", slot2: "available", ...(prev[ds] || {}), [slot]: makeAvailable ? "available" : "booked" },
     }));
     setSaving(true);
-    await saveVendorSlot(vendorId, ds, slot, newVal, token);
+    await saveVendorSlot(vendorId, ds, slot, makeAvailable, token);
     setSaving(false);
   };
 

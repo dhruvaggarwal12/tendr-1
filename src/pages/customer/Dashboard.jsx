@@ -1040,7 +1040,7 @@ export default function CustomerDashboard() {
           const tier = referralWallet?.tier || "none";
           const tierLabel = { none: "Unrated", starter: "Starter", achiever: "Achiever", pro: "Pro", champion: "Champion" }[tier];
           const tierColor = { none: "#9B7450", starter: "#C47A2E", achiever: "#0EA5E9", pro: "#7C3AED", champion: "#D4AF37" }[tier];
-          const LADDER = [100, 200, 300, 400, 500];
+          const LADDER = [200, 400, 600, 800, 1000];
           const rungIdx = Math.max(0, ["none", "starter", "achiever", "pro", "champion"].indexOf(tier));
           const nextSuggestion = referralWallet?.progress?.suggestions?.[0];
           return (
@@ -1059,8 +1059,8 @@ export default function CustomerDashboard() {
                     <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", margin: 0, lineHeight: 1.5 }}>
                       Friends get {DISCOUNT_PERCENT}% off with your code.{" "}
                       {referralWallet?.balance > 0 ? <>You've earned <strong style={{ color: "#CCAB4A" }}>₹{referralWallet.balance.toLocaleString("en-IN")}</strong> so far. </> : null}
-                      Your next successful referral this month earns up to{" "}
-                      <strong style={{ color: "#CCAB4A" }}>₹{referralWallet?.nextReferralReward ?? 200}</strong>, depending on your friend's booking amount — resets each new month.
+                      Every successful referral this month can earn up to{" "}
+                      <strong style={{ color: "#CCAB4A" }}>₹{referralWallet?.nextReferralReward ?? 200}</strong>, depending on your friend's booking amount — your tier resets each new month, so complete the challenge again to keep it.
                     </p>
                   </div>
                 </div>
@@ -1134,8 +1134,8 @@ export default function CustomerDashboard() {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 18h18l1-9-5 3-5-6-5 6-5-3 1 9zm0 2h18v2H3v-2z"/></svg>
           );
           // Highlights specific figures/phrases in gold within the reward copy, keeping the rest warm-white.
-          const rewardText = `Friends get 5% off their first booking.\n\nEach month, your referrals pay ₹200, then ₹300, ₹400… up to ₹1,000 — completing the Event Intelligence Challenge raises how far you can climb, and it resets to ₹200 every new month.`;
-          const highlights = ["5% off", "₹200", "₹300", "₹400", "₹1,000"];
+          const rewardText = `Friends get 5% off their first booking.\n\nThe Event Intelligence Challenge sets your cap for the month — anywhere from ₹200 to ₹1,000 — and every referral that month can earn up to that amount, based on your friend's booking size. Use it as many times as you like, but retake the challenge each new month to keep your tier.`;
+          const highlights = ["5% off", "₹200", "₹1,000"];
           const rewardParts = rewardText.split(new RegExp(`(${highlights.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g"));
 
           return (

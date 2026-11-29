@@ -23,7 +23,7 @@ const SERVICE_TYPE_LABELS = {
 
 const ALL_VENDOR_TYPES = [
   'DJ', 'Anchor', 'Emcee/Host', 'Band', 'Singer', 'Musician', 'Performer', 'Choreographer',
-  'Stand-up Comedian', 'Magician', 'AV Setup',
+  'Stand-up Comedian', 'Magician',
   'DJ Setup', 'Photographer', 'Videographer', 'Decorator', 'Caterer', 'Makeup Artist',
   'Mehendi Artist', 'Hair Stylist', 'Cake Artist', 'Bartender',
   'Wedding Planner', 'Food Truck', 'Photo Booth', 'Live Streaming',

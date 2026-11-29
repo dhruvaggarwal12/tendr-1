@@ -14,7 +14,7 @@ import pricingRows from "../data/occasionVendorPricing.json";
 // Older rows only have the free-text `guestBand` ("20-50", "Up to 30-40", "100-200", "200+",
 // "Minimum 20 guests"), not a fixed enum, so those fall back to a soft substring/number match
 // rather than parsing every phrasing precisely.
-function bandRoughlyMatches(row, guests) {
+export function bandRoughlyMatches(row, guests) {
   const { minGuests, maxGuests, guestBand: band } = row;
   if (minGuests != null || maxGuests != null) {
     if (minGuests != null && guests < minGuests * 0.8) return false;
@@ -41,6 +41,28 @@ export function getRealPricedRows(occasionName, vendorCategory, { guests } = {})
     const bm = bandRoughlyMatches(b, guests) ? 0 : 1;
     return am - bm;
   });
+}
+
+// Parses a synthetic tier's price string ("₹8K–12K", "₹500/head", "₹3,499") OR a real
+// row's formatRealPrice() string ("₹50,000 Per 2-hour performance", "₹55,000 per day (up
+// to 10 hours)") into a numeric {min,max} range, scaling a per-head price by guest count.
+// Only parses the leading amount — everything from "per <duration>" or "(" onward is
+// basis/duration text, never part of the price, so it's cut before extracting digits.
+// Without this cut, "Per 2-hour performance" would misread "2" as the price itself.
+// Shared by OccasionDetail.jsx's budget-fit calculation and occasionRecommendationEngine.js's
+// guest-matched tier selection — both need the same price-string parsing.
+export function priceRangeOf(priceStr, guests) {
+  if (!priceStr) return null;
+  const isPerHead = /head/i.test(priceStr);
+  const leadingAmount = priceStr.split(/\s+per\b|\(/i)[0];
+  const nums = leadingAmount.replace(/[₹+, ]/g, "").replace(/K/g, "000").match(/\d+/g)?.map(Number) || [];
+  if (!nums.length) return null;
+  const min = nums[0], max = nums[nums.length - 1] || nums[0];
+  return isPerHead ? { min: min * guests, max: max * guests } : { min, max };
+}
+export function approxCost(priceStr, guests) {
+  const r = priceRangeOf(priceStr, guests);
+  return r ? (r.min + r.max) / 2 : null;
 }
 
 export function formatRealPrice(row) {

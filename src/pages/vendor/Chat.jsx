@@ -10,15 +10,18 @@ import EmailIcon from '@mui/icons-material/Email';
 import EventIcon from '@mui/icons-material/Event';
 import PeopleIcon from '@mui/icons-material/People';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { DOC_MARKER, parseDocMessage, DocBubble, DocComposer } from '../../utils/chatDocs';
 
 const API_BASE = import.meta.env.VITE_BASE_URL;
 
 // Shared [img:<data-uri>] convention the rest of the chat system already
 // uses (see src/pages/customer/Chat.jsx) — images travel as a marked
 // message string over the same send_message socket event as text, no
-// separate upload endpoint. Normalizes one real Message doc (from the
-// history fetch or a live new_message event) into the {type, text/imageUrl}
-// shape this screen renders.
+// separate upload endpoint. Quote/invoice/contract docs travel the same
+// way, marked with DOC_MARKER (see src/utils/chatDocs.jsx) — the same
+// convention DirectChatPage.jsx already uses for vendor-direct chats.
+// Normalizes one real Message doc (from the history fetch or a live
+// new_message event) into the {type, ...} shape this screen renders.
 function normalizeMessage(raw) {
   const isVendor = raw.sender === 'vendor';
   const base = {
@@ -29,6 +32,8 @@ function normalizeMessage(raw) {
   if (typeof raw.content === 'string' && raw.content.startsWith('[img:')) {
     return { ...base, type: 'image', imageUrl: raw.content.replace('[img:', '').replace(/\]$/, '') };
   }
+  const doc = parseDocMessage(raw.content);
+  if (doc) return { ...base, type: 'doc', doc };
   return { ...base, type: 'text', text: raw.content ?? raw.text ?? '' };
 }
 
@@ -40,20 +45,27 @@ const VendorChat = () => {
   const inputRef = useRef(null);
   const socketRef = useRef(null);
   const token = useSelector((s) => s.auth?.token);
+  const user = useSelector((s) => s.auth?.user);
 
   const {
     chatId,
     customerName,
     customerImage,
+    customerPhone,
     eventType,
     eventDate,
     guestCount,
+    openComposer,
+    gigId,
   } = location.state || {};
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [showMenu, setShowMenu] = useState(false);
+  // Jumped here from a Jobs row's Send Quote/Invoice button — open the
+  // composer straight away, pre-set to the right kind.
+  const [composerOpen, setComposerOpen] = useState(!!openComposer);
 
   const [imagePreviews, setImagePreviews] = useState([]); // {id, url, file}
 
@@ -88,6 +100,11 @@ const VendorChat = () => {
       // Skip the echo of our own just-sent message — already shown optimistically.
       if (msg.sender === 'vendor') return;
       setMessages((prev) => [...prev, normalizeMessage(msg)]);
+    });
+
+    // A quote/invoice got replaced by a revised one — drop its now-stale bubble.
+    socket.on('messages_removed', ({ messageIds }) => {
+      setMessages((prev) => prev.filter((m) => !messageIds.includes(String(m.id))));
     });
 
     socket.on('connect_error', (err) => console.error('Vendor chat socket error:', err.message));
@@ -179,6 +196,15 @@ const VendorChat = () => {
 
   const formatTime = (timestamp) => new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const formatDate = (timestamp) => new Date(timestamp).toLocaleDateString();
+
+  // Marks the invoice Paid from its in-chat card — same record the Jobs row
+  // tag and the Quotes & Invoices tab read/write, so all three stay in sync.
+  // DocBubble PATCHes the invoice itself — this just reflects that into the
+  // card already on screen (same record the Jobs row tag and the Quotes &
+  // Invoices tab read/write, so all three stay in sync).
+  const onInvoicePaidChange = (invoiceId) => {
+    setMessages((prev) => prev.map((m) => (m.type === 'doc' && m.doc?.invoiceId === invoiceId ? { ...m, doc: { ...m.doc, status: 'Paid' } } : m)));
+  };
 
   if (loading) {
     return (
@@ -325,6 +351,10 @@ const VendorChat = () => {
                     </>
                   )}
 
+                  {message.type === 'doc' && (
+                    <DocBubble doc={message.doc} token={token} baseUrl={API_BASE} onPaidChange={onInvoicePaidChange} />
+                  )}
+
                   {message.type === 'image' && (
                     <div className="flex flex-col">
                       <div className="overflow-hidden rounded-xl">
@@ -404,6 +434,14 @@ const VendorChat = () => {
           >
             <AttachFileIcon />
           </button>
+          <button
+            type="button"
+            onClick={() => setComposerOpen(true)}
+            className="p-2 text-gray-400 hover:text-gray-600 transition-colors text-lg"
+            title="Send a Quote / Invoice / Contract"
+          >
+            📄
+          </button>
 
           <input
             ref={inputRef}
@@ -428,6 +466,35 @@ const VendorChat = () => {
           </button>
         </form>
       </div>
+
+      {composerOpen && (
+        <DocComposer
+          vendorName={user?.name || ''}
+          serviceType={user?.serviceType || ''}
+          defaultClientName={customerName}
+          defaultClientPhone={customerPhone}
+          defaultEventType={eventType}
+          initialKind={openComposer || 'quote'}
+          token={token}
+          baseUrl={API_BASE}
+          gigType="booking"
+          gigId={gigId}
+          conversationId={chatId}
+          onSend={(doc) => {
+            const content = `${DOC_MARKER}${JSON.stringify(doc)}`;
+            // The backend already deleted the old chat message server-side —
+            // strip it locally too, in case the 'messages_removed' socket
+            // event (keyed by real Mongo _id) can't match a same-session
+            // optimistic bubble (fake local id).
+            setMessages((prev) => [
+              ...prev.filter((m) => !(m.type === 'doc' && m.doc?.kind === doc.kind)),
+              { id: `local-${Date.now()}`, type: 'doc', doc, sender: 'vendor', timestamp: new Date().toISOString() },
+            ]);
+            sendContent(content);
+          }}
+          onClose={() => setComposerOpen(false)}
+        />
+      )}
     </div>
   );
 };

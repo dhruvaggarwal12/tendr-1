@@ -51,13 +51,12 @@ function BonusLadder({ tier }) {
   );
 }
 
-// Real breakpoints from the backend's BOOKING_REWARD_BREAKPOINTS — a handful of
-// representative rows, not all 13, so the "depends on booking size" idea reads at
-// a glance instead of as a dense table.
+// Reflects the backend's real formula: reward = 20% of Tendr's 10% commission on the
+// booking (i.e. 2% of the booking amount), capped at ₹1,000 once that's reached.
 const BOOKING_EXAMPLES = [
-  { amt: "₹2,000",  earn: 25 },
-  { amt: "₹10,000", earn: 100 },
-  { amt: "₹25,000", earn: 400 },
+  { amt: "₹2,000",  earn: 40 },
+  { amt: "₹10,000", earn: 200 },
+  { amt: "₹25,000", earn: 500 },
   { amt: "₹50,000+", earn: 1000 },
 ];
 

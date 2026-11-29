@@ -14,13 +14,13 @@ const font   = "'Outfit', sans-serif";
 const serif  = "'Cormorant Garamond', Georgia, serif";
 
 // ── GigPro type list ──────────────────────────────────────────────────────────
-const GIG_PRO_TYPES = ["DJ","Anchor","Emcee/Host","Band","Singer","Musician","Performer","Stand-up Comedian","Magician","AV Setup","Choreographer"];
+const GIG_PRO_TYPES = ["DJ","Anchor","Emcee/Host","Band","Singer","Musician","Performer","Stand-up Comedian","Magician","Choreographer"];
 
 // ── Inventory tab label per type ──────────────────────────────────────────────
 const INVENTORY_LABELS = {
   DJ:"Set List", Band:"Song List", Singer:"Repertoire", Musician:"Repertoire",
   Choreographer:"Routines", "Stand-up Comedian":"Material", Magician:"Act List",
-  "AV Setup":"Equipment", Performer:"Act List", Anchor:"Setlist", "Emcee/Host":"Setlist",
+  Performer:"Act List", Anchor:"Setlist", "Emcee/Host":"Setlist",
 };
 
 // ── Profiles per type ─────────────────────────────────────────────────────────
@@ -34,7 +34,6 @@ const PROFILES_BY_TYPE = {
   Performer:{name:"Ankit Sharma",type:"Performer",city:"Jaipur",phone:"+91 95678 44332",email:"ankit@ankitsharma.perform",bio:"Jaipur-based live performer — fire shows, LED acts, Rajasthani folk. 7 years, 190+ events bringing visual spectacle to weddings and corporate nights.",rating:4.8,reviewCount:36,events:190,responseTime:"< 2 hrs",teamSize:3,years:7,instagram:"@ankitsharma.perform",youtube:"youtube.com/@AnkitPerforms",showreel:"https://youtube.com/watch?v=demo-performer",genres:["Fire Show","LED Performance","Rajasthani Folk","Aerial Hoop","Juggling & Props"],instruments:[],setlist:"Grand entrance fire welcome act\nLED dance interlude\nRajasthani folk performance set\nAerial hoop showcase\nFire finale & grand close"},
   "Stand-up Comedian":{name:"Kabir Sinha",type:"Stand-up Comedian",city:"Mumbai",phone:"+91 96543 21098",email:"kabir@kabirsinha.comedy",bio:"Mumbai-based stand-up comedian, 240+ shows since 2018 — corporates, weddings, and open mics. Clean, relatable humour in Hindi and English.",rating:4.8,reviewCount:52,events:240,responseTime:"< 2 hrs",teamSize:1,years:7,instagram:"@kabir.sinha.comedy",youtube:"youtube.com/@KabirSinhaComedy",showreel:"https://youtube.com/watch?v=demo-comedy",genres:["Corporate Clean Comedy","Hindi Stand-up","Wedding Comedy","English Stand-up","Observational"],instruments:[],setlist:"Crowd warm-up & icebreaker (5 min)\nObservational opener set (10 min)\nRelationship & wedding material (10 min)\nCrowd work & personalization (5 min)\nBig closer / punchline finale (5 min)"},
   Magician:{name:"Arav The Mystic",type:"Magician",city:"Hyderabad",phone:"+91 93456 78901",email:"arav@aravthemystic.com",bio:"Hyderabad-based professional magician, 6 years and 175+ events. Close-up magic, stage illusions, and jaw-dropping mentalism for corporates, weddings, and private parties.",rating:4.9,reviewCount:41,events:175,responseTime:"< 2 hrs",teamSize:1,years:6,instagram:"@aravthemystic",youtube:"youtube.com/@AravMystic",showreel:"https://youtube.com/watch?v=demo-magic",genres:["Close-up Magic","Stage Illusions","Mentalism","Kids' Magic","Corporate Magic"],instruments:[],setlist:"Strolling close-up table magic (during dinner)\nOpening mind-reading reveal (stage)\nLarge-scale card illusion sequence\nAudience volunteer levitation act\nMind-reading finale & grand illusion"},
-  "AV Setup":{name:"SoundPro Events",type:"AV Setup",city:"Delhi",phone:"+91 98001 55443",email:"ops@soundproevent.in",bio:"Delhi's premier AV company, 12 years and 500+ events. Full-service sound, lighting, LED walls, truss, and live streaming — from intimate boardrooms to 2,000-pax arenas.",rating:4.7,reviewCount:89,events:512,responseTime:"< 1 hr",teamSize:12,years:12,instagram:"@soundproevent",youtube:"youtube.com/@SoundProEvents",showreel:"https://youtube.com/watch?v=demo-av",genres:["Line Array Sound","LED Video Walls","Concert Lighting","Truss & Rigging","Live Streaming"],instruments:[],setlist:"Site survey & acoustic assessment\nEquipment load-in & rigging\nSound check & line check\nLighting cue programming\nLive event operation\nPost-event teardown & load-out"},
   Choreographer:{name:"Neha Kapoor",type:"Choreographer",city:"Delhi",phone:"+91 95000 33221",email:"neha@nehakaporchoreography.in",bio:"Delhi's go-to wedding choreographer since 2019. 145+ groups trained — from couple first dances to 25-person sangeet flash mobs. Bollywood, Sufi, Bhangra, and contemporary.",rating:4.9,reviewCount:38,events:145,responseTime:"< 3 hrs",teamSize:2,years:6,instagram:"@nehakaporchoreography",youtube:"youtube.com/@NehaKapoorDance",showreel:"https://youtube.com/watch?v=demo-choreo",genres:["Bollywood","Bhangra / Giddha","Contemporary","Wedding Sangeet","Couple Dance","Hip-Hop"],instruments:[],setlist:"Sangeet opening group Bollywood number\nCouple's first dance choreography\nBridesmaids' surprise number\nBest men Bhangra set\nFamily group medley (all-ages)\nGrand finale flash mob"},
 };
 
@@ -102,13 +101,6 @@ const TENDR_BY_TYPE = {
     {id:"TND003",client:"Siddharth Rao",event:"7th Birthday Party",date:"2026-10-15",venue:"Home, Jubilee Hills",budget:"₹15,000",status:"Pending",message:"Fun birthday magic show for 40 kids. Interactive, comedy-magic style."},
     {id:"TND004",client:"Hyatt Hotel",event:"New Year Gala",date:"2026-12-31",venue:"Hyatt Regency, Hyderabad",budget:"₹60,000",status:"Pending",message:"Stage magic show + strolling magic. NYE gala, 500 guests. 30 min stage + 2 hr roaming."},
     {id:"TND005",client:"Cyberabad Police",event:"Community Event",date:"2026-11-14",venue:"Community Hall, Hyderabad",budget:"₹8,000",status:"Declined",message:"Public community magic show. Free event, 300 audience."},
-  ],
-  "AV Setup":[
-    {id:"TND001",client:"Samsung India",event:"Product Launch Delhi",date:"2026-09-26",venue:"Aerocity Arena, Delhi",budget:"₹3,50,000",status:"Confirmed",message:"Full AV production for flagship product launch. LED wall, line array, lighting. 800 attendees."},
-    {id:"TND002",client:"Kapoor Wedding",event:"Wedding Ceremony + Reception",date:"2026-10-05",venue:"Leela Palace, Delhi",budget:"₹2,20,000",status:"Pending",message:"Full sound, lights, LED backdrop for 2-day wedding. 500 guests per function."},
-    {id:"TND003",client:"FICCI",event:"Annual Conference",date:"2026-10-14",venue:"Vigyan Bhavan, Delhi",budget:"₹4,50,000",status:"Pending",message:"Conference-grade AV, 3 halls, live streaming, simultaneous translation booths. 1,200 delegates."},
-    {id:"TND004",client:"Times Now",event:"Debate Night",date:"2026-10-22",venue:"Times Now Studio, Delhi",budget:"₹1,80,000",status:"Pending",message:"Broadcast-quality AV for live TV debate event. 200 audience + broadcast feed."},
-    {id:"TND005",client:"Gupta Birthday",event:"50th Birthday Party",date:"2026-11-01",venue:"Outdoor Lawn, Delhi NCR",budget:"₹60,000",status:"Declined",message:"Basic sound + lights for outdoor birthday. 150 guests."},
   ],
   Choreographer:[
     {id:"TND001",client:"Sharma Wedding",event:"Sangeet Choreography",date:"2026-09-20",venue:"ITC Maurya, Delhi",budget:"₹40,000",status:"Confirmed",message:"Choreography for 3 groups + couple's first dance. 6 weeks of classes. 220 guests at event."},
@@ -198,11 +190,6 @@ const PACKAGES_BY_TYPE = {
     {id:2,name:"Stage Show (45 min)",price:35000,unit:"45 min",icon:"🥇",badge:"Most Popular",items:"Full stage magic show\nAudience volunteers\nLevitation act\nMentalism segment\nCustom reveal for client"},
     {id:3,name:"Grand Experience",price:60000,unit:"full event",icon:"💎",items:"Stage show + roaming magic\nMindreading finale\nCustom-branded reveals\nPre-event personalisation\nPhoto opportunities included"},
   ],
-  "AV Setup":[
-    {id:1,name:"Basic Sound & Light",price:35000,unit:"per day",icon:"🥉",items:"2 column speakers + subwoofer\nWireless mics (2)\nBasic wash lighting\nTechnician included"},
-    {id:2,name:"Event Production",price:120000,unit:"full event",icon:"🥇",badge:"Most Popular",items:"Line array PA system\nLED moving heads (12)\nLED backdrop 10×6 ft\nWireless mics (6)\nFOH engineer + tech crew"},
-    {id:3,name:"Full AV Production",price:350000,unit:"full event",icon:"💎",items:"Concert-grade line array\nLED video wall 20×12 ft\nFull concert lighting rig\nLive streaming setup\nBroadcast-quality cameras (3)\nFull crew + project manager"},
-  ],
   Choreographer:[
     {id:1,name:"Couple's Dance",price:15000,unit:"5 sessions",icon:"🥉",items:"5 rehearsal sessions\nCouple first dance\nSong selection help\nDay-of guidance"},
     {id:2,name:"Group Sangeet",price:35000,unit:"10 sessions",icon:"🥇",badge:"Most Popular",items:"10 group sessions\nUp to 15 performers\n2 choreography numbers\nCostume & prop guidance\nDay-of rehearsal included"},
@@ -221,7 +208,6 @@ const SETLIST_BY_TYPE = {
   Performer:["Grand entrance fire welcome act","LED dance interlude","Rajasthani folk performance set","Aerial hoop showcase","Fire finale & grand close"],
   "Stand-up Comedian":["Crowd warm-up & icebreaker (5 min)","Observational opener set (10 min)","Relationship & wedding material (10 min)","Crowd work & personalization (5 min)","Big closer / punchline finale (5 min)"],
   Magician:["Strolling close-up table magic (during dinner)","Opening mind-reading reveal (stage)","Large-scale card illusion sequence","Audience volunteer levitation act","Mind-reading finale & grand illusion"],
-  "AV Setup":["Site survey & acoustic assessment","Equipment load-in & rigging","Sound check & line check","Lighting cue programming","Live event operation","Post-event teardown & load-out"],
   Choreographer:["Sangeet opening group Bollywood number","Couple's first dance choreography","Bridesmaids' surprise number","Best men Bhangra set","Family group medley (all-ages)","Grand finale flash mob"],
 };
 
@@ -237,7 +223,6 @@ const HIGHLIGHTS_BY_TYPE = {
   "Stand-up Comedian":[{label:"Clean & Inclusive",desc:"Appropriate for all audiences"},{label:"Crowd Work Pro",desc:"Improvises on the spot"},{label:"Corporate Safe",desc:"Office-friendly material"},{label:"High Energy",desc:"Keeps the laughter going"}],
   Magician:         [{label:"Mind-Blowing Illusions",desc:"Leaves crowds speechless"},{label:"Interactive Acts",desc:"Volunteers from the crowd"},{label:"All Ages",desc:"Kids & adults both love it"},{label:"Close-Up & Stage",desc:"Versatile show formats"}],
   Performer:        [{label:"High Energy",desc:"Crowd always entertained"},{label:"Versatile Acts",desc:"Adapts to any event theme"},{label:"Professional Setup",desc:"Full costumes & props"},{label:"Reliable & Punctual",desc:"Always delivers"}],
-  "AV Setup":       [{label:"Premium Equipment",desc:"Latest audio-visual gear"},{label:"Quick Setup",desc:"Ready before your guests arrive"},{label:"Tech Support",desc:"On-site throughout the event"},{label:"Scalable",desc:"Small rooms to large arenas"}],
 };
 
 // ── Booked dates for calendar ─────────────────────────────────────────────────

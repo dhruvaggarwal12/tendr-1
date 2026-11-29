@@ -220,7 +220,7 @@ export default function ForVendors() {
       {/* Vendor type pills */}
       <div style={{ background: "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)", padding: "14px 24px", overflowX: "auto" }}>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", maxWidth: 900, margin: "0 auto" }}>
-          {["DJ", "Emcee", "Photographer", "Decorator", "Caterer", "Band", "Videographer", "AV Setup", "Florist", "Anchor", "Mehendi Artist", "Makeup Artist"].map(t => (
+          {["DJ", "Emcee", "Photographer", "Decorator", "Caterer", "Band", "Videographer", "Florist", "Anchor", "Mehendi Artist", "Makeup Artist"].map(t => (
             <span key={t} style={{ display: "inline-block", fontSize: 11.5, fontWeight: 600, color: "#7A5535", background: "#F9F6F1", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 100, padding: "5px 13px", whiteSpace: "nowrap" }}>{t}</span>
           ))}
         </div>

@@ -1,0 +1,1458 @@
+[
+  {
+    "occasion": "Birthday Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "BharatEvent Pune birthday party guide; https://bharatevent.com/occasions/birthday-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Catezo office-party catering guide; https://catezo.com/functions/office-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe wedding anniversary guide; https://mytribe.in/guides/wedding-anniversary-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "mytribe wedding anniversary guide; https://mytribe.in/guides/wedding-anniversary-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Effortless Events NCR farmhouse anniversary guide; https://effortlessevents.in/blogs/anniversary-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Effortless Events NCR farmhouse anniversary guide; https://effortlessevents.in/blogs/anniversary-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Partie house party checklist India; https://partie.in/blog/house-party-checklist-india",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe naming ceremony guide; https://mytribe.in/guides/naming-ceremonies-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe naming ceremony guide; https://mytribe.in/guides/naming-ceremonies-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "mytribe naming ceremony guide; https://mytribe.in/guides/naming-ceremonies-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "mytribe naming ceremony guide; https://mytribe.in/guides/naming-ceremonies-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe welcome-baby decorations guide; https://mytribe.in/guides/welcome-baby-decorations-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "mytribe welcome-baby decorations guide; https://mytribe.in/guides/welcome-baby-decorations-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe bachelorette party guide; https://mytribe.in/guides/bachelorette-party-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "mytribe bachelorette party guide; https://mytribe.in/guides/bachelorette-party-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Effortless Events bachelorette party farmhouse guide; https://effortlessevents.in/blogs/bachelorette-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Effortless Events bachelorette party farmhouse guide; https://effortlessevents.in/blogs/bachelorette-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "TicVento apartment Holi guide; https://ticvento.com/resources/apartment-holi-guide/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Inspire Events Navratri/Garba organiser guide; https://inspirevents.in/blog/dandiya-garba-navratri-event-organiser-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Inspire Events Navratri/Garba organiser guide; https://inspirevents.in/blog/dandiya-garba-navratri-event-organiser-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Inspire Events Navratri/Garba organiser guide; https://inspirevents.in/blog/dandiya-garba-navratri-event-organiser-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Inspire Events Navratri/Garba organiser guide; https://inspirevents.in/blog/dandiya-garba-navratri-event-organiser-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "mytribe / Decorio gender reveal vendor catalog; https://mytribe.in/decorio_delhi/baby-shower-newborn-celebrations/gender-reveal-parties",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "mytribe / Janam Productions vendor portfolio; https://mytribe.in/janam_productions/family-kids-photography/birthday-event-celebrations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "CherishX gender reveal decor product; https://cherishx.com/experience/3603/ahmedabad/its-a-girl-shimmer-decor",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Delhi Event Company baby shower/gender reveal catalog; https://delhieventcompany.co.in/pages/baby-shower-organizer-delhi.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "MrCake graduation book cake product; https://mrcake.in/product/graduation-book-cake/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Photoportray / mytribe; https://mytribe.in/photoportray/kids-family-photography/our-story-in-motion",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "DJ Point India (Jaipur); https://www.djpointindia.com/service/retirement-party-celebration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-delhi/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-delhi/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-delhi/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Mithila Events case example; https://mithilaeventsnoida.com/birthday-party-packages-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Birthday Bazaar DJ catalog; https://www.birthday-bazaar.com/party/dj-for-birthday-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "DJ Point India (Jaipur); https://www.djpointindia.com/service/retirement-party-celebration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Mithila Events DJ catalog; https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Fotuwalle by DHP Labs; https://www.fotuwallebydhplabs.com/event-photography-gurgaon",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Dream Pictures / mytribe; https://mytribe.in/perfectclic.k/event-photography-videography/welcome-baby-traditional-ceremonies",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Sachin Srivastava Photography; https://sachinsrivastavaphotography.com/services-event.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Arun Kumar / mytribe; https://mytribe.in/arunkphotography/event-photography-videography/festivals-cultural-celebrations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Photographer",
+    "tier": "core",
+    "source": "Pixelora Visuals / Wedding Eventwala; https://www.weddingeventwala.com/services/pixelora-visuals-556",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "The Big Chef; https://www.biggchef.com/house-party-events",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "The Big Chef; https://www.biggchef.com/house-party-events",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Caterer",
+    "tier": "core",
+    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Ruchi Shah / mytribe; https://mytribe.in/anchorruchishah/baby-celebration-hosting",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "DJ",
+    "tier": "core",
+    "source": "Ruchi Shah / mytribe; https://mytribe.in/anchorruchishah/baby-celebration-hosting",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "DJ",
+    "tier": "core",
+    "source": "DJ Dimps / WedMeGood customer review; https://www.wedmegood.com/profile/Dj-Dimps-Official-25086159/reviews",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "DJ",
+    "tier": "core",
+    "source": "DJ Point Sound and Event Solution (Jaipur); https://www.djpointindia.com/service/social-event-planning",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "CherishX Guides (Kroll's office party case study); https://blog.cherishx.com/candyland-theme-party-decoration-in-krolls-corporate-office/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "CherishX Roseate Radiance anniversary decoration; https://cherishx.com/experience/4663/delhi-ncr/roseate-radiance-anniversary-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Pink Blue Events / mytribe; https://mytribe.in/pinkblueevents/festive-religious-event-planning",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "Cheery Co. Graduation Caps & Stars Celebration; https://www.cheeryco.com/decoration/graduation-caps-stars-celebration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Decorator",
+    "tier": "core",
+    "source": "CherishX Kanpur Holi event decoration; https://cherishx.com/experiences/kanpur/holi-event-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Photokart; https://photokart.co.in/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Vivan Films bachelorette videography; https://www.vivanfilms.com/services/bachelorette",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Videographer",
+    "tier": "core",
+    "source": "Pixelora Visuals / Wedding Eventwala; https://www.weddingeventwala.com/services/pixelora-visuals-556",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Bento Cakes Noida; https://bentocakesnoida.in/products/welcome-new-home-cake-copy",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Simran Bakers / Cakesify; https://www.cakesify.com/store/simran-bakers/corporate-theme-cake-xWAvLkLKM0/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Cinnamon Bakery; https://www.cinnamonbakery.co.in/custom-cakes",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Roop Cakes / mytribe; https://mytribe.in/roopcakes/custom-themed-cakes/baby-showers-new-beginnings",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Giftlaya; https://giftlaya.com/cakes/newborn-welcome",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Roop Cakes / mytribe; https://mytribe.in/roopcakes/custom-themed-cakes/baby-showers-new-beginnings",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Roop Cakes / mytribe; https://mytribe.in/roopcakes/custom-themed-cakes/baby-showers-new-beginnings",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Bento Cakes Noida; https://bentocakesnoida.in/products/bride-to-be-themed-cake",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Winni; https://www.winni.in/diwali/cake",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Bento Cakes Noida; https://bentocakesnoida.in/collections/holi-cakes-collection",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Plan My Day / mytribe; https://mytribe.in/planmyday.in/birthday-party-planning",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Party Decoration India; https://partydecorationindia.com/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "PartyVilla (Ahmedabad); https://partyvilla.co.in/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experience/7086/delhi-ncr/golden-farewell-retirement-decor",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experience/7086/delhi-ncr/golden-farewell-retirement-decor",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BookMyDeco (Chandigarh Tricity); https://www.bookmydeco.in/pages/festival-decoration.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Plan My Day / mytribe; https://mytribe.in/planmyday.in/birthday-party-planning",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/social-celebrations/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "StarClinch; https://form.starclinch.com/book-anchor-online/e--house-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Ruchi Shah / mytribe; https://mytribe.in/anchorruchishah/baby-celebration-hosting/featured",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/social-celebrations/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/social-celebrations/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Saurav Suryavanshi; https://www.sauravsuryavanshi.com/services/wedding-social-celebrations/bachelorette-party",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/festivals-cultural-events/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/festivals-cultural-events/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anu Manocha; https://anumanocha.com/services/festivals-cultural-events/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/event",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "SSV Decor & Events / mytribe; https://mytribe.in/ssv_decors/social-religious-event-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "SSV Decor & Events / mytribe; https://mytribe.in/ssv_decors/social-religious-event-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "SFlowers Galleria; https://sflowersgalleria.com/events/corporate-event-office-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/event",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/event",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "V S Events / mytribe; https://mytribe.in/v_s_events_and_decoration/cultural-family-ceremony-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Dark Sutra; https://darksutra.com/packages/welcome-baby-decoration/welcome-baby-package-6/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Giftlaya; https://giftlaya.com/office-decorations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/corporate",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "CherishX (Lucknow); https://cherishx.com/experiences/lucknow/flower-decorations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "SFlowers Galleria; https://sflowersgalleria.com/events/corporate-event-office-decoration",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "MK Live India / Occaza; https://www.occaza.com/services/1831845a-27a4-43b2-b42b-4b7df147106?occasion=Pre-wedding",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "MK Live India / Occaza; https://www.occaza.com/services/1831845a-27a4-43b2-b42b-4b7df147106?occasion=Pre-wedding",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Retreat Arcade; https://www.retreatarcade.in/services/photo-booth-rental-services/delhi/flower-wall-photo-booth-rental",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Retreat Arcade; https://www.retreatarcade.in/services/photo-booth-rental-services/delhi/flower-wall-photo-booth-rental",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Bamigos; https://www.bamigos.com/photo-booth-for-diwali",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "JesVenues; https://www.jesvenues.com/services/av/sound-system-delhi.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Birthday Bazaar; https://www.birthday-bazaar.com/post/corporate-event-decoration-delhi",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Light & Sound Online; https://www.lightandsoundonline.com/event-equipment-rent-delhi.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "My Birthday Organizer; https://www.mybirthdayorganizer.in/rain-dance-setup-holi-party-in-delhi-noida-gurgaon-jaipur/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "CherishX; https://cherishx.com/experiences/delhi-ncr/corporate-event-planner",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "engage4more; https://engage4more.com/diwali-celebration/activities/festive-live-entertainment-shows",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Magical Rashmi / mytribe; https://mytribe.in/magicalrashmiofficial/magic-mentalism-shows/festive-cultural-celebrations",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Light & Sound Online; https://www.lightandsoundonline.com/lighting-stage-equipment-rent-delhi.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Birthday Bazaar; https://www.birthday-bazaar.com/post/corporate-event-decoration-delhi",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Light & Sound Online; https://www.lightandsoundonline.com/event-equipment-rent-delhi.html",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "RentMyEvent; https://rentmyevent.in/blog/corporate-event-planning-complete-setup-delhi-ncr",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "My Birthday Organizer; https://www.mybirthdayorganizer.in/rain-dance-setup-holi-party-in-delhi-noida-gurgaon-jaipur/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Studio Gaffy / mytribe; https://mytribe.in/studiogaffy/custom-albums-films/unforgettable-gender-reveals",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Cakestry15; https://cakestry15.com/products/dandiya-delight-cake",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "mytribe guide; https://mytribe.in/guides/photo-booth-rentals-in-bengaluru",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
+    "lastVerified": "2026-11-26"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Entertainer",
+    "tier": "commonly-chosen",
+    "source": "mytribe (https://mytribe.in/guides/kids-party-entertainers-in-bengaluru) + Meetkalakar (https://meetkalakar.com/Artipedia/Entertainment-for-birthday-parties) — magic+games for ages 5+ described as what most parents ask for; magicians described as sought-after/in demand",
+    "lastVerified": "2026-11-27"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "Inspire Events (https://inspirevents.in/blog/dandiya-garba-navratri-event-organiser-delhi-ncr) + BharatEvent (https://bharatevent.com/occasions/navratri-dandiya-night) — sound vendors book up weeks ahead of Navratri; professional sound recommended for 300-1000 guests, booked 4 weeks ahead",
+    "lastVerified": "2026-11-27"
+  },
+  {
+    "occasion": "Navratri / Garba Night",
+    "category": "Lighting Setup",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent (https://bharatevent.com/occasions/navratri-dandiya-night) + Snapmeet (https://snapmeet.co.in/blogs/dandiya-and-garba-night-planning-guide-for-colleges-and-societies-in-india-2026-53/) — stage lighting listed under who to book, scheduled 6 weeks ahead; uplights/moving lights specifically recommended for Garba nights (organised society/community/college events, not small home celebrations)",
+    "lastVerified": "2026-11-27"
+  },
+  {
+    "occasion": "Birthday Party",
+    "category": "Photo Booth",
+    "tier": "commonly-chosen",
+    "source": "FabX Events (https://fabxevents.com/blogs/photo-booth-rental-price-in-india) + KumaBooth (https://www.kumabooth.in/) — called one of the most popular attractions, explicitly includes birthday parties; FAQ calls it a hit at birthdays",
+    "lastVerified": "2026-11-27"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Photo Booth",
+    "tier": "commonly-chosen",
+    "source": "VR Ashwa (https://www.vrashwa.com/photo-booth-on-rent-for-weddings-parties-events-in-india/) + KumaBooth (https://www.kumabooth.in/) — described as a standard feature for school farewell parties; FAQ identifies farewells among occasions where its booths are a hit (evidence specific to school/college-format farewells, not workplace farewells)",
+    "lastVerified": "2026-11-27"
+  }
+]
