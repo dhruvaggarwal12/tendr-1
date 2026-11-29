@@ -411,13 +411,10 @@ const VendorDetailsPage = () => {
   const requireAuth = (action) => { pendingActionRef.current = action; setAuthModalOpen(true); };
 
   const openGigHeroChat = () => {
-    // Direct link visitor → go straight to WhatsApp/call, not Tendr platform chat
-    if (isDirectLink) {
-      if (vendor?.phoneNumber) {
-        window.open(`https://wa.me/91${vendor.phoneNumber.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${vendor.name}, I came across your profile and wanted to enquire about booking your services.`)}`, '_blank');
-      }
-      return;
-    }
+    // A ?src=direct visit used to skip Tendr entirely and hand off straight to
+    // WhatsApp — now it goes through the same sign-in → details form → chat
+    // flow as everyone else, just tagged vendor-direct (0% commission) via
+    // the sessionStorage flag set above, same as before.
     if (!token) { requireAuth(openGigHeroChat); return; }
     if (isFromListingFlow) { openDirectVendorRequest({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }).catch(console.error); return; }
     if (hasEventContext) { dispatch(setBookingType("you-do-it")); openDirectVendorRequest({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }).catch(console.error); return; }
@@ -445,7 +442,7 @@ const VendorDetailsPage = () => {
           onBook={openGigHeroChat}
           onChat={openGigHeroChat}
         />
-        <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} />
+        <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
       </>
     );
   }

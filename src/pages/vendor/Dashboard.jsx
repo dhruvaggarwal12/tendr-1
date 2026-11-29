@@ -1830,6 +1830,12 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
               {order.guestCount  && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>)}{order.guestCount} guests{order.perPlateRate ? ` · ₹${Number(order.perPlateRate).toLocaleString('en-IN')}/plate` : ''}</span>}
               {(order.vegCount || order.nonvegCount || order.jainCount) && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>{order.vegCount ? `🟢${order.vegCount}` : ''}{order.nonvegCount ? ` 🔴${order.nonvegCount}` : ''}{order.jainCount ? ` 🟡${order.jainCount}` : ''}</span>}
             </div>
+            {/* Cancellation reason — only set once a reason was actually given */}
+            {order.status === 'Cancelled' && order.cancellation?.reason && (
+              <div style={{ marginTop: 5, fontSize: 11.5, color: '#991B1B', background: 'rgba(220,38,38,0.06)', borderRadius: 8, padding: '4px 9px', display: 'inline-block' }}>
+                ✕ {order.cancellation.reason}{order.cancellation.refundAmount > 0 ? ` — ₹${order.cancellation.refundAmount.toLocaleString('en-IN')} refunded` : ''}
+              </div>
+            )}
             {/* Contract signed badge */}
             {order.contract?.terms && (
               <div style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: order.contract.signedByClient ? '#16A34A' : '#D97706', background: order.contract.signedByClient ? 'rgba(22,163,74,0.08)' : 'rgba(217,119,6,0.08)', padding: '2px 8px', borderRadius: 100 }}>
@@ -1873,7 +1879,23 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                   <button onClick={() => { onEdit(order); setMenuOpen(false); }}
                     style={{ width: '100%', padding: '8px 16px', border: 'none', background: 'none', textAlign: 'left', fontSize: 13, fontWeight: 600, color: ink, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
                   {STATUSES.filter(s => s !== order.status).map(s => (
-                    <button key={s} onClick={() => { onStatus(order._id, s); setMenuOpen(false); }}
+                    <button key={s} onClick={() => {
+                      if (s === 'Cancelled') {
+                        const reason = window.prompt(`Why is this gig being cancelled?\n\n(This is kept on record — it's the only cancellation-reason tracking outside/manual gigs have today.)`, '');
+                        if (reason === null) return; // backed out, don't cancel
+                        const pending = Math.max(0, (order.amount || 0) - (order.paidAmount || 0));
+                        const alreadyPaid = order.paidAmount || 0;
+                        let refundAmount = 0;
+                        if (alreadyPaid > 0) {
+                          const r = window.prompt(`Already collected ₹${alreadyPaid.toLocaleString('en-IN')}. How much of that is being refunded? (0 if none)`, '0');
+                          if (r !== null) refundAmount = Number(r) || 0;
+                        }
+                        onStatus(order._id, s, { cancellationReason: reason.trim() || 'No reason given', refundAmount });
+                      } else {
+                        onStatus(order._id, s);
+                      }
+                      setMenuOpen(false);
+                    }}
                       style={{ width: '100%', padding: '8px 16px', border: 'none', background: 'none', textAlign: 'left', fontSize: 13, fontWeight: 600, color: STATUS_COLOR[s].color, cursor: 'pointer' }}>
                       → Mark {s}
                     </button>
@@ -2424,6 +2446,10 @@ const [tab, setTab] = useState('home');
 
   // Payment request modal (UPI)
   const [vendorUPI, setVendorUPI] = useState('');
+  // The real rating that actually affects search ranking — maintained from
+  // post-event reviews (EventPlan.review), not the legacy per-booking Review
+  // list below. Was never shown to the vendor before; admin could already see it.
+  const [realRating, setRealRating] = useState({ avg: 0, count: 0 });
   const [payReqModal, setPayReqModal] = useState(null); // null | { order, pendingAmt }
   const saveUPI = async (upi) => {
     setVendorUPI(upi);
@@ -2834,7 +2860,10 @@ const [tab, setTab] = useState('home');
     fetch(`${BASE}/vendors/me/invoices`, { headers: authHeaders(token) })
       .then(r => r.ok ? r.json() : null).then(d => { if (d) setInvoices(d.invoices || []); }).catch(() => {});
     fetch(`${BASE}/vendors/me/dashboard`, { headers: authHeaders(token) })
-      .then(r => r.ok ? r.json() : null).then(d => { if (d?.vendor?.upiId) setVendorUPI(d.vendor.upiId); }).catch(() => {});
+      .then(r => r.ok ? r.json() : null).then(d => {
+        if (d?.vendor?.upiId) setVendorUPI(d.vendor.upiId);
+        if (d?.vendor) setRealRating({ avg: d.vendor.avgReviewScore || 0, count: d.vendor.totalReviews || 0 });
+      }).catch(() => {});
   }, [token]); // eslint-disable-line
 
   // Lazy-load reviews when tab opened
@@ -3172,9 +3201,9 @@ const [tab, setTab] = useState('home');
     }
   };
 
-  const setOrderStatus = async (id, status) => {
+  const setOrderStatus = async (id, status, extra = {}) => {
     try {
-      const r = await fetch(`${BASE}/vendors/outside-orders/${id}`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ status }) });
+      const r = await fetch(`${BASE}/vendors/outside-orders/${id}`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ status, ...extra }) });
       if (!r.ok) throw new Error();
       const d = await r.json();
       setOutside(os => os.map(o => o._id === id ? d.order : o));
@@ -5100,6 +5129,25 @@ const [tab, setTab] = useState('home');
           {/* ── REVIEWS (Work → Review) ── */}
           {tab === 'work' && workSubTab === 'review' && (
             <div>
+              {/* Your real rating — this is the actual score that affects your ranking
+                  in search, kept up to date from customers' post-event reviews. The
+                  list below is a separate, older per-booking review feed that's
+                  mostly empty for most vendors today — don't read "no reviews below"
+                  as "no one has rated you". */}
+              {realRating.count > 0 && (
+                <div style={{ display:'flex', alignItems:'center', gap:16, background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:16, padding:'16px 20px', marginBottom:16, color:'#fff' }}>
+                  <div style={{ textAlign:'center', flexShrink:0 }}>
+                    <div style={{ fontSize:32, fontWeight:800, lineHeight:1 }}>{realRating.avg.toFixed(1)}</div>
+                    <div style={{ display:'flex', gap:1, justifyContent:'center', margin:'4px 0 2px' }}>
+                      {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:12, color:s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize:13, fontWeight:700 }}>Your real rating</div>
+                    <div style={{ fontSize:11.5, color:'rgba(255,255,255,0.6)', marginTop:2 }}>From {realRating.count} rated event{realRating.count!==1?'s':''} — this is what actually affects how often you show up in search.</div>
+                  </div>
+                </div>
+              )}
               {reviewsLoading ? (
                 <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
                   {[1,2,3].map(i => <div key={i} style={{ height:100, borderRadius:16, background:'linear-gradient(90deg,#f0ebe3 25%,#faf5ee 50%,#f0ebe3 75%)', backgroundSize:'200% 100%', animation:'shimmer 1.4s infinite' }} />)}
