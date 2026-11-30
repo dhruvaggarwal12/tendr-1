@@ -2694,6 +2694,14 @@ const AdminDashboard = () => {
                                           style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
                                           💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
                                         </button>
+                                        {/* Customer said we can suggest a different vendor if this one
+                                            isn't available — see VendorAvailabilityPrompt.jsx on the
+                                            frontend. Informational only, not a toggle (customer-set). */}
+                                        {plan.openToAlternateVendor && (
+                                          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid #0369a1", background: "rgba(3,105,161,0.1)", color: "#0369a1", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
+                                            🔄 Chat Directly ✓
+                                          </span>
+                                        )}
                                       </div>
                                     </>
                                   );
@@ -2752,6 +2760,11 @@ const AdminDashboard = () => {
                                         style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
                                         💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
                                       </button>
+                                      {plan.openToAlternateVendor && (
+                                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid #0369a1", background: "rgba(3,105,161,0.1)", color: "#0369a1", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
+                                          🔄 Chat Directly ✓
+                                        </span>
+                                      )}
                                     </div>
                                   );
                                 })()}

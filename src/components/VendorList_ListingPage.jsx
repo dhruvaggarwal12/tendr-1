@@ -11,6 +11,7 @@ import { EventIdeasPanel } from "../utils/eventIdeas";
 import VendorPhotoPlaceholder from "./VendorPhotoPlaceholder";
 import { getRecommendations } from "../utils/recommendationEngine";
 import { addToShortlist, isInShortlist } from "./ShortlistFloat";
+import VendorAvailabilityPrompt from "./VendorAvailabilityPrompt";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -79,7 +80,16 @@ const VendorList_ListingPage = ({
   const { openBookVendors } = useBookVendors();
   const location = useLocation();
   const dispatch = useDispatch();
-  const { openVendorChat, openExistingChat } = useChatOverlay();
+  const { openVendorChat, openExistingChat, requestOrChatWithVendor } = useChatOverlay();
+  // Vendor pending the "should we suggest someone else if they're unavailable?"
+  // gate — set right before actually starting a chat, see bookNow below.
+  const [availabilityPromptVendor, setAvailabilityPromptVendor] = useState(null);
+  const handleAvailabilityAnswer = (allowSubstitute) => {
+    const vendor = availabilityPromptVendor;
+    setAvailabilityPromptVendor(null);
+    if (!vendor) return;
+    requestOrChatWithVendor(vendor, allowSubstitute).catch(() => {});
+  };
   const openBaatKaroChat = useOpenBaatKaroChat();
   const { token } = useSelector(s => s.auth);
   const formData = useSelector(s => s.eventPlanning?.formData || {});
@@ -278,11 +288,11 @@ const VendorList_ListingPage = ({
                     setChatEventForm({ eventType: "", guests: "", date: "", location: "", eventTime: "", ...(discoveryData || {}), budget: "" });
                     return;
                   }
-                  // Every vendor enquiry goes into the one "My Order" thread — this used to
-                  // search for and resume a vendor-specific conversation (vendorId actually
-                  // set to this vendor) first, which fragmented things into a separate thread
-                  // per vendor instead of the single unified one.
-                  openVendorChat({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType, addToCompare: true });
+                  // Ask once whether Tendr can suggest someone else if this vendor isn't
+                  // available before actually starting the chat — see
+                  // VendorAvailabilityPrompt + handleAvailabilityAnswer above, which picks
+                  // between the informal "My Order" chat and a formal per-vendor request.
+                  setAvailabilityPromptVendor(vendor);
                 };
 
                 return (
@@ -866,6 +876,13 @@ const VendorList_ListingPage = ({
             openBaatKaroChat();
           }
         }}
+      />
+
+      <VendorAvailabilityPrompt
+        open={!!availabilityPromptVendor}
+        vendorLabel={availabilityPromptVendor?.name}
+        onAnswer={handleAvailabilityAnswer}
+        onClose={() => setAvailabilityPromptVendor(null)}
       />
     </div>
   );

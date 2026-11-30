@@ -55,6 +55,7 @@ import EventFormSummary from "../../components/EventFormSummary.jsx";
 import { getVendors, getSmartPlan, confirmSmartPlan } from "../../apis/vendorApi.js";
 import { CHAT_PACKAGES } from "../../utils/chatbot.js";
 import AuthModal from "../../components/AuthModal.jsx";
+import VendorAvailabilityPrompt from "../../components/VendorAvailabilityPrompt";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -93,6 +94,12 @@ const EventPlanning = () => {
   const [spQuickView, setSpQuickView] = useState(null); // vendor shown in smart plan QuickView panel
   const [spProfileView, setSpProfileView] = useState(null); // vendor shown in centered View Profile modal
   const [vendorFullCache, setVendorFullCache] = useState({}); // _id → full vendor data
+  // "Should Tendr suggest another vendor if one of these isn't available?" —
+  // asked once, right before the final "Confirm Plan" submission. Declared
+  // up here (not inside the showVendorScreen&&smartPlan branch below, where
+  // submitPlan itself lives) since hooks can't be called conditionally.
+  const [availabilityPromptOpen, setAvailabilityPromptOpen] = useState(false);
+  const [allowSubstitute, setAllowSubstitute] = useState(null);
 
   // Fetch full vendor profile (bio, locations, price, etc.) before opening panels
   const openQuickView = async (vendor) => {
@@ -695,7 +702,10 @@ const EventPlanning = () => {
       return { ...p, [sec]: { ...(p[sec] || {}), [field]: cur.includes(val) ? cur.filter(x => x !== val) : [...cur, val] } };
     });
 
-    const submitPlan = async () => {
+    // allowSubstituteAnswer takes precedence over the allowSubstitute state so
+    // the caller (handleAvailabilityAnswer below) doesn't have to wait a render
+    // for setAllowSubstitute to land before this reads the right value.
+    const submitPlan = async (allowSubstituteAnswer = allowSubstitute) => {
       setSubmitLoading(true);
       try {
         // The venue photo (if any) is sent as its own [img:...] chat message below —
@@ -715,6 +725,7 @@ const EventPlanning = () => {
             vendorId: vendor?._id || null, vendorName: vendor?.name || '',
             status: 'Pending',
           })),
+          openToAlternateVendor: !!allowSubstituteAnswer,
           wizardAnswers: { ...wizardAnswersForSummary, selectedPackages },
         });
         const eventDate = formData?.date;
@@ -750,6 +761,13 @@ const EventPlanning = () => {
       setPlanSubmitted(true);
       setShowWizard(false);
       setSubmitLoading(false);
+    };
+
+    // "Confirm Plan"/"Skip & Confirm" → availability prompt → this → submitPlan
+    const handleAvailabilityAnswer = (answer) => {
+      setAllowSubstitute(answer);
+      setAvailabilityPromptOpen(false);
+      submitPlan(answer);
     };
 
     const OptBtn = ({ sec, field, val, multi }) => {
@@ -808,7 +826,7 @@ const EventPlanning = () => {
             <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", paddingTop: 14 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em" }}>Choose a Package</div>
-                <button onClick={() => isLastStep ? submitPlan() : setWizardStep(s => s + 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600, color: "#9B7450", padding: 0, fontFamily: "'Outfit',sans-serif" }}>{isLastStep ? "Skip & Confirm →" : "Skip →"}</button>
+                <button onClick={() => isLastStep ? setAvailabilityPromptOpen(true) : setWizardStep(s => s + 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600, color: "#9B7450", padding: 0, fontFamily: "'Outfit',sans-serif" }}>{isLastStep ? "Skip & Confirm →" : "Skip →"}</button>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {CHAT_PACKAGES.Caterer.map(p => {
@@ -1208,7 +1226,7 @@ const EventPlanning = () => {
               {wizardStep > 0 && (
                 <button onClick={() => setWizardStep(s => s - 1)} style={{ flex: 1, padding: "11px 0", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>← Back</button>
               )}
-              <button onClick={() => isLastStep ? submitPlan() : setWizardStep(s => s + 1)} disabled={submitLoading}
+              <button onClick={() => isLastStep ? setAvailabilityPromptOpen(true) : setWizardStep(s => s + 1)} disabled={submitLoading}
                 style={{ flex: 1, padding: "11px 0", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: submitLoading ? "not-allowed" : "pointer", fontFamily: "'Outfit', sans-serif", opacity: submitLoading ? 0.7 : 1 }}>
                 {submitLoading ? "Submitting…" : isLastStep ? "Confirm Plan →" : "Next →"}
               </button>
@@ -1216,6 +1234,13 @@ const EventPlanning = () => {
           </div>
         </div>
       )}
+
+      <VendorAvailabilityPrompt
+        open={availabilityPromptOpen}
+        vendorLabel="one of these vendors"
+        onAnswer={handleAvailabilityAnswer}
+        onClose={() => setAvailabilityPromptOpen(false)}
+      />
 
       {/* ── Package view ── */}
       <div className="min-h-screen w-full" style={{ background: "#fff8f2", fontFamily: "'Outfit', sans-serif" }}>

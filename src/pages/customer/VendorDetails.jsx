@@ -3,6 +3,7 @@ import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { addToShortlist, isInShortlist } from "../../components/ShortlistFloat";
 import SEO, { vendorPageTitle, vendorPageDescription } from "../../components/SEO";
 import GigProProfileView from "../../components/GigProProfileView";
+import VendorAvailabilityPrompt from "../../components/VendorAvailabilityPrompt";
 
 import ListingsNav from "../../components/ListingsNav";
 import CompareModal from "../../components/CompareModal";
@@ -47,6 +48,13 @@ const VendorDetailsPage = () => {
   const [checkingAvail, setCheckingAvail] = useState(false);
   const [unavailModal, setUnavailModal] = useState(null); // { date, alternatives[] }
   const [gigProReviews, setGigProReviews] = useState([]);
+  // Asks once whether Tendr can suggest another vendor if this one isn't
+  // available, then picks between the informal chat and a formal request —
+  // see startVendorChat/handleAvailabilityAnswer below. Declared up here
+  // (not next to those functions) since every hook must run on every
+  // render, and this component has early returns (loading/!vendor) further
+  // down.
+  const [availabilityPrompt, setAvailabilityPrompt] = useState(null); // null | { eventDetails }
   // Holds whatever action (chat, book, etc.) was interrupted by a login requirement, so it
   // resumes automatically the moment `token` becomes truthy — instead of just dropping the
   // visitor on their profile page after they sign in.
@@ -65,10 +73,11 @@ const VendorDetailsPage = () => {
     }
   };
 
-  // Feeds straight into a real, vendor-attached request (openDirectVendorRequest)
-  // instead of the old generic admin-mediated enquiry channel — these details seed
-  // the event context the same way the listing-flow/event-context paths already do
-  // before opening chat.
+  // Feeds straight into a real, vendor-attached request (or the informal chat,
+  // depending on the availability-substitute answer — see startVendorChat)
+  // instead of the old generic admin-mediated enquiry channel — these details
+  // seed the event context the same way the listing-flow/event-context paths
+  // already do before opening chat.
   const handleEnquirySubmit = async () => {
     if (!enquiryForm.name.trim() || !enquiryForm.phone.trim()) {
       setEnquiryError('Name and phone are required');
@@ -82,20 +91,13 @@ const VendorDetailsPage = () => {
       token,
     }));
     dispatch(setBookingType("you-do-it"));
-    try {
-      await openDirectVendorRequest(
-        { _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType },
-        { eventType: enquiryForm.eventType, date: enquiryForm.eventDate, additionalInfo: enquiryForm.message }
-      );
-      setEnquiryOpen(false);
-    } catch {
-      setEnquiryError('Could not start the chat — please try again.');
-    }
+    setEnquiryOpen(false);
+    startVendorChat({ eventType: enquiryForm.eventType, date: enquiryForm.eventDate, additionalInfo: enquiryForm.message });
   };
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { openDirectVendorRequest, openExistingChat, chatState } = useChatOverlay();
+  const { openDirectVendorRequest, requestOrChatWithVendor, openExistingChat, chatState } = useChatOverlay();
   const { id } = useParams();
   const location = useLocation();
 
@@ -410,14 +412,25 @@ const VendorDetailsPage = () => {
   // action they were trying to do (see the `token` effect below).
   const requireAuth = (action) => { pendingActionRef.current = action; setAuthModalOpen(true); };
 
+  // startVendorChat/handleAvailabilityAnswer — picks between the informal
+  // chat and a formal request via requestOrChatWithVendor (ChatContext.jsx)
+  // based on the availabilityPrompt answer (state declared near the top of
+  // this component, see comment there).
+  const startVendorChat = (eventDetails = {}) => setAvailabilityPrompt({ eventDetails });
+  const handleAvailabilityAnswer = (allowSubstitute) => {
+    const eventDetails = availabilityPrompt?.eventDetails || {};
+    setAvailabilityPrompt(null);
+    requestOrChatWithVendor({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }, allowSubstitute, eventDetails).catch(console.error);
+  };
+
   const openGigHeroChat = () => {
     // A ?src=direct visit used to skip Tendr entirely and hand off straight to
     // WhatsApp — now it goes through the same sign-in → details form → chat
     // flow as everyone else, just tagged vendor-direct (0% commission) via
     // the sessionStorage flag set above, same as before.
     if (!token) { requireAuth(openGigHeroChat); return; }
-    if (isFromListingFlow) { openDirectVendorRequest({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }).catch(console.error); return; }
-    if (hasEventContext) { dispatch(setBookingType("you-do-it")); openDirectVendorRequest({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }).catch(console.error); return; }
+    if (isFromListingFlow) { startVendorChat(); return; }
+    if (hasEventContext) { dispatch(setBookingType("you-do-it")); startVendorChat(); return; }
     // Cold profile visit (reached straight from Browse Vendors, no event context yet) —
     // ask a few quick details first instead of starting an empty-context chat or
     // navigating away to a separate /chat/direct page.
@@ -443,6 +456,12 @@ const VendorDetailsPage = () => {
           onChat={openGigHeroChat}
         />
         <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
+        <VendorAvailabilityPrompt
+          open={!!availabilityPrompt}
+          vendorLabel={vendor?.name}
+          onAnswer={handleAvailabilityAnswer}
+          onClose={() => setAvailabilityPrompt(null)}
+        />
       </>
     );
   }
@@ -1830,6 +1849,12 @@ const VendorDetailsPage = () => {
         onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }}
         onSuccess={() => setAuthModalOpen(false)}
         defaultMode="login"
+      />
+      <VendorAvailabilityPrompt
+        open={!!availabilityPrompt}
+        vendorLabel={vendor?.name}
+        onAnswer={handleAvailabilityAnswer}
+        onClose={() => setAvailabilityPrompt(null)}
       />
     </div>
   );

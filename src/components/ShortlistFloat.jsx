@@ -5,6 +5,7 @@ import { selectFunCartItems } from "../redux/funActivitiesCartSlice";
 import { selectCartItems as selectGhCartItems } from "../redux/giftHamperCartSlice";
 import { hasEventDatePassed, scheduleSyncToServer } from "../utils/progressSync";
 import AuthModal from "./AuthModal";
+import VendorAvailabilityPrompt from "./VendorAvailabilityPrompt";
 
 const F = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
@@ -142,6 +143,11 @@ export function useShortlistFloat() {
   const [convId,       setConvId]       = useState(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
+  // "Should Tendr suggest another vendor if one of these isn't available?" —
+  // asked once, right after "Send to Chat", before the per-category wizard.
+  const [availabilityPromptOpen, setAvailabilityPromptOpen] = useState(false);
+  const [allowSubstitute, setAllowSubstitute] = useState(null);
+
   // Wizard state
   const [wizardOpen,    setWizardOpen]    = useState(false);
   const [wizardStep,    setWizardStep]    = useState(0);
@@ -198,6 +204,7 @@ export function useShortlistFloat() {
         },
         vendorSlots,
         bookingType: "you-do-it",
+        openToAlternateVendor: !!allowSubstitute,
         wizardAnswers: answers,
         selectedPackages,
         funActivities: funActivitiesItems.map(a => ({ id: a.id, name: a.name, emoji: a.emoji, totalPrice: a.totalPrice || 0 })),
@@ -215,6 +222,14 @@ export function useShortlistFloat() {
       console.error("Shortlist request failed:", e);
     }
     setSubmitting(false);
+  };
+
+  // "Send to Chat" footer button → availability prompt → (this) → wizard/send
+  const handleAvailabilityAnswer = (answer) => {
+    setAllowSubstitute(answer);
+    setAvailabilityPromptOpen(false);
+    setPanelOpen(false);
+    openWizard();
   };
 
   // Open wizard: only show steps for categories that have SERVICE_QUESTIONS defined
@@ -361,13 +376,14 @@ export function useShortlistFloat() {
         </div>
       )}
 
-      {/* ── Shortlist panel ───────────────────────────────────────────── */}
+      {/* ── Shortlist panel — centered, so it reads as "review before sending"
+          rather than a bottom sheet you might dismiss without noticing. ── */}
       {panelOpen && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 9010, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "flex-end", justifyContent: "flex-end", padding: "0 0 0 0", fontFamily: F }}
+        <div style={{ position: "fixed", inset: 0, zIndex: 9010, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: F }}
           onClick={() => setPanelOpen(false)}>
           <div
             onClick={e => e.stopPropagation()}
-            style={{ background: CREAM, width: "100%", maxWidth: 420, maxHeight: "75dvh", borderRadius: "20px 20px 0 0", overflowY: "auto", boxShadow: "0 -8px 40px rgba(44,26,14,0.2)", display: "flex", flexDirection: "column" }}>
+            style={{ background: CREAM, width: "100%", maxWidth: 420, maxHeight: "80dvh", borderRadius: 20, overflowY: "auto", boxShadow: "0 20px 60px rgba(44,26,14,0.25)", display: "flex", flexDirection: "column" }}>
             {/* Panel header */}
             <div style={{ padding: "18px 20px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
               <div>
@@ -411,12 +427,11 @@ export function useShortlistFloat() {
               <button
                 onClick={() => {
                   if (!authUser) { setAuthModalOpen(true); return; }
-                  setPanelOpen(false);
-                  openWizard();
+                  setAvailabilityPromptOpen(true);
                 }}
                 disabled={submitting}
                 style={{ ...btnBase, width: "100%", padding: "14px", borderRadius: 12, background: submitting ? "rgba(196,122,46,0.4)" : `linear-gradient(135deg,${GOLD},#CCAB4A)`, color: "#fff", fontSize: 14, fontWeight: 800, boxShadow: submitting ? "none" : "0 4px 16px rgba(196,122,46,0.35)", cursor: submitting ? "not-allowed" : "pointer" }}>
-                {submitting ? "Sending…" : authUser ? `Next →` : "Sign In to Continue"}
+                {submitting ? "Sending…" : authUser ? "Send to Chat →" : "Sign In to Continue"}
               </button>
             </div>
           </div>
@@ -433,16 +448,22 @@ export function useShortlistFloat() {
         @keyframes sl-chip { from{opacity:0;transform:translateX(12px)} to{opacity:1;transform:translateX(0)} }
       `}</style>
 
-      {/* Auth gate — shown when unauthenticated user taps Send Request */}
+      {/* Auth gate — shown when unauthenticated user taps Send to Chat */}
       <AuthModal
         open={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         onSuccess={() => {
           setAuthModalOpen(false);
-          setPanelOpen(false);
-          openWizard();
+          setAvailabilityPromptOpen(true);
         }}
         defaultMode="login"
+      />
+
+      <VendorAvailabilityPrompt
+        open={availabilityPromptOpen}
+        vendorLabel={totalCount === 1 ? categories.flatMap(c => shortlist[c])[0]?.name : "one of these vendors"}
+        onAnswer={handleAvailabilityAnswer}
+        onClose={() => setAvailabilityPromptOpen(false)}
       />
     </>
   );

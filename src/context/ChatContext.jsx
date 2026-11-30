@@ -154,11 +154,11 @@ export function ChatProvider({ children }) {
 
   // Open a NEW chat (with bot flow)
   // All vendor enquiries route into the unified My Order chat
-  const openVendorChat = (vendor) =>
+  const openVendorChat = (vendor, extraEventDetails = {}) =>
     openAllBookingsChat(
       `I'd like to enquire about ${vendor.name} (${vendor.serviceType}) for my event.`,
       'vendor-enquiry',
-      { vendorId: vendor._id, vendorName: vendor.name, serviceType: vendor.serviceType }
+      { vendorId: vendor._id, vendorName: vendor.name, serviceType: vendor.serviceType, ...extraEventDetails }
     );
 
   // Browse Vendors — "chat with this vendor" CTAs on a vendor's own profile page.
@@ -178,6 +178,19 @@ export function ChatProvider({ children }) {
     const data = await res.json();
     openExistingChat(data.conversationId, { _id: "all-bookings", name: "Tendr Team", serviceType: "My Order" });
     return data;
+  };
+
+  // Picks between the two vendor-contact mechanisms above based on whether
+  // the customer said Tendr can suggest an alternative if this vendor isn't
+  // available (see VendorAvailabilityPrompt.jsx): true skips the formal
+  // per-vendor Request and opens the informal, substitutable chat instead;
+  // false keeps today's exact behavior (a real Request tied to this vendor).
+  const requestOrChatWithVendor = (vendor, allowSubstitute, eventDetails = {}) => {
+    if (allowSubstitute) {
+      openVendorChat(vendor, { openToAlternateVendor: true });
+      return Promise.resolve();
+    }
+    return openDirectVendorRequest(vendor, eventDetails);
   };
 
   // Open an EXISTING approved chat (skip bot, load history)
@@ -253,7 +266,7 @@ export function ChatProvider({ children }) {
   };
 
   return (
-    <ChatContext.Provider value={{ chatState, openVendorChat, openDirectVendorRequest, openExistingChat, openConciergeChat, openTendrTeamChat, openOccasionsChat, openFunActivitiesChat, openAllBookingsChat, setConversationId, minimizeChat, expandChat, closeChat, totalUnread, unreadByConversation, markConversationRead }}>
+    <ChatContext.Provider value={{ chatState, openVendorChat, openDirectVendorRequest, requestOrChatWithVendor, openExistingChat, openConciergeChat, openTendrTeamChat, openOccasionsChat, openFunActivitiesChat, openAllBookingsChat, setConversationId, minimizeChat, expandChat, closeChat, totalUnread, unreadByConversation, markConversationRead }}>
       {children}
       <ChatToast toast={toast} onDismiss={() => setToast(null)} onView={viewToastConversation} />
       <NotificationPermissionPrompt show={showNotifPrompt} onEnable={enableNotifications} onDismiss={dismissNotifPrompt} />
@@ -265,6 +278,7 @@ export const useChatOverlay = () => useContext(ChatContext) || {
   chatState: null,
   openVendorChat: () => {},
   openDirectVendorRequest: async () => {},
+  requestOrChatWithVendor: async () => {},
   openExistingChat: () => {},
   openConciergeChat: () => {},
   openTendrTeamChat: () => {},
