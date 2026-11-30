@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import HamburgerNav from '../../components/HamburgerNav';
 import SEO from '../../components/SEO';
 import BasicSpeedDial from '../../components/BasicSpeedDial';
+import AuthModal from '../../components/AuthModal';
 import { PERFORMER_TYPES } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
 import { setFinalisedVendor } from '../../redux/listingFiltersSlice';
@@ -55,6 +56,20 @@ export default function ArtistListingsPage() {
   const [showTCModal, setShowTCModal] = useState(false);
   const [tcChecked, setTCChecked] = useState(false);
 
+  // Login gate — same resume-after-login pattern as VendorDetails.jsx, so
+  // logging in from here reopens the book modal instead of losing the
+  // vendor the visitor was swiping through.
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const pendingActionRef = useRef(null);
+  const requireAuth = (action) => { pendingActionRef.current = action; setAuthModalOpen(true); };
+  useEffect(() => {
+    if (token && pendingActionRef.current) {
+      const fn = pendingActionRef.current;
+      pendingActionRef.current = null;
+      fn();
+    }
+  }, [token]);
+
   // Touch swipe
   const touchStartX = useRef(null);
   const cardRef = useRef(null);
@@ -99,7 +114,7 @@ export default function ArtistListingsPage() {
   const rating = vendor?.rating ? Number(vendor.rating).toFixed(1) : null;
 
   const openBookModal = () => {
-    if (!token) { navigate('/login'); return; }
+    if (!token) { requireAuth(openBookModal); return; }
     setTCChecked(false);
     setShowBookModal(true);
   };
@@ -506,6 +521,8 @@ export default function ArtistListingsPage() {
           </div>
         </div>
       )}
+
+      <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
     </>
   );
 }

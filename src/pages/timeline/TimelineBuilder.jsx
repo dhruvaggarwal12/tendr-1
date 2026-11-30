@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -27,7 +26,7 @@ function detectService(title = "") {
 }
 
 // Compact vendor suggestion card
-function VendorHint({ serviceType, navigate, token }) {
+function VendorHint({ serviceType, navigate }) {
   const [vendors, setVendors] = useState(null);
   useEffect(() => {
     fetch(`${BASE_URL}/vendors?serviceTypes[]=${encodeURIComponent(serviceType)}&limit=3`)
@@ -37,6 +36,9 @@ function VendorHint({ serviceType, navigate, token }) {
   }, [serviceType]);
   if (!vendors) return null;
   if (vendors.length === 0) return null;
+  // Viewing a vendor profile or the listings page is public everywhere else
+  // on the site — no login needed just to look.
+  const goTo = (path) => navigate(path);
   return (
     <div style={{ marginTop: 8, padding: "10px 12px", background: "rgba(196,122,46,0.04)", borderRadius: 10, border: "1px solid rgba(196,122,46,0.14)" }}>
       <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>
@@ -45,16 +47,13 @@ function VendorHint({ serviceType, navigate, token }) {
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {vendors.map(v => (
           <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 10px", borderRadius: 8, background: "#FFFCF7", border: "1px solid rgba(196,122,46,0.18)", cursor: "pointer" }}
-            onClick={() => {
-              if (!token) { navigate("/login"); return; }
-              navigate(`/vendor/${v._id}`);
-            }}>
+            onClick={() => goTo(`/vendor/${v._id}`)}>
             <img src={v.image || v.portfolioPhotos?.[0] || "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=60&q=60"} alt={v.name} style={{ width: 24, height: 24, borderRadius: 6, objectFit: "cover", flexShrink: 0 }} />
             <span style={{ fontSize: 11, fontWeight: 700, color: "#2C1A0E" }}>{v.name}</span>
             {v.price && <span style={{ fontSize: 10, color: "#C47A2E" }}>₹{(v.price/1000).toFixed(0)}k+</span>}
           </div>
         ))}
-        <button onClick={() => { if (!token) { navigate("/login"); return; } navigate("/listings"); }}
+        <button onClick={() => goTo("/listings")}
           style={{ padding: "5px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
           See All →
         </button>
@@ -74,7 +73,7 @@ const inputStyle = {
 
 export default function TimelineBuilder() {
   const navigate = useNavigate();
-  const { token } = useSelector(s => s.auth);
+
   const [events, setEvents] = useState([
     { id: "1", title: "Book venue", description: "Confirm availability and advance payment", checked: false },
     { id: "2", title: "Finalise vendors", description: "Photographer, caterer, decorator", checked: false },
@@ -410,7 +409,7 @@ export default function TimelineBuilder() {
                         {/* Show vendor suggestions for service-related milestones */}
                         {!event.checked && (() => {
                           const svc = detectService(event.title);
-                          return svc ? <VendorHint serviceType={svc} navigate={navigate} token={token} /> : null;
+                          return svc ? <VendorHint serviceType={svc} navigate={navigate} /> : null;
                         })()}
                       </div>
                     </div>

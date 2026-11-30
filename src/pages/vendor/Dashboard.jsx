@@ -1730,8 +1730,12 @@ function EnquiryCard({ e, font: fnt }) {
 // actions — only what's actually meaningful for the row's current state is
 // shown (a still-pending Request has nothing to invoice or mark paid yet).
 const PAY_TAG_COLOR = { Unpaid: { bg:'rgba(220,38,38,0.08)', color:'#DC2626' }, Partial: { bg:'rgba(124,58,237,0.1)', color:'#7C3AED' }, Paid: { bg:'rgba(22,163,74,0.1)', color:'#16A34A' } };
-function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, onRemindPayment, onMarkPaymentStatus }) {
+function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, onRemindPayment, onMarkPaymentStatus, onConfirm }) {
   const isTendr = j._source === 'Tendr Explore';
+  // A pending request from the Tendr marketplace (not yet a paid Booking)
+  // needs an explicit confirm — same "blocks the calendar" contract as
+  // confirming an Outside Tendr order already has.
+  const needsConfirm = isTendr && j._type === 'request' && j.status === 'Pending';
   // A pending Request or a mere enquiry (either source) has no price/payment
   // yet — nothing to invoice, remind on, or mark paid until something's agreed.
   const isCommitted = j._type !== 'enquiry' && (!isTendr || j._type === 'booking');
@@ -1740,6 +1744,9 @@ function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, on
   const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
   return (
     <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
+      {needsConfirm && (
+        <button style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D' }} onClick={() => onConfirm(j)}>✅ Confirm</button>
+      )}
       <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default' }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}>💬 Open Chat</button>
       <button style={btn} onClick={() => onSendQuote(j)}>📋 Send Quote</button>
       {isCommitted && <button style={btn} onClick={() => onSendInvoice(j)}>🧾 Send Invoice</button>}
@@ -2649,6 +2656,18 @@ const [tab, setTab] = useState('home');
         else showToast(d.error || 'Failed to update', false);
       }
     } catch { showToast('Failed to update payment status', false); }
+  };
+
+  // Confirms a pending Tendr-marketplace request — same calendar contract as
+  // confirming an Outside Tendr order: the vendor's Availability calendar
+  // blocks this date (backend: PATCH /vendors/bookings/:id/accept).
+  const confirmTendrJob = async (j) => {
+    try {
+      const r = await fetch(`${BASE}/vendors/bookings/${j._id}/accept`, { method: 'PATCH', headers: authHeaders(token) });
+      const d = await r.json();
+      if (r.ok) { setBookings(bs => bs.map(b => b._id === j._id ? { ...b, status: 'Confirmed' } : b)); showToast('Booking confirmed — date blocked on your calendar'); }
+      else showToast(d.error || 'Failed to confirm', false);
+    } catch { showToast('Failed to confirm', false); }
   };
 
   // Reviews
@@ -3981,6 +4000,7 @@ const [tab, setTab] = useState('home');
                               onSendInvoice={(job) => sendGigDoc(job, 'invoice')}
                               onRemindPayment={openGigPaymentReminder}
                               onMarkPaymentStatus={markGigPaymentStatus}
+                              onConfirm={confirmTendrJob}
                             />
                           </div>
                         ))}
