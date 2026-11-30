@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import tendrLogo from "../assets/logos/tendr.png";
 import AuthModal from "./AuthModal";
 import { removeVendorFromCompare, clearVendorCompare, setFinalisedVendor } from "../redux/listingFiltersSlice";
-import { selectFunCartCount, selectFunConfirmed, setFunConfirmed, clearFunCart, selectFunCartItems, selectFunCartTotal } from "../redux/funActivitiesCartSlice";
+import { selectFunConfirmed, setFunConfirmed, clearFunCart, selectFunCartItems, selectFunCartTotal } from "../redux/funActivitiesCartSlice";
 import router from "../router";
 import MiniChatWidget from "./MiniChatWidget";
 import CompareModal from "./CompareModal";
@@ -13,7 +13,7 @@ import { useChatOverlay } from "../context/ChatContext";
 import { useStationeryCart } from "../context/StationeryCartContext";
 import { loadPlan } from "./PlanSummaryModal";
 import GlobalStationeryCartDrawer from "./GlobalStationeryCartDrawer";
-import { selectCartCount as selectGhCartCount, selectCartItems as selectGhCartItems, selectGhConfirmed, setGhConfirmed, clearCart as clearGhCart, selectGhDeliveryForm, selectGhPhotoCount } from "../redux/giftHamperCartSlice";
+import { selectCartItems as selectGhCartItems, selectGhConfirmed, setGhConfirmed, clearCart as clearGhCart, selectGhDeliveryForm } from "../redux/giftHamperCartSlice";
 import { selectStConfirmed, selectStForm, selectStCartSnapshot, selectStCustomizations, clearStBooking } from "../redux/stationeryBookingSlice";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -33,9 +33,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const finalisedVendors     = useSelector((s) => s.listingFilters.finalisedVendors || {});
   const compareSelected      = useSelector((s) => s.listingFilters.compareSelected || []);
   const activeServiceType    = useSelector((s) => s.listingFilters.serviceType);
-  const funCartCount         = useSelector(selectFunCartCount);
-  const ghCartCount          = useSelector(selectGhCartCount);
-  const ghPhotoCount         = useSelector(selectGhPhotoCount);
   const ghCartItems          = useSelector(selectGhCartItems);
   const ghDeliveryForm       = useSelector(selectGhDeliveryForm);
   const funConfirmed         = useSelector(selectFunConfirmed);
@@ -56,7 +53,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const [showPayHint, setShowPayHint] = useState(false);
   const dispatch = useDispatch();
   const { chatState, expandChat, openExistingChat, openConciergeChat, totalUnread } = useChatOverlay();
-  const { cartCount: stCartCount, openCart: openStCart } = useStationeryCart();
+  const { openCart: openStCart } = useStationeryCart();
   const hasMinimizedChat = chatState?.minimized && chatState?.vendor;
   const [open, setOpen] = useState(false);
   const [launcherOpen, setLauncherOpen] = useState(false);
@@ -77,12 +74,8 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const [rejectedPanelLoading, setRejectedPanelLoading] = useState(false);
   const [rejectedQv, setRejectedQv] = useState(null); // vendor for quick-view side panel
   const [savedVendors, setSavedVendors] = useState(() => getSavedVendors());
-  const [newlyAdded, setNewlyAdded] = useState(null); // 'compare' | 'fun' | 'st' | 'gh' — drives fly-in animation
+  const [newlyAdded, setNewlyAdded] = useState(null); // 'compare' — drives fly-in animation
   const prevCompareLen  = useRef(compareSelected.length);
-  const prevFunCount    = useRef(funCartCount);
-  const prevStCount     = useRef(stCartCount);
-  const prevGhCartCount = useRef(ghCartCount);
-  const prevGhPhotoCount = useRef(ghPhotoCount);
   const [path, setPath]     = useState(() => router.state.location.pathname);
   const [search, setSearch] = useState(() => router.state.location.search || "");
   const [decorDismissed, setDecorDismissed] = useState(() => {
@@ -227,60 +220,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
       return () => clearTimeout(t);
     }
   }, [compareSelected.length]);
-
-  // When nothing but cart items exist (no saved/compare), the launcher-fab itself
-  // already renders as the single shared heart icon (see cartOnly below) — opening
-  // the stack too would pop a second, identical heart next to it. So the stack only
-  // auto-opens when there's something else (saved/compare) to show alongside the cart.
-  const isCartOnlyNow = () => savedVendors.length === 0 && compareSelected.length === 0;
-
-  useEffect(() => {
-    const prev = prevFunCount.current;
-    prevFunCount.current = funCartCount;
-    if (prev === 0 && funCartCount > 0) {
-      if (!isCartOnlyNow()) setLauncherOpen(true);
-      setNewlyAdded('fun');
-      const t = setTimeout(() => setNewlyAdded(null), 600);
-      return () => clearTimeout(t);
-    }
-  }, [funCartCount]);
-
-  useEffect(() => {
-    const prev = prevStCount.current;
-    prevStCount.current = stCartCount;
-    if (prev === 0 && stCartCount > 0) {
-      if (!isCartOnlyNow()) setLauncherOpen(true);
-      setNewlyAdded('st');
-      const t = setTimeout(() => setNewlyAdded(null), 600);
-      return () => clearTimeout(t);
-    }
-  }, [stCartCount]);
-
-  // Gift Hamper cart previously only auto-opened the launcher for ghPhotoCount (decor
-  // analysis photos), not for actually adding a hamper product to cart — so the heart
-  // icon never flew in on the Gift Hampers page the way it does for Fun Activities and
-  // Stationery, even though it already counts gift hampers in its badge.
-  useEffect(() => {
-    const prev = prevGhCartCount.current;
-    prevGhCartCount.current = ghCartCount;
-    if (prev === 0 && ghCartCount > 0) {
-      if (!isCartOnlyNow()) setLauncherOpen(true);
-      setNewlyAdded('gh');
-      const t = setTimeout(() => setNewlyAdded(null), 600);
-      return () => clearTimeout(t);
-    }
-  }, [ghCartCount]);
-
-  useEffect(() => {
-    const prev = prevGhPhotoCount.current;
-    prevGhPhotoCount.current = ghPhotoCount;
-    if (prev === 0 && ghPhotoCount > 0) {
-      if (!isCartOnlyNow()) setLauncherOpen(true);
-      setNewlyAdded('gh');
-      const t = setTimeout(() => setNewlyAdded(null), 600);
-      return () => clearTimeout(t);
-    }
-  }, [ghPhotoCount]);
 
   if (new URLSearchParams(search).get("standalone") === "1") return null;
   if (hideOnRoutes.some((r) => path === r || path.startsWith(r + "/"))) return null;
@@ -775,7 +714,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
       )}
 
       {/* ── Saved / Compare popups (unchanged) ── */}
-      {(savedVendors.length > 0 || compareSelected.length > 0 || Object.keys(finalisedVendors).length > 0 || funCartCount > 0 || ghCartCount > 0 || funConfirmed || stCartCount > 0) && (
+      {(savedVendors.length > 0 || compareSelected.length > 0 || Object.keys(finalisedVendors).length > 0) && (
         <>
           {(savedOpen || compareOpen) && (
             <div style={{ display: "none" }} />
@@ -885,69 +824,38 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                     style={{ position: "absolute", top: -4, left: -4, width: 18, height: 18, borderRadius: "50%", border: "2px solid #fff", background: "#c0392b", color: "#fff", fontSize: 9, fontWeight: 900, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1, padding: 0, lineHeight: 1 }}>✕</button>
                 </div>
               )}
-              {/* Fun Activities + Gift Hampers + Stationery — unified into one shortlist icon
-                  (was 3 separate pop-out buttons here); opens the shared review page at
-                  /my-extras instead of 3 different per-category drawers. */}
-              {((funCartCount > 0 && !funConfirmed) || (ghCartCount > 0 && !ghConfirmed) || (stCartCount > 0 && !stConfirmed) || ghPhotoCount > 0) && (
-                <div className={(newlyAdded === 'fun' || newlyAdded === 'st' || newlyAdded === 'gh') ? 'lstack-new-item' : ''} style={{ position: "relative" }}>
-                  <button className="lstack-btn" onClick={() => { setLauncherOpen(false); router.navigate('/my-extras'); }}
-                    title="Fun Activities · Gift Hampers · Stationery"
-                    style={{ position: "relative", width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#0C2A3A,#164E63)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#7DD3FC", boxShadow: "0 4px 14px rgba(12,42,58,0.45)", flexShrink: 0 }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    <span style={{ position: "absolute", top: -3, right: -3, minWidth: 16, height: 16, borderRadius: 8, background: "#0EA5E9", color: "#fff", fontSize: 9, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 3px", border: "2px solid #fff" }}>
-                      {(funConfirmed?0:funCartCount) + (ghConfirmed?0:ghCartCount) + (stConfirmed?0:stCartCount) + ghPhotoCount}
-                    </span>
-                  </button>
-                </div>
-              )}
             </div>
           )}
         </>
       )}
 
-      {/* ── Launcher FAB — saved/compare/cart cluster, shown on both mobile and desktop ── */}
+      {/* ── Launcher FAB — saved/compare cluster, shown on both mobile and desktop ── */}
       {(() => {
-        const hasCartItems = (funCartCount > 0 && !funConfirmed) || (ghCartCount > 0 && !ghConfirmed) || (stCartCount > 0 && !stConfirmed) || ghPhotoCount > 0;
-        const hasOtherItems = savedVendors.length > 0 || compareSelected.length > 0;
-        if (!hasCartItems && !hasOtherItems) return null;
-        const count = [savedVendors.length > 0, compareSelected.length > 0, funCartCount > 0 && !funConfirmed, ghCartCount > 0 && !ghConfirmed, stCartCount > 0 && !stConfirmed, ghPhotoCount > 0].filter(Boolean).length;
         const hasSaved = savedVendors.length > 0;
         const hasCompare = compareSelected.length > 0;
-        // Cart-only (fun activities / gift hampers / stationery) is the common case and
-        // previously hid behind a generic Tendr-logo button — you had to tap it and then
-        // tap again inside the stack to even see the heart icon. Skip straight to the
-        // review page, same as the compare-only/saved-only shortcuts below.
-        const cartOnly = hasCartItems && !hasSaved && !hasCompare;
+        if (!hasSaved && !hasCompare) return null;
+        const count = [hasSaved, hasCompare].filter(Boolean).length;
         const handleLauncherClick = () => {
           // If only one item type exists, skip the stack and open that popup directly
-          if (hasCompare && !hasSaved && !hasCartItems) {
+          if (hasCompare && !hasSaved) {
             setCompareCategory(""); setActiveCompare([]);
             setCompareOpen(v => !v); setSavedOpen(false); setLauncherOpen(false);
             return;
           }
-          if (hasSaved && !hasCompare && !hasCartItems) {
+          if (hasSaved && !hasCompare) {
             setSavedOpen(v => !v); setCompareOpen(false); setLauncherOpen(false);
             return;
           }
-          if (cartOnly) { router.navigate("/my-extras"); return; }
           setLauncherOpen(v => !v);
         };
         return (
           <button
-            className={`launcher-fab${cartOnly && (newlyAdded === 'fun' || newlyAdded === 'st' || newlyAdded === 'gh') ? ' lstack-new-item' : ''}`}
+            className="launcher-fab"
             onClick={handleLauncherClick}
-            aria-label={cartOnly ? "Review your shortlist" : "Open activity tray"}
-            title={cartOnly ? "Review your shortlist" : "Your activity"}
+            aria-label="Open activity tray"
+            title="Your activity"
           >
-            {cartOnly ? (
-              <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "linear-gradient(135deg,#0C2A3A,#164E63)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width="60%" height="60%" viewBox="0 0 24 24" fill="#7DD3FC" stroke="#7DD3FC" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-              </div>
-            ) : (
-              <img src={tendrLogo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
-            )}
+            <img src={tendrLogo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
             <span className="launcher-badge">{count}</span>
           </button>
         );
@@ -1355,10 +1263,10 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
         .mobile-saved-popup { display: block; }
         .mobile-compare-popup { display: block; }
 
-        /* ── Launcher FAB (above InPlanning at 88px) ── */
+        /* ── Launcher FAB — sits one row above the shared glass launcher (150px) ── */
         .launcher-fab {
           position: fixed;
-          bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+          bottom: calc(210px + env(safe-area-inset-bottom, 0px));
           right: 20px;
           z-index: 99995;
           width: 50px; height: 50px;
@@ -1383,7 +1291,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
         /* ── Launcher stack (expands upward from launcher) ── */
         .launcher-stack {
           position: fixed;
-          bottom: calc(210px + env(safe-area-inset-bottom, 0px));
+          bottom: calc(270px + env(safe-area-inset-bottom, 0px));
           right: 20px;
           z-index: 99995;
           display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
@@ -1423,12 +1331,12 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           }
           .chat-btn-text { display: none; }
           .launcher-fab {
-            bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+            bottom: calc(210px + env(safe-area-inset-bottom, 0px)) !important;
             right: 14px !important;
             width: 44px !important; height: 44px !important;
           }
           .launcher-stack {
-            bottom: calc(202px + env(safe-area-inset-bottom, 0px)) !important;
+            bottom: calc(262px + env(safe-area-inset-bottom, 0px)) !important;
             right: 14px !important;
           }
           .chat-row-left {

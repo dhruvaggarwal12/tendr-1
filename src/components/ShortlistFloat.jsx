@@ -125,14 +125,14 @@ function buildRequirementsString(cat, answers) {
   return parts.join(" | ");
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
-export default function ShortlistFloat() {
+// ── Shared hook — owns all shortlist state/behavior; FloatingLauncher renders
+// the actual trigger button/chip and calls `open()` from its own UI. ─────────
+export function useShortlistFloat() {
   const bookingType        = useSelector(s => s.eventPlanning?.bookingType || "");
   const formData           = useSelector(s => s.eventPlanning?.formData || {});
   const authUser           = useSelector(s => s.auth?.user);
   const funActivitiesItems = useSelector(selectFunCartItems);
   const giftHamperItems    = useSelector(selectGhCartItems);
-
 
   const [shortlist,    setShortlist]    = useState(() => getShortlist());
   const [panelOpen,    setPanelOpen]    = useState(false);
@@ -162,8 +162,8 @@ export default function ShortlistFloat() {
   const categories   = Object.keys(shortlist);
   const totalCount   = categories.reduce((s, c) => s + shortlist[c].length, 0);
 
-  // Only render for DIY flow with at least one shortlisted vendor
-  if (bookingType !== "you-do-it" || totalCount === 0) return null;
+  // Active for the DIY flow with at least one shortlisted vendor
+  const active = bookingType === "you-do-it" && totalCount > 0;
 
   // ── Handlers ─────────────────────────────────────────────────────────────
   const handleRemove = (cat, id) => removeFromShortlist(cat, id);
@@ -251,8 +251,10 @@ export default function ShortlistFloat() {
     display: "flex", alignItems: "center", justifyContent: "center",
   };
 
-  // ── Render ────────────────────────────────────────────────────────────────
-  return (
+  // ── Modals (wizard / success / panel / auth gate) — always rendered by the
+  // caller regardless of `active`, since e.g. the success screen needs to
+  // keep showing even after a successful send empties the shortlist. ───────
+  const modals = (
     <>
       {/* ── Wizard ───────────────────────────────────────────────────── */}
       {wizardOpen && (() => {
@@ -426,47 +428,10 @@ export default function ShortlistFloat() {
         @media (min-width: 768px) {
           .sl-panel-wrap { align-items: stretch !important; justify-content: flex-end !important; padding: 0 !important; }
           .sl-panel-inner { border-radius: 20px 0 0 20px !important; max-height: 100dvh !important; max-width: 380px !important; }
-          .sl-float-btn   { display: flex !important; }
-          .sl-float-mobile { display: none !important; }
-        }
-        @media (max-width: 767px) {
-          .sl-float-btn    { display: none !important; }
-          .sl-float-mobile { display: flex !important; }
         }
         @keyframes sl-pop { from{opacity:0;transform:scale(0.85) translateY(6px)} to{opacity:1;transform:scale(1) translateY(0)} }
         @keyframes sl-chip { from{opacity:0;transform:translateX(12px)} to{opacity:1;transform:translateX(0)} }
       `}</style>
-
-      {/* ── Floating glass button — DESKTOP (bottom-right, above In Planning) ── */}
-      {/* Conditionally rendered: hidden when panel is open so it doesn't show through overlay */}
-      {!panelOpen && <div className="sl-float-btn" style={{ position: "fixed", bottom: 150, right: 84, zIndex: 8950, flexDirection: "column", alignItems: "flex-end", gap: 8, display: "none" }}>
-        {/* Pop-out chip */}
-        {chipVisible && (
-          <div style={{ display: "flex", alignItems: "center", gap: 6, background: INK, borderRadius: 100, padding: "6px 12px 6px 10px", boxShadow: "0 4px 16px rgba(44,26,14,0.35)", animation: "sl-chip 0.25s cubic-bezier(0.34,1.56,0.64,1)" }}>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.9)", fontFamily: F, fontWeight: 600, whiteSpace: "nowrap" }}>
-              {totalCount} vendor{totalCount !== 1 ? "s" : ""} shortlisted
-            </span>
-            <button onClick={() => setChipVisible(false)} style={{ ...btnBase, width: 16, height: 16, borderRadius: "50%", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", fontSize: 11, padding: 0 }}>✕</button>
-          </div>
-        )}
-        {/* Main glass button */}
-        <button
-          onClick={() => setPanelOpen(true)}
-          style={{ width: 54, height: 54, borderRadius: "50%", border: "2px solid rgba(196,122,46,0.35)", background: "rgba(255,252,245,0.92)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", boxShadow: "0 8px 28px rgba(44,26,14,0.2)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", transition: "transform 0.18s, box-shadow 0.18s", fontFamily: F }}
-          onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.07)"; e.currentTarget.style.boxShadow = "0 12px 36px rgba(44,26,14,0.28)"; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 8px 28px rgba(44,26,14,0.2)"; }}>
-          {/* Vendor/bag icon */}
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 01-8 0"/>
-          </svg>
-          {/* Badge */}
-          <span style={{ position: "absolute", top: -4, right: -4, width: 20, height: 20, borderRadius: "50%", background: GOLD, color: "#fff", fontSize: 11, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, border: "2px solid #FFFCF5", animation: "sl-pop 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
-            {totalCount}
-          </span>
-        </button>
-      </div>}
 
       {/* Auth gate — shown when unauthenticated user taps Send Request */}
       <AuthModal
@@ -479,23 +444,16 @@ export default function ShortlistFloat() {
         }}
         defaultMode="login"
       />
-
-      {/* ── Floating button — MOBILE (bottom, above mobile nav) ────────── */}
-      {/* Conditionally rendered: hidden when panel is open */}
-      {!panelOpen && <div className="sl-float-mobile" style={{ position: "fixed", bottom: "calc(138px + env(safe-area-inset-bottom,0px))", right: 16, zIndex: 8950, display: "none", alignItems: "center", gap: 8 }}>
-        <button
-          onClick={() => setPanelOpen(true)}
-          style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 16px 10px 12px", borderRadius: 100, border: "none", background: `linear-gradient(135deg,${INK},#3A2210)`, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: F, cursor: "pointer", boxShadow: "0 6px 20px rgba(44,26,14,0.4)", whiteSpace: "nowrap" }}>
-          {/* Bag icon */}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(204,171,74,0.9)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 01-8 0"/>
-          </svg>
-          Shortlist
-          <span style={{ background: GOLD, borderRadius: 100, padding: "1px 7px", fontSize: 12, fontWeight: 800 }}>{totalCount}</span>
-        </button>
-      </div>}
     </>
   );
+
+  return {
+    active,
+    totalCount,
+    categories,
+    chipVisible,
+    dismissChip: () => setChipVisible(false),
+    open: () => setPanelOpen(true),
+    modals,
+  };
 }
