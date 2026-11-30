@@ -32,9 +32,17 @@ function normalizeMessage(raw) {
   if (typeof raw.content === 'string' && raw.content.startsWith('[img:')) {
     return { ...base, type: 'image', imageUrl: raw.content.replace('[img:', '').replace(/\]$/, '') };
   }
+  if (typeof raw.content === 'string' && raw.content.startsWith('[file:') && raw.content.endsWith(']')) {
+    try { return { ...base, type: 'file', file: JSON.parse(raw.content.slice(6, -1)) }; } catch { /* malformed — fall through to plain text */ }
+  }
   const doc = parseDocMessage(raw.content);
   if (doc) return { ...base, type: 'doc', doc };
   return { ...base, type: 'text', text: raw.content ?? raw.text ?? '' };
+}
+
+function formatFileSize(bytes) {
+  const kb = Math.round((bytes || 0) / 1024);
+  return kb < 1024 ? `${kb} KB` : `${(kb / 1024).toFixed(1)} MB`;
 }
 
 const VendorChat = () => {
@@ -68,6 +76,9 @@ const VendorChat = () => {
   const [composerOpen, setComposerOpen] = useState(!!openComposer);
 
   const [imagePreviews, setImagePreviews] = useState([]); // {id, url, file}
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+  const fileAttachInputRef = useRef(null);
 
   // ── Real connection: join this conversation's room, load its real message
   // history, and listen for live replies — same socket.io infra and events
@@ -179,19 +190,64 @@ const VendorChat = () => {
     return () => el.removeEventListener('paste', handlePaste);
   }, []);
 
-  // --------------- Send images — same [img:<data-uri>] convention as the
-  // customer-facing chat, over the same send_message socket event. ---------
+  // Uploads to Cloudinary first, then sends the real URL through the
+  // existing send_message socket event — same [img:<url>] marker the rest
+  // of the chat system already understands, just carrying a short link
+  // instead of the full image inlined as base64 (which silently failed to
+  // send at all above Socket.IO's 1MB default packet size).
+  const uploadChatFile = async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${API_BASE}/chat-attachments/vendor`, {
+      method: 'POST', headers: { Authorization: `Bearer ${token}` }, credentials: 'include', body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    return data;
+  };
+
+  // --------------- Send images — local preview shown instantly from the
+  // blob URL already staged in imagePreviews; the real [img:<url>] is sent
+  // once the Cloudinary upload resolves. ---------
   const sendImages = () => {
     if (!imagePreviews.length) return;
     const batch = imagePreviews;
     setImagePreviews([]);
+    setUploadError('');
 
     batch.forEach(({ id, url, file }) => {
       setMessages((prev) => [...prev, { id, type: 'image', imageUrl: url, sender: 'vendor', timestamp: new Date().toISOString() }]);
-      const reader = new FileReader();
-      reader.onload = (ev) => sendContent(`[img:${ev.target.result}]`);
-      reader.readAsDataURL(file);
+      uploadChatFile(file)
+        .then((data) => sendContent(`[img:${data.url}]`))
+        .catch((e) => setUploadError(e.message || "Couldn't send that photo."));
     });
+  };
+
+  // --------------- Send a non-image file — immediate upload + send, no
+  // staging tray (the image preview grid above doesn't make sense for a
+  // PDF/doc, so this is a simpler one-shot attach). ---------
+  const openFileAttachPicker = () => fileAttachInputRef.current?.click();
+
+  const sendFile = async (file) => {
+    if (!file || uploadingFile) return;
+    setUploadingFile(true);
+    setUploadError('');
+    try {
+      const data = await uploadChatFile(file);
+      const content = `[file:${JSON.stringify({ url: data.url, name: data.name, size: data.size })}]`;
+      setMessages((prev) => [...prev, { id: `local-${Date.now()}`, type: 'file', file: { url: data.url, name: data.name, size: data.size }, sender: 'vendor', timestamp: new Date().toISOString() }]);
+      sendContent(content);
+    } catch (e) {
+      setUploadError(e.message || "Couldn't send that file.");
+    } finally {
+      setUploadingFile(false);
+    }
+  };
+
+  const handleFileAttachChange = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) sendFile(file);
   };
 
   const formatTime = (timestamp) => new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -370,6 +426,14 @@ const VendorChat = () => {
                       </p>
                     </div>
                   )}
+
+                  {message.type === 'file' && (
+                    <a href={message.file?.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 no-underline">
+                      <span>📎</span>
+                      <span className="text-sm truncate max-w-[160px]" style={{ color: isVendor ? '#fff' : '#111' }}>{message.file?.name}</span>
+                      <span className="text-xs opacity-75 flex-shrink-0">{formatFileSize(message.file?.size)}</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -414,6 +478,10 @@ const VendorChat = () => {
         </div>
       )}
 
+      {uploadError && (
+        <div className="px-4 py-1.5 text-xs text-red-600 bg-red-50 text-center">{uploadError}</div>
+      )}
+
       {/* Message Input */}
       <div className="bg-white border-t border-gray-200 p-4">
         <form onSubmit={handleSendMessage} className="flex items-center space-x-3">
@@ -433,6 +501,22 @@ const VendorChat = () => {
             title="Attach photos"
           >
             <AttachFileIcon />
+          </button>
+          <input
+            ref={fileAttachInputRef}
+            type="file"
+            accept=".pdf,.doc,.docx,.xls,.xlsx"
+            onChange={handleFileAttachChange}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={openFileAttachPicker}
+            disabled={uploadingFile}
+            className="p-2 text-gray-400 hover:text-gray-600 transition-colors text-lg disabled:opacity-40"
+            title="Attach a file"
+          >
+            {uploadingFile ? '…' : '📎'}
           </button>
           <button
             type="button"

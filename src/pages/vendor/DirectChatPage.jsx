@@ -13,6 +13,18 @@ const GOLD = "#C47A2E";
 const INK  = "#2C1A0E";
 const font = "'Outfit',sans-serif";
 
+// Non-image attachments (pdf/doc/xls/...) — same spirit as [img:<url>], just
+// carrying a small JSON payload instead of a bare URL since a file chip
+// also needs a filename and size to show.
+function parseFileMessage(content) {
+  if (typeof content !== "string" || !content.startsWith("[file:") || !content.endsWith("]")) return null;
+  try { return JSON.parse(content.slice(6, -1)); } catch { return null; }
+}
+function formatFileSize(bytes) {
+  const kb = Math.round((bytes || 0) / 1024);
+  return kb < 1024 ? `${kb} KB` : `${(kb / 1024).toFixed(1)} MB`;
+}
+
 // ── Price + Confirm Order — the lightweight alternative to a full Quote: type a number,
 // confirm, and it logs straight into the Work tab (source:'Tendr Profile') without needing
 // a PDF built first.
@@ -80,9 +92,12 @@ export default function VendorDirectChatPage() {
   // composer straight away, pre-set to the right kind.
   const [composerOpen, setComposerOpen] = useState(!!location.state?.openComposer);
   const [confirmOrderOpen, setConfirmOrderOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   const socketRef = useRef(null);
   const bottomRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (!token) return;
@@ -140,6 +155,34 @@ export default function VendorDirectChatPage() {
     setMessages(prev => [...prev, { _id: `opt_${Date.now()}`, sender: "vendor", content, timestamp: new Date().toISOString() }]);
   };
 
+  // Sends a photo or file the same way a quote/invoice card already sends —
+  // upload first (so the chat message only ever carries a short URL, not a
+  // multi-MB blob), then push that URL through the existing sendContent
+  // pipeline exactly like plain text does.
+  const uploadAttachment = async (file) => {
+    if (!file || frozen || uploading) return;
+    setUploading(true);
+    setUploadError("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch(`${BASE_URL}/chat-attachments/vendor`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}` }, credentials: "include", body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Upload failed");
+      const content = data.mimetype.startsWith("image/")
+        ? `[img:${data.url}]`
+        : `[file:${JSON.stringify({ url: data.url, name: data.name, size: data.size })}]`;
+      await sendContent(content);
+      setMessages(prev => [...prev, { _id: `opt_${Date.now()}`, sender: "vendor", content, timestamp: new Date().toISOString() }]);
+    } catch (e) {
+      setUploadError(e.message || "Couldn't send that attachment.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const visitorName = convo?.visitorName || "Guest";
   const vendorName = user?.name || "";
 
@@ -182,6 +225,8 @@ export default function VendorDirectChatPage() {
         {messages.map((msg, i) => {
           const isVendor = msg.sender === "vendor";
           const doc = parseDocMessage(msg.content);
+          const isImg = !doc && typeof msg.content === "string" && msg.content.startsWith("[img:") && msg.content.endsWith("]");
+          const fileAtt = !doc && !isImg ? parseFileMessage(msg.content) : null;
           return (
             <div key={msg._id || i} style={{ display: "flex", justifyContent: isVendor ? "flex-end" : "flex-start" }}>
               {doc ? (
@@ -192,6 +237,14 @@ export default function VendorDirectChatPage() {
                     return { ...m, content: `${DOC_MARKER}${JSON.stringify({ ...d, status: "Paid" })}` };
                   }))}
                 />
+              ) : isImg ? (
+                <img src={msg.content.slice(5, -1)} alt="" style={{ maxWidth: 220, maxHeight: 280, borderRadius: 14, display: "block", objectFit: "cover" }} />
+              ) : fileAtt ? (
+                <a href={fileAtt.url} target="_blank" rel="noopener noreferrer"
+                  style={{ display: "flex", alignItems: "center", gap: 8, maxWidth: "72%", padding: "10px 14px", borderRadius: 14, background: isVendor ? GOLD : "#fff", color: isVendor ? "#fff" : INK, fontSize: 13.5, border: isVendor ? "none" : "1px solid rgba(196,122,46,0.15)", textDecoration: "none" }}>
+                  📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileAtt.name}</span>
+                  <span style={{ opacity: 0.75, fontSize: 11.5, flexShrink: 0 }}>{formatFileSize(fileAtt.size)}</span>
+                </a>
               ) : (
                 <div style={{ maxWidth: "72%", padding: "10px 14px", borderRadius: isVendor ? "14px 14px 4px 14px" : "14px 14px 14px 4px", background: isVendor ? GOLD : "#fff", color: isVendor ? "#fff" : INK, fontSize: 14, border: isVendor ? "none" : "1px solid rgba(196,122,46,0.15)" }}>
                   {msg.content}
@@ -203,7 +256,14 @@ export default function VendorDirectChatPage() {
         <div ref={bottomRef} />
       </div>
 
+      {uploadError && (
+        <div style={{ padding: "6px 16px", fontSize: 12, color: "#DC2626", background: "rgba(220,38,38,0.06)", textAlign: "center" }}>{uploadError}</div>
+      )}
+
       <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", padding: "10px 12px", background: "#fff", display: "flex", gap: 8, alignItems: "center" }}>
+        <input ref={fileInputRef} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style={{ display: "none" }}
+          onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) uploadAttachment(f); }} />
+        <button onClick={() => fileInputRef.current?.click()} disabled={frozen || uploading} title="Attach a photo or file" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, fontSize: 18, cursor: (frozen || uploading) ? "not-allowed" : "pointer", flexShrink: 0, opacity: (frozen || uploading) ? 0.4 : 1 }}>{uploading ? "…" : "📎"}</button>
         <button onClick={() => setComposerOpen(true)} disabled={frozen} title="Send a Quote / Invoice / Contract" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, fontSize: 18, cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}>📄</button>
         <button onClick={() => setConfirmOrderOpen(true)} disabled={frozen} title="Confirm Order" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(34,197,94,0.35)", background: "rgba(34,197,94,0.08)", color: "#16A34A", fontSize: 18, cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}>💰</button>
         <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && sendMessage()} disabled={frozen} placeholder={frozen ? "This conversation is blocked" : "Type a message…"} style={{ flex: 1, padding: "11px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.22)", fontFamily: font, fontSize: 14, outline: "none", opacity: frozen ? 0.5 : 1 }} />

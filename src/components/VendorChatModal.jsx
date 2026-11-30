@@ -1312,17 +1312,32 @@ export default function VendorChatModal() {
     }, 1100);
   };
 
+  // Uploads to Cloudinary first, then sends the real URL — same [img:<url>]
+  // marker the chat already renders, just carrying a short link instead of
+  // the full photo inlined as base64 (which silently failed to send at all
+  // above Socket.IO's 1MB default packet size).
+  const uploadChatAttachment = async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${BASE_URL}/chat-attachments/consumer`, {
+      method: 'POST', headers: { Authorization: `Bearer ${authToken}` }, credentials: 'include', body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    return data;
+  };
+
   const sendImage = (e) => {
     const file = e.target.files?.[0];
-    if (!file || !conversationId || !approved) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const content = `[img:${ev.target.result}]`;
-      setMessages(prev => [...prev, { text: content, sender: "user", ts: Date.now() }]);
-      socketRef.current?.emit("send_message", { conversationId, sender: "user", content });
-    };
-    reader.readAsDataURL(file);
     e.target.value = "";
+    if (!file || !conversationId || !approved) return;
+    uploadChatAttachment(file)
+      .then((data) => {
+        const content = `[img:${data.url}]`;
+        setMessages(prev => [...prev, { text: content, sender: "user", ts: Date.now() }]);
+        socketRef.current?.emit("send_message", { conversationId, sender: "user", content });
+      })
+      .catch(() => setMessages(prev => [...prev, { text: "⚠️ Couldn't send that photo — try again.", sender: "user", ts: Date.now() }]));
   };
 
   const sendImagesLive = (srcs) => {
@@ -1336,13 +1351,28 @@ export default function VendorChatModal() {
 
   const handleLiveChatPhotoUpload = (e) => {
     const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = (ev) => sendImagesLive([ev.target.result]);
-      reader.readAsDataURL(file);
-    });
     e.target.value = "";
+    if (!files.length || !conversationId || !approved) return;
+    files.forEach(file => {
+      uploadChatAttachment(file)
+        .then((data) => sendImagesLive([data.url]))
+        .catch(() => setMessages(prev => [...prev, { text: "⚠️ Couldn't send that photo — try again.", sender: "user", ts: Date.now() }]));
+    });
+  };
+
+  // Non-image files (pdf/doc/xls/...) — same upload, but sent as a [file:...]
+  // card instead of an <img>, same spirit as the vendor side's chat.
+  const sendFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !conversationId || !approved) return;
+    uploadChatAttachment(file)
+      .then((data) => {
+        const content = `[file:${JSON.stringify({ url: data.url, name: data.name, size: data.size })}]`;
+        setMessages(prev => [...prev, { text: content, sender: "user", ts: Date.now() }]);
+        socketRef.current?.emit("send_message", { conversationId, sender: "user", content });
+      })
+      .catch(() => setMessages(prev => [...prev, { text: "⚠️ Couldn't send that file — try again.", sender: "user", ts: Date.now() }]));
   };
 
   const renderMsg = (text) => {
@@ -1397,6 +1427,21 @@ export default function VendorChatModal() {
           </div>
         </div>
       );
+    }
+    if (text.startsWith("[file:") && text.endsWith("]")) {
+      let att = null;
+      try { att = JSON.parse(text.slice(6, -1)); } catch { /* fall through to plain text */ }
+      if (att) {
+        const kb = Math.round((att.size || 0) / 1024);
+        const sizeLabel = kb < 1024 ? `${kb} KB` : `${(kb / 1024).toFixed(1)} MB`;
+        return (
+          <a href={att.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 10, background: "rgba(0,0,0,0.04)", maxWidth: 220, textDecoration: "none", color: "inherit" }}>
+            <span style={{ fontSize: 18 }}>📎</span>
+            <span style={{ fontSize: 11.5, fontWeight: 600, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{att.name}</span>
+            <span style={{ fontSize: 10.5, opacity: 0.65, flexShrink: 0 }}>{sizeLabel}</span>
+          </a>
+        );
+      }
     }
     if (text.startsWith("[FINALISED]")) {
       return <span style={{ color: "#15803d", fontWeight: 600 }}>{text.replace("[FINALISED] ", "")}</span>;
@@ -2255,6 +2300,10 @@ export default function VendorChatModal() {
                 <label title="Attach image" style={{ width: 34, height: 34, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
                   📌
                   <input type="file" accept="image/*" style={{ display: "none" }} onChange={(approved && !bookingSubmitted) ? sendImage : undefined} disabled={!approved || bookingSubmitted} />
+                </label>
+                <label title="Attach a file" style={{ width: 34, height: 34, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
+                  📎
+                  <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" style={{ display: "none" }} onChange={(approved && !bookingSubmitted) ? sendFile : undefined} disabled={!approved || bookingSubmitted} />
                 </label>
                 <input
                   value={text}
