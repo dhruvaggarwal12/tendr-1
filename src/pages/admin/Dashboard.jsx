@@ -1047,6 +1047,10 @@ const AdminDashboard = () => {
   const [vendorApplications, setVendorApplications] = useState([]);
   const [eventPlans, setEventPlans] = useState([]);
   const [loadingPlans, setLoadingPlans] = useState(true);
+  // Combined multi-vendor requests (Build a Package / Get a Package / shortlist,
+  // customer said "No" to substituting vendors) — admin-only, no vendor sees these.
+  const [smartPlans, setSmartPlans] = useState([]);
+  const [loadingSmartPlans, setLoadingSmartPlans] = useState(true);
   // ── Coordinator picker modal ────────────────────────────────────────────────
   const [coordModal, setCoordModal] = useState(null); // null | { mode: 'booking'|'chat', payload: any }
   const [approvedCoords, setApprovedCoords] = useState([]);
@@ -1363,6 +1367,11 @@ const AdminDashboard = () => {
       .then((r) => r.json())
       .then((data) => { setEventPlans(data.plans || []); setLoadingPlans(false); })
       .catch((e) => { setLoadingPlans(false); if (e?.message !== '401') console.error('event-plans fetch:', e); });
+
+    adminFetch(`${BASE_URL}/admin/smart-plans`)
+      .then((r) => r.json())
+      .then((data) => { setSmartPlans(data.plans || []); setLoadingSmartPlans(false); })
+      .catch((e) => { setLoadingSmartPlans(false); if (e?.message !== '401') console.error('smart-plans fetch:', e); });
 
     adminFetch(`${BASE_URL}/admin/vendor-stats`)
       .then((r) => r.json())
@@ -2385,6 +2394,81 @@ const AdminDashboard = () => {
                 </div>
               );
             })()}
+
+            {/* ── Combined Vendor Requests ────────────────────────────────────────
+               Build a Package / Get a Package / the shortlist icon, where the
+               customer said "no" to letting Tendr substitute vendors — one
+               request per customer covering the whole lineup. Admin-only: no
+               vendor sees this on their own side. */}
+            <div className="mb-8">
+              <div className="adm-section-header" style={{ marginBottom: 16 }}>
+                <span className="adm-section-title">Combined Vendor Requests</span>
+                <span className="adm-section-count">{smartPlans.length}</span>
+              </div>
+              {loadingSmartPlans ? (
+                <div style={{ textAlign: "center", padding: "24px", color: "#9B7450" }}>Loading…</div>
+              ) : smartPlans.length === 0 ? (
+                <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
+                  No combined vendor requests yet.
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {smartPlans.map((plan) => {
+                    const statusMeta = {
+                      pending:   { label: "Pending",        bg: "#fffbeb", color: "#b45309", border: "#fde68a" },
+                      active:    { label: "Being Handled",  bg: "#eff6ff", color: "#0369a1", border: "#bfdbfe" },
+                      completed: { label: "Resolved",       bg: "#f0fdf4", color: "#15803d", border: "#bbf7d0" },
+                    };
+                    const meta = statusMeta[plan.status] || statusMeta.pending;
+                    const nextStatus = { pending: "active", active: "completed", completed: "pending" }[plan.status] || "active";
+                    const updateStatus = (status) => {
+                      setSmartPlans(prev => prev.map(p => p._id === plan._id ? { ...p, status } : p));
+                      fetch(`${BASE_URL}/admin/smart-plans/${plan._id}/status`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+                        credentials: "include",
+                        body: JSON.stringify({ status }),
+                      }).catch(() => {});
+                    };
+                    return (
+                      <div key={plan._id} style={{ background: "#fff", borderRadius: 14, border: "1.5px solid rgba(204,171,74,0.25)", padding: "14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8 }}>
+                          <div>
+                            <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>
+                              {plan.customerName || plan.customerId?.name || "Unknown customer"}
+                              {(plan.customerPhone || plan.customerId?.phoneNumber) && (
+                                <span style={{ fontWeight: 500, color: "#9B7450", marginLeft: 8, fontSize: 12.5 }}>{plan.customerPhone || plan.customerId?.phoneNumber}</span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                              {plan.eventDetails?.eventType || "Event"}{plan.eventDetails?.date ? ` · ${plan.eventDetails.date}` : ""}{plan.eventDetails?.location ? ` · ${plan.eventDetails.location}` : ""}
+                            </div>
+                          </div>
+                          <button onClick={() => updateStatus(nextStatus)}
+                            style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, border: `1.5px solid ${meta.border}`, background: meta.bg, color: meta.color, cursor: "pointer", whiteSpace: "nowrap" }}>
+                            {meta.label} — click to advance
+                          </button>
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                          {(plan.vendorSlots || []).map((slot, i) => (
+                            <div key={i} style={{ fontSize: 12, padding: "5px 10px", borderRadius: 10, background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.15)", color: "#6B3A1F" }}>
+                              <strong>{slot.category}</strong>{slot.vendorName ? `: ${slot.vendorName}` : " — unpicked"}{slot.estimatedCost ? ` (₹${Number(slot.estimatedCost).toLocaleString("en-IN")})` : ""}
+                            </div>
+                          ))}
+                        </div>
+                        {plan.conversationId && (
+                          <button
+                            onClick={() => { setPendingConciergeId(plan.conversationId?._id || plan.conversationId); setactiveDropdown("chat"); }}
+                            style={{ alignSelf: "flex-start", background: "none", border: "none", color: "#C47A2E", fontSize: 12.5, fontWeight: 700, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
+                            View Chat →
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {/* Tabs */}
             <div className="adm-tab-row" style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap" }}>
