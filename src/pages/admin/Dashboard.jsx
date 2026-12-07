@@ -12,6 +12,7 @@ import EditVendorModal from "./EditVendorModal";
 import CatererMenuEditor from "./CatererMenuEditor";
 import PeopleHubTab from "./PeopleHubTab";
 import ReferralsTab from "./ReferralsTab";
+import BookingsBoard from "./BookingsBoard";
 import { io } from "socket.io-client";
 import EastIcon from "@mui/icons-material/East";
 
@@ -1085,6 +1086,15 @@ const AdminDashboard = () => {
         const r = await fetch(`${BASE_URL}/admin/coordinators/assign-lead`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include', body: JSON.stringify(body) });
         const d = await r.json();
         alert(d.message || d.error || 'Lead sent to coordinator');
+      } else if (mode === 'copy') {
+        // Clones the conversation's messages into the coordinator's own dashboard —
+        // a decoupled copy, not a live reassignment (that's the 'chat' mode below).
+        const r = await fetch(`${BASE_URL}/admin/conversations/${payload.conversationId}/copy-to-coordinator`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include', body: JSON.stringify({ coordinatorId: coord._id }) });
+        const d = await r.json();
+        if (r.ok) {
+          alert(`Chat copied to ${coord.name}`);
+          payload.onDone?.(d);
+        } else { alert(d.error || 'Copy failed'); }
       } else {
         const r = await fetch(`${BASE_URL}/admin/transfer/chat/${payload.chatId}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include', body: JSON.stringify({ coordinatorId: coord._id }) });
         const d = await r.json();
@@ -1124,6 +1134,9 @@ const AdminDashboard = () => {
   const [userList, setUserList] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [bookingTab, setBookingTab] = useState("In Progress");
+  // "By Booking" groups every category/vendor added to the same chat thread into
+  // one card with horizontal tabs; "All Tabs" is the previous one-row-per-plan table.
+  const [bookingsView, setBookingsView] = useState("byBooking");
   const [highlightPlanId, setHighlightPlanId] = useState(null);
   // "+ Add Manual Booking" modal (phone/offline bookings)
   const [showManualBookingModal, setShowManualBookingModal] = useState(false);
@@ -2208,21 +2221,39 @@ const AdminDashboard = () => {
               <div className="heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl my-4 text-[#d08f4e]">
                 Bookings
               </div>
-              <button
-                onClick={() => {
-                  setManualBookingForm(MANUAL_BOOKING_DEFAULTS);
-                  setManualBookingError("");
-                  setCustomerSearchQuery("");
-                  setShowManualBookingModal(true);
-                  if (!userList.length) {
-                    setLoadingUsers(true);
-                    adminFetch(`${BASE_URL}/admin/users`).then(r => r.json()).then(d => setUserList(d.users || [])).catch(() => {}).finally(() => setLoadingUsers(false));
-                  }
-                }}
-                style={{ padding: "9px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 3px 10px rgba(196,122,46,0.3)", whiteSpace: "nowrap" }}>
-                + Add Manual Booking
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                <div style={{ display: "flex", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", overflow: "hidden" }}>
+                  {[["byBooking", "By Booking"], ["allTabs", "All Tabs"]].map(([val, label]) => (
+                    <button key={val} onClick={() => setBookingsView(val)}
+                      style={{ padding: "7px 14px", border: "none", cursor: "pointer", fontSize: 12.5, fontWeight: 700, fontFamily: "'Outfit', sans-serif",
+                        background: bookingsView === val ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#fff",
+                        color: bookingsView === val ? "#fff" : "#5A3820" }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  onClick={() => {
+                    setManualBookingForm(MANUAL_BOOKING_DEFAULTS);
+                    setManualBookingError("");
+                    setCustomerSearchQuery("");
+                    setShowManualBookingModal(true);
+                    if (!userList.length) {
+                      setLoadingUsers(true);
+                      adminFetch(`${BASE_URL}/admin/users`).then(r => r.json()).then(d => setUserList(d.users || [])).catch(() => {}).finally(() => setLoadingUsers(false));
+                    }
+                  }}
+                  style={{ padding: "9px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 3px 10px rgba(196,122,46,0.3)", whiteSpace: "nowrap" }}>
+                  + Add Manual Booking
+                </button>
+              </div>
             </div>
+
+            {bookingsView === "byBooking" && (
+              <div style={{ marginTop: 18 }}>
+                <BookingsBoard token={token} openCoordPicker={openCoordPicker} />
+              </div>
+            )}
 
             {showManualBookingModal && (() => {
               const CITIES = ["Delhi", "Noida", "Greater Noida", "Ghaziabad"];
@@ -7150,7 +7181,7 @@ const AdminDashboard = () => {
           <div style={{ padding: "20px 24px 16px", borderBottom: "1px solid rgba(196,122,46,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <div style={{ fontSize: 16, fontWeight: 800, color: "#1C0A04", fontFamily: "'Outfit', sans-serif" }}>
-                {coordModal.mode === 'booking' ? '🎯 Assign to Coordinator' : '💬 Transfer Chat to Coordinator'}
+                {coordModal.mode === 'booking' ? '🎯 Assign to Coordinator' : coordModal.mode === 'copy' ? '📋 Copy Chat to Coordinator' : '💬 Transfer Chat to Coordinator'}
               </div>
               <div style={{ fontSize: 12, color: "#9B7450", marginTop: 3, fontFamily: "'Outfit', sans-serif" }}>
                 {coordModal.mode === 'booking'

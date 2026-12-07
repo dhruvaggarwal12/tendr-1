@@ -38,10 +38,20 @@ function StarRating({ value, onChange, size = 36 }) {
 export default function ReviewForm() {
   const [params] = useSearchParams();
   const planId = params.get("planId") || "";
+  const conversationId = params.get("conversationId") || "";
+  // One review link per booking: conversationId covers every tab in that
+  // booking, planId still works standalone for a single-category link.
+  const reviewKey = conversationId || planId;
+  const reviewDataUrl = conversationId
+    ? `${BASE_URL}/conversations/${conversationId}/review-data`
+    : `${BASE_URL}/event-plans/${planId}/review-data`;
+  const reviewSubmitUrl = conversationId
+    ? `${BASE_URL}/conversations/${conversationId}/review`
+    : `${BASE_URL}/event-plans/${planId}/review`;
 
   // Auto-fetched plan data
   const [planData, setPlanData]     = useState(null);
-  const [planLoading, setPlanLoading] = useState(!!planId);
+  const [planLoading, setPlanLoading] = useState(!!reviewKey);
 
   const [overall, setOverall]           = useState(0);
   const [vendorRatings, setVendorRatings] = useState({});   // { vendorId: score }
@@ -57,15 +67,15 @@ export default function ReviewForm() {
   const [upcomingDate, setUpcomingDate]           = useState("");
   const [upcomingWhatsApp, setUpcomingWhatsApp]   = useState("");
 
-  // Fetch plan data from planId
+  // Fetch plan/booking data from planId or conversationId
   React.useEffect(() => {
-    if (!planId) { setPlanLoading(false); return; }
-    fetch(`${BASE_URL}/event-plans/${planId}/review-data`)
+    if (!reviewKey) { setPlanLoading(false); return; }
+    fetch(reviewDataUrl)
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setPlanData(d); })
       .catch(() => {})
       .finally(() => setPlanLoading(false));
-  }, [planId]);
+  }, [reviewKey, reviewDataUrl]);
 
   // Derived from fetched data
   const eventType   = planData?.eventType || "";
@@ -98,9 +108,12 @@ export default function ReviewForm() {
     setSubmitting(true);
     try {
       // Upload event photos to /event-photos (stored 1 year in customer dashboard)
-      if (photos.length > 0 && planId) {
+      // — tied to the first plan in the booking when linking by conversationId,
+      // since /event-photos only takes a single planId.
+      const photoPlanId = planId || planData?.planIds?.[0] || "";
+      if (photos.length > 0 && photoPlanId) {
         const photoFd = new FormData();
-        photoFd.append("planId", planId);
+        photoFd.append("planId", photoPlanId);
         photoFd.append("eventType", eventType);
         photoFd.append("eventDate", date);
         photos.forEach(p => photoFd.append("photos", p.file));
@@ -109,7 +122,6 @@ export default function ReviewForm() {
 
       // Submit review text + ratings (best-effort — no auth required fields sent)
       const fd = new FormData();
-      fd.append("planId", planId);
       fd.append("eventType", eventType);
       fd.append("overallRating", overall);
       fd.append("reviewText", reviewText.trim());
@@ -119,7 +131,7 @@ export default function ReviewForm() {
         fd.append("upcomingDate", upcomingDate);
         fd.append("upcomingWhatsApp", upcomingWhatsApp);
       }
-      await fetch(`${BASE_URL}/event-plans/${planId}/review`, {
+      await fetch(reviewSubmitUrl, {
         method: "POST", body: fd, credentials: "include",
       }).catch(() => {});
 
