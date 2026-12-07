@@ -41,7 +41,7 @@ export default function WeddingStationery() {
   const sectionRefs = useRef({});
 
   // Global cart from context (persists across pages)
-  const { cart, cartCount, addToCart, removeFromCart: removeFromCartCtx, itemInCart, openCart } = useStationeryCart();
+  const { cart, cartCount, addToCart, removeFromCart: removeFromCartCtx, itemInCart } = useStationeryCart();
 
   // Quantity picker modal
   const [qtyPicker, setQtyPicker]       = useState(null);
@@ -223,10 +223,10 @@ export default function WeddingStationery() {
             <div style={{ position: "relative" }}>
               <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#CCAB4A", marginBottom: 10 }}>Ready to order?</p>
               <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 300, color: "#fff", margin: "0 0 10px", fontStyle: "italic" }}>Let's design your perfect stationery</h3>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", maxWidth: 380, margin: "0 auto 22px" }}>Add items to your cart, then chat with us on WhatsApp to place your order.</p>
+              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", maxWidth: 380, margin: "0 auto 22px" }}>Add items to your cart, then review and send it to chat to place your order.</p>
               {cart.length > 0 ? (
-                <button onClick={openCart} style={{ padding: "13px 34px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#25D366,#128C7E)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 20px rgba(37,211,102,0.4)", letterSpacing: "0.03em" }}>
-                  View Cart ({cartCount} items) →
+                <button onClick={() => navigate("/my-extras")} style={{ padding: "13px 34px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#25D366,#128C7E)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 20px rgba(37,211,102,0.4)", letterSpacing: "0.03em" }}>
+                  Review Cart ({cartCount} items) →
                 </button>
               ) : (
                 <button onClick={() => navigate("/dashboard")} style={{ padding: "13px 34px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 20px rgba(196,122,46,0.4)", letterSpacing: "0.03em" }}>
@@ -378,13 +378,13 @@ export default function WeddingStationery() {
                     </button>
                     {cart.length > 0 && (
                       <button
-                        onClick={() => { setSelectedItem(null); openCart(); }}
+                        onClick={() => { setSelectedItem(null); navigate("/my-extras"); }}
                         style={{ width: "100%", padding: "12px", borderRadius: 14, border: "none", background: "linear-gradient(135deg,#25D366,#128C7E)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}
                       >
-                        View Cart ({cartCount} items) →
+                        Review Cart ({cartCount} items) →
                       </button>
                     )}
-                    <p style={{ textAlign: "center", fontSize: 11, color: "#9B7450", margin: "10px 0 0", fontStyle: "italic" }}>Add to cart, then chat on WhatsApp to place your order</p>
+                    <p style={{ textAlign: "center", fontSize: 11, color: "#9B7450", margin: "10px 0 0", fontStyle: "italic" }}>Add to cart, then review and send it to chat to place your order</p>
                   </>
                 );
               })()}

@@ -1,18 +1,13 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import tendrLogo from "../assets/logos/tendr.png";
-import AuthModal from "./AuthModal";
 import { removeVendorFromCompare, clearVendorCompare, setFinalisedVendor } from "../redux/listingFiltersSlice";
 import { selectFunConfirmed, setFunConfirmed, clearFunCart, selectFunCartItems, selectFunCartTotal } from "../redux/funActivitiesCartSlice";
 import router from "../router";
 import MiniChatWidget from "./MiniChatWidget";
 import CompareModal from "./CompareModal";
-import { FunCartDrawer } from "./FunActivitiesSection";
-import { GiftCartDrawer } from "./GiftCartDrawer";
 import { useChatOverlay } from "../context/ChatContext";
-import { useStationeryCart } from "../context/StationeryCartContext";
 import { loadPlan } from "./PlanSummaryModal";
-import GlobalStationeryCartDrawer from "./GlobalStationeryCartDrawer";
 import { selectCartItems as selectGhCartItems, selectGhConfirmed, setGhConfirmed, clearCart as clearGhCart, selectGhDeliveryForm } from "../redux/giftHamperCartSlice";
 import { selectStConfirmed, selectStForm, selectStCartSnapshot, selectStCustomizations, clearStBooking } from "../redux/stationeryBookingSlice";
 
@@ -43,17 +38,12 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const stCustomizations     = useSelector(selectStCustomizations);
   const faItems              = useSelector(selectFunCartItems);
   const faTotal              = useSelector(selectFunCartTotal);
-  const [funCartOpen, setFunCartOpen] = useState(false);
-  const [ghCartOpen, setGhCartOpen] = useState(false);
   const [anyDrawerOpen, setAnyDrawerOpen] = useState(false);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [pendingCartAction, setPendingCartAction] = useState(null);
   const [addOnsOpen, setAddOnsOpen] = useState(false);
   const [showPayPopup, setShowPayPopup] = useState(false);
   const [showPayHint, setShowPayHint] = useState(false);
   const dispatch = useDispatch();
   const { chatState, expandChat, openExistingChat, openConciergeChat, totalUnread } = useChatOverlay();
-  const { openCart: openStCart } = useStationeryCart();
   const hasMinimizedChat = chatState?.minimized && chatState?.vendor;
   const [open, setOpen] = useState(false);
   const [launcherOpen, setLauncherOpen] = useState(false);
@@ -266,20 +256,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
 
   return (
     <>
-      <GlobalStationeryCartDrawer />
-      {funCartOpen && <FunCartDrawer onClose={() => setFunCartOpen(false)} />}
-      {ghCartOpen && <GiftCartDrawer onClose={() => setGhCartOpen(false)} />}
-      <AuthModal
-        open={authModalOpen}
-        onClose={() => { setAuthModalOpen(false); setPendingCartAction(null); }}
-        onSuccess={() => {
-          setAuthModalOpen(false);
-          if (pendingCartAction === "gh")  setGhCartOpen(true);
-          if (pendingCartAction === "fun") setFunCartOpen(true);
-          if (pendingCartAction === "st")  openStCart();
-          setPendingCartAction(null);
-        }}
-      />
       {showPayPopup && (
         <>
           <div onClick={() => setShowPayPopup(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1300, backdropFilter: "blur(4px)" }} />
@@ -677,7 +653,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
       )}
 
       {/* Hide all floating UI when a cart drawer or quick-view panel is open on mobile */}
-      {(funCartOpen || ghCartOpen || anyDrawerOpen) ? null : <>
+      {anyDrawerOpen ? null : <>
 
       {/* Decor Finder chip — above View Chats on Decorator listings */}
       {/* Decor Finder chip disabled

@@ -1,15 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { syncCartToBackend } from "../utils/cartBookingSync";
-import { scheduleSyncToServer, hasEventDatePassed } from "../utils/progressSync";
+import { scheduleSyncToServer, hasCartExpired, touchCartSavedAt } from "../utils/progressSync";
 
 const CART_KEY = "tendr_stationery_cart";
 
 const StationeryCartContext = createContext(null);
 
-// No time limit while there's no event date yet; once one's set and has
-// passed, the cart clears itself on the next load instead of sticking around.
+// Flat 7-day window from the last change — clears itself on the next load
+// once that's passed, regardless of whether an event date has been set.
 function loadCart() {
-  if (hasEventDatePassed()) {
+  if (hasCartExpired(CART_KEY)) {
     try { localStorage.removeItem(CART_KEY); } catch {}
     return [];
   }
@@ -18,13 +18,13 @@ function loadCart() {
 
 function saveCart(cart) {
   try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+  touchCartSavedAt(CART_KEY);
   try { scheduleSyncToServer(localStorage.getItem('tendr_token')); } catch {}
   window.dispatchEvent(new CustomEvent("tendr:stationery-cart-changed"));
 }
 
 export function StationeryCartProvider({ children }) {
   const [cart, setCart] = useState(loadCart);
-  const [isCartOpen, setIsCartOpen] = useState(false);
 
   // Keep localStorage in sync
   useEffect(() => { saveCart(cart); }, [cart]);
@@ -61,16 +61,13 @@ export function StationeryCartProvider({ children }) {
 
   const clearCart = useCallback(() => setCart([]), []);
 
-  const openCart  = useCallback(() => setIsCartOpen(true), []);
-  const closeCart = useCallback(() => setIsCartOpen(false), []);
-
   const itemInCart = useCallback((item) => {
     const id = item._id || item.id;
     return cart.find(c => (c.item._id || c.item.id) === id);
   }, [cart]);
 
   return (
-    <StationeryCartContext.Provider value={{ cart, cartCount, addToCart, removeFromCart, updateQty, clearCart, itemInCart, isCartOpen, openCart, closeCart }}>
+    <StationeryCartContext.Provider value={{ cart, cartCount, addToCart, removeFromCart, updateQty, clearCart, itemInCart }}>
       {children}
     </StationeryCartContext.Provider>
   );

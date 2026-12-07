@@ -17,14 +17,15 @@ const GOLD = "#0EA5E9";
 const INK = "#0C2A3A";
 
 // Fixed category order — matches the fixed hierarchy the icon itself uses.
-const CATEGORY_ORDER = ["fun-activity", "gift-hamper", "gift-inspiration", "stationery"];
+// Gift Hampers' priced products and its photo-inspiration shortlist are two
+// different carts under the hood, but they present as one step here — one
+// form, one message — per the "one form per category, not per item" rule.
+const CATEGORY_ORDER = ["fun-activity", "gift-hamper", "stationery"];
 
 // The backend's SERVICE_BOOKING_TYPES list (routes/conversation.js) expects
 // 'fun-activities'/'gift-hampers' (plural) — sending the singular local keys above
 // meant its `SERVICE_BOOKING_TYPES.includes(bookingCategory)` check silently failed
 // and no EventPlan tracking record ever got created for these two categories.
-// "gift-inspiration" intentionally has no mapping — those go in as image messages,
-// not a priced EventPlan.
 const BOOKING_CATEGORY_MAP = { "fun-activity": "fun-activities", "gift-hamper": "gift-hampers", stationery: "stationery" };
 
 export default function ShortlistReviewPage() {
@@ -38,11 +39,14 @@ export default function ShortlistReviewPage() {
   const ghPhotoItems = useSelector(selectGhPhotoItems);
   const { cart: stCart, clearCart: clearStCart, removeFromCart: removeFromStCart } = useStationeryCart();
 
+  const ghCombined = [
+    ...ghItems.map(it => ({ ...it, __kind: "product" })),
+    ...ghPhotoItems.map(it => ({ ...it, __kind: "photo" })),
+  ];
   const itemsByCategory = {
-    "fun-activity":     funItems,
-    "gift-hamper":      ghItems,
-    "gift-inspiration": ghPhotoItems,
-    "stationery":       stCart,
+    "fun-activity": funItems,
+    "gift-hamper":  ghCombined,
+    "stationery":   stCart,
   };
   const steps = CATEGORY_ORDER.filter(cat => itemsByCategory[cat].length > 0);
 
@@ -81,25 +85,28 @@ export default function ShortlistReviewPage() {
   };
 
   const itemLabel = (category, item) => {
-    if (category === "fun-activity")     return `${item.emoji || "🎉"} ${item.name}`;
-    if (category === "gift-hamper")      return `🎁 ${item.name}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`;
-    if (category === "gift-inspiration") return `🖼️ ${item.name || "Gift Hamper Idea"}`;
+    if (category === "fun-activity") return `${item.emoji || "🎉"} ${item.name}`;
+    if (category === "gift-hamper") {
+      return item.__kind === "photo" ? `🖼️ ${item.name || "Gift Hamper Idea"}` : `🎁 ${item.name}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`;
+    }
     return `💌 ${item.item?.name || "Item"}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`;
   };
   const itemPrice = (category, item) => {
     if (category === "fun-activity") return item.totalPrice || item.price || 0;
-    if (category === "gift-hamper")  return item.subtotal || 0;
+    if (category === "gift-hamper")  return item.__kind === "photo" ? null : (item.subtotal || 0);
     return null; // stationery pricing varies too much per item to total simply here; inspiration photos have no price
   };
   const removeItem = (category, item) => {
     if (category === "fun-activity") dispatch(removeActivity(item.id));
-    else if (category === "gift-hamper") dispatch(removeFromGhCart(item.productId));
-    else if (category === "gift-inspiration") dispatch(removeGhPhoto(item._id));
+    else if (category === "gift-hamper") {
+      if (item.__kind === "photo") dispatch(removeGhPhoto(item._id));
+      else dispatch(removeFromGhCart(item.productId));
+    }
     else removeFromStCart(item.item);
   };
 
   const buildItems = (c, its) => its.map(it => ({
-    name: c === "stationery" ? (it.item?.name || "Item") : (c === "gift-inspiration" ? (it.name || "Gift Hamper Idea") : it.name),
+    name: c === "stationery" ? (it.item?.name || "Item") : (c === "gift-hamper" && it.__kind === "photo" ? (it.name || "Gift Hamper Idea") : it.name),
     qty: c === "gift-hamper" || c === "stationery" ? (it.quantity || 1) : 1,
     price: itemPrice(c, it) || 0,
   }));
@@ -142,14 +149,15 @@ export default function ShortlistReviewPage() {
         });
         if (res.ok) {
           succeeded.push(c);
-          // Gift inspiration photos have no price/qty to carry in `items` above — send
-          // each shortlisted photo as its own image message in the same conversation,
-          // same as the old direct-from-page "Talk to Team" flow used to.
-          if (c === "gift-inspiration") {
+          // Shortlisted inspiration photos have no price/qty to carry in `items` above —
+          // send each one as its own image message in the same conversation, same as the
+          // old direct-from-page "Talk to Team" flow used to.
+          const photoItems = c === "gift-hamper" ? its.filter(it => it.__kind === "photo") : [];
+          if (photoItems.length) {
             const data = await res.json().catch(() => ({}));
             const cid = data.conversationId;
             if (cid) {
-              for (const photo of its) {
+              for (const photo of photoItems) {
                 try { await fetch(`${BASE_URL}/messages/${cid}/message`, { method: "POST", headers, body: JSON.stringify({ sender: "user", content: `[img:${photo.url}]` }) }); } catch {}
               }
             }
@@ -165,8 +173,7 @@ export default function ShortlistReviewPage() {
     // cart so nothing silently disappears, and so it can be resent instead of resurfacing
     // as a stale duplicate of something that already succeeded.
     if (succeeded.includes("fun-activity")) { dispatch(setFunConfirmed(true)); dispatch(clearFunCart()); }
-    if (succeeded.includes("gift-hamper")) { dispatch(setGhConfirmed(true)); dispatch(clearGhCart()); }
-    if (succeeded.includes("gift-inspiration")) dispatch(clearGhPhotos());
+    if (succeeded.includes("gift-hamper")) { dispatch(setGhConfirmed(true)); dispatch(clearGhCart()); dispatch(clearGhPhotos()); }
     if (succeeded.includes("stationery")) {
       dispatch(setStBooking({ form: { ...(forms.stationery || {}) }, cartSnapshot: stCart }));
       clearStCart();

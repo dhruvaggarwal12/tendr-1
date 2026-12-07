@@ -8,7 +8,7 @@ import Footer from "../../components/Footer";
 import { useChatOverlay } from "../../context/ChatContext";
 import GiftQuiz from "../../components/GiftQuiz";
 import AuthModal from "../../components/AuthModal";
-import { addToCart as addToGhCart, removeFromCart as removeFromGhCart, clearCart as clearGhCart, updateQuantity as updateGhQuantity, selectCartItems as selectGhCartItems, addPhoto as addGhPhoto, removePhoto as removeGhPhoto, selectGhPhotoItems } from "../../redux/giftHamperCartSlice";
+import { addPhoto as addGhPhoto, removePhoto as removeGhPhoto, selectGhPhotoItems } from "../../redux/giftHamperCartSlice";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -19,7 +19,6 @@ const GiftHampersCakes = () => {
   const location = useLocation();
   const dispatch = useDispatch();
   const { token } = useSelector(s => s.auth);
-  const ghReduxItems = useSelector(selectGhCartItems);
   const { openExistingChat } = useChatOverlay();
 
   // Shared gift list — collaborative list a creator names and shares; anyone with the
@@ -82,14 +81,6 @@ const GiftHampersCakes = () => {
       setQuizOpen(true);
     }
   }, [location.search]);
-  const [products, setProducts] = useState([]);
-  const [cartItems, setCartItems] = useState({}); // productId → qty
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [checkoutForm, setCheckoutForm] = useState({ name:'', phone:'', address:'', city:'Delhi', pincode:'' });
-  const [placing, setPlacing] = useState(false);
-  const [orderDone, setOrderDone] = useState(false);
-  const [productCatFilter, setProductCatFilter] = useState('All');
-
   const filteredSamples = samples.filter(s => {
     if (selectedCategories.length > 0) {
       const cats = Array.isArray(s.category) ? s.category : (s.category ? [s.category] : []);
@@ -133,10 +124,6 @@ const GiftHampersCakes = () => {
       .then(r => r.json())
       .then(d => { setSamples(d.samples || []); setLoading(false); })
       .catch(() => setLoading(false));
-    fetch(`${BASE_URL}/gift-hampers/products`)
-      .then(r => r.json())
-      .then(d => setProducts(d.products || []))
-      .catch(() => {});
   }, []);
 
   const preview = previewIdx !== null ? filteredSamples[previewIdx] : null;
@@ -214,52 +201,6 @@ const GiftHampersCakes = () => {
       }
     } catch (e) { console.error("GiftHampersCakes chat failed:", e); }
   };
-
-  // ── Cart helpers ──────────────────────────────────────────────────────────
-  const cartCount = Object.values(cartItems).reduce((s, q) => s + q, 0);
-  const cartTotal = Object.entries(cartItems).reduce((s, [id, qty]) => {
-    const p = products.find(p => p._id === id);
-    return s + (p ? p.pricePerUnit * qty : 0);
-  }, 0);
-
-  // Also mirrors into the shared Redux gift-hamper cart (giftHamperCartSlice) so these
-  // products surface in the shortlist icon shared with Fun Activities/Stationery — kept
-  // alongside the existing local `cartItems` state the in-page checkout modal already uses,
-  // rather than replacing it, so direct checkout still works unchanged.
-  const setQty = (id, delta) => setCartItems(prev => {
-    const nextQty = Math.max(0, (prev[id] || 0) + delta);
-    const next = { ...prev, [id]: nextQty };
-    if (nextQty === 0) {
-      delete next[id];
-      dispatch(removeFromGhCart(id));
-    } else if (ghReduxItems.some(i => i.productId === id)) {
-      // Already tracked in the shared cart — set the absolute quantity so a decrement
-      // (or any out-of-sync local state) can't leave the shortlist badge/drawer stale.
-      dispatch(updateGhQuantity({ productId: id, quantity: nextQty }));
-    } else if (delta > 0) {
-      const product = products.find(p => p._id === id);
-      if (product) dispatch(addToGhCart({ product, quantity: nextQty }));
-    }
-    return next;
-  });
-
-  const placeOrder = async () => {
-    if (!checkoutForm.name || !checkoutForm.phone || !checkoutForm.address) return;
-    setPlacing(true);
-    try {
-      const items = Object.entries(cartItems).map(([productId, quantity]) => ({ productId, quantity }));
-      const r = await fetch(`${BASE_URL}/gift-hampers/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ items, customerName: checkoutForm.name, customerPhone: checkoutForm.phone, deliveryAddress: checkoutForm.address, city: checkoutForm.city, pincode: checkoutForm.pincode }),
-      });
-      if (r.ok) { setOrderDone(true); setCartItems({}); dispatch(clearGhCart()); }
-    } catch {}
-    setPlacing(false);
-  };
-
-  const productCategories = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
-  const visibleProducts = productCatFilter === 'All' ? products : products.filter(p => p.category === productCatFilter);
 
   const serif = "'Cormorant Garamond', Georgia, serif";
 
@@ -491,55 +432,6 @@ const GiftHampersCakes = () => {
           </div>
         ))}
       </div>
-
-      {/* ── Checkout modal ── */}
-      {checkoutOpen && (
-        <div onClick={() => { if (!placing) setCheckoutOpen(false); }} style={{ position:"fixed", inset:0, background:"rgba(44,26,14,0.55)", zIndex:9200, display:"flex", alignItems:"center", justifyContent:"center", padding:16, backdropFilter:"blur(3px)" }}>
-          <div onClick={e => e.stopPropagation()} style={{ background:"#FFFCF5", borderRadius:24, width:"100%", maxWidth:440, maxHeight:"90vh", overflowY:"auto", padding:"24px 22px", fontFamily:font, boxShadow:"0 24px 80px rgba(44,26,14,0.22)" }}>
-            {orderDone ? (
-              <div style={{ textAlign:"center", padding:"24px 0" }}>
-                <div style={{ fontSize:52, marginBottom:12 }}>🎁</div>
-                <div style={{ fontSize:20, fontWeight:800, color:"#2C1A0E", marginBottom:8 }}>Order Placed!</div>
-                <div style={{ fontSize:13, color:"#9B7450", lineHeight:1.7 }}>We'll confirm your order on WhatsApp and coordinate delivery across Delhi NCR.</div>
-                <button onClick={() => { setCheckoutOpen(false); setOrderDone(false); }} style={{ marginTop:20, padding:"12px 32px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", fontSize:14, fontWeight:700, cursor:"pointer", fontFamily:font }}>Done</button>
-              </div>
-            ) : (
-              <>
-                <div style={{ fontSize:17, fontWeight:800, color:"#2C1A0E", marginBottom:4 }}>Checkout</div>
-                <div style={{ fontSize:12, color:"#9B7450", marginBottom:20 }}>₹{cartTotal.toLocaleString('en-IN')} · {cartCount} item{cartCount>1?'s':''}</div>
-
-                {/* Order summary */}
-                <div style={{ background:"rgba(196,122,46,0.05)", borderRadius:12, padding:"12px 14px", marginBottom:20 }}>
-                  {Object.entries(cartItems).map(([id, qty]) => {
-                    const p = products.find(p => p._id === id);
-                    if (!p) return null;
-                    return (
-                      <div key={id} style={{ display:"flex", justifyContent:"space-between", fontSize:12.5, color:"#2C1A0E", fontWeight:600, marginBottom:5 }}>
-                        <span>{p.name} ×{qty}</span>
-                        <span style={{ color:"#C47A2E" }}>₹{(p.pricePerUnit*qty).toLocaleString('en-IN')}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {[['name','Your Name *','text'],['phone','WhatsApp Number *','tel'],['address','Delivery Address *','text'],['city','City *','text'],['pincode','Pincode','text']].map(([field, label, type]) => (
-                  <div key={field} style={{ marginBottom:12 }}>
-                    <div style={{ fontSize:11, fontWeight:700, color:"#9B7450", textTransform:"uppercase", letterSpacing:"0.08em", marginBottom:5 }}>{label}</div>
-                    <input type={type} value={checkoutForm[field]} onChange={e => setCheckoutForm(f => ({ ...f, [field]: e.target.value }))}
-                      style={{ width:"100%", padding:"10px 12px", borderRadius:10, border:"1.5px solid rgba(196,122,46,0.2)", fontFamily:font, fontSize:13.5, color:"#2C1A0E", outline:"none", background:"#fff", boxSizing:"border-box" }} />
-                  </div>
-                ))}
-
-                <button onClick={placeOrder} disabled={placing || !checkoutForm.name || !checkoutForm.phone || !checkoutForm.address}
-                  style={{ width:"100%", marginTop:8, padding:"14px", borderRadius:12, border:"none", background:(!checkoutForm.name||!checkoutForm.phone||!checkoutForm.address||placing)?"rgba(196,122,46,0.4)":"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", fontSize:15, fontWeight:800, cursor:(!checkoutForm.name||!checkoutForm.phone||!checkoutForm.address||placing)?"default":"pointer", fontFamily:font }}>
-                  {placing ? "Placing Order…" : `Place Order · ₹${cartTotal.toLocaleString('en-IN')}`}
-                </button>
-                <div style={{ fontSize:11, color:"#9B7450", textAlign:"center", marginTop:10 }}>We'll confirm on WhatsApp before dispatching</div>
-              </>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* ── GALLERY ── */}
       <section id="gh-grid" style={{ background:"#FAF7F2", padding:"clamp(48px,6vw,80px) clamp(20px,5vw,56px)" }}>
@@ -925,14 +817,11 @@ const GiftHampersCakes = () => {
           samples={samples}
           occasions={availableEventTypes}
           categories={availableGiftTypes}
-          products={[]}
-          cartItems={{}}
-          setQty={null}
           onSelect={(sample) => {
             if (!selectedPhotos.some(p => p._id === sample._id)) dispatch(addGhPhoto(sample));
             document.getElementById('gh-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
-          onClose={() => { setQuizOpen(false); if (Object.keys(cartItems).length > 0) setCheckoutOpen(true); }}
+          onClose={() => setQuizOpen(false)}
         />
       )}
 

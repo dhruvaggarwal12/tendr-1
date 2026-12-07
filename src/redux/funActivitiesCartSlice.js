@@ -1,12 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { scheduleSyncToServer, hasEventDatePassed } from '../utils/progressSync';
+import { scheduleSyncToServer, hasCartExpired, touchCartSavedAt } from '../utils/progressSync';
 
 const STORAGE_KEY = 'fa_cart';
 
-// No time limit while there's no event date yet; once one's set and has
-// passed, the cart clears itself on the next load instead of sticking around.
+// Flat 7-day window from the last change — clears itself on the next load
+// once that's passed, regardless of whether an event date has been set.
 const load = () => {
-  if (hasEventDatePassed()) {
+  if (hasCartExpired(STORAGE_KEY)) {
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     return [];
   }
@@ -15,6 +15,7 @@ const load = () => {
 };
 const save = (items) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  touchCartSavedAt(STORAGE_KEY);
   try { scheduleSyncToServer(localStorage.getItem('tendr_token')); } catch {}
 };
 

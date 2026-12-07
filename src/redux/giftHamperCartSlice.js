@@ -1,10 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { scheduleSyncToServer, hasEventDatePassed } from '../utils/progressSync';
+import { scheduleSyncToServer, hasCartExpired, touchCartSavedAt } from '../utils/progressSync';
 
-// No time limit while there's no event date yet; once one's set and has
-// passed, these clear themselves on the next load instead of sticking around.
+// Flat 7-day window from the last change — clears itself on the next load
+// once that's passed, regardless of whether an event date has been set.
 const load = () => {
-  if (hasEventDatePassed()) {
+  if (hasCartExpired('gh_cart')) {
     try { localStorage.removeItem('gh_cart'); } catch {}
     return [];
   }
@@ -13,6 +13,7 @@ const load = () => {
 };
 const save = (items) => {
   localStorage.setItem('gh_cart', JSON.stringify(items));
+  touchCartSavedAt('gh_cart');
   try { scheduleSyncToServer(localStorage.getItem('tendr_token')); } catch {}
 };
 
@@ -21,7 +22,7 @@ const save = (items) => {
 // shortlisted photo has neither. Persisted the same way so it survives page navigation
 // instead of living in page-local useState, and surfaces in the shared shortlist icon.
 const loadPhotos = () => {
-  if (hasEventDatePassed()) {
+  if (hasCartExpired('gh_photo_shortlist')) {
     try { localStorage.removeItem('gh_photo_shortlist'); } catch {}
     return [];
   }
@@ -30,6 +31,7 @@ const loadPhotos = () => {
 };
 const savePhotos = (photos) => {
   localStorage.setItem('gh_photo_shortlist', JSON.stringify(photos));
+  touchCartSavedAt('gh_photo_shortlist');
   try { scheduleSyncToServer(localStorage.getItem('tendr_token')); } catch {}
 };
 
