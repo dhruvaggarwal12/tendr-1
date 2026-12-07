@@ -2395,21 +2395,22 @@ const AdminDashboard = () => {
               );
             })()}
 
-            {/* ── Combined Vendor Requests ────────────────────────────────────────
-               Build a Package / Get a Package / the shortlist icon, where the
-               customer said "no" to letting Tendr substitute vendors — one
-               request per customer covering the whole lineup. Admin-only: no
-               vendor sees this on their own side. */}
+            {/* ── Package Bookings (Build a Package / Get a Package) ─────────────
+               Every multi-vendor booking from these two flows, Yes or No alike —
+               one entry per customer covering the whole vendor lineup plus event
+               details. The Yes/No answer is shown per card so admin knows which
+               ones are locked to the exact vendors vs open to a substitute.
+               Admin-only: no vendor sees this on their own side. */}
             <div className="mb-8">
               <div className="adm-section-header" style={{ marginBottom: 16 }}>
-                <span className="adm-section-title">Combined Vendor Requests</span>
+                <span className="adm-section-title">Package Bookings</span>
                 <span className="adm-section-count">{smartPlans.length}</span>
               </div>
               {loadingSmartPlans ? (
                 <div style={{ textAlign: "center", padding: "24px", color: "#9B7450" }}>Loading…</div>
               ) : smartPlans.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
-                  No combined vendor requests yet.
+                  No package bookings yet.
                 </div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -2444,10 +2445,15 @@ const AdminDashboard = () => {
                               {plan.eventDetails?.eventType || "Event"}{plan.eventDetails?.date ? ` · ${plan.eventDetails.date}` : ""}{plan.eventDetails?.location ? ` · ${plan.eventDetails.location}` : ""}
                             </div>
                           </div>
-                          <button onClick={() => updateStatus(nextStatus)}
-                            style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, border: `1.5px solid ${meta.border}`, background: meta.bg, color: meta.color, cursor: "pointer", whiteSpace: "nowrap" }}>
-                            {meta.label} — click to advance
-                          </button>
+                          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                            <span style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, whiteSpace: "nowrap", border: plan.openToAlternateVendor ? "1.5px solid #bfdbfe" : "1.5px solid rgba(196,122,46,0.3)", background: plan.openToAlternateVendor ? "#eff6ff" : "rgba(196,122,46,0.08)", color: plan.openToAlternateVendor ? "#0369a1" : "#C47A2E" }}>
+                              {plan.openToAlternateVendor ? "Open to substitute" : "Exact vendors only"}
+                            </span>
+                            <button onClick={() => updateStatus(nextStatus)}
+                              style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, border: `1.5px solid ${meta.border}`, background: meta.bg, color: meta.color, cursor: "pointer", whiteSpace: "nowrap" }}>
+                              {meta.label} — click to advance
+                            </button>
+                          </div>
                         </div>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                           {(plan.vendorSlots || []).map((slot, i) => (

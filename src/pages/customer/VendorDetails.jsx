@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { addToShortlist, isInShortlist } from "../../components/ShortlistFloat";
+import { markVendorChatStarted, hasVendorChatStarted } from "../../utils/progressSync";
 import SEO, { vendorPageTitle, vendorPageDescription } from "../../components/SEO";
 import GigProProfileView from "../../components/GigProProfileView";
 import VendorAvailabilityPrompt from "../../components/VendorAvailabilityPrompt";
@@ -144,6 +145,7 @@ const VendorDetailsPage = () => {
   // Visitor arrived via vendor's own shared direct link → show socials, bypass Tendr chat
   const isDirectLink = new URLSearchParams(location.search).get("src") === "direct";
   const [shortlistTick, setShortlistTick] = useState(0);
+  const [chatReqTick, setChatReqTick] = useState(0);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryForm, setEnquiryForm] = useState({ name: '', phone: '', eventType: '', eventDate: '', message: '' });
   const [enquiryLoading, setEnquiryLoading] = useState(false);
@@ -420,7 +422,9 @@ const VendorDetailsPage = () => {
   const handleAvailabilityAnswer = (allowSubstitute) => {
     const eventDetails = availabilityPrompt?.eventDetails || {};
     setAvailabilityPrompt(null);
-    requestOrChatWithVendor({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }, allowSubstitute, eventDetails).catch(console.error);
+    requestOrChatWithVendor({ _id: vendor._id, name: vendor.name, serviceType: vendor.serviceType }, allowSubstitute, eventDetails)
+      .then(() => { markVendorChatStarted(vendor._id); setChatReqTick(t => t + 1); })
+      .catch(console.error);
   };
 
   const openGigHeroChat = () => {
@@ -992,15 +996,23 @@ const VendorDetailsPage = () => {
                     >
                       🎤 Book Artist
                     </button>
-                  ) : (
-                  <button
-                    onClick={openGigHeroChat}
-                    style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: "0 3px 12px rgba(196,122,46,0.4)", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    {!token ? "Sign In to Chat" : "Chat to Book"}
-                  </button>
-                )}
+                  ) : (() => {
+                    void chatReqTick;
+                    const alreadyChatted = !!token && hasVendorChatStarted(vendor._id);
+                    return (
+                      <button
+                        onClick={openGigHeroChat}
+                        style={{ flex: 1, padding: "12px", borderRadius: 10, border: alreadyChatted ? "1.5px solid rgba(34,197,94,0.3)" : "none", background: alreadyChatted ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: alreadyChatted ? "#16a34a" : "#fff", fontSize: 14, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: alreadyChatted ? "none" : "0 3px 12px rgba(196,122,46,0.4)", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}
+                      >
+                        {alreadyChatted ? "✓ Already in Chat" : (
+                          <>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            {!token ? "Sign In to Chat" : "Chat to Book"}
+                          </>
+                        )}
+                      </button>
+                    );
+                  })()}
               </div>
               {!isDirectLink && <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
               {/* Contact directly — only on direct link visits */}
@@ -1332,15 +1344,23 @@ const VendorDetailsPage = () => {
                         {myOrderActive ? "💬 Already in Chat" : slActive ? "✓ Shortlisted" : "Shortlist Vendor"}
                       </button>
                     );
-                  })() : (
-                    <button
-                      onClick={openGigHeroChat}
-                      style={{ flex: 1, padding: "14px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: "0 4px 16px rgba(196,122,46,0.4)", letterSpacing: "0.01em", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                      {!token ? "Sign In to Chat" : "Chat to Book"}
-                    </button>
-                  )}
+                  })() : (() => {
+                    void chatReqTick;
+                    const alreadyChatted = !!token && hasVendorChatStarted(vendor._id);
+                    return (
+                      <button
+                        onClick={openGigHeroChat}
+                        style={{ flex: 1, padding: "14px", borderRadius: 12, border: alreadyChatted ? "1.5px solid rgba(34,197,94,0.3)" : "none", background: alreadyChatted ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: alreadyChatted ? "#16a34a" : "#fff", fontSize: 15, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: alreadyChatted ? "none" : "0 4px 16px rgba(196,122,46,0.4)", letterSpacing: "0.01em", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
+                      >
+                        {alreadyChatted ? "✓ Already in Chat" : (
+                          <>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            {!token ? "Sign In to Chat" : "Chat to Book"}
+                          </>
+                        )}
+                      </button>
+                    );
+                  })()}
                 </div>
                 {!isDirectLink && <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
 

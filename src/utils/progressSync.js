@@ -16,10 +16,10 @@
  *   tendr_budget_v2        — 7 days or until event date
  *   tendr:chat_req:*       — 7 days or until event date
  *   tendr:session:discovery — 7 days or until event date
- *   fa_cart                 — no expiry unless an event date is set, then until that date
- *   gh_cart                 — no expiry unless an event date is set, then until that date
- *   gh_photo_shortlist      — no expiry unless an event date is set, then until that date
- *   tendr_stationery_cart   — no expiry unless an event date is set, then until that date
+ *   fa_cart                 — flat 7 days from last change
+ *   gh_cart                 — flat 7 days from last change
+ *   gh_photo_shortlist      — flat 7 days from last change
+ *   tendr_stationery_cart   — flat 7 days from last change
  *   tendr_shortlist         — no expiry unless an event date is set, then until that date
  *   tendr_guest_list        — until event date
  *   tendr_guestlist_total_count — until event date
@@ -69,6 +69,38 @@ const isExpired = (item) => {
   if (!item.__expiresAt) return false;
   return Date.now() > item.__expiresAt;
 };
+
+/**
+ * Marks that a chat or request has been started with this vendor from Browse
+ * Vendors/their profile, so revisiting it later shows "Already in Chat"
+ * instead of the chat button again. Same expiry as everything else here:
+ * 7 days, or until the event date (+1 day) once one's been set.
+ */
+export const markVendorChatStarted = (vendorId) => {
+  if (!vendorId) return;
+  set(`tendr:chat_req:${vendorId}`, { __expiresAt: eventExpiry() });
+};
+
+export const hasVendorChatStarted = (vendorId) => {
+  if (!vendorId) return false;
+  const item = get(`tendr:chat_req:${vendorId}`);
+  if (!item || isExpired(item)) { del(`tendr:chat_req:${vendorId}`); return false; }
+  return true;
+};
+
+/**
+ * Flat 7-day TTL for the Fun Activities / Gift Hampers / Stationery cart
+ * keys, which used to key off hasEventDatePassed() (no expiry until an
+ * event date was set) — these are a flat sliding window instead, tracked
+ * via a sibling `${key}:savedAt` timestamp so the cart's own stored shape
+ * (a plain array, read directly elsewhere) doesn't need to change.
+ */
+export const hasCartExpired = (key) => {
+  const savedAt = get(`${key}:savedAt`);
+  if (!savedAt) return false;
+  return Date.now() > savedAt + SEVEN_DAYS;
+};
+export const touchCartSavedAt = (key) => set(`${key}:savedAt`, Date.now());
 
 // ─── snapshot: read all progress from localStorage ──────────────────────────
 
