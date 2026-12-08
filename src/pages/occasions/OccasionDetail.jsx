@@ -28,6 +28,8 @@ import PerformerSuggestions from "../../components/PerformerSuggestions";
 import DecorAnalyzer from "../../components/DecorAnalyzer";
 import EntryExperiences, { getEntryExperienceSuggestions } from "../../components/EntryExperiences";
 import { useRecommendationTracking } from "../../hooks/useRecommendationTracking";
+import AuthModal from "../../components/AuthModal.jsx";
+import { eventExpiry, SEVEN_DAYS, scheduleSyncToServer } from "../../utils/progressSync";
 
 /* ── tokens ── */
 const font  = "'Outfit', sans-serif";
@@ -2408,6 +2410,11 @@ export default function OccasionDetail(){
   const [notesPromptOpen,setNotesPromptOpen]=useState(false);
   const [notesPromptAction,setNotesPromptAction]=useState(null); // "quickplan" | "stepbystep"
 
+  // Auth gate for "Share with Tendr Team" — shown in place (no navigation) so
+  // the whole in-progress plan stays in React state; onSuccess re-runs the
+  // exact same send once the user is logged in. Same pattern as EventPlanning.jsx.
+  const [authModalOpen,setAuthModalOpen]=useState(false);
+
   // Guest List cross-sell (opened via the "Guest List" cross-sell chip, in its own
   // tab) writes its live guest count to this key on every change. Listening for the
   // "storage" event picks that up without needing the two pages to share a route, so
@@ -2738,11 +2745,15 @@ export default function OccasionDetail(){
     return saved;
   }
 
-  /* load saved plan on mount — restores all form state including step */
+  /* load saved plan on mount — restores all form state including step, unless
+     the draft has expired (7 days if it was saved while logged out, else
+     event date+1 — see the save effect below) */
   useEffect(()=>{
     try{
       const saved=JSON.parse(localStorage.getItem(PLAN_KEY)||"null");
-      if(saved&&saved.step>0){
+      if(saved&&saved.__expiresAt&&Date.now()>saved.__expiresAt){
+        localStorage.removeItem(PLAN_KEY);
+      } else if(saved&&saved.step>0){
         const migrated=migrateStepNumber(saved);
         setSavedPlan(migrated);
         restorePlan(migrated);
@@ -2760,10 +2771,12 @@ export default function OccasionDetail(){
         selectedActivities,customCatering,customDecor,decorFocusAreas,customActivities,customEventName,customEventDesc,
         selectedEntryExperiences,entryExperiencesSkipped,
         savedAt:new Date().toISOString(),
+        __expiresAt: token ? eventExpiry() : Date.now()+SEVEN_DAYS,
       }));
       saveResumeUrl(`/occasions/${slug}`);
+      scheduleSyncToServer(token);
     }
-  },[planMode,step,guests,date,eventStartTime,budget,city,venueType,venueProvides,ageGroups,theme,themeChoiceMade,vendors,vendorPackages,cateringType,cakeType,inviteType,gifts,giftQuantities,checked,selectedEntryExperiences,entryExperiencesSkipped]);
+  },[planMode,step,guests,date,eventStartTime,budget,city,venueType,venueProvides,ageGroups,theme,themeChoiceMade,vendors,vendorPackages,cateringType,cakeType,inviteType,gifts,giftQuantities,checked,selectedEntryExperiences,entryExperiencesSkipped,token]);
 
   /* Sync to main eventPlanning session so the Navbar plan icon activates.
      Placed after `occasion` is declared to avoid TDZ in the production bundle. */
@@ -3124,6 +3137,20 @@ export default function OccasionDetail(){
       city, venueType, groups, journey, itinerary, itineraryLate:itineraryRunsLate(itinerary),
       prep, timeline, equipment, checklist:occasion.checklist||[], budgetSplit,
     };
+  };
+
+  // "Share with Tendr Team" (step 8) — extracted so it can run either right
+  // away (already logged in) or automatically once AuthModal reports success,
+  // with no navigation in between so nothing here is ever re-entered.
+  const sendPlanToChat=async()=>{
+    const planText = buildPlanText(occasion,{guests,date,city,venueType,theme,vendors,vendorPackages,budget,ageGroups,selectedActivities,customActivities,celebrantName,gifts,giftQuantities,selectedEntryExperiences,ghProducts});
+    const pdfToken=await buildPlanPdfChatToken(buildPlanDataForPdf(),occasion.name);
+    openOccasionsChat(pdfToken?`${planText}\n\n${pdfToken}`:planText);
+    try{
+      const sp={eventDetails:{eventType:occasion.name,date,location:city,guests,budget},vendorSlots:vendors.map(cat=>({category:cat,vendorName:"",estimatedCost:0,status:"Pending"})),selectedPackages:vendorPackages,chatSent:true,slug};
+      localStorage.setItem("tendr_smart_plan",JSON.stringify(sp));
+      window.dispatchEvent(new CustomEvent("tendr:plan-confirmed"));
+    }catch{}
   };
 
   const smartVendors=getSmartVendors(occasion,theme,ageGroups,venueType,budget,guests);
@@ -6387,26 +6414,18 @@ export default function OccasionDetail(){
               </button>
             )}
             {step===8&&(
-              <button onClick={async()=>{
-                if(token){
-                  const planText = buildPlanText(occasion,{guests,date,city,venueType,theme,vendors,vendorPackages,budget,ageGroups,selectedActivities,customActivities,celebrantName,gifts,giftQuantities,selectedEntryExperiences,ghProducts});
-                  const pdfToken=await buildPlanPdfChatToken(buildPlanDataForPdf(),occasion.name);
-                  openOccasionsChat(pdfToken?`${planText}\n\n${pdfToken}`:planText);
-                  try{
-                    const sp={eventDetails:{eventType:occasion.name,date,location:city,guests,budget},vendorSlots:vendors.map(cat=>({category:cat,vendorName:"",estimatedCost:0,status:"Pending"})),selectedPackages:vendorPackages,chatSent:true,slug};
-                    localStorage.setItem("tendr_smart_plan",JSON.stringify(sp));
-                    window.dispatchEvent(new CustomEvent("tendr:plan-confirmed"));
-                  }catch{}
-                } else {
-                  navigate("/signup");
-                }
-              }} style={btnPrimary}>
+              <button onClick={()=>{ if(token) sendPlanToChat(); else setAuthModalOpen(true); }} style={btnPrimary}>
                 Share with Tendr Team →
               </button>
             )}
           </div>
         </div>
       )}
+      <AuthModal
+        open={authModalOpen}
+        onClose={()=>setAuthModalOpen(false)}
+        onSuccess={()=>{ setAuthModalOpen(false); sendPlanToChat(); }}
+      />
     </div>
   );
 }

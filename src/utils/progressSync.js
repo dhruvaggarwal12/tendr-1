@@ -24,11 +24,12 @@
  *   tendr_guest_list        — until event date
  *   tendr_guestlist_total_count — until event date
  *   tendr_payment_tracker   — until event date
+ *   tendr-plan-*            — 7 days if saved while logged out, else event date+1
  */
 
 import { saveUserProgress, loadUserProgress } from "../apis/userApi";
 
-const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+export const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -45,7 +46,7 @@ const getEventDate = () => {
 };
 
 /** Returns ms timestamp for expiry: event date + 1 day, or fallback */
-const eventExpiry = (fallbackMs = SEVEN_DAYS) => {
+export const eventExpiry = (fallbackMs = SEVEN_DAYS) => {
   const date = getEventDate();
   if (date) return new Date(date).getTime() + 24 * 60 * 60 * 1000;
   return Date.now() + fallbackMs;
@@ -193,6 +194,18 @@ export const readProgressSnapshot = () => {
   const guestListCount = get("tendr_guestlist_total_count") || null;
   const paymentTracker = get("tendr_payment_tracker") || null;
 
+  // Occasion plan drafts — one per occasion slug, collected by prefix (same
+  // approach as the tendr:chat-done:*/tendr:chat_req:* scans above).
+  const occasionPlans = {};
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith("tendr-plan-")) {
+        const s = get(k);
+        if (s && !isExpired(s)) occasionPlans[k.slice("tendr-plan-".length)] = s;
+      }
+    });
+  } catch {}
+
   return {
     savedVendors,
     compareSelected,
@@ -214,6 +227,7 @@ export const readProgressSnapshot = () => {
     guestList,
     guestListCount,
     paymentTracker,
+    occasionPlans,
     __savedAt: Date.now(),
   };
 };
@@ -228,7 +242,7 @@ export const restoreProgressSnapshot = (snapshot) => {
     smartPlan, timelineProgress, timelineForm, checklistProgress, checklistForm,
     budgetProgress, chatRequests, discoverySession,
     funCart, giftHamperCart, giftHamperPhotoShortlist, stationeryCart, vendorShortlist,
-    guestList, guestListCount, paymentTracker,
+    guestList, guestListCount, paymentTracker, occasionPlans,
   } = snapshot;
 
   // Saved vendors — restore with per-item __savedAt (use Date.now() if missing)
@@ -336,6 +350,15 @@ export const restoreProgressSnapshot = (snapshot) => {
   if (guestList && !get("tendr_guest_list")) set("tendr_guest_list", guestList);
   if (guestListCount != null && !get("tendr_guestlist_total_count")) set("tendr_guestlist_total_count", guestListCount);
   if (paymentTracker && !get("tendr_payment_tracker")) set("tendr_payment_tracker", paymentTracker);
+
+  // Occasion plan drafts — one per slug, never clobber a draft already being
+  // built on this device.
+  if (occasionPlans && typeof occasionPlans === "object") {
+    Object.entries(occasionPlans).forEach(([slug, data]) => {
+      const key = `tendr-plan-${slug}`;
+      if (!get(key) && !isExpired(data)) set(key, data);
+    });
+  }
 };
 
 // ─── debounced save to server ────────────────────────────────────────────────
