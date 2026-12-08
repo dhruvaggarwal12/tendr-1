@@ -176,7 +176,18 @@ export function ChatProvider({ children }) {
     });
     if (!res.ok) throw new Error("Failed to start request with this vendor.");
     const data = await res.json();
-    openExistingChat(data.conversationId, { _id: "all-bookings", name: "Tendr Team", serviceType: "My Order" });
+    // Pending admin review (see EventPlan.adminReviewStatus) — don't open the
+    // chat yet; just confirm via toast. Once admin accepts it in the Chat
+    // Requests tab, the customer is notified on WhatsApp instead.
+    if (data.pending) {
+      setToast({
+        conversationId: data.conversationId,
+        title: "Request sent",
+        body: "We'll let you know once it's confirmed.",
+      });
+    } else {
+      openExistingChat(data.conversationId, { _id: "all-bookings", name: "Tendr Team", serviceType: "My Order" });
+    }
     return data;
   };
 

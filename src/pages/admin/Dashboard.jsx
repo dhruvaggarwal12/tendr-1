@@ -287,6 +287,7 @@ async function extractPdfPages(file) {
 
 const sidebar_arr = [
   { label: "Dashboard",        icon: <LayoutDashboard size={22} />,   key: "Dashboard" },
+  { label: "Chat Requests",    icon: <span style={{ fontSize: 18 }}>📨</span>, key: "ChatRequests" },
   { label: "Bookings",         icon: <CalendarFold size={22} />,      key: "Bookings" },
   { label: "Change Requests",  icon: <CalendarClock size={22} />,     key: "ChangeRequests" },
   { label: "Vendors",          icon: <BriefcaseBusiness size={22} />, key: "Vendors" },
@@ -1052,6 +1053,11 @@ const AdminDashboard = () => {
   // customer said "No" to substituting vendors) — admin-only, no vendor sees these.
   const [smartPlans, setSmartPlans] = useState([]);
   const [loadingSmartPlans, setLoadingSmartPlans] = useState(true);
+  // "No, just them" vendor requests awaiting admin review (Chat Requests tab)
+  const [vendorRequests, setVendorRequests] = useState([]);
+  const [loadingVendorRequests, setLoadingVendorRequests] = useState(true);
+  const [vendorRequestBusy, setVendorRequestBusy] = useState({}); // { [eventPlanId]: bool }
+  const [vendorRequestDecided, setVendorRequestDecided] = useState({}); // { [eventPlanId]: { action, vendorName, customerPhone, customerName, conversationId, serviceType } }
   // ── Coordinator picker modal ────────────────────────────────────────────────
   const [coordModal, setCoordModal] = useState(null); // null | { mode: 'booking'|'chat', payload: any }
   const [approvedCoords, setApprovedCoords] = useState([]);
@@ -1353,6 +1359,19 @@ const AdminDashboard = () => {
   }, [recentChats, pendingConciergeId]);
 
 
+  // Keep the Chat Requests tab fresh while it's open — new "No, just them"
+  // requests can arrive at any time.
+  useEffect(() => {
+    if (!token || !isAdminToken || activeDropdown !== "chatrequests") return;
+    const load = () => adminFetch(`${BASE_URL}/admin/vendor-requests`)
+      .then((r) => r.json())
+      .then((data) => setVendorRequests(data.requests || []))
+      .catch(() => {});
+    load();
+    const interval = setInterval(load, 20000);
+    return () => clearInterval(interval);
+  }, [token, activeDropdown]);
+
   // Fetch WhatsApp reminders due today
   useEffect(() => {
     if (!token || !isAdminToken) return;
@@ -1385,6 +1404,11 @@ const AdminDashboard = () => {
       .then((r) => r.json())
       .then((data) => { setSmartPlans(data.plans || []); setLoadingSmartPlans(false); })
       .catch((e) => { setLoadingSmartPlans(false); if (e?.message !== '401') console.error('smart-plans fetch:', e); });
+
+    adminFetch(`${BASE_URL}/admin/vendor-requests`)
+      .then((r) => r.json())
+      .then((data) => { setVendorRequests(data.requests || []); setLoadingVendorRequests(false); })
+      .catch((e) => { setLoadingVendorRequests(false); if (e?.message !== '401') console.error('vendor-requests fetch:', e); });
 
     adminFetch(`${BASE_URL}/admin/vendor-stats`)
       .then((r) => r.json())
@@ -1951,7 +1975,98 @@ const AdminDashboard = () => {
 
         {activeDropdown === "chatrequests" && (
           <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-4 overflow-y-auto">
-            <div className="text-center py-16 text-gray-400 text-lg">Chat Requests have been removed. All chats start directly.</div>
+            <div className="heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl my-4 text-[#d08f4e]">
+              Chat Requests
+            </div>
+            <p className="text-sm text-gray-500 mb-4">
+              "No, just them" vendor requests — accept to let them into the customer's chat, or reject so they can pick another vendor.
+            </p>
+
+            {loadingVendorRequests && !vendorRequests.length && (
+              <div className="text-center py-16 text-gray-400 text-lg">Loading…</div>
+            )}
+            {!loadingVendorRequests && !vendorRequests.length && (
+              <div className="text-center py-16 text-gray-400 text-lg">No pending vendor requests.</div>
+            )}
+
+            <div className="flex flex-col gap-3">
+              {vendorRequests.map((r) => {
+                const decided = vendorRequestDecided[r.eventPlanId];
+                const busy = !!vendorRequestBusy[r.eventPlanId];
+                return (
+                  <div key={r.eventPlanId} className="bg-white rounded-xl border border-[#f0e4c0] p-4 shadow-sm">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div>
+                        <div className="font-bold text-[#2C1A0E]">{r.customerName} → {r.vendorName}</div>
+                        <div className="text-xs text-gray-500 mt-1">
+                          {r.serviceType} · {r.eventType} · {r.guests} guests · {r.location} · {r.date}
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-400">{r.createdAt ? new Date(r.createdAt).toLocaleString() : ""}</div>
+                    </div>
+
+                    {!decided ? (
+                      <div className="flex gap-2 mt-3">
+                        <button
+                          disabled={busy}
+                          onClick={async () => {
+                            setVendorRequestBusy((b) => ({ ...b, [r.eventPlanId]: true }));
+                            try {
+                              const res = await adminFetch(`${BASE_URL}/admin/vendor-requests/${r.eventPlanId}/approve`, { method: "POST" });
+                              const data = await res.json();
+                              setVendorRequests((list) => list.filter((x) => x.eventPlanId !== r.eventPlanId));
+                              setVendorRequestDecided((d) => ({ ...d, [r.eventPlanId]: { action: "approved", vendorName: r.vendorName, customerName: r.customerName, customerPhone: r.customerPhone, conversationId: data.conversationId, serviceType: r.serviceType } }));
+                            } catch { /* noop */ }
+                            setVendorRequestBusy((b) => ({ ...b, [r.eventPlanId]: false }));
+                          }}
+                          className="px-4 py-2 rounded-full bg-green-600 text-white text-sm font-semibold disabled:opacity-50"
+                        >
+                          ✓ Accept
+                        </button>
+                        <button
+                          disabled={busy}
+                          onClick={async () => {
+                            setVendorRequestBusy((b) => ({ ...b, [r.eventPlanId]: true }));
+                            try {
+                              await adminFetch(`${BASE_URL}/admin/vendor-requests/${r.eventPlanId}/reject`, { method: "POST" });
+                              setVendorRequests((list) => list.filter((x) => x.eventPlanId !== r.eventPlanId));
+                              setVendorRequestDecided((d) => ({ ...d, [r.eventPlanId]: { action: "rejected", vendorName: r.vendorName, customerName: r.customerName, customerPhone: r.customerPhone, serviceType: r.serviceType } }));
+                            } catch { /* noop */ }
+                            setVendorRequestBusy((b) => ({ ...b, [r.eventPlanId]: false }));
+                          }}
+                          className="px-4 py-2 rounded-full bg-white border border-red-300 text-red-600 text-sm font-semibold disabled:opacity-50"
+                        >
+                          ✗ Reject
+                        </button>
+                      </div>
+                    ) : (() => {
+                      const phone = (decided.customerPhone || "").replace(/\D/g, "").slice(-10);
+                      const waMsg = decided.action === "approved"
+                        ? encodeURIComponent(`Hi ${decided.customerName}! Good news — ${decided.vendorName} has been confirmed for your event. Continue the conversation here → https://tendr.co.in/dashboard?openChat=${decided.conversationId}`)
+                        : encodeURIComponent(`Hi ${decided.customerName}, unfortunately ${decided.vendorName} isn't available — please select another vendor here → https://tendr.co.in/listings/${encodeURIComponent(decided.serviceType)}`);
+                      return (
+                        <div className="flex items-center gap-2 mt-3 flex-wrap">
+                          <span className={`text-sm font-semibold ${decided.action === "approved" ? "text-green-600" : "text-red-600"}`}>
+                            {decided.action === "approved" ? "✓ Accepted" : "✗ Rejected"}
+                          </span>
+                          {phone && (
+                            <a
+                              href={`https://wa.me/91${phone}?text=${waMsg}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 rounded-full text-white text-sm font-semibold"
+                              style={{ background: "#25D366" }}
+                            >
+                              📲 Notify on WhatsApp
+                            </a>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -4447,16 +4562,29 @@ const AdminDashboard = () => {
                     {selectedChat.serviceType === "My Order" && (() => {
                       const custId = selectedChat.customerId?._id || selectedChat.customerId;
                       const custPlans = eventPlans.filter(p => String(p.customerId?._id || p.customerId) === String(custId));
-                      if (!custPlans.length) return null;
+                      // Smart Plan categories get the exact same per-category price + finalize
+                      // treatment as EventPlan tabs — each slot keyed by "smartPlanId:category"
+                      // instead of a Mongo _id, since slots have no id of their own.
+                      const custSmartPlans = smartPlans.filter(sp => String(sp.customerId?._id || sp.customerId) === String(custId));
+                      const slotItems = custSmartPlans.flatMap(sp => (sp.vendorSlots || []).map(slot => ({
+                        pid: `${sp._id}:${slot.category}`,
+                        smartPlanId: sp._id,
+                        category: slot.category,
+                        name: slot.category,
+                        quotedPrice: slot.quotedPrice || 0,
+                        priceFinalized: !!slot.priceFinalized,
+                      })));
+                      if (!custPlans.length && !slotItems.length) return null;
                       const BK_LABELS = { 'you-do-it': 'You Do It', 'let-us-do-it': 'Let Us Do It', 'fun-activities': 'Fun Activities', stationery: 'Stationery', 'gift-hampers': 'Gift Hampers', occasions: 'Occasions', 'vendor-enquiry': 'Vendor' };
-                      const total = custPlans.reduce((s, p) => s + (p.quotedPrice || 0), 0);
-                      const confirmed = custPlans.filter(p => p.quotedPrice > 0).length;
+                      const total = custPlans.reduce((s, p) => s + (p.quotedPrice || 0), 0) + slotItems.reduce((s, it) => s + (it.quotedPrice || 0), 0);
+                      const confirmed = custPlans.filter(p => p.quotedPrice > 0).length + slotItems.filter(it => it.quotedPrice > 0).length;
+                      const totalCount = custPlans.length + slotItems.length;
                       return (
                         <div style={{ background: "#FFF9EE", borderBottom: "1px solid rgba(196,122,46,0.15)", flexShrink: 0 }}>
                           <div style={{ padding: "9px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                               <span style={{ fontSize: 11.5, fontWeight: 800, color: "#C47A2E" }}>📦 Services</span>
-                              <span style={{ fontSize: 11, color: "#9B7450" }}>{confirmed}/{custPlans.length} priced</span>
+                              <span style={{ fontSize: 11, color: "#9B7450" }}>{confirmed}/{totalCount} priced</span>
                               {custPlans.map(p => {
                                 const name = p.bookingType === 'vendor-enquiry' ? (p.vendorName || 'Vendor') : (BK_LABELS[p.bookingType] || p.bookingType);
                                 return (
@@ -4465,6 +4593,11 @@ const AdminDashboard = () => {
                                   </span>
                                 );
                               })}
+                              {slotItems.map(it => (
+                                <span key={it.pid} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 9px", borderRadius: 100, background: it.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.08)", color: it.quotedPrice > 0 ? "#15803d" : "#9B7450", border: `1px solid ${it.quotedPrice > 0 ? "rgba(21,128,61,0.2)" : "rgba(196,122,46,0.15)"}` }}>
+                                  {it.name}{it.quotedPrice > 0 ? ` — ₹${it.quotedPrice.toLocaleString("en-IN")}` : ""}
+                                </span>
+                              ))}
                             </div>
                             {total > 0 && <span style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E" }}>Total: ₹{total.toLocaleString("en-IN")}</span>}
                           </div>
@@ -4520,6 +4653,62 @@ const AdminDashboard = () => {
                                   />
                                   {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
                                   {!savingBkPrice[pid] && plan.priceFinalized ? (
+                                    <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
+                                  ) : !savingBkPrice[pid] && current > 0 ? (
+                                    <button onClick={finalizePrice} style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: "#15803d", border: "none", borderRadius: 100, padding: "2px 8px", cursor: "pointer" }}>Finalize</button>
+                                  ) : null}
+                                </div>
+                              );
+                            })}
+                            {slotItems.map(it => {
+                              const pid = it.pid;
+                              const current = myBookingPrices[pid] !== undefined ? myBookingPrices[pid] : (it.quotedPrice || "");
+                              const savePrice = async () => {
+                                const val = Number(String(current).replace(/[^0-9.]/g, ''));
+                                setSavingBkPrice(p => ({ ...p, [pid]: true }));
+                                try {
+                                  const r = await fetch(`${BASE_URL}/admin/smart-plans/${it.smartPlanId}/slots/${encodeURIComponent(it.category)}/set-price`, {
+                                    method: 'PATCH',
+                                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                                    credentials: 'include',
+                                    body: JSON.stringify({ quotedPrice: val }),
+                                  });
+                                  if (r.ok) {
+                                    const data = await r.json().catch(() => null);
+                                    setSmartPlans(prev => prev.map(sp => sp._id !== it.smartPlanId ? sp : { ...sp, vendorSlots: sp.vendorSlots.map(s => s.category === it.category ? { ...s, quotedPrice: val, priceFinalized: data ? !!data.priceFinalized : s.priceFinalized } : s) }));
+                                  }
+                                } catch {} finally { setSavingBkPrice(p => ({ ...p, [pid]: false })); }
+                              };
+                              const finalizePrice = async () => {
+                                const val = Number(String(current).replace(/[^0-9.]/g, ''));
+                                if (!val || val <= 0) return;
+                                setSavingBkPrice(p => ({ ...p, [pid]: true }));
+                                try {
+                                  const r = await fetch(`${BASE_URL}/admin/smart-plans/${it.smartPlanId}/slots/${encodeURIComponent(it.category)}/finalize-price`, {
+                                    method: 'PATCH',
+                                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                                    credentials: 'include',
+                                    body: JSON.stringify({ quotedPrice: val }),
+                                  });
+                                  if (r.ok) {
+                                    const data = await r.json().catch(() => null);
+                                    setSmartPlans(prev => prev.map(sp => sp._id !== it.smartPlanId ? sp : { ...sp, vendorSlots: sp.vendorSlots.map(s => s.category === it.category ? { ...s, quotedPrice: val, priceFinalized: true } : s) }));
+                                    if (data && data.notified === false) alert('Price finalized, but this booking has no linked chat — the customer was not notified.');
+                                  }
+                                } catch {} finally { setSavingBkPrice(p => ({ ...p, [pid]: false })); }
+                              };
+                              return (
+                                <div key={pid} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
+                                  <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{it.name}</span>
+                                  <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>₹</span>
+                                  <input type="number" placeholder="0" value={current} min="0"
+                                    onChange={e => setMyBookingPrices(p => ({ ...p, [pid]: e.target.value }))}
+                                    onBlur={savePrice} onKeyDown={e => e.key === 'Enter' && savePrice()}
+                                    title={it.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
+                                    style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", background: "transparent" }}
+                                  />
+                                  {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                                  {!savingBkPrice[pid] && it.priceFinalized ? (
                                     <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
                                   ) : !savingBkPrice[pid] && current > 0 ? (
                                     <button onClick={finalizePrice} style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: "#15803d", border: "none", borderRadius: 100, padding: "2px 8px", cursor: "pointer" }}>Finalize</button>
