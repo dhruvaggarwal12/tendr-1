@@ -53,30 +53,32 @@ button, a, input, select, textarea, [role="button"] {
   /* Hero paragraph */
   .home-hero-para { font-size: 12px !important; line-height: 1.55 !important; }
   /* Hero badge label */
-  .home-hero-badge { font-size: 10px !important; padding: 3px 10px !important; margin-bottom: 12px !important; }
+  .home-hero-badge { font-size: 12px !important; padding: 4px 10px !important; margin-bottom: 12px !important; }
   /* Hero CTA button */
   .home-hero-cta { font-size: 14px !important; padding: 11px 26px !important; }
 
   /* ── Vendor listing page — above card area ── */
   /* Budget slider strip */
-  .vendor-budget-strip { padding: 5px 10px !important; font-size: 11px !important; margin-bottom: 8px !important; }
-  .vendor-budget-strip span { font-size: 11px !important; }
+  .vendor-budget-strip { padding: 5px 10px !important; font-size: 12px !important; margin-bottom: 8px !important; }
+  .vendor-budget-strip span { font-size: 12px !important; }
   /* Filter chips */
-  .vendor-filter-chips span { font-size: 10px !important; padding: 2px 7px !important; }
-  /* Sort / filters row */
-  .vendor-sort-row span, .vendor-sort-row select, .vendor-sort-row button { font-size: 11px !important; padding: 2px 8px !important; }
+  .vendor-filter-chips span { font-size: 12px !important; padding: 4px 10px !important; }
+  /* Sort / filters row — labels can stay compact, but the actual tap targets
+     (select, button) need enough padding to clear a ~44px touch target */
+  .vendor-sort-row span { font-size: 12px !important; }
+  .vendor-sort-row select, .vendor-sort-row button { font-size: 13px !important; padding: 10px 14px !important; min-height: 44px !important; }
   .listings-sort-sticky { margin-top: 6px !important; }
   /* Category switcher */
-  .vendor-cat-switcher select { font-size: 13px !important; padding: 5px 10px !important; }
+  .vendor-cat-switcher select { font-size: 13px !important; padding: 10px 12px !important; min-height: 44px !important; }
   /* How to book strip */
   .vendor-hint-strip { padding: 7px 12px !important; }
-  .vendor-hint-strip span { font-size: 10px !important; padding: 2px 8px !important; }
+  .vendor-hint-strip span { font-size: 12px !important; padding: 3px 9px !important; }
 
   /* ── Vendor cards ── */
   .vendor-card-img { height: 145px !important; }
   .vendor-card-info { padding: 5px 8px 7px !important; gap: 3px !important; }
-  .vendor-card-info h3 { font-size: 11px !important; }
-  .vendor-card-info span { font-size: 10px !important; }
+  .vendor-card-info h3 { font-size: 12px !important; }
+  .vendor-card-info span { font-size: 12px !important; }
   .vendor-card-mobile-overlay { display: block !important; }
   .vendor-card-info-text { display: none !important; }
   .vendor-list-grid { gap: 6px !important; }
@@ -84,7 +86,7 @@ button, a, input, select, textarea, [role="button"] {
   /* ── EventPlanning step cards ── */
   .booking-flow-card { padding: 14px !important; border-radius: 14px !important; }
   .booking-flow-card h2, .booking-flow-card h3 { font-size: 14px !important; }
-  .booking-flow-card p { font-size: 11px !important; }
+  .booking-flow-card p { font-size: 12px !important; }
 
   /* ── Home page ── */
   .hero-split { min-height: unset !important; }

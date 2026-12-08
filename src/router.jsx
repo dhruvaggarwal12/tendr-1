@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, ScrollRestoration, Navigate, useLocation, useSearchParams, useNavigate } from "react-router-dom";
+import { createBrowserRouter, Outlet, ScrollRestoration, Navigate, useLocation, useSearchParams, useNavigate, useNavigationType } from "react-router-dom";
 import { lazy, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
@@ -8,16 +8,32 @@ import UpcomingEventNudge from "./components/UpcomingEventNudge";
 import FirstTimeExperience from "./components/FirstTimeExperience";
 import { fetchEventData } from "./redux/eventPlanningSlice";
 import { syncProgressOnLogin } from "./utils/progressSync";
+import { useChatOverlay } from "./context/ChatContext";
+import useIsMobileOrTablet from "./hooks/useIsMobileOrTablet";
 
 function AppInit() {
   const dispatch = useDispatch();
   const token = useSelector((s) => s.auth.token);
+  const { openExistingChat } = useChatOverlay();
+  const [searchParams, setSearchParams] = useSearchParams();
   useEffect(() => {
     if (token) {
       dispatch(fetchEventData(token));
       syncProgressOnLogin(token);
     }
   }, [token, dispatch]);
+
+  // Deep link from a WhatsApp notify message (?openChat=<conversationId>) —
+  // auto-opens the My Order chat overlay once logged in, then strips the
+  // param so a refresh doesn't re-open it.
+  useEffect(() => {
+    const openChat = searchParams.get("openChat");
+    if (!openChat || !token) return;
+    openExistingChat(openChat, { _id: "all-bookings", name: "Tendr Team", serviceType: "My Order" });
+    const next = new URLSearchParams(searchParams);
+    next.delete("openChat");
+    setSearchParams(next, { replace: true });
+  }, [searchParams, token, openExistingChat, setSearchParams]);
 
   // Global Esc key: close the topmost visible modal
   useEffect(() => {
@@ -46,38 +62,69 @@ function AppInit() {
   return null;
 }
 
-// Page transitions are a plain opacity fade — NOT a slide. A slide needs an
-// animated `x`, and framer-motion leaves that as a live inline `transform`
-// on this wrapper even at rest (x:0 still renders `transform: translateX(0px)`,
-// not an absence of the property). Any CSS transform on an ancestor changes
-// the containing block for every `position: fixed` descendant — so every
-// fixed-position modal, overlay and sidebar rendered inside a routed page
-// (as opposed to the global RootLayout) would anchor to this wrapper's full
-// page height instead of the real viewport. That's what was causing modals
-// to render off-position and the sidebar to scroll with the page instead of
-// staying fixed. Fade-only never touches `transform`, so it doesn't happen.
+// Desktop keeps a plain opacity fade — it never touches `transform`, so it
+// can't affect position:fixed descendants (modals, sheets, sidebars).
 const fadeVariants = {
   enter: { opacity: 0 },
   center: { opacity: 1 },
   exit: { opacity: 0 },
 };
 
+// Mobile/tablet gets a real directional slide instead — forward navigation
+// enters from the right, back (browser/gesture back) enters from the left,
+// matching native app navigation. This DOES put a live `transform:
+// translateX()` on this wrapper for the ~0.3s the transition runs, which
+// creates a new containing block for every position:fixed element inside
+// the routed page for that window — the same mechanism that previously
+// broke modals/sidebars when a transform was left on at rest (see git
+// history). Knowingly accepted here in exchange for the app-like feel;
+// if a fixed modal/sheet/sidebar renders oddly for an instant during
+// navigation, that's this tradeoff, not a separate bug.
+const slideVariants = {
+  enter: (direction) => ({ x: direction === "back" ? "-100%" : "100%" }),
+  center: { x: 0 },
+  exit: (direction) => ({ x: direction === "back" ? "100%" : "-100%" }),
+};
+
 function PageTransition() {
   const { pathname } = useLocation();
+  const navigationType = useNavigationType(); // "POP" (back/forward buttons) | "PUSH" | "REPLACE"
+  const isMobileOrTablet = useIsMobileOrTablet();
+  const direction = navigationType === "POP" ? "back" : "forward";
+
+  if (!isMobileOrTablet) {
+    return (
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={pathname}
+          variants={fadeVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
+        >
+          <Outlet />
+        </motion.div>
+      </AnimatePresence>
+    );
+  }
 
   return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      <motion.div
-        key={pathname}
-        variants={fadeVariants}
-        initial="enter"
-        animate="center"
-        exit="exit"
-        transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
-      >
-        <Outlet />
-      </motion.div>
-    </AnimatePresence>
+    <div style={{ position: "relative", overflowX: "hidden", width: "100%" }}>
+      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+        <motion.div
+          key={pathname}
+          custom={direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
 
