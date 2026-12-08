@@ -546,6 +546,18 @@ export default function CustomerDashboard() {
             ? plans.filter(p => p.status === "cancelled" || isPastUnbooked(p))
             : plans.filter((p) => statusMap[activeTab]?.includes(p.status));
 
+  // Group in_progress tabs by the booking they belong to (same chat thread /
+  // conversationId) so "Your Documents" renders once per booking instead of
+  // once per tab — mirrors the admin side's one-booking-many-tabs model.
+  const bookingKeyOf = (p) => p.conversationId ? String(p.conversationId) : String(p._id);
+  const inProgressByBooking = {};
+  plans.forEach(p => {
+    if (p.status !== "in_progress") return;
+    const key = bookingKeyOf(p);
+    (inProgressByBooking[key] = inProgressByBooking[key] || []).push(p);
+  });
+  Object.values(inProgressByBooking).forEach(group => group.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)));
+
   // A pending (not-yet-approved) chat request shouldn't vanish from the customer's own
   // view just because admin is slow to approve it — it previously used a flat 24hr timer
   // off the customer's OWN last message, so a slow admin response made the customer's
@@ -2131,13 +2143,31 @@ export default function CustomerDashboard() {
                     </div>
                   )}
 
-                  {/* 4 download buttons — shown for Upcoming (in_progress) plans */}
+                  {/* 4 download buttons — shown for Upcoming (in_progress) plans.
+                      One block per booking, not per tab: only the first-created
+                      in_progress tab of this booking (conversationId) renders it,
+                      aggregating every tab sharing that booking. */}
                   {plan.status === "in_progress" && (() => {
-                    const eventSummary = { eventType: plan.eventType, date: plan.date, location: plan.location, guests: plan.guests };
+                    const bookingKey = bookingKeyOf(plan);
+                    const bookingTabs = inProgressByBooking[bookingKey] || [plan];
+                    if (bookingTabs[0]._id !== plan._id) return null;
 
-                    // finalisedVendors is a populated Map: { "Caterer": vendorDoc, "DJ": vendorDoc }
-                    const finVendors = plan.finalisedVendors || {};
-                    const finEntries = Object.entries(finVendors).filter(([, v]) => v);
+                    const firstNonEmpty = (field) => {
+                      for (const t of bookingTabs) { if (t[field]) return t[field]; }
+                      return "";
+                    };
+                    const eventSummary = {
+                      eventType: firstNonEmpty("eventType"),
+                      date: firstNonEmpty("date"),
+                      location: firstNonEmpty("location"),
+                      guests: firstNonEmpty("guests"),
+                    };
+
+                    // finalisedVendors is a populated Map per tab: { "Caterer": vendorDoc, ... } —
+                    // merge across every tab in this booking into one combined vendor lineup
+                    const finEntries = bookingTabs
+                      .flatMap(t => Object.entries(t.finalisedVendors || {}))
+                      .filter(([, v]) => v);
 
                     // Build confirmedVendors for Event Details PDF (needs name + serviceType)
                     const confirmedVendors = finEntries
@@ -2154,6 +2184,10 @@ export default function CustomerDashboard() {
                           amount: typeof v === 'object' ? (v.price || v.startingPrice || 0) : 0,
                         }))
                       : null;
+
+                    // Combined amount paid across every tab in this booking
+                    const totalAmount = bookingTabs.reduce((sum, t) => sum + (Number(t.totalAmount || t.amount) || 0), 0);
+                    const anyNotBaatKaro = bookingTabs.some(t => !t.isBaatKaro);
                     return (
                       <div style={{ marginTop: 14, borderTop: "1px solid rgba(196,122,46,0.1)", paddingTop: 14 }}>
                         <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Your Documents</div>
@@ -2161,11 +2195,9 @@ export default function CustomerDashboard() {
                           {(() => {
                             const pdfUserName = user?.accountType === 'company' && user?.companyName ? `${user.name} — ${user.companyName}` : user?.name;
 
-                            // Build pinned messages dict keyed by vendorId/vendorName for the PDF
-                            const planConvos = conversations.filter(c =>
-                              c.customerId?._id?.toString() === plan.customerId?.toString() ||
-                              c.customerId?.toString() === plan.customerId?.toString()
-                            );
+                            // Build pinned messages dict keyed by vendorId/vendorName for the PDF —
+                            // scoped to this booking's own conversation thread
+                            const planConvos = conversations.filter(c => String(c._id) === bookingKey);
                             const pinnedMsgDict = {};
                             planConvos.forEach(c => {
                               const msgs = (c.pinnedMessages || []).map(m => typeof m === "string" ? m : m.content || m.text).filter(Boolean);
@@ -2202,7 +2234,7 @@ export default function CustomerDashboard() {
                             );
 
                             return (<>
-                            <button disabled={pdfGenerating} onClick={() => { setPdfGenerating(true); try { generateInvoicePDF({ eventSummary, confirmedVendors, amount: plan.totalAmount || plan.amount, orderId: plan.orderId, paymentId: plan.paymentId, userName: pdfUserName, serviceAmounts }); } finally { setPdfGenerating(false); } }}
+                            <button disabled={pdfGenerating} onClick={() => { setPdfGenerating(true); try { generateInvoicePDF({ eventSummary, confirmedVendors, amount: totalAmount, orderId: plan.orderId, paymentId: plan.paymentId, userName: pdfUserName, serviceAmounts }); } finally { setPdfGenerating(false); } }}
                               style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 6px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#FFFCF5", color: "#C47A2E", fontSize: 11, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font }}>
                               <span style={{ fontSize: 18 }}>🧾</span>Invoice
                             </button>
@@ -2210,7 +2242,7 @@ export default function CustomerDashboard() {
                               style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 6px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#FFFCF5", color: "#C47A2E", fontSize: 11, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font }}>
                               <span style={{ fontSize: 18 }}>🗓</span>Timeline
                             </button>
-                            {!plan.isBaatKaro && (
+                            {anyNotBaatKaro && (
                             <button disabled={pdfGenerating} onClick={async () => { setPdfGenerating(true); try { await generateInvitationPDF({ eventSummary, confirmedVendors, userName: pdfUserName, eventTime: plan.eventTime || "", personName: plan.personName || "", venueAddress: plan.venueAddress || "" }); } finally { setPdfGenerating(false); } }}
                               style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 6px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#FFFCF5", color: "#C47A2E", fontSize: 11, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font }}>
                               <span style={{ fontSize: 18 }}>📬</span>Invitation

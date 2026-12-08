@@ -13,7 +13,7 @@ const TAB_LABELS = {
 
 function tabLabel(tab) {
   if (tab.kind === "smartPlan") return "Build/Get a Package";
-  if (tab.bookingType === "vendor-enquiry") return tab.vendorName || "Vendor Enquiry";
+  if (tab.vendorName) return tab.vendorName;
   return TAB_LABELS[tab.bookingType] || tab.bookingType || "Booking";
 }
 
@@ -48,6 +48,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState({}); // { [conversationId]: tabIndex }
   const [busy, setBusy] = useState({}); // { [key]: bool }
+  const [slotPrices, setSlotPrices] = useState({}); // { "smartPlanId:category": string }
 
   const authFetch = (url, opts = {}) => fetch(url, {
     ...opts,
@@ -64,7 +65,11 @@ export default function BookingsBoard({ token, openCoordPicker }) {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => { load(); }, []); // eslint-disable-line
+  useEffect(() => {
+    load();
+    const interval = setInterval(load, 15000);
+    return () => clearInterval(interval);
+  }, []); // eslint-disable-line
 
   const setTabBusy = (key, val) => setBusy(prev => ({ ...prev, [key]: val }));
 
@@ -79,6 +84,21 @@ export default function BookingsBoard({ token, openCoordPicker }) {
         ? { method: "PATCH", body: JSON.stringify({ status: body?.status || action }) }
         : { method: "PATCH", body: JSON.stringify(body || {}) };
       const r = await authFetch(url, opts);
+      if (r.ok) load();
+      else { const d = await r.json().catch(() => ({})); alert(d.error || "Action failed"); }
+    } finally {
+      setTabBusy(key, false);
+    }
+  };
+
+  const patchSlot = async (smartPlanId, category, action, body) => {
+    const key = `${smartPlanId}:${category}:${action}`;
+    setTabBusy(key, true);
+    try {
+      const r = await authFetch(`${BASE_URL}/admin/smart-plans/${smartPlanId}/slots/${encodeURIComponent(category)}/${action}`, {
+        method: "PATCH",
+        body: JSON.stringify(body || {}),
+      });
       if (r.ok) load();
       else { const d = await r.json().catch(() => ({})); alert(d.error || "Action failed"); }
     } finally {
@@ -105,15 +125,21 @@ export default function BookingsBoard({ token, openCoordPicker }) {
     alert(`Review link copied:\n${link}`);
   };
 
-  if (loading) {
+  if (loading && !bookings.length) {
     return <div style={{ padding: 32, textAlign: "center", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>Loading bookings…</div>;
-  }
-  if (!bookings.length) {
-    return <div style={{ padding: 32, textAlign: "center", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>No bookings yet.</div>;
   }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+        <button onClick={load} disabled={loading}
+          style={{ padding: "6px 14px", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#5A3820", fontSize: 12, fontWeight: 700, cursor: loading ? "default" : "pointer", fontFamily: "'Outfit', sans-serif" }}>
+          {loading ? "Refreshing…" : "↻ Refresh"}
+        </button>
+      </div>
+      {!bookings.length && (
+        <div style={{ padding: 32, textAlign: "center", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>No bookings yet.</div>
+      )}
       {bookings.map(({ conversation, tabs }) => {
         const convoId = conversation._id;
         const activeIdx = activeTab[convoId] ?? 0;
@@ -191,6 +217,38 @@ export default function BookingsBoard({ token, openCoordPicker }) {
                     </button>
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* Per-category prices — Smart Plan stays one tab, but each category inside it
+                gets its own price + finalize, same as every other booking category */}
+            {tab?.kind === "smartPlan" && (tab.vendorSlots || []).length > 0 && (
+              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {tab.vendorSlots.map(slot => {
+                  const key = `${tab._id}:${slot.category}`;
+                  const current = slotPrices[key] !== undefined ? slotPrices[key] : (slot.quotedPrice || "");
+                  const savePrice = () => patchSlot(tab._id, slot.category, "set-price", { quotedPrice: Number(String(current).replace(/[^0-9.]/g, "")) });
+                  const finalizePrice = () => patchSlot(tab._id, slot.category, "finalize-price", { quotedPrice: Number(String(current).replace(/[^0-9.]/g, "")) });
+                  const busyKey = (action) => busy[`${tab._id}:${slot.category}:${action}`];
+                  return (
+                    <div key={slot.category} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{slot.category}</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>₹</span>
+                      <input type="number" placeholder="0" value={current} min="0"
+                        onChange={e => setSlotPrices(p => ({ ...p, [key]: e.target.value }))}
+                        onBlur={savePrice} onKeyDown={e => e.key === "Enter" && savePrice()}
+                        title={slot.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
+                        style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", background: "transparent" }}
+                      />
+                      {(busyKey("set-price") || busyKey("finalize-price")) && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                      {!busyKey("set-price") && !busyKey("finalize-price") && slot.priceFinalized ? (
+                        <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
+                      ) : !busyKey("set-price") && !busyKey("finalize-price") && current > 0 ? (
+                        <button onClick={finalizePrice} style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: "#15803d", border: "none", borderRadius: 100, padding: "2px 8px", cursor: "pointer" }}>Finalize</button>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             )}
 

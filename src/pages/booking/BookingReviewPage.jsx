@@ -409,19 +409,33 @@ const BookingReviewPage = () => {
 
   // Smart Plan detection — Concierge entry with _id "concierge" means customer finalised a Smart Plan
   const isSmartPlan = !!(finalisedVendors.Concierge?.[0]?._id === "concierge" || finalisedVendors.Concierge?._id === "concierge");
-  const [liveCategoryBudgets, setLiveCategoryBudgets] = useState(null); // admin-set Smart Plan budgets, if any
   const smartPlanData = (() => {
     if (!isSmartPlan) return null;
     try { return JSON.parse(localStorage.getItem("tendr_smart_plan") || "null"); } catch { return null; }
   })();
-  // Prefer live admin-set budgets over the original estimate, once admin has set them
-  const smartPlanSlots = liveCategoryBudgets
-    ? (smartPlanData?.vendorSlots || []).map(slot => {
-        const live = liveCategoryBudgets.find(b => b.category === slot.category);
-        return live ? { ...slot, estimatedCost: live.amount } : slot;
-      })
-    : (smartPlanData?.vendorSlots || []);
-  const smartPlanTotal = smartPlanSlots.reduce((s, slot) => s + (Number(slot.estimatedCost) || 0), 0);
+  // Live vendorSlots (with admin-set quotedPrice/priceFinalized per category) — the
+  // localStorage snapshot above is only the plan as it was at creation, so this polls
+  // the real document the same way admin's chat-panel price inputs write to it.
+  const [liveSmartPlan, setLiveSmartPlan] = useState(null);
+  useEffect(() => {
+    if (!isSmartPlan || !smartPlanData?._id) return;
+    const poll = () => {
+      fetch(`${BASE_URL}/smart-plans/${smartPlanData._id}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => { if (data?.plan) setLiveSmartPlan(data.plan); })
+        .catch(() => {});
+    };
+    poll();
+    const interval = setInterval(poll, 20000);
+    return () => clearInterval(interval);
+  }, [isSmartPlan, smartPlanData?._id]);
+  const smartPlanSlots = liveSmartPlan?.vendorSlots || smartPlanData?.vendorSlots || [];
+  const smartPlanAnyFinalized = smartPlanSlots.some(slot => slot.priceFinalized);
+  // Once admin has priced and locked at least one category, the real total only counts
+  // what's actually locked in — same "unfinalized prices don't count" rule My Order uses.
+  const smartPlanTotal = smartPlanAnyFinalized
+    ? smartPlanSlots.reduce((s, slot) => s + (slot.priceFinalized ? (Number(slot.quotedPrice) || 0) : 0), 0)
+    : smartPlanSlots.reduce((s, slot) => s + (Number(slot.estimatedCost) || 0), 0);
   const fmtBudget = (n) => n ? `₹${Number(n).toLocaleString("en-IN")}` : null;
 
   // Corporate features — admin only
@@ -522,13 +536,6 @@ const BookingReviewPage = () => {
         const sm = {};
         const pinned = {};
         const convList = data.conversations || [];
-
-        // Smart Plan conversations have no vendorId — pull admin-set category
-        // budgets separately so Review & Pay reflects live admin pricing
-        const smartPlanConvo = convList.find(c => c.serviceType === "SmartPlan");
-        if (Array.isArray(smartPlanConvo?.eventDetails?.categoryBudgets) && smartPlanConvo.eventDetails.categoryBudgets.length) {
-          setLiveCategoryBudgets(smartPlanConvo.eventDetails.categoryBudgets);
-        }
 
         convList.forEach(c => {
           const vid = c.vendorId?._id || c.vendorId;
@@ -655,8 +662,12 @@ const BookingReviewPage = () => {
   const confirmedTotal = isSmartPlan
     ? smartPlanTotal
     : Object.values(prices).filter(p => p !== null).reduce((a, b) => a + b, 0);
-  const allConfirmed = isSmartPlan ? (smartPlanSlots.length > 0) : vendorEntries.every(([, v]) => isConfirmed(v));
-  const anyPriceUnset = isSmartPlan ? false : vendorEntries.some(([, v]) => getPrice(v) === null);
+  const allConfirmed = isSmartPlan
+    ? (smartPlanSlots.length > 0 && smartPlanSlots.every(slot => slot.priceFinalized))
+    : vendorEntries.every(([, v]) => isConfirmed(v));
+  const anyPriceUnset = isSmartPlan
+    ? smartPlanSlots.some(slot => !slot.priceFinalized)
+    : vendorEntries.some(([, v]) => getPrice(v) === null);
 
   // My Order (Fun Activities / Gift Hampers / Stationery / vendor-enquiry shortlist, priced
   // by admin in chat) — only a plan admin has actually finalized counts toward what's charged.
@@ -738,6 +749,12 @@ const BookingReviewPage = () => {
         }),
       });
       const data = await res.json();
+      if (res.ok && data.conversationId) {
+        // Same flag My Order sets (VendorChatModal.jsx) — makes this booking's EventPlans
+        // (now one per finalised vendor/category, not one shared plan) show up on a later
+        // Review & Pay / dashboard visit via the existing myOrderPlans fetch.
+        try { localStorage.setItem('tendr:my-order-finalised', data.conversationId); } catch {}
+      }
       return res.ok ? data.eventPlan?._id : null;
     } catch {
       return null;
@@ -953,8 +970,10 @@ const BookingReviewPage = () => {
                         <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{slot.category}</div>
                         {slot.vendorName && <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{slot.vendorName}</div>}
                       </div>
-                      <div style={{ fontSize: 15, fontWeight: 800, color: "#C9873A" }}>
-                        {slot.estimatedCost ? `₹${Number(slot.estimatedCost).toLocaleString("en-IN")}` : "TBC"}
+                      <div style={{ fontSize: 15, fontWeight: 800, color: slot.priceFinalized ? "#15803d" : "#C9873A", fontStyle: slot.priceFinalized ? "normal" : "italic" }}>
+                        {slot.priceFinalized
+                          ? `✓ ₹${Number(slot.quotedPrice).toLocaleString("en-IN")}`
+                          : slot.estimatedCost ? `₹${Number(slot.estimatedCost).toLocaleString("en-IN")} (estimate)` : "TBC"}
                       </div>
                     </div>
                   )) : (
@@ -965,7 +984,7 @@ const BookingReviewPage = () => {
                   {/* Pricing note */}
                   <div style={{ background: "rgba(201,135,58,0.04)", padding: "10px 18px", borderTop: "1px solid rgba(201,135,58,0.08)" }}>
                     <p style={{ fontSize: 11, color: "#9B7450", margin: 0, lineHeight: 1.5 }}>
-                      💡 These are estimated costs. Final prices will be confirmed by the Tendr team before payment.
+                      💡 {smartPlanAnyFinalized ? "Prices marked ✓ are locked in. The rest are still estimates." : "These are estimated costs. Final prices will be confirmed by the Tendr team before payment."}
                     </p>
                   </div>
                 </div>
@@ -1275,9 +1294,7 @@ const BookingReviewPage = () => {
                     <div key={plan._id} style={{ marginBottom: idx < myOrderPlans.length - 1 ? 14 : 0, paddingBottom: idx < myOrderPlans.length - 1 ? 14 : 0, borderBottom: idx < myOrderPlans.length - 1 ? "1px solid rgba(201,135,58,0.1)" : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>
-                          {plan.bookingType === 'vendor-enquiry' && plan.vendorName
-                            ? plan.vendorName
-                            : (BOOKING_LABELS[plan.bookingType] || plan.bookingType)}
+                          {plan.vendorName || BOOKING_LABELS[plan.bookingType] || plan.bookingType}
                         </span>
                         <span style={{ fontSize: 14, fontWeight: 800, color: plan.priceFinalized ? "#15803d" : "#9B7450", fontStyle: plan.priceFinalized ? "normal" : "italic" }}>
                           {plan.priceFinalized ? `✓ ₹${plan.quotedPrice.toLocaleString("en-IN")}` : plan.quotedPrice > 0 ? `₹${plan.quotedPrice.toLocaleString("en-IN")} (not yet finalized)` : "Price pending"}
@@ -1346,9 +1363,7 @@ const BookingReviewPage = () => {
                 ))}
                 {myOrderConversationId && myOrderPlans.map(plan => {
                   const BOOKING_LABELS = { 'occasions': 'Occasions', 'fun-activities': 'Fun Activities', 'stationery': 'Stationery', 'gift-hampers': 'Gift Hampers', 'you-do-it': 'You Do It', 'let-us-do-it': 'Let Us Do It', 'vendor-enquiry': 'Vendor' };
-                  const planLabel = plan.bookingType === 'vendor-enquiry' && plan.vendorName
-                    ? plan.vendorName
-                    : (BOOKING_LABELS[plan.bookingType] || plan.bookingType);
+                  const planLabel = plan.vendorName || BOOKING_LABELS[plan.bookingType] || plan.bookingType;
                   return (
                     <div key={plan._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "#5a3a1a" }}>
                       <span style={{ fontWeight: 500 }}>{planLabel}</span>
