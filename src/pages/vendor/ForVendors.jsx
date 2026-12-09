@@ -162,6 +162,9 @@ export default function ForVendors() {
           .fv-hero-grid { flex-direction: column !important; }
           .fv-benefits-grid { grid-template-columns: 1fr 1fr !important; }
         }
+        @media(max-width:480px){
+          .fv-benefits-grid { grid-template-columns: 1fr !important; }
+        }
       `}</style>
 
       {/* Nav bar */}

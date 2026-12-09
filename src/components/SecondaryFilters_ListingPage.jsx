@@ -204,7 +204,7 @@ const SecondaryFilters_ListingPage = ({
 
             {/* Boolean — two pill buttons (Yes / No) */}
             {type === "boolean" && (
-              <div style={{ display: "flex", gap: 8 }}>
+              <div style={{ display: "flex", gap: 10 }}>
                 {options.map(({ label, value }) => {
                   const active = filters[key] === value;
                   return (
@@ -212,7 +212,7 @@ const SecondaryFilters_ListingPage = ({
                       key={label}
                       onClick={() => update(key, active ? undefined : value)}
                       style={{
-                        padding: "6px 16px", borderRadius: 100, fontSize: 13, fontWeight: 600,
+                        padding: "9px 16px", minHeight: 38, borderRadius: 100, fontSize: 13, fontWeight: 600,
                         border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.25)"}`,
                         background: active ? "#C47A2E" : "#fff",
                         color: active ? "#fff" : "#6B3A1F",
@@ -226,7 +226,7 @@ const SecondaryFilters_ListingPage = ({
 
             {/* Checkbox — multi-select pills */}
             {type === "checkbox" && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 {options.map(opt => {
                   const arr = filters[key] || [];
                   const active = arr.includes(opt);
@@ -235,7 +235,7 @@ const SecondaryFilters_ListingPage = ({
                       key={opt}
                       onClick={() => toggleCheckbox(key, opt)}
                       style={{
-                        padding: "5px 12px", borderRadius: 100, fontSize: 12, fontWeight: 600,
+                        padding: "9px 14px", minHeight: 36, borderRadius: 100, fontSize: 12, fontWeight: 600,
                         border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.22)"}`,
                         background: active ? "rgba(196,122,46,0.1)" : "#fff",
                         color: active ? "#C47A2E" : "#6B3A1F",
@@ -251,7 +251,7 @@ const SecondaryFilters_ListingPage = ({
 
             {/* Radio (min/max) — single select pills */}
             {(type === "min-radio" || type === "max-radio") && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 {options.map(({ label, value }) => {
                   const active = filters[key] === value;
                   return (
@@ -259,7 +259,7 @@ const SecondaryFilters_ListingPage = ({
                       key={label}
                       onClick={() => update(key, active ? undefined : value)}
                       style={{
-                        padding: "5px 12px", borderRadius: 100, fontSize: 12, fontWeight: 600,
+                        padding: "9px 14px", minHeight: 36, borderRadius: 100, fontSize: 12, fontWeight: 600,
                         border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.22)"}`,
                         background: active ? "#C47A2E" : "#fff",
                         color: active ? "#fff" : "#6B3A1F",
@@ -278,7 +278,7 @@ const SecondaryFilters_ListingPage = ({
           <h4 style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>
             Minimum Rating
           </h4>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {[4, 3, 2].map(r => {
               const active = filters.minRating === r;
               return (
@@ -286,7 +286,7 @@ const SecondaryFilters_ListingPage = ({
                   key={r}
                   onClick={() => update("minRating", active ? undefined : r)}
                   style={{
-                    padding: "5px 12px", borderRadius: 100, fontSize: 12, fontWeight: 600,
+                    padding: "9px 14px", minHeight: 36, borderRadius: 100, fontSize: 12, fontWeight: 600,
                     border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.22)"}`,
                     background: active ? "#C47A2E" : "#fff",
                     color: active ? "#fff" : "#6B3A1F",

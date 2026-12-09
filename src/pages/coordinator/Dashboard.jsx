@@ -611,7 +611,7 @@ export default function CoordinatorDashboard() {
                 {/* Payout structure reference */}
                 <div style={{ background: cream, borderRadius: 14, padding: "18px 20px", border: "1.5px solid rgba(196,122,46,0.15)" }}>
                   <SectionHead>📊 How Your Payout is Calculated</SectionHead>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
                     <div>
                       <p style={{ fontSize: 12, fontWeight: 700, color: gold, margin: "0 0 8px" }}>You Bring the Customer</p>
                       {[["Referral only", "20%"], ["+ Chat Support", "30%"], ["+ Chat + Home/Venue Visit", "30%"], ["+ Chat + Event Day", "30%"], ["+ Chat + Visit + Event Day", "35%"]].map(([k, v]) => (

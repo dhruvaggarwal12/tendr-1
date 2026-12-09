@@ -203,7 +203,7 @@ export const Doughnut_VendorCity_AdminDashboard = () => {
     };
 
     return (
-        <div className="w-[300px] h-[300px] cursor-pointer">
+        <div className="w-full max-w-[300px] aspect-square cursor-pointer">
             <Doughnut data={data} />
         </div>
     );
@@ -233,7 +233,7 @@ export const Doughnut_UserCity_AdminDashboard = () => {
     };
 
     return (
-        <div className="w-[300px] h-[300px] cursor-pointer">
+        <div className="w-full max-w-[300px] aspect-square cursor-pointer">
             <Doughnut data={data} />
         </div>
     );
@@ -312,7 +312,7 @@ export const Doughnut_BookingCategory_UserDashboard = () => {
     };
 
     return (
-        <div className="w-[300px] h-[300px] cursor-pointer">
+        <div className="w-full max-w-[300px] aspect-square cursor-pointer">
             <Doughnut data={data} />
         </div>
     );
@@ -357,7 +357,7 @@ export const Doughnut_EventsBooked_VendorDashboard = () => {
     };
 
     return (
-        <div className="w-[300px] h-[300px] cursor-pointer">
+        <div className="w-full max-w-[300px] aspect-square cursor-pointer">
             <Doughnut data={data} />
         </div>
     );

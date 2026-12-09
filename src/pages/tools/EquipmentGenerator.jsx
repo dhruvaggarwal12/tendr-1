@@ -458,7 +458,7 @@ export default function EquipmentGenerator() {
           <div>
             <ToolHistoryPanel recentRuns={recentRuns} inProgressRun={inProgressRun} onResume={resumeRun} onSelectRun={resumeRun} />
             <div style={{ fontSize: 16, fontWeight: 800, color: ink, marginBottom: 16 }}>What type of event?</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 28 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10, marginBottom: 28 }}>
               {EVENT_TYPES.map(e => (
                 <button key={e.id} onClick={() => setEventType(e.id)} style={selCard(eventType === e.id)}>
                   <div style={{ fontSize: 26, marginBottom: 4 }}>{e.icon}</div>
@@ -492,7 +492,7 @@ export default function EquipmentGenerator() {
             </div>
 
             <div style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", marginBottom: 10 }}>VENUE TYPE</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 28 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10, marginBottom: 28 }}>
               {VENUE_TYPES.map(v => (
                 <button key={v.id} onClick={() => setVenueType(v.id)} style={selCard(venueType === v.id)}>
                   <div style={{ fontSize: 24, marginBottom: 4 }}>{v.icon}</div>

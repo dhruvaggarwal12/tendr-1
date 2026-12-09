@@ -738,7 +738,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Find a Vendor</h3>
                 <button onClick={() => setVendorPickerOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10 }}>
                 {[
                   { emoji: "🎨", label: "Decorator",          href: "/search?categories=Decorator" },
                   { emoji: "🍽️", label: "Caterer",            href: "/search?categories=Caterer" },
@@ -1037,7 +1037,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Find a Vendor</h3>
               <button onClick={() => setVendorPickerOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10 }}>
               {[
                 { emoji: "🎨", label: "Decorator",          href: "/search?categories=Decorator" },
                 { emoji: "🍽️", label: "Caterer",            href: "/search?categories=Caterer" },

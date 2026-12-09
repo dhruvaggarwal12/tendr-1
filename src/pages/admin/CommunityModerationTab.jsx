@@ -71,7 +71,7 @@ function ModerationTab() {
   return (
     <>
       {toast && (
-        <div style={{ position: "fixed", bottom: 90, left: "50%", transform: "translateX(-50%)", zIndex: 9999, background: "#2C1A0E", color: "#fff", fontSize: 13, fontWeight: 600, borderRadius: 12, padding: "10px 20px", boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}>
+        <div style={{ position: "fixed", bottom: "calc(90px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", zIndex: 9999, background: "#2C1A0E", color: "#fff", fontSize: 13, fontWeight: 600, borderRadius: 12, padding: "10px 20px", boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}>
           {toast}
         </div>
       )}
@@ -204,7 +204,7 @@ function CalendarTab() {
   return (
     <>
       {toast && (
-        <div style={{ position: "fixed", bottom: 90, left: "50%", transform: "translateX(-50%)", zIndex: 9999, background: "#2C1A0E", color: "#fff", fontSize: 13, fontWeight: 600, borderRadius: 12, padding: "10px 20px", boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}>
+        <div style={{ position: "fixed", bottom: "calc(90px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", zIndex: 9999, background: "#2C1A0E", color: "#fff", fontSize: 13, fontWeight: 600, borderRadius: 12, padding: "10px 20px", boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}>
           {toast}
         </div>
       )}
@@ -250,7 +250,7 @@ function CalendarTab() {
               {/* Edit form */}
               {isEditing ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10 }}>
                     <div>
                       <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Date</label>
                       <input type="date" value={editForm.scheduledDate} onChange={e => setEditForm(p => ({ ...p, scheduledDate: e.target.value }))}
