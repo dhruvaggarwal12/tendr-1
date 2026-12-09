@@ -6,8 +6,8 @@ import VendorAvailabilityCalendar from '../../components/VendorAvailabilityCalen
 import PageTour from '../../components/PageTour';
 import logo from '../../assets/logos/tendr-logo-secondary.png';
 import { DOC_THEMES, generateQuote, generateStandaloneInvoicePDF, generateContractPDF } from '../../utils/vendorDocs';
-import { performanceLabel } from '../../constants/performerCategories';
 import { TendrBookingsTab, DirectMessagesTab } from '../../components/vendor/ChatLists';
+import VendorProfileEditor from '../../components/vendor/VendorProfileEditor';
 const FlyerBuilderLazy    = lazy(() => import('./FlyerBuilder'));
 const LinktreeBuilderLazy = lazy(() => import('./LinktreeBuilder'));
 
@@ -2447,7 +2447,7 @@ const [tab, setTab] = useState('home');
   };
 
   // Work tab sub-tab
-  const [workSubTab, setWorkSubTab] = useState('tendr'); // 'tendr' | 'outside' | 'manual' | 'clients' | 'review'
+  const [workSubTab, setWorkSubTab] = useState('tendr'); // 'tendr' | 'outside' | 'manual' | 'clients'
   const [chatSubTab, setChatSubTab] = useState('tendr'); // 'tendr' | 'direct'
   const [moneySubTab, setMoneySubTab] = useState('pl'); // 'pl' | 'stats'
 
@@ -2478,7 +2478,6 @@ const [tab, setTab] = useState('home');
   const [toolInvoiceTheme, setToolInvoiceTheme] = useState('classic');
   const [toolContractTheme, setToolContractTheme] = useState('classic');
   const [toolGenerating, setToolGenerating] = useState(null); // 'quotes' | 'invoice' | 'contract' | null, while a PDF is being built
-  const [setlistDraft, setSetlistDraft] = useState('');
   const addOrUpdateQuote = async (form) => {
     try {
       const id = editQuote ? editQuote.id : Date.now().toString();
@@ -2676,13 +2675,6 @@ const [tab, setTab] = useState('home');
   const [reviewReply, setReviewReply] = useState({});
   const [replyPending, setReplyPending] = useState(null);
 
-  // Packages (localStorage MVP)
-  const PKG_KEY = `tendr:pkgs:${vendorId||'v'}`;
-  const [packages, setPackages] = useState(() => { try { return JSON.parse(localStorage.getItem(`tendr:pkgs:${vendorId||'v'}`) || '[]'); } catch { return []; } });
-  const [pkgModal, setPkgModal] = useState(null); // null | {} (new) | existing obj
-  const [pkgDraft, setPkgDraft] = useState({ name:'', description:'', price:'', unit:'per event', items:'' });
-  const savePackages = (updated) => { setPackages(updated); try { localStorage.setItem(PKG_KEY, JSON.stringify(updated)); } catch {} };
-
   // Dispute
   const [disputeModal, setDisputeModal] = useState(null); // null | booking obj
   const [disputeText, setDisputeText] = useState('');
@@ -2691,15 +2683,6 @@ const [tab, setTab] = useState('home');
   // GST / business info
   const [gstDraft, setGstDraft] = useState('');
   const [gstSaving, setGstSaving] = useState(false);
-
-  // Performance details (artists)
-  const [perfDraft, setPerfDraft] = useState({
-    genresArr:[], styleArr:[], langsArr:[], danceStylesArr:[], showTypeArr:[], equipmentArr:[],
-    instruments:'', bandSize:'', setupType:'', lightsIncluded:'', propsNeeded:'',
-    setlist:'', showreel:'', instagram:'', youtube:'',
-  });
-  const [perfSaving, setPerfSaving] = useState(false);
-  const [perfLoaded, setPerfLoaded] = useState(false);
 
   // Notification bell
   const [notifOpen, setNotifOpen] = useState(false);
@@ -2787,14 +2770,14 @@ const [tab, setTab] = useState('home');
 
   // Sync open sidebar group when tab changes (e.g. from tour or quick actions)
   useEffect(() => {
-    const groupMap = { EVENTS:['home','work','chat','calendar'], MONEY:['money'], MANAGE:['packages','tools','docs','portfolio','reminders','expenses','inventory','profile','gig-profile'], GROW:['market','insights'] };
+    const groupMap = { EVENTS:['home','work','chat','calendar'], MONEY:['money'], MANAGE:['packages','tools','docs','portfolio','reminders','expenses','inventory','about','reviews','bank'], GROW:['market','insights'] };
     const found = Object.entries(groupMap).find(([,keys]) => keys.includes(tab));
     if (found) setOpenGroup(found[0]);
   }, [tab]); // eslint-disable-line
 
-  // Load portfolio photos when gig-profile tab opened
+  // Load portfolio photos when the Portfolio tab opened
   useEffect(() => {
-    if (tab !== 'gig-profile' && tab !== 'portfolio' || photosLoaded || !vendorId) return;
+    if (tab !== 'portfolio' || photosLoaded || !vendorId) return;
     fetch(`${BASE}/vendors/${vendorId}/portfolio-photos`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) { setPortfolioPhotos(d.photos || []); setPhotoCategories(d.photoCategories || {}); } })
@@ -2885,45 +2868,20 @@ const [tab, setTab] = useState('home');
       }).catch(() => {});
   }, [token]); // eslint-disable-line
 
-  // Lazy-load reviews when tab opened
+  // Lazy-load reviews when the Reviews tab is opened
   useEffect(() => {
-    if (tab !== 'work' || workSubTab !== 'review' || !token || !vendorId || vendorReviews.length > 0) return;
+    if (tab !== 'reviews' || !token || !vendorId || vendorReviews.length > 0) return;
     setReviewsLoading(true);
     fetch(`${BASE}/vendors/${vendorId}/reviews`, { headers: authHeaders(token) })
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setVendorReviews(d.reviews || d || []); })
       .catch(() => {})
       .finally(() => setReviewsLoading(false));
-  }, [tab, workSubTab, token, vendorId]); // eslint-disable-line
+  }, [tab, token, vendorId]); // eslint-disable-line
 
-  // Seed performance draft from user profile when tab opened
+  // Seed GST from user when the Bank & Payments tab is opened
   useEffect(() => {
-    if (tab !== 'gig-profile' || perfLoaded || !user) return;
-    setPerfDraft({
-      genresArr:      Array.isArray(user.genres) ? user.genres : [],
-      styleArr:       Array.isArray(user.performingStyle) ? user.performingStyle : [],
-      langsArr:       Array.isArray(user.languages) ? user.languages : [],
-      danceStylesArr: Array.isArray(user.danceStyles) ? user.danceStyles : [],
-      showTypeArr:    Array.isArray(user.showType) ? user.showType : [],
-      equipmentArr:   Array.isArray(user.equipment) ? user.equipment : [],
-      instruments:    (user.instruments || []).join(', '),
-      bandSize:       String(user.bandSize || ''),
-      setupType:      user.setupType || '',
-      lightsIncluded: user.lightsIncluded || '',
-      propsNeeded:    user.propsNeeded || '',
-      setlist:        user.setlist || '',
-      showreel:       user.showreel || user.showreelUrl || '',
-      instagram:      user.instagram || user.social?.instagram || '',
-      youtube:        user.youtube || user.social?.youtube || '',
-    });
-    setGstDraft(user.gstNumber || '');
-    setPerfLoaded(true);
-  }, [tab, user, perfLoaded]); // eslint-disable-line
-
-  // Seed GST from user when profile tab opened
-  useEffect(() => {
-    if (tab === 'profile' && user?.gstNumber && !gstDraft) setGstDraft(user.gstNumber);
-    if (tab === 'profile' && user?.setlist && !setlistDraft) setSetlistDraft(user.setlist || '');
+    if (tab === 'bank' && user?.gstNumber && !gstDraft) setGstDraft(user.gstNumber);
   }, [tab, user]); // eslint-disable-line
 
   useEffect(() => {
@@ -3021,9 +2979,9 @@ const [tab, setTab] = useState('home');
     } catch {}
   };
 
-  // Fetch photo count + media links when My Page tab is active
+  // Fetch photo count + media links when any profile-editing tab is active
   useEffect(() => {
-    if (tab !== 'profile' || !vendorId || photoCount !== null) return;
+    if (!['portfolio','about','packages','reviews','bank'].includes(tab) || !vendorId || photoCount !== null) return;
     fetch(`${BASE}/vendors/${vendorId}`, { credentials: 'include', headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then(r => r.ok ? r.json() : null)
       .then(v => {
@@ -3245,8 +3203,9 @@ const [tab, setTab] = useState('home');
     { key: 'reminders',   group: 'MANAGE',   label: 'Reminders',                                                          icon: dsic(<><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></>) },
     { key: 'expenses',    group: 'MANAGE',   label: 'Expenses',                                                           icon: dsic(<><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>) },
     ...(modules.includes('equipment') ? [{ key: 'inventory', group: 'MANAGE', label: typeConfig.invLabel, icon: dsic(<><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></>) }] : []),
-    { key: 'profile',     group: 'MANAGE',   label: t('navPage'),                                                         icon: dsic(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>) },
-    ...(modules.includes('performance') ? [{ key: 'gig-profile', group: 'ARTIST', label: 'Performance', icon: dsic(<><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></>) }] : []),
+    { key: 'about',       group: 'MANAGE',   label: 'About',                                                              icon: dsic(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>) },
+    { key: 'reviews',     group: 'MANAGE',   label: 'Reviews',                                                            icon: dsic(<><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></>) },
+    { key: 'bank',        group: 'MANAGE',   label: 'Bank & Payments',                                                    icon: dsic(<><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h2"/></>) },
     { key: 'calendar',    group: 'SCHEDULE', label: 'Availability',                                                       icon: dsic(<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>) },
     { key: 'market',      group: 'GROW',     label: 'Grow',                                                               icon: dsic(<><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></>) },
     { key: 'insights',    group: 'GROW',     label: 'Insights',                                                           icon: dsic(<><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></>) },
@@ -3335,7 +3294,7 @@ const [tab, setTab] = useState('home');
             key: 'MANAGE',
             label: 'Manage',
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M16.24 7.76a6 6 0 0 1 0 8.49M4.93 4.93a10 10 0 0 0 0 14.14M7.76 7.76a6 6 0 0 0 0 8.49"/></svg>,
-            items: NAV_ITEMS.filter(n => ['MANAGE','ARTIST'].includes(n.group)),
+            items: NAV_ITEMS.filter(n => n.group === 'MANAGE'),
           },
           {
             key: 'GROW',
@@ -3416,7 +3375,7 @@ const [tab, setTab] = useState('home');
               <button onClick={() => navigate('/vendor/chats')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'#9B7450', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
                 {dsic(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>)} {t('navChats')}
               </button>
-              <button onClick={() => navigate('/vendor/profile')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'#9B7450', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
+              <button onClick={() => setTab('about')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'#9B7450', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
                 {dsic(<><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></>)} {t('navEditProfile')}
               </button>
               <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'rgba(220,38,38,0.7)', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10 }}>
@@ -3445,9 +3404,9 @@ const [tab, setTab] = useState('home');
             {tab==='work' && ['outside','manual'].includes(workSubTab) && <button onClick={() => setModal('add')}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ {terms==='Shows'?t('addShow'):t('addGig')}</button>}
             {tab==='docs'   && <button onClick={() => { setEditQuote(null); setQuoteModal(true); }}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('newQuote')}</button>}
             {tab==='inventory' && !tabLocked && <button onClick={() => setInvModal(true)}  style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('addItem')}</button>}
-            {tab==='profile'   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
+            {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
               style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>}
-            {tab==='profile'   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); }}
+            {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); }}
               style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyDirectLink')}</button>}
             {/* ── Notification Bell ── */}
             {(() => {
@@ -3458,7 +3417,7 @@ const [tab, setTab] = useState('home');
               const tomorrowGigs = outsideOrders.filter(o => (o.eventDate||'').slice(0,10) === tomorrowStr);
               const notifs = [
                 ...pendingBookings.map(b => ({ type:'booking', icon:'🎯', title:`New booking — ${b.customerName||'Customer'}`, sub:`${b.eventType||''} · ${b.eventDate ? new Date(b.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}`, action:() => { setTab('work'); setNotifOpen(false); } })),
-                ...unansweredReviews.map(r => ({ type:'review', icon:'⭐', title:`Review from ${r.customerName||'Customer'}`, sub:r.rating ? `${r.rating}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('work'); setWorkSubTab('review'); setNotifOpen(false); } })),
+                ...unansweredReviews.map(r => ({ type:'review', icon:'⭐', title:`Review from ${r.consumerName||'Customer'}`, sub:(r.averageRating ?? r.ratings?.overall) ? `${r.averageRating ?? r.ratings?.overall}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('reviews'); setNotifOpen(false); } })),
                 ...tomorrowGigs.map(g => ({ type:'tomorrow', icon:'📅', title:`Tomorrow: ${g.clientName||g.eventType||'Event'}`, sub:g.eventType||'', action:() => { setTab('work'); setNotifOpen(false); } })),
                 ...unpaidOrders.slice(0,3).map(o => ({ type:'payment', icon:'💸', title:`Payment pending — ${o.clientName||'Client'}`, sub:`₹${((o.amount||0)-(o.paidAmount||0)).toLocaleString('en-IN')} outstanding`, action:() => { setTab('money'); setNotifOpen(false); } })),
               ];
@@ -3510,7 +3469,7 @@ const [tab, setTab] = useState('home');
                     {serviceType && <div style={{ fontSize:11, color:gold, fontWeight:600 }}>{serviceType}</div>}
                   </div>
                   <button onClick={toggleLang} style={{ width:'100%', padding:'9px 16px', border:'none', background:'rgba(196,122,46,0.05)', textAlign:'left', fontSize:13, fontWeight:700, color:gold, cursor:'pointer', fontFamily:font }}>{t('langToggle')}</button>
-                  <button onClick={() => { navigate('/vendor/profile'); setProfileOpen(false); }} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('navEditProfile')}</button>
+                  <button onClick={() => { setTab('about'); setProfileOpen(false); }} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('navEditProfile')}</button>
                   <button onClick={() => { navigate('/vendor/chats'); setProfileOpen(false); }} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('navChats')}</button>
                   <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', margin:'4px 0' }} />
                   <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:'#DC2626', cursor:'pointer', fontFamily:font }}>{t('navSignOut')}</button>
@@ -3571,7 +3530,7 @@ const [tab, setTab] = useState('home');
                   { label:'View Public Profile', icon:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', action:() => window.open(`${window.location.origin}/vendor/${vendorId}`, '_blank'), accent:gold },
                   { label:'Share Profile', icon:'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13', action:() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }, accent:'#16A34A' },
                   { label:'New Quote', icon:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8', action:() => { setEditQuote(null); setQuoteModal(true); }, accent:'#7C3AED' },
-                  { label:'Edit Profile', icon:'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z', action:() => setTab('profile'), accent:'#9B7450' },
+                  { label:'Edit Profile', icon:'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z', action:() => setTab('about'), accent:'#9B7450' },
                 ].map((a, i) => (
                   <button key={i} onClick={a.action} style={{ padding:'12px 14px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.12)', display:'flex', alignItems:'center', gap:10, cursor:'pointer', fontFamily:font, boxShadow:'0 2px 8px rgba(28,10,4,0.04)', textAlign:'left' }}>
                     <div style={{ width:34, height:34, borderRadius:10, background:`${a.accent}18`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
@@ -3907,7 +3866,6 @@ const [tab, setTab] = useState('home');
                   ['outside', 'Outside Tendr', allJobs.filter(j=>j._source==='Profile Share').length || ''],
                   ['manual',  'Manual Orders', allJobs.filter(j=>j._source==='Manual').length || ''],
                   ['clients', lang==='hi'?'क्लाइंट':'Clients', clientList.length>0?clientList.length:''],
-                  ['review',  'Reviews', vendorReviews.filter(r=>!r.vendorResponse).length || ''],
                 ].map(([key,label,badge]) => (
                   <button key={key} onClick={() => { setWorkSubTab(key); setOSearch(''); setOFilter('all'); }}
                     style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:workSubTab===key?700:500, color:workSubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:workSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', display:'flex', alignItems:'center', gap:5, whiteSpace:'nowrap', flexShrink:0 }}>
@@ -4624,19 +4582,21 @@ const [tab, setTab] = useState('home');
             );
           })()}
 
-          {/* ── MY PAGE (Profile) ── */}
-          {tab === 'profile' && (() => {
+          {/* ── Persistent header — share link + completeness checklist — shown
+              above all 5 profile-editing tabs (Portfolio/About/Packages/Reviews/
+              Bank), not just one, since it's about the whole profile. ── */}
+          {['portfolio','about','packages','reviews','bank'].includes(tab) && (() => {
             const profileUrl = `${window.location.origin}/vendor/${vendorId}`;
             const checks = [
-              { label:'Name set',        done:!!(vendorName&&vendorName!=='Vendor') },
-              { label:'Service category',done:!!serviceType },
-              { label:'Profile photo',   done:!!(user?.image||user?.profilePhoto) },
-              { label:'City / location', done:!!(user?.city) },
-              { label:'Phone number',    done:!!(user?.phoneNumber) },
+              { label:'Name set',        done:!!(vendorName&&vendorName!=='Vendor'), goTab:'about' },
+              { label:'Service category',done:!!serviceType, goTab:'about' },
+              { label:'Profile photo',   done:!!(user?.image||user?.profilePhoto), goTab:'portfolio' },
+              { label:'City / location', done:!!(user?.city), goTab:'about' },
+              { label:'Phone number',    done:!!(user?.phoneNumber), goTab:'about' },
             ];
             const donePct = Math.round((checks.filter(c=>c.done).length/checks.length)*100);
             return (
-              <div>
+              <div style={{ marginBottom:20 }}>
                 {/* Hero card */}
                 <div style={{ background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:20, padding:'22px 24px', marginBottom:20, color:'#fff' }}>
                   <div style={{ fontSize:11, fontWeight:700, letterSpacing:'0.12em', textTransform:'uppercase', color:'rgba(255,255,255,0.4)', marginBottom:6 }}>Your Public Profile</div>
@@ -4659,23 +4619,8 @@ const [tab, setTab] = useState('home');
                   </div>
                 </div>
 
-                {/* Portfolio link */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
-                  <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                    <div>
-                      <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:2 }}>Portfolio</div>
-                      <div style={{ fontSize:12, color:'#9B7450' }}>{photoCount === null ? 'Loading…' : photoCount === 0 ? 'No photos yet — add some to impress customers' : `${photoCount} photo${photoCount!==1?'s':''} uploaded`}</div>
-                    </div>
-                    <button onClick={() => setTab('portfolio')}
-                      style={{ padding:'8px 18px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font, whiteSpace:'nowrap' }}>
-                      Manage →
-                    </button>
-                  </div>
-                </div>
-
-                {/* Profile Completeness + Tools — merged card */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
-                  {/* Completeness bar */}
+                {/* Profile Completeness */}
+                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8 }}>
                     <div style={{ fontSize:14, fontWeight:800, color:ink }}>Profile Completeness</div>
                     <div style={{ fontSize:13, fontWeight:800, color:donePct===100?'#16A34A':gold }}>{donePct}%</div>
@@ -4683,152 +4628,17 @@ const [tab, setTab] = useState('home');
                   <div style={{ height:5, borderRadius:3, background:'rgba(196,122,46,0.1)', marginBottom:12, overflow:'hidden' }}>
                     <div style={{ height:'100%', borderRadius:3, background:donePct===100?'#16A34A':`linear-gradient(90deg,${gold},${goldLt})`, width:`${donePct}%`, transition:'width 0.5s ease' }} />
                   </div>
-                  <div style={{ display:'flex', flexDirection:'column', gap:6, marginBottom:14 }}>
+                  <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
                     {checks.map(c => (
                       <div key={c.label} style={{ display:'flex', alignItems:'center', gap:9 }}>
                         <div style={{ width:18, height:18, borderRadius:'50%', background:c.done?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.07)', border:`1.5px solid ${c.done?'#16A34A':'rgba(196,122,46,0.2)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                           {c.done && <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>}
                         </div>
                         <span style={{ fontSize:12.5, color:c.done?ink:'#9B7450', fontWeight:c.done?600:400, flex:1 }}>{c.label}</span>
-                        {!c.done && <button onClick={() => navigate('/vendor/profile')} style={{ fontSize:11, color:gold, fontWeight:700, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>Add →</button>}
+                        {!c.done && <button onClick={() => setTab(c.goTab)} style={{ fontSize:11, color:gold, fontWeight:700, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>Add →</button>}
                       </div>
                     ))}
                   </div>
-
-                  {/* Profile Tools — same card, divider */}
-                  <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', paddingTop:14 }}>
-                    <div style={{ fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>Profile Tools</div>
-                    <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8 }}>
-                      {typeConfig.profileTools.filter(a => a.label !== 'Social Links').map(a => {
-                        const isPortfolio = a.label.toLowerCase().includes('portfolio');
-                        return (
-                          <button key={a.label} onClick={() => isPortfolio ? setTab('portfolio') : navigate('/vendor/profile')}
-                            style={{ padding:'12px', borderRadius:12, border:'1.5px solid rgba(196,122,46,0.15)', background:'#FFFCF5', color:ink, textAlign:'left', cursor:'pointer', fontFamily:font, transition:'all 0.15s' }}>
-                            <div style={{ color:gold, marginBottom:5 }}>{dsic(a.icon)}</div>
-                            <div style={{ fontSize:12.5, fontWeight:700 }}>{a.label}</div>
-                            <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>{a.sub}</div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {donePct<100 && <button onClick={() => navigate('/vendor/profile')} style={{ marginTop:12, width:'100%', padding:'10px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>Complete Profile →</button>}
-                </div>
-
-                {/* My Plan */}
-                {(() => {
-                  const FREE_FEATURES = [
-                    { label:'Listed on Tendr', included:true },
-                    { label:'Public profile page', included:true },
-                    { label:'Customer enquiries via chat', included:true },
-                    { label:'All bookings in one place — Tendr + outside', included:isPro, lockMsg:'₹399/mo' },
-                    { label:'Invoice & quote PDF generation', included:isPro, lockMsg:'₹399/mo' },
-                    { label:'Profit per booking & P&L tracking', included:isPro, lockMsg:'₹399/mo' },
-                    { label:`${isArtist?'Equipment':'Inventory'} tracker`, included:isPro, lockMsg:'₹399/mo' },
-                    { label:'Promoted placement in search', included:isPro, lockMsg:'₹399/mo' },
-                  ];
-                  return (
-                    <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:`1.5px solid ${isPro?'rgba(22,163,74,0.2)':'rgba(196,122,46,0.18)'}`, marginBottom:20 }}>
-                      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
-                        <div>
-                          <div style={{ fontSize:14, fontWeight:800, color:ink }}>My Plan</div>
-                          <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>Tendr Business Dashboard</div>
-                        </div>
-                        <span style={{ padding:'4px 13px', borderRadius:100, background:isPro?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.1)', color:isPro?'#16A34A':gold, fontSize:12, fontWeight:700 }}>{isPro ? 'Pro ✓' : 'Free'}</span>
-                      </div>
-                      {!isPro && (
-                        <div style={{ fontSize:12, color:'#6B3A1F', lineHeight:1.55, marginBottom:14, padding:'10px 12px', background:'rgba(196,122,46,0.05)', borderRadius:9, border:'1px solid rgba(196,122,46,0.12)' }}>
-                          Whether the booking comes from Tendr, WhatsApp, Instagram or a referral — run your entire event business from one place.
-                        </div>
-                      )}
-                      <div style={{ display:'flex', flexDirection:'column', gap:7, marginBottom:isPro?0:14 }}>
-                        {FREE_FEATURES.map(f => (
-                          <div key={f.label} style={{ display:'flex', alignItems:'center', gap:8 }}>
-                            <div style={{ width:16, height:16, borderRadius:'50%', background:f.included?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.06)', border:`1.5px solid ${f.included?'#16A34A':'rgba(196,122,46,0.18)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-                              {f.included
-                                ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                                : <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                              }
-                            </div>
-                            <span style={{ fontSize:12.5, color:f.included?ink:'#9B7450', fontWeight:f.included?500:400, flex:1 }}>{f.label}</span>
-                            {f.lockMsg && !f.included && <span style={{ fontSize:10.5, color:'#D97706', fontWeight:700 }}>{f.lockMsg}</span>}
-                          </div>
-                        ))}
-                      </div>
-                      {!isPro && upgradeError && (
-                        <div style={{ fontSize:11.5, color:'#DC2626', background:'rgba(220,38,38,0.06)', border:'1px solid rgba(220,38,38,0.15)', borderRadius:8, padding:'8px 10px', marginBottom:10 }}>{upgradeError}</div>
-                      )}
-                      {!isPro && (
-                        <button onClick={handleUpgradePlan} disabled={upgrading}
-                          style={{ marginTop:2, width:'100%', padding:'12px', borderRadius:11, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:800, cursor:upgrading?'wait':'pointer', boxShadow:'0 3px 14px rgba(196,122,46,0.3)', opacity:upgrading?0.75:1 }}>
-                          {upgrading ? 'Opening checkout…' : 'Run your event business on Tendr — ₹399/mo'}
-                        </button>
-                      )}
-                      {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'#9B7450', marginTop:6 }}>Cancel anytime · No hidden fees · Instant activation</div>}
-                      {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>All Pro features active ✓</div>}
-                    </div>
-                  );
-                })()}
-
-                {/* Reviews shortcut */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
-                  <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>Reviews</div>
-                  <div style={{ fontSize:12, color:'#9B7450', marginBottom:12 }}>Customers who book through Tendr can leave reviews on your profile. Respond to build trust.</div>
-                  <div style={{ display:'flex', gap:8 }}>
-                    <a href={profileUrl} target="_blank" rel="noopener noreferrer" style={{ padding:'9px 16px', borderRadius:10, border:`1.5px solid ${gold}`, color:gold, fontFamily:font, fontSize:13, fontWeight:700, textDecoration:'none' }}>View Public Profile →</a>
-                    <button onClick={() => { setTab('work'); setWorkSubTab('review'); }} style={{ padding:'9px 16px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>Manage Reviews</button>
-                  </div>
-                </div>
-
-                {/* Setlist / Script (performers only) */}
-                {isArtist && (
-                  <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
-                    <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>
-                      {performanceLabel(serviceType)}
-                    </div>
-                    <div style={{ fontSize:12, color:'#9B7450', marginBottom:12 }}>Shown on your public profile — helps event planners understand your act</div>
-                    <textarea value={setlistDraft} onChange={e => setSetlistDraft(e.target.value)} rows={5}
-                      placeholder={['Emcee/Host','Anchor'].includes(serviceType) ? 'e.g. Welcome address, Games, Couple Q&A, Award rounds, Closing…' : 'List songs, sets, or themes you perform — helps event planners book you faster'}
-                      style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', resize:'vertical', boxSizing:'border-box' }} />
-                    <button
-                      onClick={async () => {
-                        try {
-                          await fetch(`${BASE}/vendors/${vendorId}/gigpro`, { method:'PATCH', headers:authHeaders(token), body:JSON.stringify({ setlist: setlistDraft }) });
-                          showToast('Setlist saved!');
-                        } catch { showToast('Could not save', false); }
-                      }}
-                      style={{ marginTop:10, padding:'9px 20px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>
-                      Save Setlist
-                    </button>
-                    <button onClick={() => setTab('gig-profile')}
-                      style={{ marginTop:10, marginLeft:8, padding:'9px 16px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>
-                      Full Performance Details →
-                    </button>
-                  </div>
-                )}
-
-                {/* GST & Business Info */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                  <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>GST & Business Info</div>
-                  <div style={{ fontSize:12, color:'#9B7450', marginBottom:14 }}>Your GST number appears on invoices. Clients can claim input credit if you're GST registered.</div>
-                  <div style={{ marginBottom:12 }}>
-                    <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>GST Number (optional)</label>
-                    <input value={gstDraft} onChange={e => setGstDraft(e.target.value.toUpperCase())} placeholder="e.g. 07AABCU9603R1ZP"
-                      style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', boxSizing:'border-box', letterSpacing:'0.04em' }} />
-                  </div>
-                  <button
-                    onClick={async () => {
-                      setGstSaving(true);
-                      try {
-                        await fetch(`${BASE}/vendors/${vendorId}`, { method:'PATCH', headers:authHeaders(token), body:JSON.stringify({ gstNumber: gstDraft }) });
-                        showToast('GST number saved!');
-                      } catch { showToast('Could not save', false); }
-                      setGstSaving(false);
-                    }}
-                    style={{ padding:'9px 20px', borderRadius:9, border:'none', background:gold, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:gstSaving?'default':'pointer', opacity:gstSaving?0.7:1 }}>
-                    {gstSaving ? 'Saving…' : 'Save'}
-                  </button>
                 </div>
               </div>
             );
@@ -5143,135 +4953,6 @@ const [tab, setTab] = useState('home');
               <div style={{ background:'#fff', borderRadius:18, padding:'20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                 <VendorAvailabilityCalendar vendorId={vendorId} isVendorView token={token} />
               </div>
-            </div>
-          )}
-
-          {/* ── REVIEWS (Work → Review) ── */}
-          {tab === 'work' && workSubTab === 'review' && (
-            <div>
-              {/* Your real rating — this is the actual score that affects your ranking
-                  in search, kept up to date from customers' post-event reviews. The
-                  list below is a separate, older per-booking review feed that's
-                  mostly empty for most vendors today — don't read "no reviews below"
-                  as "no one has rated you". */}
-              {realRating.count > 0 && (
-                <div style={{ display:'flex', alignItems:'center', gap:16, background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:16, padding:'16px 20px', marginBottom:16, color:'#fff' }}>
-                  <div style={{ textAlign:'center', flexShrink:0 }}>
-                    <div style={{ fontSize:32, fontWeight:800, lineHeight:1 }}>{realRating.avg.toFixed(1)}</div>
-                    <div style={{ display:'flex', gap:1, justifyContent:'center', margin:'4px 0 2px' }}>
-                      {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:12, color:s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize:13, fontWeight:700 }}>Your real rating</div>
-                    <div style={{ fontSize:11.5, color:'rgba(255,255,255,0.6)', marginTop:2 }}>From {realRating.count} rated event{realRating.count!==1?'s':''} — this is what actually affects how often you show up in search.</div>
-                  </div>
-                </div>
-              )}
-              {reviewsLoading ? (
-                <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                  {[1,2,3].map(i => <div key={i} style={{ height:100, borderRadius:16, background:'linear-gradient(90deg,#f0ebe3 25%,#faf5ee 50%,#f0ebe3 75%)', backgroundSize:'200% 100%', animation:'shimmer 1.4s infinite' }} />)}
-                </div>
-              ) : vendorReviews.length === 0 ? (
-                <div style={{ textAlign:'center', padding:'56px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                  <div style={{ fontSize:40, marginBottom:12 }}>⭐</div>
-                  <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No reviews yet</div>
-                  <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto' }}>After completing a Tendr booking, customers can leave a review. Share your profile to get more bookings.</div>
-                  <button onClick={() => setTab('profile')} style={{ marginTop:16, padding:'9px 20px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>View My Profile →</button>
-                </div>
-              ) : (
-                <div>
-                  {/* Rating summary */}
-                  {(() => {
-                    const avg = vendorReviews.reduce((s,r) => s+(r.rating||0), 0) / vendorReviews.length;
-                    const dist = [5,4,3,2,1].map(n => ({ n, count: vendorReviews.filter(r=>Math.round(r.rating)===n).length }));
-                    return (
-                      <div style={{ background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:20, padding:'20px 22px', marginBottom:18, color:'#fff', display:'flex', gap:24, alignItems:'center' }}>
-                        <div style={{ textAlign:'center', flexShrink:0 }}>
-                          <div style={{ fontSize:44, fontWeight:800, lineHeight:1 }}>{avg.toFixed(1)}</div>
-                          <div style={{ display:'flex', gap:2, justifyContent:'center', margin:'6px 0 2px' }}>
-                            {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:14, color:s<=Math.round(avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
-                          </div>
-                          <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)' }}>{vendorReviews.length} review{vendorReviews.length!==1?'s':''}</div>
-                        </div>
-                        <div style={{ flex:1, display:'flex', flexDirection:'column', gap:5 }}>
-                          {dist.map(({ n, count }) => (
-                            <div key={n} style={{ display:'flex', alignItems:'center', gap:8 }}>
-                              <span style={{ fontSize:11, color:'rgba(255,255,255,0.5)', width:12, textAlign:'right' }}>{n}</span>
-                              <span style={{ fontSize:11, color:'#CCAB4A' }}>★</span>
-                              <div style={{ flex:1, height:5, background:'rgba(255,255,255,0.1)', borderRadius:100, overflow:'hidden' }}>
-                                <div style={{ height:'100%', width:vendorReviews.length>0?`${(count/vendorReviews.length)*100}%`:'0%', background:'#CCAB4A', borderRadius:100 }} />
-                              </div>
-                              <span style={{ fontSize:11, color:'rgba(255,255,255,0.4)', width:16 }}>{count}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                  {/* Review cards */}
-                  <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                    {vendorReviews.map((r, i) => (
-                      <div key={r._id||i} style={{ background:'#fff', borderRadius:16, padding:'16px 18px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                        <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:10 }}>
-                          <div style={{ width:38, height:38, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${goldLt})`, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:800, fontSize:15, flexShrink:0 }}>
-                            {(r.customerName||r.reviewerName||'?').charAt(0).toUpperCase()}
-                          </div>
-                          <div style={{ flex:1, minWidth:0 }}>
-                            <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{r.customerName||r.reviewerName||'Customer'}</div>
-                            <div style={{ display:'flex', gap:2, margin:'3px 0' }}>
-                              {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:13, color:s<=(r.rating||0)?'#CCAB4A':'#D1C5BB' }}>★</span>)}
-                              <span style={{ fontSize:11, color:'#9B7450', marginLeft:6 }}>{r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''}</span>
-                            </div>
-                          </div>
-                        </div>
-                        {r.comment && <div style={{ fontSize:13, color:'#4B2E1A', lineHeight:1.6, marginBottom:10 }}>{r.comment}</div>}
-                        {/* Vendor response */}
-                        {r.vendorResponse ? (
-                          <div style={{ background:'rgba(196,122,46,0.06)', borderRadius:10, padding:'10px 14px', borderLeft:`3px solid ${gold}` }}>
-                            <div style={{ fontSize:11, fontWeight:700, color:gold, marginBottom:3 }}>Your response</div>
-                            <div style={{ fontSize:12.5, color:'#4B2E1A', lineHeight:1.5 }}>{r.vendorResponse}</div>
-                          </div>
-                        ) : (
-                          <div>
-                            {reviewReply[r._id] !== undefined ? (
-                              <div>
-                                <textarea value={reviewReply[r._id]} onChange={e => setReviewReply(prev => ({...prev, [r._id]: e.target.value}))}
-                                  rows={3} placeholder="Write a professional, helpful response…"
-                                  style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:`1.5px solid rgba(196,122,46,0.22)`, fontFamily:font, fontSize:12.5, color:ink, outline:'none', resize:'vertical', boxSizing:'border-box' }} />
-                                <div style={{ display:'flex', gap:8, marginTop:6 }}>
-                                  <button
-                                    disabled={replyPending===r._id}
-                                    onClick={async () => {
-                                      setReplyPending(r._id);
-                                      try {
-                                        const res = await fetch(`${BASE}/vendors/reviews/${r._id}/respond`, { method:'POST', headers:authHeaders(token), body:JSON.stringify({ response: reviewReply[r._id] }) });
-                                        if (res.ok) {
-                                          setVendorReviews(prev => prev.map(rv => rv._id===r._id ? {...rv, vendorResponse: reviewReply[r._id]} : rv));
-                                          setReviewReply(prev => { const n={...prev}; delete n[r._id]; return n; });
-                                          showToast('Response posted!');
-                                        } else showToast('Could not post', false);
-                                      } catch { showToast('Error', false); }
-                                      setReplyPending(null);
-                                    }}
-                                    style={{ padding:'7px 16px', borderRadius:8, border:'none', background:gold, color:'#fff', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:font, opacity:replyPending===r._id?0.7:1 }}>
-                                    {replyPending===r._id ? 'Posting…' : 'Post Response'}
-                                  </button>
-                                  <button onClick={() => setReviewReply(prev => { const n={...prev}; delete n[r._id]; return n; })}
-                                    style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:font }}>Cancel</button>
-                                </div>
-                              </div>
-                            ) : (
-                              <button onClick={() => setReviewReply(prev => ({...prev, [r._id]: ''}))}
-                                style={{ padding:'6px 14px', borderRadius:8, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:font }}>Reply →</button>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
@@ -5683,303 +5364,226 @@ const [tab, setTab] = useState('home');
           })()}
 
           {/* ── PACKAGES ── */}
-          {tab === 'packages' && (
-            <div>
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-                <div>
-                  <div style={{ fontSize:15, fontWeight:800, color:ink }}>Your Packages</div>
-                  <div style={{ fontSize:12, color:'#9B7450', marginTop:2 }}>Clients see these on your profile. Helps them understand your offerings and pricing upfront.</div>
+          {tab === 'packages' && <VendorProfileEditor section="packages" showToast={showToast} />}
+
+          {/* ── ABOUT ── */}
+          {tab === 'about' && <VendorProfileEditor section="about" showToast={showToast} />}
+
+          {/* ── BANK & PAYMENTS ── */}
+          {tab === 'bank' && (
+            <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
+              {/* My Plan */}
+              {(() => {
+                const FREE_FEATURES = [
+                  { label:'Listed on Tendr', included:true },
+                  { label:'Public profile page', included:true },
+                  { label:'Customer enquiries via chat', included:true },
+                  { label:'All bookings in one place — Tendr + outside', included:isPro, lockMsg:'₹399/mo' },
+                  { label:'Invoice & quote PDF generation', included:isPro, lockMsg:'₹399/mo' },
+                  { label:'Profit per booking & P&L tracking', included:isPro, lockMsg:'₹399/mo' },
+                  { label:`${isArtist?'Equipment':'Inventory'} tracker`, included:isPro, lockMsg:'₹399/mo' },
+                  { label:'Promoted placement in search', included:isPro, lockMsg:'₹399/mo' },
+                ];
+                return (
+                  <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:`1.5px solid ${isPro?'rgba(22,163,74,0.2)':'rgba(196,122,46,0.18)'}` }}>
+                    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
+                      <div>
+                        <div style={{ fontSize:14, fontWeight:800, color:ink }}>My Plan</div>
+                        <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>Tendr Business Dashboard</div>
+                      </div>
+                      <span style={{ padding:'4px 13px', borderRadius:100, background:isPro?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.1)', color:isPro?'#16A34A':gold, fontSize:12, fontWeight:700 }}>{isPro ? 'Pro ✓' : 'Free'}</span>
+                    </div>
+                    {!isPro && (
+                      <div style={{ fontSize:12, color:'#6B3A1F', lineHeight:1.55, marginBottom:14, padding:'10px 12px', background:'rgba(196,122,46,0.05)', borderRadius:9, border:'1px solid rgba(196,122,46,0.12)' }}>
+                        Whether the booking comes from Tendr, WhatsApp, Instagram or a referral — run your entire event business from one place.
+                      </div>
+                    )}
+                    <div style={{ display:'flex', flexDirection:'column', gap:7, marginBottom:isPro?0:14 }}>
+                      {FREE_FEATURES.map(f => (
+                        <div key={f.label} style={{ display:'flex', alignItems:'center', gap:8 }}>
+                          <div style={{ width:16, height:16, borderRadius:'50%', background:f.included?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.06)', border:`1.5px solid ${f.included?'#16A34A':'rgba(196,122,46,0.18)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                            {f.included
+                              ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                              : <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            }
+                          </div>
+                          <span style={{ fontSize:12.5, color:f.included?ink:'#9B7450', fontWeight:f.included?500:400, flex:1 }}>{f.label}</span>
+                          {f.lockMsg && !f.included && <span style={{ fontSize:10.5, color:'#D97706', fontWeight:700 }}>{f.lockMsg}</span>}
+                        </div>
+                      ))}
+                    </div>
+                    {!isPro && upgradeError && (
+                      <div style={{ fontSize:11.5, color:'#DC2626', background:'rgba(220,38,38,0.06)', border:'1px solid rgba(220,38,38,0.15)', borderRadius:8, padding:'8px 10px', marginBottom:10 }}>{upgradeError}</div>
+                    )}
+                    {!isPro && (
+                      <button onClick={handleUpgradePlan} disabled={upgrading}
+                        style={{ marginTop:2, width:'100%', padding:'12px', borderRadius:11, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:800, cursor:upgrading?'wait':'pointer', boxShadow:'0 3px 14px rgba(196,122,46,0.3)', opacity:upgrading?0.75:1 }}>
+                        {upgrading ? 'Opening checkout…' : 'Run your event business on Tendr — ₹399/mo'}
+                      </button>
+                    )}
+                    {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'#9B7450', marginTop:6 }}>Cancel anytime · No hidden fees · Instant activation</div>}
+                    {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>All Pro features active ✓</div>}
+                  </div>
+                );
+              })()}
+
+              {/* GST & Business Info */}
+              <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
+                <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>GST & Business Info</div>
+                <div style={{ fontSize:12, color:'#9B7450', marginBottom:14 }}>Your GST number appears on invoices. Clients can claim input credit if you're GST registered.</div>
+                <div style={{ marginBottom:12 }}>
+                  <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>GST Number (optional)</label>
+                  <input value={gstDraft} onChange={e => setGstDraft(e.target.value.toUpperCase())} placeholder="e.g. 07AABCU9603R1ZP"
+                    style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', boxSizing:'border-box', letterSpacing:'0.04em' }} />
                 </div>
-                <button onClick={() => { setPkgDraft({ name:'', description:'', price:'', unit:'per event', items:'' }); setPkgModal('new'); }}
-                  style={{ padding:'9px 16px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer', flexShrink:0, boxShadow:'0 3px 12px rgba(196,122,46,0.3)' }}>
-                  + Add Package
+                <button
+                  onClick={async () => {
+                    setGstSaving(true);
+                    try {
+                      await fetch(`${BASE}/vendors/${vendorId}`, { method:'PATCH', headers:authHeaders(token), body:JSON.stringify({ gstNumber: gstDraft }) });
+                      showToast('GST number saved!');
+                    } catch { showToast('Could not save', false); }
+                    setGstSaving(false);
+                  }}
+                  style={{ padding:'9px 20px', borderRadius:9, border:'none', background:gold, color:'#fff', fontFamily:font, fontSize:13, fontWeight:700, cursor:gstSaving?'default':'pointer', opacity:gstSaving?0.7:1 }}>
+                  {gstSaving ? 'Saving…' : 'Save'}
                 </button>
               </div>
-              {packages.length === 0 ? (
-                <div style={{ textAlign:'center', padding:'56px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                  <div style={{ fontSize:40, marginBottom:12 }}>🏷️</div>
-                  <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No packages yet</div>
-                  <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:300, margin:'0 auto 16px' }}>Create packages so clients know exactly what to expect — Bronze, Silver, Gold or whatever fits your service.</div>
-                  <button onClick={() => { setPkgDraft({ name:'', description:'', price:'', unit:'per event', items:'' }); setPkgModal('new'); }}
-                    style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
-                    + Create First Package
-                  </button>
-                </div>
-              ) : (
-                <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-                  {packages.map((pkg, i) => (
-                    <div key={i} style={{ background:'#fff', borderRadius:16, padding:'16px 18px', border:'1px solid rgba(196,122,46,0.12)', display:'flex', alignItems:'flex-start', gap:14 }}>
-                      <div style={{ width:44, height:44, borderRadius:12, background:`linear-gradient(135deg,${gold},${goldLt})`, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:800, fontSize:18, flexShrink:0 }}>
-                        {['🥉','🥈','🥇','💎'][Math.min(i,3)]}
-                      </div>
-                      <div style={{ flex:1, minWidth:0 }}>
-                        <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:2 }}>{pkg.name}</div>
-                        {pkg.description && <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:6, lineHeight:1.5 }}>{pkg.description}</div>}
-                        {pkg.items && <div style={{ fontSize:11.5, color:'#6B3A1F', lineHeight:1.6 }}>
-                          {pkg.items.split('\n').filter(Boolean).map((it,j) => <div key={j}>• {it}</div>)}
-                        </div>}
-                      </div>
-                      <div style={{ textAlign:'right', flexShrink:0 }}>
-                        {pkg.price && <div style={{ fontSize:16, fontWeight:800, color:gold }}>₹{Number(pkg.price).toLocaleString('en-IN')}</div>}
-                        {pkg.unit && <div style={{ fontSize:11, color:'#9B7450' }}>{pkg.unit}</div>}
-                        <div style={{ display:'flex', gap:6, marginTop:8, justifyContent:'flex-end' }}>
-                          <button onClick={() => { setPkgDraft({...pkg}); setPkgModal(i); }}
-                            style={{ padding:'5px 12px', borderRadius:7, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>Edit</button>
-                          <button onClick={() => { const updated = packages.filter((_,j)=>j!==i); savePackages(updated); showToast('Package removed'); }}
-                            style={{ padding:'5px 12px', borderRadius:7, border:'1.5px solid rgba(220,38,38,0.25)', background:'rgba(220,38,38,0.05)', color:'#DC2626', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>Remove</button>
-                        </div>
-                      </div>
+
+              {/* UPI + Bank Account details */}
+              <VendorProfileEditor section="bank" showToast={showToast} />
+            </div>
+          )}
+
+          {/* ── REVIEWS ── */}
+          {tab === 'reviews' && (
+            <div>
+              {/* Your real rating — this is the actual score that affects your ranking
+                  in search, kept up to date from customers' post-event reviews. The
+                  list below is a separate, older per-booking review feed that's
+                  mostly empty for most vendors today — don't read "no reviews below"
+                  as "no one has rated you". */}
+              {realRating.count > 0 && (
+                <div style={{ display:'flex', alignItems:'center', gap:16, background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:16, padding:'16px 20px', marginBottom:16, color:'#fff' }}>
+                  <div style={{ textAlign:'center', flexShrink:0 }}>
+                    <div style={{ fontSize:32, fontWeight:800, lineHeight:1 }}>{realRating.avg.toFixed(1)}</div>
+                    <div style={{ display:'flex', gap:1, justifyContent:'center', margin:'4px 0 2px' }}>
+                      {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:12, color:s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
                     </div>
-                  ))}
+                  </div>
+                  <div>
+                    <div style={{ fontSize:13, fontWeight:700 }}>Your real rating</div>
+                    <div style={{ fontSize:11.5, color:'rgba(255,255,255,0.6)', marginTop:2 }}>From {realRating.count} rated event{realRating.count!==1?'s':''} — this is what actually affects how often you show up in search.</div>
+                  </div>
                 </div>
               )}
-
-              {/* Package modal */}
-              {pkgModal !== null && (
-                <div style={{ position:'fixed', inset:0, background:'rgba(28,10,4,0.55)', zIndex:2000, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={e => { if (e.target===e.currentTarget) setPkgModal(null); }}>
-                  <div style={{ background:'#fff', borderRadius:20, padding:'24px 22px', width:'100%', maxWidth:440, boxShadow:'0 20px 60px rgba(28,10,4,0.25)' }}>
-                    <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:16 }}>{pkgModal==='new' ? 'New Package' : 'Edit Package'}</div>
-                    {[
-                      { label:'Package Name *', key:'name', placeholder:'e.g. Gold Package' },
-                      { label:'Short Description', key:'description', placeholder:'What the client gets at a glance' },
-                      { label:'Price (₹)', key:'price', placeholder:'e.g. 15000', type:'number' },
-                      { label:'Pricing Unit', key:'unit', placeholder:'per event / per hour / per day' },
-                    ].map(({ label, key, placeholder, type }) => (
-                      <div key={key} style={{ marginBottom:12 }}>
-                        <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:4 }}>{label}</label>
-                        <input type={type||'text'} value={pkgDraft[key]} onChange={e => setPkgDraft(p => ({...p, [key]:e.target.value}))} placeholder={placeholder}
-                          style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', boxSizing:'border-box' }} />
+              {reviewsLoading ? (
+                <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+                  {[1,2,3].map(i => <div key={i} style={{ height:100, borderRadius:16, background:'linear-gradient(90deg,#f0ebe3 25%,#faf5ee 50%,#f0ebe3 75%)', backgroundSize:'200% 100%', animation:'shimmer 1.4s infinite' }} />)}
+                </div>
+              ) : vendorReviews.length === 0 ? (
+                <div style={{ textAlign:'center', padding:'56px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
+                  <div style={{ fontSize:40, marginBottom:12 }}>⭐</div>
+                  <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No reviews yet</div>
+                  <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto' }}>After completing a Tendr booking, customers can leave a review. Share your profile to get more bookings.</div>
+                  <button onClick={() => setTab('about')} style={{ marginTop:16, padding:'9px 20px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>View My Profile →</button>
+                </div>
+              ) : (
+                <div>
+                  {/* Rating summary */}
+                  {(() => {
+                    const ratingOf = (r) => r.averageRating ?? r.ratings?.overall ?? 0;
+                    const avg = vendorReviews.reduce((s,r) => s+ratingOf(r), 0) / vendorReviews.length;
+                    const dist = [5,4,3,2,1].map(n => ({ n, count: vendorReviews.filter(r=>Math.round(ratingOf(r))===n).length }));
+                    return (
+                      <div style={{ background:`linear-gradient(135deg,${ink},#3D2510)`, borderRadius:20, padding:'20px 22px', marginBottom:18, color:'#fff', display:'flex', gap:24, alignItems:'center' }}>
+                        <div style={{ textAlign:'center', flexShrink:0 }}>
+                          <div style={{ fontSize:44, fontWeight:800, lineHeight:1 }}>{avg.toFixed(1)}</div>
+                          <div style={{ display:'flex', gap:2, justifyContent:'center', margin:'6px 0 2px' }}>
+                            {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:14, color:s<=Math.round(avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
+                          </div>
+                          <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)' }}>{vendorReviews.length} review{vendorReviews.length!==1?'s':''}</div>
+                        </div>
+                        <div style={{ flex:1, display:'flex', flexDirection:'column', gap:5 }}>
+                          {dist.map(({ n, count }) => (
+                            <div key={n} style={{ display:'flex', alignItems:'center', gap:8 }}>
+                              <span style={{ fontSize:11, color:'rgba(255,255,255,0.5)', width:12, textAlign:'right' }}>{n}</span>
+                              <span style={{ fontSize:11, color:'#CCAB4A' }}>★</span>
+                              <div style={{ flex:1, height:5, background:'rgba(255,255,255,0.1)', borderRadius:100, overflow:'hidden' }}>
+                                <div style={{ height:'100%', width:vendorReviews.length>0?`${(count/vendorReviews.length)*100}%`:'0%', background:'#CCAB4A', borderRadius:100 }} />
+                              </div>
+                              <span style={{ fontSize:11, color:'rgba(255,255,255,0.4)', width:16 }}>{count}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                  {/* Review cards */}
+                  <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+                    {vendorReviews.map((r, i) => (
+                      <div key={r._id||i} style={{ background:'#fff', borderRadius:16, padding:'16px 18px', border:'1px solid rgba(196,122,46,0.12)' }}>
+                        <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:10 }}>
+                          <div style={{ width:38, height:38, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${goldLt})`, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', fontWeight:800, fontSize:15, flexShrink:0 }}>
+                            {(r.consumerName||'?').charAt(0).toUpperCase()}
+                          </div>
+                          <div style={{ flex:1, minWidth:0 }}>
+                            <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{r.consumerName||'Customer'}</div>
+                            <div style={{ display:'flex', gap:2, margin:'3px 0' }}>
+                              {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:13, color:s<=(r.averageRating ?? r.ratings?.overall ?? 0)?'#CCAB4A':'#D1C5BB' }}>★</span>)}
+                              <span style={{ fontSize:11, color:'#9B7450', marginLeft:6 }}>{r.date||r.createdAt ? new Date(r.date||r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''}</span>
+                            </div>
+                          </div>
+                        </div>
+                        {r.reviewText && <div style={{ fontSize:13, color:'#4B2E1A', lineHeight:1.6, marginBottom:10 }}>{r.reviewText}</div>}
+                        {/* Vendor response */}
+                        {r.vendorResponse?.text || (typeof r.vendorResponse === 'string' && r.vendorResponse) ? (
+                          <div style={{ background:'rgba(196,122,46,0.06)', borderRadius:10, padding:'10px 14px', borderLeft:`3px solid ${gold}` }}>
+                            <div style={{ fontSize:11, fontWeight:700, color:gold, marginBottom:3 }}>Your response</div>
+                            <div style={{ fontSize:12.5, color:'#4B2E1A', lineHeight:1.5 }}>{r.vendorResponse?.text || r.vendorResponse}</div>
+                          </div>
+                        ) : (
+                          <div>
+                            {reviewReply[r._id] !== undefined ? (
+                              <div>
+                                <textarea value={reviewReply[r._id]} onChange={e => setReviewReply(prev => ({...prev, [r._id]: e.target.value}))}
+                                  rows={3} placeholder="Write a professional, helpful response…"
+                                  style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:`1.5px solid rgba(196,122,46,0.22)`, fontFamily:font, fontSize:12.5, color:ink, outline:'none', resize:'vertical', boxSizing:'border-box' }} />
+                                <div style={{ display:'flex', gap:8, marginTop:6 }}>
+                                  <button
+                                    disabled={replyPending===r._id}
+                                    onClick={async () => {
+                                      setReplyPending(r._id);
+                                      try {
+                                        const res = await fetch(`${BASE}/vendors/reviews/${r._id}/respond`, { method:'POST', headers:authHeaders(token), body:JSON.stringify({ response: reviewReply[r._id] }) });
+                                        if (res.ok) {
+                                          setVendorReviews(prev => prev.map(rv => rv._id===r._id ? {...rv, vendorResponse: { text: reviewReply[r._id] }} : rv));
+                                          setReviewReply(prev => { const n={...prev}; delete n[r._id]; return n; });
+                                          showToast('Response posted!');
+                                        } else showToast('Could not post', false);
+                                      } catch { showToast('Error', false); }
+                                      setReplyPending(null);
+                                    }}
+                                    style={{ padding:'7px 16px', borderRadius:8, border:'none', background:gold, color:'#fff', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:font, opacity:replyPending===r._id?0.7:1 }}>
+                                    {replyPending===r._id ? 'Posting…' : 'Post Response'}
+                                  </button>
+                                  <button onClick={() => setReviewReply(prev => { const n={...prev}; delete n[r._id]; return n; })}
+                                    style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:font }}>Cancel</button>
+                                </div>
+                              </div>
+                            ) : (
+                              <button onClick={() => setReviewReply(prev => ({...prev, [r._id]: ''}))}
+                                style={{ padding:'6px 14px', borderRadius:8, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:font }}>Reply →</button>
+                            )}
+                          </div>
+                        )}
                       </div>
                     ))}
-                    <div style={{ marginBottom:16 }}>
-                      <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:4 }}>What's Included (one item per line)</label>
-                      <textarea value={pkgDraft.items} onChange={e => setPkgDraft(p => ({...p, items:e.target.value}))} rows={4} placeholder={"Sound system setup\nWireless microphone\n4-hour coverage"}
-                        style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', resize:'vertical', boxSizing:'border-box' }} />
-                    </div>
-                    <div style={{ display:'flex', gap:8 }}>
-                      <button onClick={() => {
-                        if (!pkgDraft.name.trim()) { showToast('Name is required', false); return; }
-                        let updated;
-                        if (pkgModal === 'new') updated = [...packages, pkgDraft];
-                        else { updated = [...packages]; updated[pkgModal] = pkgDraft; }
-                        savePackages(updated); setPkgModal(null); showToast(pkgModal==='new'?'Package added!':'Package updated!');
-                      }} style={{ flex:1, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:700, cursor:'pointer' }}>
-                        {pkgModal === 'new' ? 'Add Package' : 'Save Changes'}
-                      </button>
-                      <button onClick={() => setPkgModal(null)} style={{ padding:'11px 18px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13, fontWeight:600, cursor:'pointer' }}>Cancel</button>
-                    </div>
                   </div>
                 </div>
               )}
             </div>
           )}
-
-          {/* ── PERFORMANCE DETAILS (artists only) ── */}
-          {tab === 'gig-profile' && modules.includes('performance') && (() => {
-            const svc = serviceType;
-
-            const GENRES = ['Bollywood','EDM','Classical','Hip-Hop','Sufi','Punjabi','Jazz','Rock','Pop','Folk','Ghazal','Devotional'];
-            const LANGS  = ['Hindi','English','Punjabi','Tamil','Telugu','Kannada','Malayalam','Bengali','Gujarati','Marathi'];
-            const DANCE  = ['Bollywood','Classical','Contemporary','Hip-Hop','Salsa','Couple Dance','Group','Kathak','Bharatnatyam','Garba'];
-
-            const TYPE_CFG = {
-              DJ:                  { label:'DJ Profile',           sub:'Music, setup, and demo reel', styleOpts:['Indoor','Outdoor','Wedding','Corporate','Club','Festival'], showGenres:true, showDJ:true },
-              'Emcee/Host':        { label:'Hosting Profile',      sub:'Languages, style, and script samples', styleOpts:['Formal','Casual','Bilingual','Interactive','High-energy'], showLangs:true },
-              Anchor:              { label:'Anchoring Profile',    sub:'Languages, delivery style, and sample scripts', styleOpts:['Formal','Casual','Bilingual','Scripted','Improvised'], showLangs:true },
-              Band:                { label:'Band Profile',         sub:'Lineup, genres, and setlist', styleOpts:['Live Band','Cover Songs','Original Compositions','Jazz Set','Bollywood Night','Sufi Night'], showGenres:true, showBand:true },
-              Singer:              { label:'Vocalist Profile',     sub:'Vocal genres, languages, and repertoire', styleOpts:['Solo Vocals','Duet','Background Vocals','Live Looping','Classical','Ghazal'], showGenres:true, showLangs:true },
-              Musician:            { label:'Musician Profile',     sub:'Instruments, genres, and performance style', styleOpts:['Solo','Duo','Ensemble','Classical','Fusion','Acoustic'], showGenres:true, showInstr:true },
-              Choreographer:       { label:'Choreographer Profile',sub:'Dance styles, specialties, and portfolio', styleOpts:['Group Choreography','Solo Coaching','Flash Mob','Stage Direction','Sangeet Specialist'], showDance:true },
-              Performer:           { label:'Performer Profile',    sub:'Act type, style, and showcase links', styleOpts:['Stage Act','Walk Act','Flash Mob','Stunt','Dance','Comedy','Circus'] },
-              'Stand-up Comedian': { label:'Comedy Profile',       sub:'Comedy style, set material, and socials', styleOpts:['Stand-Up','Roast','Mimicry','Improv','Corporate Safe','Open Mic'], showLangs:true },
-              Magician:            { label:'Magic Show Profile',   sub:'Show type and demo reel', showMagic:true },
-            };
-            const cfg = TYPE_CFG[svc] || { label:'Performance Profile', sub:'Tell event planners about your act' };
-
-            const toggleChip = (field, val) => setPerfDraft(p => {
-              const arr = p[field] || [];
-              return { ...p, [field]: arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val] };
-            });
-
-            const cs = { padding:'6px 14px', borderRadius:100, fontSize:12.5, fontWeight:600, fontFamily:font, cursor:'pointer', transition:'all 0.15s', border:'1.5px solid' };
-            const ChipRow = ({ field, opts }) => (
-              <div style={{ display:'flex', flexWrap:'wrap', gap:7 }}>
-                {opts.map(opt => {
-                  const on = (perfDraft[field] || []).includes(opt);
-                  return <button key={opt} onClick={() => toggleChip(field, opt)}
-                    style={{ ...cs, background:on?gold:'#fff', color:on?'#fff':'#6B3A1F', borderColor:on?gold:'rgba(196,122,46,0.22)' }}>{opt}</button>;
-                })}
-              </div>
-            );
-            const ToggleRow = ({ field, opts }) => (
-              <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
-                {opts.map(opt => {
-                  const on = perfDraft[field] === opt;
-                  return <button key={opt} onClick={() => setPerfDraft(p => ({ ...p, [field]: p[field] === opt ? '' : opt }))}
-                    style={{ ...cs, background:on?gold:'#fff', color:on?'#fff':'#6B3A1F', borderColor:on?gold:'rgba(196,122,46,0.22)' }}>{opt}</button>;
-                })}
-              </div>
-            );
-            const lbl = (text) => <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:6 }}>{text}</label>;
-            const inp = (field, placeholder) => (
-              <input value={perfDraft[field] || ''} onChange={e => setPerfDraft(p => ({ ...p, [field]: e.target.value }))} placeholder={placeholder}
-                style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', boxSizing:'border-box' }} />
-            );
-            const row = (label, children) => <div>{lbl(label)}{children}</div>;
-
-            const setlistLabel = performanceLabel(svc);
-            const setlistPlaceholder = svc === 'Magician' ? 'Describe your show — acts included, duration, audience interaction...' : ['Emcee/Host','Anchor'].includes(svc) ? 'e.g. Welcome address, Games, Couple Q&A, Award rounds, Closing...' : 'List songs, sets, or themes you perform — helps event planners book you faster';
-
-            const savePerfDetails = async () => {
-              setPerfSaving(true);
-              try {
-                const payload = {
-                  genres:         perfDraft.genresArr,
-                  performingStyle:perfDraft.styleArr,
-                  languages:      perfDraft.langsArr,
-                  danceStyles:    perfDraft.danceStylesArr,
-                  showType:       perfDraft.showTypeArr,
-                  equipment:      perfDraft.equipmentArr,
-                  instruments:    perfDraft.instruments.split(',').map(s => s.trim()).filter(Boolean),
-                  bandSize:       perfDraft.bandSize,
-                  setupType:      perfDraft.setupType,
-                  lightsIncluded: perfDraft.lightsIncluded,
-                  propsNeeded:    perfDraft.propsNeeded,
-                  setlist:        perfDraft.setlist,
-                  showreel:       perfDraft.showreel,
-                  social:         { instagram: perfDraft.instagram, youtube: perfDraft.youtube },
-                };
-                await fetch(`${BASE}/vendors/${vendorId}/gigpro`, { method:'PATCH', headers:authHeaders(token), body:JSON.stringify(payload) });
-                showToast('Performance details saved!');
-              } catch { showToast('Could not save', false); }
-              setPerfSaving(false);
-            };
-
-            return (
-              <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
-                <div style={{ fontSize:15, fontWeight:800, color:ink, marginBottom:4 }}>{cfg.label}</div>
-                <div style={{ fontSize:12, color:'#9B7450', marginTop:-16 }}>{cfg.sub}</div>
-
-                {/* ── Media Gallery ── */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                  <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
-                    <div style={{ fontSize:14, fontWeight:800, color:ink }}>Media Gallery</div>
-                    <button onClick={() => photoFileRef.current?.click()} disabled={photoUploading}
-                      style={{ padding:'6px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:font, opacity:photoUploading?0.6:1 }}>
-                      {photoUploading ? 'Uploading…' : '+ Add Photos'}
-                    </button>
-                    <input ref={photoFileRef} type="file" accept="image/*" multiple style={{ display:'none' }} onChange={e => uploadPortfolioPhotos(e.target.files)} />
-                  </div>
-                  {portfolioPhotos.length > 0 ? (
-                    <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(90px,1fr))', gap:8 }}>
-                      {portfolioPhotos.map((p, i) => (
-                        <div key={i} style={{ aspectRatio:'1', borderRadius:10, overflow:'hidden', background:'rgba(196,122,46,0.06)', border:'1px solid rgba(196,122,46,0.12)' }}>
-                          <img src={p.url || p} alt="" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div style={{ textAlign:'center', padding:'24px 0', color:'#9B7450', fontSize:12 }}>
-                      <div style={{ fontSize:28, marginBottom:6 }}>📸</div>
-                      No photos yet — upload your best work to attract more bookings
-                    </div>
-                  )}
-
-                  {/* Video / Reel links */}
-                  <div style={{ marginTop:16, borderTop:'1px solid rgba(196,122,46,0.08)', paddingTop:14 }}>
-                    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:10 }}>
-                      <div style={{ fontSize:13, fontWeight:700, color:ink }}>Video Reels & Demo Links</div>
-                      <button onClick={() => setMediaModal(true)} style={{ padding:'5px 12px', borderRadius:8, border:`1.5px solid rgba(196,122,46,0.25)`, background:'transparent', color:gold, fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ Add Link</button>
-                    </div>
-                    {mediaLinks.length > 0 ? (
-                      <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
-                        {mediaLinks.map((m, i) => {
-                          const url = m.url || '';
-                          const isYt = url.includes('youtu');
-                          const isIg = url.includes('instagram');
-                          const icon = isYt ? '▶️' : isIg ? '📸' : '🔗';
-                          return (
-                            <div key={i} style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 12px', borderRadius:10, background:'rgba(196,122,46,0.04)', border:'1px solid rgba(196,122,46,0.1)' }}>
-                              <span style={{ fontSize:18 }}>{icon}</span>
-                              <div style={{ flex:1, minWidth:0 }}>
-                                <div style={{ fontSize:12.5, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{m.title || m.url}</div>
-                                <div style={{ fontSize:11, color:'#9B7450', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{m.url}</div>
-                              </div>
-                              <a href={m.url} target="_blank" rel="noopener noreferrer" style={{ color:gold, fontSize:11.5, fontWeight:700, textDecoration:'none', flexShrink:0 }}>Open</a>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div style={{ fontSize:12, color:'#9B7450', textAlign:'center', padding:'10px 0' }}>Add a YouTube/Instagram reel or SoundCloud demo so planners can hear/see your work</div>
-                    )}
-                  </div>
-                </div>
-
-                {/* ── Performance Details form ── */}
-                <div style={{ background:'#fff', borderRadius:18, padding:'20px', border:'1px solid rgba(196,122,46,0.12)', display:'flex', flexDirection:'column', gap:16 }}>
-
-                  {/* Performing Style */}
-                  {cfg.styleOpts && row('Performing Style', <ChipRow field="styleArr" opts={cfg.styleOpts}/>)}
-
-                  {/* Music Genres */}
-                  {cfg.showGenres && row('Music Genres', <ChipRow field="genresArr" opts={GENRES}/>)}
-
-                  {/* Languages */}
-                  {cfg.showLangs && row('Languages', <ChipRow field="langsArr" opts={LANGS}/>)}
-
-                  {/* Band: size + instruments */}
-                  {cfg.showBand && (<>
-                    <div>
-                      {lbl('Number of Members')}
-                      <input type="number" min="1" value={perfDraft.bandSize || ''} onChange={e => setPerfDraft(p => ({ ...p, bandSize: e.target.value }))} placeholder="e.g. 5"
-                        style={{ width:110, padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none' }}/>
-                    </div>
-                    {row('Instruments (comma-separated)', inp('instruments', 'e.g. Guitar, Tabla, Keyboard, Violin'))}
-                  </>)}
-
-                  {/* Musician: instruments only */}
-                  {cfg.showInstr && !cfg.showBand && row('Instruments (comma-separated)', inp('instruments', 'e.g. Violin, Tabla, Flute, Sitar'))}
-
-                  {/* Dance Styles */}
-                  {cfg.showDance && row('Dance Styles', <ChipRow field="danceStylesArr" opts={DANCE}/>)}
-
-                  {/* DJ: Setup + Lights */}
-                  {cfg.showDJ && (<>
-                    {row('Setup Type', <ToggleRow field="setupType" opts={['Basic Setup','Full Production','Mobile DJ']}/>)}
-                    {row('Lights Included?', <ToggleRow field="lightsIncluded" opts={['Yes','No']}/>)}
-                  </>)}
-
-                  {/* Magician: Show Type + Props */}
-                  {cfg.showMagic && (<>
-                    {row('Show Type', <ChipRow field="showTypeArr" opts={['Close-up Magic','Stage Illusions','Mentalism',"Children's Show",'Corporate Magic','Escape Act']}/>)}
-                    {row('Props / Stage Setup Needed?', <ToggleRow field="propsNeeded" opts={['Yes','No']}/>)}
-                  </>)}
-
-                  {/* Setlist / description */}
-                  <div>
-                    {lbl(setlistLabel)}
-                    <textarea value={perfDraft.setlist || ''} onChange={e => setPerfDraft(p => ({ ...p, setlist: e.target.value }))} rows={4} placeholder={setlistPlaceholder}
-                      style={{ width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', resize:'vertical', boxSizing:'border-box' }}/>
-                  </div>
-
-                  {/* Showreel */}
-                  {row('Showreel / Demo Link', inp('showreel', 'YouTube, Instagram Reel, or SoundCloud URL'))}
-
-                  {/* Social */}
-                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-                    {row('Instagram Handle', inp('instagram', '@yourhandle'))}
-                    {row('YouTube Channel', inp('youtube', 'YouTube channel URL'))}
-                  </div>
-
-                  <button disabled={perfSaving} onClick={savePerfDetails}
-                    style={{ padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:700, cursor:perfSaving?'default':'pointer', opacity:perfSaving?0.7:1 }}>
-                    {perfSaving ? 'Saving…' : 'Save Performance Details'}
-                  </button>
-                </div>
-              </div>
-            );
-          })()}
 
           {/* ── GROW (Flyer Builder + Link Hub) ── */}
           {tab === 'market' && !tabLocked && (
