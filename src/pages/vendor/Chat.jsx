@@ -287,9 +287,9 @@ const VendorChat = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="bg-gray-50 flex flex-col overflow-hidden" style={{ height: '100dvh' }}>
       {/* Header */}
-      <div className="bg-white shadow-sm px-4 py-3">
+      <div className="bg-white shadow-sm px-4 py-3 flex-shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <button
@@ -445,7 +445,7 @@ const VendorChat = () => {
 
       {/* Image preview tray */}
       {imagePreviews.length > 0 && (
-        <div className="bg-white border-t border-gray-200 px-4 py-3">
+        <div className="bg-white border-t border-gray-200 px-4 py-3 flex-shrink-0">
           <div className="flex items-center gap-3 overflow-x-auto pb-2">
             {imagePreviews.map((p) => (
               <div key={p.id} className="relative flex-none">
@@ -479,11 +479,14 @@ const VendorChat = () => {
       )}
 
       {uploadError && (
-        <div className="px-4 py-1.5 text-xs text-red-600 bg-red-50 text-center">{uploadError}</div>
+        <div className="px-4 py-1.5 text-xs text-red-600 bg-red-50 text-center flex-shrink-0">{uploadError}</div>
       )}
 
       {/* Message Input */}
-      <div className="bg-white border-t border-gray-200 p-4">
+      <div
+        className="bg-white border-t border-gray-200 px-4 pt-4 flex-shrink-0"
+        style={{ paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))' }}
+      >
         <form onSubmit={handleSendMessage} className="flex items-center space-x-3">
           <input
             ref={fileInputRef}

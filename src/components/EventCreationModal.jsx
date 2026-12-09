@@ -108,7 +108,7 @@ const EventCreationModal = ({ isOpen, onClose, onSubmit }) => {
 
   const getVendorIcon = (category) => {
     switch (category) {
-      case 'catering': return <FiUtensils className="w-4 h-4" />;
+      case 'catering': return <FiCoffee className="w-4 h-4" />;
       case 'photography': return <FiCamera className="w-4 h-4" />;
       case 'entertainment': return <FiMusic className="w-4 h-4" />;
       case 'decoration': return <FiGift className="w-4 h-4" />;

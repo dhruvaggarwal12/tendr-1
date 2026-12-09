@@ -804,11 +804,11 @@ export default function CustomerDashboard() {
                     display:"flex", flexDirection:"column", gap:4,
                   }}>
                     {/* Top-right actions */}
-                    <div style={{ position:"absolute", top:8, right:10, display:"flex", gap:6, alignItems:"center" }}>
+                    <div style={{ position:"absolute", top:8, right:10, display:"flex", gap:12, alignItems:"center" }}>
                       <button onClick={() => { setEditingEvent(ev._id); setEditFields({ occasion:ev.occasion, date:ev.date, personName:ev.personName||"", guestCount:ev.guestCount||"" }); }}
                         style={{ background:"none", border:"none", color:"#C47A2E", fontSize:11, fontWeight:700, cursor:"pointer", padding:"2px 6px", borderRadius:6, lineHeight:1 }}>Edit</button>
                       <button onClick={() => handleDeletePlannedEvent(ev._id)}
-                        style={{ background:"none", border:"none", color:"#CCC", fontSize:14, cursor:"pointer", padding:0, lineHeight:1 }}>✕</button>
+                        style={{ background:"none", border:"none", color:"#CCC", fontSize:16, cursor:"pointer", padding:0, width:34, height:34, display:"flex", alignItems:"center", justifyContent:"center", lineHeight:1 }}>✕</button>
                     </div>
 
                     {!isEditing ? (<>

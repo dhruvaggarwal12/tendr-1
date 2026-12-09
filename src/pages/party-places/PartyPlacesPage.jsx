@@ -104,7 +104,7 @@ export default function PartyPlacesPage() {
 
           {/* Search bar */}
           <div style={{ background: "transparent", border: "1.5px solid rgba(255,255,255,0.14)", borderRadius: 18, padding: "16px 20px", display: "grid", gridTemplateColumns: "1fr 1fr 1fr auto", gap: 12, alignItems: "end" }} className="pp-search-bar">
-            <style>{`.pp-search-bar{@media(max-width:640px){grid-template-columns:1fr!important}}`}</style>
+            <style>{`@media (max-width: 640px) { .pp-search-bar { grid-template-columns: 1fr !important; } }`}</style>
             {[
               { label: "Event Date",       field: "date",     type: "date",   ph: "" },
               { label: "Guests",           field: "guests",   type: "number", ph: "How many?" },

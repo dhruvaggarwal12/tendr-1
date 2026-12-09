@@ -201,8 +201,8 @@ export default function VendorDirectChatPage() {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", minHeight: "100dvh", background: "#FFFCF5", fontFamily: font }}>
-      <div style={{ padding: "14px 16px", paddingTop: "calc(14px + env(safe-area-inset-top, 0px))", borderBottom: "1px solid rgba(196,122,46,0.15)", background: "#fff", display: "flex", alignItems: "center", gap: 10, position: "sticky", top: 0, zIndex: 10 }}>
+    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", overflow: "hidden", background: "#FFFCF5", fontFamily: font }}>
+      <div style={{ padding: "14px 16px", paddingTop: "calc(14px + env(safe-area-inset-top, 0px))", borderBottom: "1px solid rgba(196,122,46,0.15)", background: "#fff", display: "flex", alignItems: "center", gap: 10, position: "sticky", top: 0, zIndex: 10, flexShrink: 0 }}>
         <button onClick={() => navigate('/vendor/chats')} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, display: "flex" }}><ArrowBackIcon style={{ color: INK }} /></button>
         <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(196,122,46,0.14)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: GOLD }}>{visitorName.charAt(0).toUpperCase()}</div>
         <div>
@@ -215,7 +215,7 @@ export default function VendorDirectChatPage() {
       </div>
 
       {frozen && (
-        <div style={{ background: "rgba(220,38,38,0.08)", borderBottom: "1px solid rgba(220,38,38,0.15)", padding: "8px 16px", fontSize: 12, color: "#DC2626", textAlign: "center" }}>
+        <div style={{ background: "rgba(220,38,38,0.08)", borderBottom: "1px solid rgba(220,38,38,0.15)", padding: "8px 16px", fontSize: 12, color: "#DC2626", textAlign: "center", flexShrink: 0 }}>
           {myBlocked ? `You've blocked ${visitorName}. Unblock from the menu above to chat again.` : "This conversation isn't available right now."}
         </div>
       )}
@@ -257,10 +257,10 @@ export default function VendorDirectChatPage() {
       </div>
 
       {uploadError && (
-        <div style={{ padding: "6px 16px", fontSize: 12, color: "#DC2626", background: "rgba(220,38,38,0.06)", textAlign: "center" }}>{uploadError}</div>
+        <div style={{ padding: "6px 16px", fontSize: 12, color: "#DC2626", background: "rgba(220,38,38,0.06)", textAlign: "center", flexShrink: 0 }}>{uploadError}</div>
       )}
 
-      <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", padding: "10px 12px", background: "#fff", display: "flex", gap: 8, alignItems: "center" }}>
+      <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", padding: "10px 12px", paddingBottom: "calc(10px + env(safe-area-inset-bottom, 0px))", background: "#fff", display: "flex", gap: 8, alignItems: "center", flexShrink: 0 }}>
         <input ref={fileInputRef} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style={{ display: "none" }}
           onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) uploadAttachment(f); }} />
         <button onClick={() => fileInputRef.current?.click()} disabled={frozen || uploading} title="Attach a photo or file" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, fontSize: 18, cursor: (frozen || uploading) ? "not-allowed" : "pointer", flexShrink: 0, opacity: (frozen || uploading) ? 0.4 : 1 }}>{uploading ? "…" : "📎"}</button>
