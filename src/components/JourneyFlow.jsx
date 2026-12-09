@@ -104,7 +104,7 @@ const JourneyFlow = () => {
           <div style={{ position: "relative" }}>
             {/* Left arrow */}
             <button onClick={prev}
-              style={{ position:"absolute", left:-14, top:"50%", transform:"translateY(-50%)", zIndex:10, width:34, height:34, borderRadius:"50%", border:"2px solid rgba(139,69,19,0.25)", background:"#fff", color:"#6B3A1F", fontSize:18, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 2px 10px rgba(139,69,19,0.15)", transition:"all 0.2s" }}
+              style={{ position:"absolute", left:-14, top:"50%", transform:"translateY(-50%)", zIndex:10, width:42, height:42, borderRadius:"50%", border:"2px solid rgba(139,69,19,0.25)", background:"#fff", color:"#6B3A1F", fontSize:20, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 2px 10px rgba(139,69,19,0.15)", transition:"all 0.2s" }}
               onTouchStart={e => { e.currentTarget.style.background="#C47A2E"; e.currentTarget.style.color="#fff"; }}
               onTouchEnd={e => { e.currentTarget.style.background="#fff"; e.currentTarget.style.color="#6B3A1F"; }}>‹</button>
 
@@ -126,7 +126,7 @@ const JourneyFlow = () => {
 
             {/* Right arrow */}
             <button onClick={next}
-              style={{ position:"absolute", right:-14, top:"50%", transform:"translateY(-50%)", zIndex:10, width:34, height:34, borderRadius:"50%", border:"2px solid rgba(139,69,19,0.25)", background:"#fff", color:"#6B3A1F", fontSize:18, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 2px 10px rgba(139,69,19,0.15)", transition:"all 0.2s" }}
+              style={{ position:"absolute", right:-14, top:"50%", transform:"translateY(-50%)", zIndex:10, width:42, height:42, borderRadius:"50%", border:"2px solid rgba(139,69,19,0.25)", background:"#fff", color:"#6B3A1F", fontSize:20, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 2px 10px rgba(139,69,19,0.15)", transition:"all 0.2s" }}
               onTouchStart={e => { e.currentTarget.style.background="#C47A2E"; e.currentTarget.style.color="#fff"; }}
               onTouchEnd={e => { e.currentTarget.style.background="#fff"; e.currentTarget.style.color="#6B3A1F"; }}>›</button>
           </div>

@@ -115,7 +115,7 @@ export function FunActivityCard({ activity, onQuickView, onAddToCart, isAiPick =
       {/* Cart button */}
       <button
         onClick={e => { e.stopPropagation(); onAddToCart(activity); }}
-        style={{ position: "absolute", top: isAiPick ? 26 : 10, left: 10, background: "rgba(28,14,4,0.62)", backdropFilter: "blur(6px)", borderRadius: 5, padding: "3px 8px", border: "1px solid rgba(196,122,46,0.38)", cursor: "pointer", fontFamily: F }}
+        style={{ position: "absolute", top: isAiPick ? 26 : 10, left: 10, background: "rgba(28,14,4,0.62)", backdropFilter: "blur(6px)", borderRadius: 7, padding: "9px 10px", minHeight: 36, display: "flex", alignItems: "center", border: "1px solid rgba(196,122,46,0.38)", cursor: "pointer", fontFamily: F }}
       >
         <span style={{ fontSize: 9.5, fontWeight: 700, color: "#CCAB4A" }}>+ Cart</span>
       </button>

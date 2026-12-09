@@ -398,7 +398,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
               <img src={refPreview} alt="Reference look" style={{ width: "100%", height: 120, objectFit: "cover", display: "block" }} />
               <div style={{ position: "absolute", top: 8, left: 8, fontSize: 10.5, fontWeight: 700, color: "#fff", background: "rgba(0,0,0,0.5)", borderRadius: 20, padding: "3px 9px" }}>✨ Reference look</div>
               <button onClick={() => { setRefPreview(null); setRefImageData(null); }}
-                style={{ position: "absolute", top: 8, right: 8, width: 26, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                style={{ position: "absolute", top: 8, right: 8, width: 38, height: 38, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
           ) : (
             <div
@@ -421,7 +421,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
               <img src={preview} alt="Your venue" style={{ width: "100%", height: 120, objectFit: "cover", display: "block" }} />
               <div style={{ position: "absolute", top: 8, left: 8, fontSize: 10.5, fontWeight: 700, color: "#fff", background: "rgba(0,0,0,0.5)", borderRadius: 20, padding: "3px 9px" }}>📷 Your venue</div>
               <button onClick={() => { setPreview(null); setImageData(null); }}
-                style={{ position: "absolute", top: 8, right: 8, width: 26, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                style={{ position: "absolute", top: 8, right: 8, width: 38, height: 38, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
           ) : (
             <div
@@ -520,7 +520,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
       <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", maxHeight: 260 }}>
         <img src={preview} alt="Venue" style={{ width: "100%", height: 220, objectFit: "cover", display: "block" }} />
         <button onClick={reset}
-          style={{ position: "absolute", top: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+          style={{ position: "absolute", top: 8, right: 8, width: 38, height: 38, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
       </div>
       )}
       <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 2 }}>

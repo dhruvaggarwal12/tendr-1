@@ -815,7 +815,7 @@ export default function Timeline() {
                         <div className="tl-task-row" style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "10px 18px", borderBottom: "1px solid rgba(196,122,46,0.06)" }}>
                           <button
                             onClick={() => toggleTask(phase.id, task.id)}
-                            style={{ width: 22, height: 22, borderRadius: 6, border: `2px solid ${task.done ? "#15803d" : "rgba(196,122,46,0.3)"}`, background: task.done ? "#15803d" : "#fff", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, flexShrink: 0, marginTop: 1, transition: "all 0.15s" }}>
+                            style={{ width: 36, height: 36, borderRadius: 8, border: `2px solid ${task.done ? "#15803d" : "rgba(196,122,46,0.3)"}`, background: task.done ? "#15803d" : "#fff", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0, marginTop: 1, transition: "all 0.15s" }}>
                             {task.done ? "✓" : ""}
                           </button>
                           <div style={{ flex: 1, minWidth: 0 }}>
@@ -835,11 +835,11 @@ export default function Timeline() {
                           <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                             <button
                               onClick={() => setExpandedNote(expandedNote === task.id ? null : task.id)}
-                              style={{ background: task.note ? `${phase.color}20` : "none", border: "none", color: task.note ? phase.color : "#bbb", cursor: "pointer", fontSize: 13, padding: "2px 6px", borderRadius: 6 }}>
+                              style={{ background: task.note ? `${phase.color}20` : "none", border: "none", color: task.note ? phase.color : "#bbb", cursor: "pointer", fontSize: 14, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8 }}>
                               💬
                             </button>
                             <button onClick={() => deleteTask(phase.id, task.id)}
-                              style={{ background: "none", border: "none", color: "#ddd", cursor: "pointer", fontSize: 14 }}>✕</button>
+                              style={{ background: "none", border: "none", color: "#ddd", cursor: "pointer", fontSize: 15, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8 }}>✕</button>
                           </div>
                         </div>
                         {expandedNote === task.id && (

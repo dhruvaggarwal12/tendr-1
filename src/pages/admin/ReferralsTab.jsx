@@ -224,7 +224,7 @@ function StatsSection({ token, BASE_URL }) {
                   <div style={{ fontSize: 12.5, fontWeight: 700, color: INK, marginBottom: 8 }}>{q.question}</div>
                   {q.options.map((opt, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                      <span style={{ width: 130, fontSize: 11, color: MUTED, flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{opt}</span>
+                      <span title={opt} style={{ width: 130, fontSize: 11, color: MUTED, flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{opt}</span>
                       <div style={{ flex: 1, height: 7, borderRadius: 4, background: "rgba(196,122,46,0.08)", overflow: "hidden" }}>
                         <div style={{ height: "100%", width: `${(q.counts[i] / total) * 100}%`, background: GOLD }} />
                       </div>

@@ -390,11 +390,11 @@ function FillStep({ base, placedItems, activeCategory, setActiveCategory, addIte
                       onClick={e => { e.stopPropagation(); removeItem(item.key); }}
                       onPointerDown={e => e.stopPropagation()}
                       style={{
-                        position: "absolute", top: 2, right: 2,
-                        width: 13, height: 13,
+                        position: "absolute", top: 0, right: 0,
+                        width: 28, height: 28,
                         background: "rgba(255,255,255,0.88)", border: "none",
                         borderRadius: "50%", cursor: "pointer",
-                        color: ac, fontSize: 9, fontWeight: 900,
+                        color: ac, fontSize: 13, fontWeight: 900,
                         lineHeight: 1, display: "flex", alignItems: "center",
                         justifyContent: "center", padding: 0, flexShrink: 0,
                       }}
