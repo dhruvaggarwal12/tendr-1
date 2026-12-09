@@ -465,8 +465,14 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
         {/* ── Live preview ── */}
         <div style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-start' }}>Preview</div>
-          <div ref={previewRef} style={{ width: SIZE.width, height: SIZE.height, borderRadius: 16, overflow: 'hidden', boxShadow: '0 8px 40px rgba(44,26,14,0.18)', position: 'relative', flexShrink: 0, transform: 'scale(0.65)', transformOrigin: 'top center', marginBottom: -210 }}>
-            {SelComp && <SelComp d={d} />}
+          {/* Outer box is sized to the *scaled* (visual) dimensions so it reserves
+              only that much layout space — transform:scale() on the inner box below
+              doesn't shrink its own layout footprint, so without this wrapper the
+              unscaled 400px-wide box would force horizontal overflow on phones. */}
+          <div style={{ width: SIZE.width * 0.65, height: SIZE.height * 0.65, borderRadius: 16, overflow: 'hidden', boxShadow: '0 8px 40px rgba(44,26,14,0.18)', flexShrink: 0, maxWidth: '100%' }}>
+            <div ref={previewRef} style={{ width: SIZE.width, height: SIZE.height, position: 'relative', transform: 'scale(0.65)', transformOrigin: 'top left' }}>
+              {SelComp && <SelComp d={d} />}
+            </div>
           </div>
           <div style={{ fontSize: 11, color: '#BDA282', marginTop: 4 }}>400 × 600 px · Downloads full size</div>
         </div>

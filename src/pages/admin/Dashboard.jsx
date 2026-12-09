@@ -1859,6 +1859,18 @@ const AdminDashboard = () => {
 
   return (
     <>
+    <style>{`
+      @media (max-width: 767px) {
+        .admin-sidebar-col { position: fixed !important; top: 0; left: 0; bottom: 0; z-index: 300; width: 78vw !important; max-width: 300px !important; transform: translateX(-100%); transition: transform 0.25s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.18); }
+        .admin-sidebar-col.open { transform: translateX(0); }
+        .admin-sidebar-backdrop { display: block !important; }
+        .admin-mobile-hamburger { display: flex !important; }
+        .admin-chat-row { flex-direction: column !important; height: auto !important; }
+        .admin-chat-sidepanel { width: 100% !important; border-left: none !important; border-top: 1px solid rgba(196,122,46,0.15); max-height: 260px; }
+      }
+      .admin-sidebar-backdrop { display: none; }
+      .admin-mobile-hamburger { display: none; }
+    `}</style>
     <div className="flex flex-col h-screen">
       {/* Navbar */}
       <div className="navbar bg-white border-b-2 border-[#CCAB4A]">
@@ -1867,8 +1879,27 @@ const AdminDashboard = () => {
 
       {/* Main content below navbar */}
       <div className="mainbody w-full flex flex-1">
+        {/* Mobile sidebar backdrop */}
+        {sidebarOpen && (
+          <div
+            className="admin-sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            style={{ position: "fixed", inset: 0, background: "rgba(28,10,4,0.5)", zIndex: 299 }}
+          />
+        )}
+        {/* Mobile hamburger — reopen when collapsed (the in-sidebar hamburger is off-screen on mobile) */}
+        {!sidebarOpen && (
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="admin-mobile-hamburger"
+            aria-label="Open menu"
+            style={{ position: "fixed", top: 12, left: 12, zIndex: 301, width: 42, height: 42, borderRadius: 10, border: "none", background: "#CCAB4A", color: "#fff", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 10px rgba(0,0,0,0.25)", cursor: "pointer" }}
+          >
+            <MenuIcon fontSize="small" />
+          </button>
+        )}
         <div
-          className="h-full flex"
+          className={`h-full flex admin-sidebar-col${sidebarOpen ? " open" : ""}`}
           style={{
             width: sidebarOpen ? "30%" : "4rem",
             transition: "width 0.3s ease",
@@ -1898,6 +1929,7 @@ const AdminDashboard = () => {
                         onClick={() => {
                           setSelectedChat(null);
                           setactiveDropdown(key);
+                          if (window.innerWidth <= 767) setSidebarOpen(false);
                         }}
                         className={`group cursor-pointer rounded-[16px] pl-2 sm:pl-4 pr-2 flex items-center justify-between font-bold w-[80px] sm:w-[100px] md:w-[140px] lg:w-[180px] xl:w-[250px] h-[40px] transform transition-transform duration-500 ease-in-out hover:scale-105 hover:-translate-y-1 active:scale-95 ${
                           isActive
@@ -4497,7 +4529,7 @@ const AdminDashboard = () => {
               {/* RIGHT - Chat Messages */}
               <div className="flex-1 flex flex-col">
                 {selectedChat ? (
-                  <div style={{ display: "flex", flex: 1, overflow: "hidden", height: "100%" }}>
+                  <div className="admin-chat-row" style={{ display: "flex", flex: 1, overflow: "hidden", height: "100%" }}>
                   {/* Chat column */}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
                     {/* Header */}
@@ -4831,7 +4863,7 @@ const AdminDashboard = () => {
                   </div>
 
                   {/* Admin quick-send sidebar — always shown for vendor/concierge chats */}
-                  <div style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0, overflowY: "auto" }}>
+                  <div className="admin-chat-sidepanel" style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0, overflowY: "auto" }}>
 
                     {/* Common quick replies */}
                     <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
@@ -5009,7 +5041,7 @@ const AdminDashboard = () => {
 
                   {/* Summary sidebar panel — always visible when a chat is selected */}
                   {selectedChat && (
-                    <div style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0 }}>
+                    <div className="admin-chat-sidepanel" style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0 }}>
 
                       {/* Event details from customer */}
                       {(() => {
@@ -5267,7 +5299,7 @@ const AdminDashboard = () => {
               {/* RIGHT - Chat Window */}
               <div className="flex-1 flex flex-col">
                 {selectedChat ? (
-                  <div style={{ display: "flex", flex: 1, overflow: "hidden", height: "100%" }}>
+                  <div className="admin-chat-row" style={{ display: "flex", flex: 1, overflow: "hidden", height: "100%" }}>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
                     <div className="p-3 sm:p-4 border-b border-[#F1E1A8] flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
@@ -5412,7 +5444,7 @@ const AdminDashboard = () => {
                   </div>
                   {/* Summary sidebar — only for concierge, not support */}
                   {currentPinned.length > 0 && activeDropdown !== "chatsupport" && (
-                    <div style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0 }}>
+                    <div className="admin-chat-sidepanel" style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0 }}>
                       <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", fontWeight: 700, fontSize: 13, color: "#2C1A0E", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span>📋 Summary</span>
                         <span style={{ fontSize: 11, fontWeight: 600, color: "#9B7450" }}>{currentPinned.length} pinned</span>

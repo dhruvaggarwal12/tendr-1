@@ -1003,6 +1003,7 @@ const Chat = () => {
           zIndex: 50,
         }}
       >
+        <style>{`@media(max-width:700px){ .chat-action-buttons-row { width: 100% !important; } }`}</style>
         {/* Locked banner — shown after payment, chat is read-only */}
         {chatLocked && vendorApproved ? (
           <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "10px 16px", background: "#f0fdf4", borderRadius: 12, border: "1.5px solid #bbf7d0" }}>
@@ -1014,73 +1015,80 @@ const Chat = () => {
         ) : (
         <form
           onSubmit={handleSendMessage}
-          style={{ maxWidth: 860, margin: "0 auto", display: "flex", alignItems: "center", gap: 8 }}
+          style={{ maxWidth: 860, margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}
         >
           <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple onChange={handleFilesChosen} style={{ display: "none" }} />
 
-          <button
-            type="button"
-            onClick={openFilePicker}
-            disabled={botActive || !vendorApproved}
-            style={{
-              flexShrink: 0,
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              border: "1.5px solid rgba(139,69,19,0.2)",
-              background: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: vendorApproved ? "pointer" : "not-allowed",
-              opacity: vendorApproved ? 1 : 0.5,
-            }}
-          >
-            <span style={{ fontSize: 17 }}>📌</span>
-          </button>
+          {/* Core typing row — attach + input + send. Grouped in one flex item with a
+              min-width floor so flex-wrap on the form moves the vendor action buttons
+              below as a whole group instead of breaking this row apart on a phone. */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flex: "1 1 auto", minWidth: 220 }}>
+            <button
+              type="button"
+              onClick={openFilePicker}
+              disabled={botActive || !vendorApproved}
+              style={{
+                flexShrink: 0,
+                width: 40,
+                height: 40,
+                borderRadius: "50%",
+                border: "1.5px solid rgba(139,69,19,0.2)",
+                background: "#fff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: vendorApproved ? "pointer" : "not-allowed",
+                opacity: vendorApproved ? 1 : 0.5,
+              }}
+            >
+              <span style={{ fontSize: 17 }}>📌</span>
+            </button>
 
-          <input
-            type="text"
-            placeholder={botActive ? "Please answer the questions above first…" : vendorApproved ? "Write your message..." : "Waiting for admin to approve your chat request..."}
-            value={message}
-            onChange={handleUserTyping}
-            disabled={botActive || !vendorApproved}
-            style={{
-              flex: 1,
-              padding: "10px 16px",
-              borderRadius: 100,
-              border: "1.5px solid rgba(139,69,19,0.2)",
-              background: vendorApproved ? "#fff" : "#f9f9f9",
-              fontSize: 14,
-              fontFamily: "'Outfit', sans-serif",
-              outline: "none",
-              color: "#1a1a1a",
-            }}
-          />
+            <input
+              type="text"
+              placeholder={botActive ? "Please answer the questions above first…" : vendorApproved ? "Write your message..." : "Waiting for admin to approve your chat request..."}
+              value={message}
+              onChange={handleUserTyping}
+              disabled={botActive || !vendorApproved}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                padding: "10px 16px",
+                borderRadius: 100,
+                border: "1.5px solid rgba(139,69,19,0.2)",
+                background: vendorApproved ? "#fff" : "#f9f9f9",
+                fontSize: 14,
+                fontFamily: "'Outfit', sans-serif",
+                outline: "none",
+                color: "#1a1a1a",
+              }}
+            />
 
-          <button
-            id="chat-send-btn"
-            type="submit"
-            disabled={botActive || !vendorApproved}
-            style={{
-              flexShrink: 0,
-              padding: "10px 20px",
-              borderRadius: 100,
-              border: "none",
-              background: vendorApproved ? "#CCAB4A" : "#e5e7eb",
-              color: vendorApproved ? "#fff" : "#9ca3af",
-              fontSize: 14,
-              fontWeight: 700,
-              fontFamily: "'Outfit', sans-serif",
-              cursor: vendorApproved ? "pointer" : "not-allowed",
-            }}
-          >
-            Send
-          </button>
+            <button
+              id="chat-send-btn"
+              type="submit"
+              disabled={botActive || !vendorApproved}
+              style={{
+                flexShrink: 0,
+                padding: "10px 20px",
+                borderRadius: 100,
+                border: "none",
+                background: vendorApproved ? "#CCAB4A" : "#e5e7eb",
+                color: vendorApproved ? "#fff" : "#9ca3af",
+                fontSize: 14,
+                fontWeight: 700,
+                fontFamily: "'Outfit', sans-serif",
+                cursor: vendorApproved ? "pointer" : "not-allowed",
+              }}
+            >
+              Send
+            </button>
+          </div>
 
-          {/* Vendor chat action buttons */}
+          {/* Vendor chat action buttons — own flex item so it wraps as a group onto its
+              own row on narrow screens instead of overflowing the input bar. */}
           {vendor._id !== "concierge" && from !== "support" && (
-            <>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, flex: "0 0 auto", justifyContent: "flex-end" }} className="chat-action-buttons-row">
               {/* Close Chat */}
               <button
                 type="button"
@@ -1110,7 +1118,7 @@ const Chat = () => {
               >
                 {isThisVendorFinalised ? "Finalised ✓" : "Finalise Vendor"}
               </button>
-            </>
+            </div>
           )}
         </form>
         )}

@@ -185,6 +185,7 @@ export default function CoordinatorDemoDash() {
   const [moneyView, setMoneyView] = useState("chart");
   const [transfers, setTransfers] = useState(() => LS(COORD_KEY, []));
   const [toast, setToast] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const pendingTransfers = transfers.filter(t => t.coordStatus === "Pending");
 
@@ -226,12 +227,32 @@ export default function CoordinatorDemoDash() {
 
   return (
     <div style={{ display: "flex", height: "100vh", background: cream, fontFamily: font, overflow: "hidden" }}>
+      <style>{`
+        @media (max-width: 767px) {
+          .cdd-sidebar { position: fixed !important; left: 0; top: 0; height: 100vh; z-index: 300; transform: translateX(-100%); transition: transform 0.25s ease; }
+          .cdd-sidebar.open { transform: translateX(0); }
+          .cdd-sidebar-close-btn { display: flex !important; }
+          .cdd-ham-btn { display: flex !important; }
+          .cdd-home-grid, .cdd-events-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+
+      {/* Mobile sidebar backdrop */}
+      {sidebarOpen && (
+        <div onClick={() => setSidebarOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(28,10,4,0.55)", zIndex: 299, backdropFilter: "blur(2px)" }} />
+      )}
+
       {/* Sidebar */}
-      <div style={{ width: 220, background: ink, display: "flex", flexDirection: "column", flexShrink: 0, overflowY: "auto" }}>
+      <div className={`cdd-sidebar${sidebarOpen ? " open" : ""}`} style={{ width: 220, background: ink, display: "flex", flexDirection: "column", flexShrink: 0, overflowY: "auto" }}>
         {/* Header */}
-        <div style={{ padding: "22px 20px 16px" }}>
-          <div style={{ fontFamily: serif, fontSize: "1.2rem", color: goldLt, fontWeight: 400, lineHeight: 1.1 }}>tendr</div>
-          <div style={{ fontSize: 10, color: "rgba(255,248,236,0.4)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>Coordinator</div>
+        <div style={{ padding: "22px 20px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div>
+            <div style={{ fontFamily: serif, fontSize: "1.2rem", color: goldLt, fontWeight: 400, lineHeight: 1.1 }}>tendr</div>
+            <div style={{ fontSize: 10, color: "rgba(255,248,236,0.4)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>Coordinator</div>
+          </div>
+          <button className="cdd-sidebar-close-btn" onClick={() => setSidebarOpen(false)} style={{ background: "none", border: "none", color: "rgba(255,248,236,0.45)", cursor: "pointer", padding: 4, display: "none" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         {/* Avatar */}
         <div style={{ padding: "0 16px 20px", display: "flex", alignItems: "center", gap: 10 }}>
@@ -266,9 +287,14 @@ export default function CoordinatorDemoDash() {
       <div style={{ flex: 1, overflowY: "auto" }}>
         {/* Top bar */}
         <div style={{ background: "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)", padding: "14px 28px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 10 }}>
-          <div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: ink }}>{NAV.find(n => n.key === nav)?.label || "Dashboard"}</div>
-            <div style={{ fontSize: 12, color: muted, marginTop: 1 }}>Coordinator Demo · {PROFILE.name}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <button className="cdd-ham-btn" onClick={() => setSidebarOpen(true)} style={{ display: "none", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: ink, cursor: "pointer", padding: 4, flexShrink: 0 }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: ink }}>{NAV.find(n => n.key === nav)?.label || "Dashboard"}</div>
+              <div style={{ fontSize: 12, color: muted, marginTop: 1 }}>Coordinator Demo · {PROFILE.name}</div>
+            </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "rgba(196,122,46,0.1)", color: gold, borderRadius: 100, padding: "5px 12px", fontSize: 11, fontWeight: 700 }}>
@@ -292,7 +318,7 @@ export default function CoordinatorDemoDash() {
               </div>
 
               {/* Quick stats */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 28 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16, marginBottom: 28 }}>
                 {[
                   { icon: "📅", label: "Active Events", value: "4", sub: "2 in progress" },
                   { icon: "🏷️", label: "Vendor Network", value: PROFILE.vendorNetwork.toString(), sub: "across 12 categories" },
@@ -309,7 +335,7 @@ export default function CoordinatorDemoDash() {
               </div>
 
               {/* Upcoming events & tasks side by side */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: 20 }}>
+              <div className="cdd-home-grid" style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: 20 }}>
                 {/* Upcoming events */}
                 <div style={{ background: "#fff", borderRadius: 16, padding: "20px 22px", border: "1px solid rgba(196,122,46,0.1)", boxShadow: "0 2px 8px rgba(28,10,4,0.04)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
@@ -363,7 +389,7 @@ export default function CoordinatorDemoDash() {
 
           {/* ── EVENTS ───────────────────────────────────────────────────────── */}
           {nav === "events" && (
-            <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 20 }}>
+            <div className="cdd-events-grid" style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 20 }}>
               {/* Event list */}
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {events.map(ev => {
@@ -411,7 +437,7 @@ export default function CoordinatorDemoDash() {
                     </div>
                   </div>
                   {/* Stats row */}
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(90px, 1fr))", gap: 10, marginBottom: 16 }}>
                     {[
                       { label: "Tasks Done", value: `${selectedEvent.tasks.done}/${selectedEvent.tasks.total}` },
                       { label: "Vendors Pending", value: selectedEvent.vendorsPending, color: selectedEvent.vendorsPending > 0 ? "#D97706" : "#16A34A" },
@@ -540,7 +566,7 @@ export default function CoordinatorDemoDash() {
 
               {moneyView === "chart" && (
                 <div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14, marginBottom: 24 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 14, marginBottom: 24 }}>
                     {[
                       { label: "Total Revenue (YTD)", value: fmt(totalRevenue), color: gold },
                       { label: "Total Expenses",       value: fmt(totalExpenses), color: "#BE123C" },
@@ -677,7 +703,7 @@ export default function CoordinatorDemoDash() {
                 <p style={{ fontSize: 13, color: "#5A3820", lineHeight: 1.6, marginTop: 14, fontStyle: "italic" }}>{PROFILE.bio}</p>
               </div>
               {/* Stats */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(70px, 1fr))", gap: 10 }}>
                 {[
                   { label: "Events", value: PROFILE.events },
                   { label: "Years", value: PROFILE.years },

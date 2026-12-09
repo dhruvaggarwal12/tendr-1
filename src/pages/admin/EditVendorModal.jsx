@@ -56,8 +56,11 @@ function SI({ value, onChange, options }) {
 
 function MultiCheck({ options, value = [], onChange, columns = 2 }) {
   const toggle = opt => onChange(value.includes(opt) ? value.filter(v => v !== opt) : [...value, opt]);
+  // auto-fit/minmax instead of a fixed column count — keeps the desktop column
+  // count but wraps to fewer (never overflows) on a narrow phone screen
+  const minColWidth = columns >= 4 ? 100 : columns === 3 ? 130 : 150;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
+    <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${minColWidth}px, 1fr))`, gap: 6 }}>
       {options.map(opt => (
         <label key={opt} style={{ display: "flex", alignItems: "center", gap: 7, cursor: "pointer", padding: "6px 10px", borderRadius: 8, border: `1.5px solid ${value.includes(opt) ? "#C9A84C" : "rgba(196,122,46,0.18)"}`, background: value.includes(opt) ? "rgba(201,168,76,0.08)" : "#FDFCF8", fontSize: 12.5, fontFamily: font, color: "#2C1A0E", transition: "all 0.14s" }}>
           <input type="checkbox" checked={value.includes(opt)} onChange={() => toggle(opt)} style={{ accentColor: "#C9A84C", width: 14, height: 14 }} />
@@ -274,7 +277,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
         <form onSubmit={handleSubmit} style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "20px 24px" }}>
 
           <SectionTitle>Basic Information</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 10, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14, marginTop: 10, marginBottom: 16 }}>
             <Field label="Vendor Name" required><TI value={f.name} onChange={v => set("name", v)} placeholder="Vendor name" /></Field>
             <Field label="WhatsApp Number"><TI value={f.whatsappNumber} onChange={v => set("whatsappNumber", v)} placeholder="+91 9XXXXXXXXX" /></Field>
             <Field label="Email"><TI value={f.email} onChange={v => set("email", v)} placeholder="vendor@email.com" type="email" /></Field>
@@ -293,7 +296,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
           <Field label="Bio / About"><textarea value={f.bio} onChange={e => set("bio", e.target.value)} rows={2} style={{ ...inp, resize: "vertical" }} /></Field>
 
           <SectionTitle>Address & Locations</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 10, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14, marginTop: 10, marginBottom: 16 }}>
             <Field label="Street"><TI value={f.street} onChange={v => set("street", v)} placeholder="Street address" /></Field>
             <Field label="City">
               <SI value={f.city} onChange={v => set("city", v)} options={CITIES} />
@@ -305,7 +308,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
           </Field>
 
           <SectionTitle>Experience & Team</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginTop: 10, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 14, marginTop: 10, marginBottom: 16 }}>
             <Field label="Years of Exp."><TI value={f.yearsOfExperience} onChange={v => set("yearsOfExperience", v)} placeholder="5" type="number" /></Field>
             <Field label="Team Size"><TI value={f.teamSize} onChange={v => set("teamSize", v)} placeholder="8" type="number" /></Field>
             <Field label="Events Done"><TI value={f.totalEventsCompleted} onChange={v => set("totalEventsCompleted", v)} placeholder="50" type="number" /></Field>
@@ -446,7 +449,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
                 <Field label="Editing Time (days)">
                   <PickerRow options={PHOTO_EDIT} value={photoEditing} onChange={setPhotoEditing} />
                 </Field>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 14 }}>
                   <Field label="Photographers"><TI value={photoCount} onChange={setPhotoCount} placeholder="1" type="number" /></Field>
                   <Field label="Videographers"><TI value={videoCount} onChange={setVideoCount} placeholder="0" type="number" /></Field>
                 </div>

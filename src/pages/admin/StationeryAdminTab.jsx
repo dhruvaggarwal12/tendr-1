@@ -329,7 +329,7 @@ export default function StationeryAdminTab() {
 
       {error && <div style={{ marginBottom: 16, padding: "10px 14px", background: "#fff5f5", border: "1px solid #fca5a5", borderRadius: 8, color: "#c0392b", fontSize: 13 }}>{error}</div>}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28 }}>
+      <div className="stn-admin-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28 }}>
         {/* Left: form fields */}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <Field label="Name *">
@@ -356,7 +356,7 @@ export default function StationeryAdminTab() {
               <span style={{ fontSize: 12, color: "#5a3a1a", fontWeight: 600 }}>Price on request (no fixed price)</span>
             </div>
             {!form.priceOnRequest && (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div className="stn-admin-price-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <Field label="Starting Price (₹)">
                   <input type="number" value={form.startingPrice} onChange={(e) => set("startingPrice", e.target.value)} placeholder="650" style={inputStyle} />
                 </Field>
@@ -437,7 +437,7 @@ export default function StationeryAdminTab() {
         </div>
 
         {/* Right: live preview */}
-        <div style={{ position: "sticky", top: 24, height: "fit-content" }}>
+        <div className="stn-admin-preview-col" style={{ position: "sticky", top: 24, height: "fit-content" }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Preview</div>
           <div style={{ background: "#FFFCF7", borderRadius: 14, overflow: "hidden", border: "1.5px solid rgba(201,168,76,0.18)", boxShadow: "0 3px 14px rgba(139,90,20,0.07)", maxWidth: 240, fontFamily: font }}>
             <div style={{ height: 150, background: "#f0e8dc", overflow: "hidden" }}>
@@ -458,7 +458,15 @@ export default function StationeryAdminTab() {
         </div>
       </div>
 
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap');`}</style>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap');
+        @media (max-width: 760px) {
+          .stn-admin-form-grid { grid-template-columns: 1fr !important; }
+          .stn-admin-price-grid { grid-template-columns: 1fr !important; }
+          .stn-admin-preview-col { position: static !important; max-width: none !important; }
+          .stn-admin-preview-col > div:last-child { max-width: none !important; }
+        }
+      `}</style>
     </div>
   );
 }

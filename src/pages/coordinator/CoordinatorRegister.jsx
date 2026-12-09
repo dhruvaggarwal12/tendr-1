@@ -156,7 +156,7 @@ export default function CoordinatorRegister() {
                 Registering as <strong style={{ color: INK }}>{user?.name}</strong> · {user?.phoneNumber}
               </p>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
               {!isProfessionalMode && (<>
                 <div style={{ gridColumn: '1/-1' }}>
                   <label style={labelStyle}>Full Name *</label>
@@ -184,7 +184,7 @@ export default function CoordinatorRegister() {
           {/* Experience */}
           <div style={{ background: '#fff', borderRadius: 16, border: '1.5px solid rgba(196,122,46,0.14)', padding: '22px 22px 18px', marginBottom: 16 }}>
             <p style={{ fontSize: 11, fontWeight: 800, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 16px' }}>Experience</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
               <div>
                 <label style={labelStyle}>Years of Experience</label>
                 <select style={inputStyle} value={form.experience} onChange={e => set('experience', e.target.value)}>
@@ -243,7 +243,7 @@ export default function CoordinatorRegister() {
           {!isProfessionalMode && (
             <div style={{ background: '#fff', borderRadius: 16, border: '1.5px solid rgba(196,122,46,0.14)', padding: '22px 22px 18px', marginBottom: 16 }}>
               <p style={{ fontSize: 11, fontWeight: 800, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 16px' }}>Set Password</p>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
                 <div>
                   <label style={labelStyle}>Password *</label>
                   <input style={inputStyle} type="password" value={form.password} onChange={e => set('password', e.target.value)} required placeholder="Min 8 characters" autoComplete="new-password" />

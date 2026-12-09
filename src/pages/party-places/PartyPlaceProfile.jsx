@@ -521,7 +521,7 @@ export default function PartyPlaceProfile() {
       {/* ── Book Form Modal ── */}
       {showBookForm && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.55)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-          <div style={{ background: cream, borderRadius: 22, padding: "24px 26px", maxWidth: 440, width: "100%", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", fontFamily: font }}>
+          <div style={{ background: cream, borderRadius: 22, padding: "24px 26px", maxWidth: 440, width: "100%", maxHeight: "85dvh", overflowY: "auto", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", fontFamily: font, boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
               <div>
                 <h2 style={{ fontSize: 17, fontWeight: 900, color: ink, margin: "0 0 2px" }}>Almost there!</h2>

@@ -385,7 +385,7 @@ export default function GuestList() {
             </div>
 
             {/* Guest table */}
-            <div style={{ background: "#FFFCF7", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.12)", overflow: "hidden" }}>
+            <div style={{ background: "#FFFCF7", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.12)", overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: font }} className="guest-table">
                 <thead>
                   <tr style={{ background: "rgba(196,122,46,0.05)", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>

@@ -137,14 +137,14 @@ export default function StudioCustomizer() {
           <Link to="/invitation/studio" style={{ fontSize: 12.5, color: "#C47A2E", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Choose a different design</Link>
         </div>
 
-        <div style={{ display: "flex", gap: 32, justifyContent: "center", alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 32, justifyContent: "center", alignItems: "flex-start", flexWrap: "wrap" }} className="studio-customizer-layout">
           <div style={{ position: "sticky", top: 24, width: "100%", maxWidth: 460 }}>
             <ResponsiveFlyerStage>
               <InvitationFlyerEngine template={template} data={data} fieldSchema={occasionFields} editable onChange={change} styleOverride={styleOverride} />
             </ResponsiveFlyerStage>
           </div>
 
-          <div style={{ width: 340, flexShrink: 0, background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)", overflow: "hidden" }}>
+          <div style={{ width: 340, flexShrink: 0, background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)", overflow: "hidden" }} className="studio-customizer-sidebar">
             <div style={{ display: "flex" }}>
               {TABS.map(t => (
                 <button key={t.id} onClick={() => setTab(t.id)}
@@ -239,6 +239,13 @@ export default function StudioCustomizer() {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media(max-width:768px){
+          .studio-customizer-layout{ flex-direction: column !important; }
+          .studio-customizer-sidebar{ width: 100% !important; }
+        }
+      `}</style>
     </div>
   );
 }

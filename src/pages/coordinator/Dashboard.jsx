@@ -207,7 +207,7 @@ export default function CoordinatorDashboard() {
   return (
     <div style={{ minHeight: "100vh", background: "#F8F4EF", fontFamily: font }}>
       {/* Top nav */}
-      <div style={{ background: ink, padding: "0 20px", position: "sticky", top: 0, zIndex: 100 }}>
+      <div style={{ background: ink, padding: "0 20px", paddingTop: "env(safe-area-inset-top, 0px)", position: "sticky", top: 0, zIndex: 100 }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 58 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <img src={logo} alt="Tendr" style={{ height: 26, cursor: "pointer" }} onClick={() => navigate("/")} />
@@ -424,8 +424,17 @@ export default function CoordinatorDashboard() {
         {/* ── CHATS ── */}
         {!loading && activeTab === "Chats" && (
           <div style={{ display: "flex", gap: 16, height: "calc(100vh - 200px)", minHeight: 400 }}>
-            {/* Chat list */}
-            <div style={{ width: 280, flexShrink: 0, background: cream, borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.12)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+            <style>{`
+              @media (max-width: 768px) {
+                .coord-chat-list, .coord-chat-window { width: 100% !important; }
+                .coord-chat-list.coord-chat--inactive, .coord-chat-window.coord-chat--inactive { display: none !important; }
+                .coord-chat-back-btn { display: flex !important; }
+              }
+            `}</style>
+            {/* Chat list — on mobile this is replaced by the chat window once a
+                conversation is selected (see coord-chat--inactive / back button below)
+                instead of squeezing both into one 375px-wide row. */}
+            <div className={`coord-chat-list ${selectedChat ? "coord-chat--inactive" : ""}`} style={{ width: 280, flexShrink: 0, background: cream, borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.12)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <div style={{ padding: "16px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
                 <p style={{ margin: 0, fontWeight: 800, color: ink, fontSize: 14 }}>Conversations ({chats.length})</p>
               </div>
@@ -448,7 +457,7 @@ export default function CoordinatorDashboard() {
             </div>
 
             {/* Chat window */}
-            <div style={{ flex: 1, background: cream, borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.12)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+            <div className={`coord-chat-window ${!selectedChat ? "coord-chat--inactive" : ""}`} style={{ flex: 1, background: cream, borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.12)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
               {!selectedChat ? (
                 <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 8, color: muted }}>
                   <div style={{ fontSize: 36 }}>💬</div>
@@ -458,6 +467,8 @@ export default function CoordinatorDashboard() {
               ) : (
                 <>
                   <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(196,122,46,0.1)", display: "flex", alignItems: "center", gap: 10 }}>
+                    {/* Back to conversation list — mobile only, since the list is hidden there while a chat is open */}
+                    <button onClick={() => setSelectedChat(null)} className="coord-chat-back-btn" style={{ display: "none", flexShrink: 0, width: 32, height: 32, borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 16, color: ink }}>←</button>
                     <div style={{ width: 32, height: 32, borderRadius: "50%", background: gold, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, color: "#fff" }}>
                       {(selectedChat.clientName || selectedChat.customerName || "C")[0].toUpperCase()}
                     </div>

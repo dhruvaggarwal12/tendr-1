@@ -6,6 +6,7 @@ import SEO from "../../components/SEO";
 import { getTemplate } from "../../data/invitationTemplates";
 import { getFlyerTemplate } from "../../data/flyerTemplates";
 import Editable from "../../components/invitation/Editable";
+import ResponsiveFlyerStage from "../../components/invitation/ResponsiveFlyerStage";
 import tendrLogoImg from "../../assets/logos/tendr-logo-secondary.png";
 
 const font = "'Outfit', sans-serif";
@@ -186,17 +187,21 @@ export default function InvitationCustomizer() {
           )}
         </div>
 
-        <div style={{ display: "flex", gap: 40, justifyContent: "center", alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 40, justifyContent: "center", alignItems: "flex-start", flexWrap: "wrap" }} className="ic-customizer-layout">
 
           {/* ── Centred flyer ── */}
-          {selectedTemplate ? (
-            <PhotoFlyer template={selectedTemplate} data={data} onChange={change} />
-          ) : (
-            <builtIn.Component data={data} editable onChange={change} />
-          )}
+          <div style={{ width: "100%", maxWidth: 460 }}>
+            <ResponsiveFlyerStage>
+              {selectedTemplate ? (
+                <PhotoFlyer template={selectedTemplate} data={data} onChange={change} />
+              ) : (
+                <builtIn.Component data={data} editable onChange={change} />
+              )}
+            </ResponsiveFlyerStage>
+          </div>
 
           {/* ── Controls panel ── */}
-          <div style={{ width: 300, display: "flex", flexDirection: "column", gap: 14, flexShrink: 0 }}>
+          <div style={{ width: 300, display: "flex", flexDirection: "column", gap: 14, flexShrink: 0 }} className="ic-customizer-sidebar">
 
             {/* Quick fill */}
             <div style={{ background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)", padding: "20px" }}>
@@ -260,6 +265,13 @@ export default function InvitationCustomizer() {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media(max-width:768px){
+          .ic-customizer-layout{ flex-direction: column !important; }
+          .ic-customizer-sidebar{ width: 100% !important; }
+        }
+      `}</style>
     </div>
   );
 }

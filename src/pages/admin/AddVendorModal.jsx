@@ -101,8 +101,11 @@ function MultiCheck({ options, value = [], onChange, columns = 2 }) {
     if (value.includes(opt)) onChange(value.filter(v => v !== opt));
     else onChange([...value, opt]);
   };
+  // auto-fit/minmax instead of a fixed column count — keeps the desktop column
+  // count but wraps to fewer (never overflows) on a narrow phone screen
+  const minColWidth = columns >= 4 ? 100 : columns === 3 ? 130 : 150;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
+    <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${minColWidth}px, 1fr))`, gap: 6 }}>
       {options.map(opt => (
         <label key={opt} style={{ display: "flex", alignItems: "center", gap: 7, cursor: "pointer", padding: "6px 10px", borderRadius: 8, border: `1.5px solid ${value.includes(opt) ? "#C9A84C" : "rgba(196,122,46,0.18)"}`, background: value.includes(opt) ? "rgba(201,168,76,0.08)" : "#FDFCF8", fontSize: 12.5, fontFamily: font, color: "#2C1A0E", transition: "all 0.14s" }}>
           <input type="checkbox" checked={value.includes(opt)} onChange={() => toggle(opt)} style={{ accentColor: "#C9A84C", width: 14, height: 14 }} />
@@ -291,7 +294,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
 
           {/* ── COMMON FIELDS ── */}
           <SectionTitle>Basic Information</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20, marginTop: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14, marginBottom: 20, marginTop: 12 }}>
             <Field label="Vendor Name" required><TextInput value={f.name} onChange={v => set("name", v)} placeholder="e.g. Shutter Stories" required /></Field>
             <Field label="Phone Number" required><TextInput value={f.phoneNumber} onChange={v => set("phoneNumber", v)} placeholder="10-digit mobile number" required /></Field>
             <Field label="WhatsApp Number"><TextInput value={f.whatsappNumber} onChange={v => set("whatsappNumber", v)} placeholder="Same as phone if blank" /></Field>
@@ -306,7 +309,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
 
           {/* ── ADDRESS ── */}
           <SectionTitle style={{ marginTop: 16 }}>Address & Locations</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 20, marginTop: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14, marginBottom: 20, marginTop: 12 }}>
             <Field label="Street"><TextInput value={f.street} onChange={v => set("street", v)} placeholder="Street address" /></Field>
             <Field label="City" required>
               <SelectInput value={f.city} onChange={v => set("city", v)} options={CITIES} />
@@ -322,7 +325,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
 
           {/* ── STATS ── */}
           <SectionTitle style={{ marginTop: 16 }}>Experience & Team</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 20, marginTop: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 14, marginBottom: 20, marginTop: 12 }}>
             <Field label="Years of Exp."><TextInput value={f.yearsOfExperience} onChange={v => set("yearsOfExperience", v)} placeholder="5" type="number" /></Field>
             <Field label="Team Size"><TextInput value={f.teamSize} onChange={v => set("teamSize", v)} placeholder="8" type="number" /></Field>
             <Field label="Events Done"><TextInput value={f.totalEventsCompleted} onChange={v => set("totalEventsCompleted", v)} placeholder="50" type="number" /></Field>
@@ -432,7 +435,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
                 </Field>
 
                 {/* Team count */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 14 }}>
                   <Field label="No. of Photographers"><TextInput value={photoCount} onChange={setPhotoCount} placeholder="1" type="number" /></Field>
                   <Field label="No. of Videographers"><TextInput value={videoCount} onChange={setVideoCount} placeholder="0" type="number" /></Field>
                 </div>

@@ -165,6 +165,7 @@ export default function ServiceDemoDashboard() {
   const [transferConfirm, setTransferConfirm] = useState(null);
   const [toast, setToast] = useState(null);
   const [calMonth] = useState({y:2026,m:9});
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // ── Sync profile to public key (customer VendorDemo reads this) ───────────
   useEffect(()=>{LSSet(pubKey(sType), profile);},[profile,sType]);
@@ -205,10 +206,15 @@ export default function ServiceDemoDashboard() {
   function Sidebar(){
     let prevGroup=null;
     return(
-      <div style={{width:200,background:ink,display:"flex",flexDirection:"column",minHeight:"100vh",flexShrink:0}}>
-        <div style={{padding:"22px 20px 16px",borderBottom:"1px solid rgba(204,171,74,0.12)"}}>
-          <div style={{fontFamily:serif,fontSize:"1.45rem",color:goldLt,fontWeight:400,letterSpacing:"0.02em"}}>tendr</div>
-          <div style={{fontSize:10,color:"rgba(255,248,236,0.35)",marginTop:2,fontWeight:600,letterSpacing:"0.12em"}}>{sType.toUpperCase()} DEMO</div>
+      <div className={`sdd-sidebar${sidebarOpen ? " open" : ""}`} style={{width:200,background:ink,display:"flex",flexDirection:"column",minHeight:"100vh",flexShrink:0}}>
+        <div style={{padding:"22px 20px 16px",borderBottom:"1px solid rgba(204,171,74,0.12)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <div>
+            <div style={{fontFamily:serif,fontSize:"1.45rem",color:goldLt,fontWeight:400,letterSpacing:"0.02em"}}>tendr</div>
+            <div style={{fontSize:10,color:"rgba(255,248,236,0.35)",marginTop:2,fontWeight:600,letterSpacing:"0.12em"}}>{sType.toUpperCase()} DEMO</div>
+          </div>
+          <button className="sdd-sidebar-close-btn" onClick={()=>setSidebarOpen(false)} style={{background:"none",border:"none",color:"rgba(255,248,236,0.45)",cursor:"pointer",padding:4,display:"none"}}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <div style={{flex:1,padding:"12px 0",overflowY:"auto"}}>
           {NAV.map(item=>{
@@ -216,7 +222,7 @@ export default function ServiceDemoDashboard() {
             return(
               <React.Fragment key={item.key}>
                 {showDiv&&<div style={{padding:"14px 20px 4px",fontSize:9.5,fontWeight:700,letterSpacing:"0.16em",color:"rgba(204,171,74,0.35)",textTransform:"uppercase"}}>{item.group}</div>}
-                <button onClick={()=>setTab(item.key)} style={{width:"100%",display:"flex",alignItems:"center",gap:10,padding:"10px 20px",background:tab===item.key?"rgba(204,171,74,0.12)":"none",border:"none",cursor:"pointer",color:tab===item.key?goldLt:"rgba(255,248,236,0.55)",fontSize:13,fontWeight:tab===item.key?700:500,fontFamily:font,textAlign:"left",borderLeft:tab===item.key?`3px solid ${goldLt}`:"3px solid transparent",transition:"all 0.15s"}}>
+                <button onClick={()=>{setTab(item.key);setSidebarOpen(false);}} style={{width:"100%",display:"flex",alignItems:"center",gap:10,padding:"10px 20px",background:tab===item.key?"rgba(204,171,74,0.12)":"none",border:"none",cursor:"pointer",color:tab===item.key?goldLt:"rgba(255,248,236,0.55)",fontSize:13,fontWeight:tab===item.key?700:500,fontFamily:font,textAlign:"left",borderLeft:tab===item.key?`3px solid ${goldLt}`:"3px solid transparent",transition:"all 0.15s"}}>
                   <Ico d={item.icon} sz={15} c="currentColor"/>
                   {item.label}
                   {item.key==="work"&&pendingCount>0&&<span style={{background:"#DC2626",color:"#fff",borderRadius:100,padding:"1px 6px",fontSize:10,fontWeight:800,marginLeft:4}}>{pendingCount}</span>}
@@ -276,7 +282,7 @@ export default function ServiceDemoDashboard() {
   function HomeTab(){
     const confirmed=bookings.filter(b=>b.status==="Confirmed");
     return(
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+      <div className="sdd-home-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
         {[
           {label:"Total Revenue (6m)",val:fmt(totalRev),sub:"across "+bookings.length+" bookings",icon:"M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"},
           {label:"Confirmed Events",val:confirmed.length,sub:"next: "+( confirmed[0]?.date||"—"),icon:"M9 11l3 3L22 4"},
@@ -546,7 +552,7 @@ export default function ServiceDemoDashboard() {
           </Card>
         ):(
           <Card>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:16}}>
+            <div className="sdd-profile-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:16}}>
               {[{l:"Business Name",v:profile.name},{l:"City",v:profile.city},{l:"Phone",v:profile.phone},{l:"Email",v:profile.email},{l:"Team Size",v:profile.teamSize+" people"},{l:"Experience",v:profile.years+" years"},{l:"Instagram",v:profile.instagram||"—"},{l:"Website",v:profile.website||"—"}].map(f=>(
                 <div key={f.l}><div style={{fontSize:11,color:muted,fontWeight:600,marginBottom:3}}>{f.l}</div><div style={{fontSize:14,color:ink,fontWeight:600}}>{f.v}</div></div>
               ))}
@@ -594,7 +600,7 @@ export default function ServiceDemoDashboard() {
         </Card>
         <Card>
           <SL>Performance Stats</SL>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12}}>
+          <div className="sdd-grow-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12}}>
             {[{l:"Events Done",v:profile.events},{l:"Rating",v:profile.rating+"★"},{l:"Reviews",v:profile.reviewCount}].map(s=>(
               <div key={s.l} style={{textAlign:"center",padding:"14px 8px",borderRadius:12,background:"rgba(196,122,46,0.06)"}}>
                 <div style={{fontSize:22,fontWeight:800,color:ink,fontFamily:serif}}>{s.v}</div>
@@ -611,8 +617,30 @@ export default function ServiceDemoDashboard() {
 
   return(
     <div style={{display:"flex",minHeight:"100vh",fontFamily:font,background:cream}}>
+      <style>{`
+        @media (max-width: 767px) {
+          .sdd-sidebar { position: fixed !important; left: 0; top: 0; height: 100vh; z-index: 300; transform: translateX(-100%); transition: transform 0.25s ease; }
+          .sdd-sidebar.open { transform: translateX(0); }
+          .sdd-sidebar-close-btn { display: flex !important; }
+          .sdd-mobile-topbar { display: flex !important; }
+          .sdd-home-grid, .sdd-profile-grid, .sdd-grow-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+
+      {/* Mobile sidebar backdrop */}
+      {sidebarOpen && (
+        <div onClick={()=>setSidebarOpen(false)} style={{position:"fixed",inset:0,background:"rgba(28,10,4,0.55)",zIndex:299,backdropFilter:"blur(2px)"}} />
+      )}
+
       <Sidebar/>
-      <div style={{flex:1,overflowY:"auto",padding:28,maxHeight:"100vh"}}>
+      <div style={{flex:1,overflowY:"auto",padding:28,maxHeight:"100vh",minWidth:0}}>
+        {/* Mobile top bar */}
+        <div className="sdd-mobile-topbar" style={{display:"none",alignItems:"center",gap:14,marginBottom:18}}>
+          <button onClick={()=>setSidebarOpen(true)} style={{background:"none",border:"none",color:ink,cursor:"pointer",padding:0,display:"flex",alignItems:"center"}}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span style={{fontFamily:serif,fontSize:"1.3rem",color:ink}}>tendr</span>
+        </div>
         {/* Toast */}
         {toast&&<div style={{position:"fixed",top:20,right:20,background:toast.ok===false?"#FEF3C7":ink,color:toast.ok===false?ink:"#FAF7F2",borderRadius:12,padding:"12px 20px",fontSize:13,fontWeight:600,zIndex:500,boxShadow:"0 8px 24px rgba(0,0,0,0.2)",fontFamily:font}}>{toast.msg}</div>}
 
