@@ -262,11 +262,11 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
   return (
     <>
       <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(28,10,0,0.55)", backdropFilter: "blur(3px)" }} />
-      <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 501, width: "min(96vw,820px)", height: "min(92vh,900px)", background: "#FAF7F2", borderRadius: 20, boxShadow: "0 32px 80px rgba(28,10,0,0.22)", border: "1.5px solid rgba(196,122,46,0.2)", display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: font }}>
+      <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 501, width: "min(96vw,820px)", height: "min(calc(92vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 900px)", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)", background: "#FAF7F2", borderRadius: 20, boxShadow: "0 32px 80px rgba(28,10,0,0.22)", border: "1.5px solid rgba(196,122,46,0.2)", display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: font }}>
 
         {/* Header */}
         <div style={{ padding: "16px 24px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", gap: 12, flexShrink: 0, background: "#FFFCF7" }}>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "4px 0" }}>← Cancel</button>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "10px 4px", minHeight: 40, display: "flex", alignItems: "center" }}>← Cancel</button>
           <div style={{ width: 1, height: 18, background: "#EDE6D8" }} />
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#2C1A0E", margin: 0 }}>
             Edit — {vendor.name} <span style={{ fontSize: 14, color: "#C47A2E" }}>({st})</span>
@@ -377,7 +377,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
                   <div key={url} style={{ position: "relative", borderRadius: 10, overflow: "hidden", aspectRatio: "1", border: "1.5px solid rgba(196,122,46,0.18)" }}>
                     <img src={url} alt={`Photo ${i+1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     <button onClick={() => handlePhotoDelete(url)}
-                      style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: "50%", background: "rgba(239,68,68,0.85)", border: "none", color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      style={{ position: "absolute", top: 6, right: 6, width: 34, height: 34, borderRadius: "50%", background: "rgba(239,68,68,0.85)", border: "none", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       ✕
                     </button>
                   </div>

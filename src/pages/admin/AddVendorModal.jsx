@@ -480,7 +480,8 @@ function Overlay({ children, onClose, wide = false }) {
       <div style={{
         position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)",
         zIndex: 501, width: wide ? "min(96vw, 820px)" : "min(92vw, 480px)",
-        height: "min(92vh, 900px)",
+        height: "min(calc(92vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 900px)",
+        paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)",
         background: "#FAF7F2",
         borderRadius: 20, boxShadow: "0 32px 80px rgba(28,10,0,0.22)",
         border: "1.5px solid rgba(196,122,46,0.2)",
@@ -488,7 +489,7 @@ function Overlay({ children, onClose, wide = false }) {
         fontFamily: font,
       }}>
         {/* Close button */}
-        <button onClick={onClose} style={{ position: "absolute", top: 14, right: 16, zIndex: 10, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "#9B7450", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+        <button onClick={onClose} style={{ position: "absolute", top: "calc(10px + env(safe-area-inset-top, 0px))", right: 14, zIndex: 10, width: 40, height: 40, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "#9B7450", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         {children}
       </div>
     </>
