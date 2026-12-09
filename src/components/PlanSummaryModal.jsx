@@ -836,11 +836,11 @@ export function usePlanFloat() {
             onClick={e => e.stopPropagation()}
             style={{
               position: 'fixed',
-              bottom: 150,
-              right: 90,
+              bottom: 'calc(150px + env(safe-area-inset-bottom, 0px))',
+              right: 'calc(90px + env(safe-area-inset-right, 0px))',
               background: CREAM, borderRadius: 18, padding: '20px 22px',
               boxShadow: '0 16px 48px rgba(44,26,14,0.22)',
-              fontFamily: F, width: 260,
+              fontFamily: F, width: 260, maxWidth: 'calc(100vw - 32px)',
               border: '1.5px solid rgba(196,122,46,0.2)',
               animation: 'myevent-pop 0.22s cubic-bezier(0.34,1.56,0.64,1)',
             }}
@@ -891,10 +891,12 @@ export function usePlanFloat() {
           <div
             onClick={e => e.stopPropagation()}
             style={{
-              position: 'fixed', bottom: 150, right: 90,
+              position: 'fixed',
+              bottom: 'calc(150px + env(safe-area-inset-bottom, 0px))',
+              right: 'calc(90px + env(safe-area-inset-right, 0px))',
               background: CREAM, borderRadius: 18, padding: '16px 16px 10px',
               boxShadow: '0 16px 48px rgba(44,26,14,0.22)',
-              fontFamily: F, width: 280,
+              fontFamily: F, width: 280, maxWidth: 'calc(100vw - 32px)',
               border: '1.5px solid rgba(196,122,46,0.2)',
               animation: 'myevent-pop 0.22s cubic-bezier(0.34,1.56,0.64,1)',
               maxHeight: '60vh', overflowY: 'auto',

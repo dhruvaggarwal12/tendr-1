@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 
-const NATIVE_WIDTH = 460; // InvitationFlyerEngine's fixed design-canvas width
+const DEFAULT_NATIVE_WIDTH = 460; // InvitationFlyerEngine's fixed design-canvas width
 
-// Wraps the flyer engine (a fixed-460px-wide design canvas — see
-// InvitationFlyerEngine.jsx) so it scales down to fit narrower viewports
-// instead of overflowing them. The engine itself stays untouched (same
-// pixel-perfect layout every template was designed at); this measures the
-// engine's natural rendered size and applies a CSS scale-to-fit, keeping
+// Wraps a fixed-width design canvas (e.g. InvitationFlyerEngine's 460px flyer,
+// or a stationery template's 420px card) so it scales down to fit narrower
+// viewports instead of overflowing them. The canvas itself stays untouched
+// (same pixel-perfect layout every template was designed at); this measures
+// the canvas's natural rendered size and applies a CSS scale-to-fit, keeping
 // the wrapper's own layout box sized to match so it doesn't leave dead
 // space or get clipped by a parent's overflow:hidden.
-export default function ResponsiveFlyerStage({ children }) {
+export default function ResponsiveFlyerStage({ children, nativeWidth = DEFAULT_NATIVE_WIDTH }) {
   const outerRef = useRef(null);
   const innerRef = useRef(null);
   const [scale, setScale] = useState(1);
@@ -23,7 +23,7 @@ export default function ResponsiveFlyerStage({ children }) {
     const measure = () => {
       const availableWidth = outer.offsetWidth;
       const contentHeight = inner.offsetHeight;
-      setScale(Math.min(1, availableWidth / NATIVE_WIDTH));
+      setScale(Math.min(1, availableWidth / nativeWidth));
       setNaturalHeight(contentHeight);
     };
 
@@ -32,12 +32,12 @@ export default function ResponsiveFlyerStage({ children }) {
     ro.observe(outer);
     ro.observe(inner);
     return () => ro.disconnect();
-  }, [children]);
+  }, [children, nativeWidth]);
 
   return (
-    <div ref={outerRef} style={{ width: "100%", maxWidth: NATIVE_WIDTH, margin: "0 auto" }}>
+    <div ref={outerRef} style={{ width: "100%", maxWidth: nativeWidth, margin: "0 auto" }}>
       <div style={{ width: "100%", height: naturalHeight * scale, overflow: "hidden" }}>
-        <div ref={innerRef} style={{ width: NATIVE_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+        <div ref={innerRef} style={{ width: nativeWidth, transform: `scale(${scale})`, transformOrigin: "top left" }}>
           {children}
         </div>
       </div>

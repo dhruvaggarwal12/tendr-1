@@ -319,7 +319,7 @@ export default function PaymentTracker() {
       {showForm && (
         <>
           <div onClick={() => setShowForm(false)} style={{ position: "fixed", inset: 0, zIndex: 300, background: "rgba(28,10,0,0.45)", backdropFilter: "blur(3px)" }} />
-          <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 301, width: "min(94vw,480px)", background: "#FFFCF5", borderRadius: 20, boxShadow: "0 24px 60px rgba(28,10,0,0.2)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "24px", fontFamily: font }}>
+          <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 301, width: "min(94vw,480px)", maxHeight: "85vh", overflowY: "auto", WebkitOverflowScrolling: "touch", background: "#FFFCF5", borderRadius: 20, boxShadow: "0 24px 60px rgba(28,10,0,0.2)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "24px", fontFamily: font }}>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 20px" }}>{editing ? "Edit Payment" : "Add Vendor Payment"}</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[["Vendor Name *", "vendorName", "text", "e.g. DJ Arjun"], ["Total Agreed Amount (₹)", "totalAmount", "number", "e.g. 40000"], ["Amount Paid So Far (₹)", "paidAmount", "number", "e.g. 15000"], ["Balance Due Date", "dueDate", "date", ""], ["Notes", "notes", "text", "e.g. 2nd payment before event"]].map(([lbl, key, type, ph]) => (

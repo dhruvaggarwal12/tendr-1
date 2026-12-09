@@ -492,7 +492,7 @@ export default function DecorFinder() {
       {vendorProfile && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: font }}
           onClick={() => setVendorProfile(null)}>
-          <div style={{ background: "#fff", borderRadius: 20, width: "100%", maxWidth: 400, boxShadow: "0 20px 60px rgba(0,0,0,0.3)", overflow: "hidden" }}
+          <div style={{ background: "#fff", borderRadius: 20, width: "100%", maxWidth: 400, maxHeight: "90vh", overflowY: "auto", WebkitOverflowScrolling: "touch", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}
             onClick={e => e.stopPropagation()}>
             <div style={{ background: "linear-gradient(135deg,#4A2810,#7A4020)", padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ fontSize: 15, fontWeight: 800, color: "#CCAB4A" }}>{vendorProfile.vendorName}</div>
@@ -530,8 +530,8 @@ export default function DecorFinder() {
       {/* Pre-chat form modal */}
       {chatFormVendor && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: font }}>
-          <div style={{ background: "#fff", borderRadius: 20, width: "100%", maxWidth: 480, boxShadow: "0 20px 60px rgba(0,0,0,0.3)", overflow: "hidden" }}>
-            <div style={{ background: "linear-gradient(135deg,#4A2810,#7A4020)", padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ background: "#fff", borderRadius: 20, width: "100%", maxWidth: 480, maxHeight: "90vh", overflowY: "auto", WebkitOverflowScrolling: "touch" }}>
+            <div style={{ background: "linear-gradient(135deg,#4A2810,#7A4020)", padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 1 }}>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#CCAB4A" }}>Chat with {chatFormVendor.name}</div>
                 <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 2 }}>Share a few details so they can help you better</div>

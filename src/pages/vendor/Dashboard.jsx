@@ -2282,6 +2282,7 @@ export default function VendorDashboard() {
 
 const [tab, setTab] = useState('home');
   const [openGroup, setOpenGroup] = useState('EVENTS');
+  const [moreNavOpen, setMoreNavOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
 
@@ -5884,21 +5885,79 @@ const [tab, setTab] = useState('home');
         </div>
       </div>
 
-      {/* ── Bottom nav (mobile) ── */}
-      {isMobile && (
-        <div style={{ position:'fixed', bottom:0, left:0, right:0, background:'#fff', borderTop:'1px solid rgba(196,122,46,0.12)', zIndex:200, paddingBottom:'env(safe-area-inset-bottom,0px)', overflowX:'auto', display:'flex' }}>
-          {NAV_ITEMS.map(item => {
-            const active = tab===item.key;
-            return (
-              <button key={item.key} id={`tour-nav-${item.key}`} onClick={() => setTab(item.key)}
-                style={{ flexShrink:0, minWidth:60, padding:'8px 6px 10px', border:'none', background:active?'rgba(196,122,46,0.06)':'transparent', cursor:'pointer', fontFamily:font, display:'flex', flexDirection:'column', alignItems:'center', gap:3 }}>
-                <span style={{ color:active?gold:'#BDA282', display:'flex' }}>{item.icon}</span>
-                <span style={{ fontSize:9, fontWeight:active?700:500, color:active?gold:'#9B7450', whiteSpace:'nowrap' }}>{item.label}</span>
+      {/* ── Bottom nav (mobile) — curated primary items + "More" sheet for the rest ── */}
+      {isMobile && (() => {
+        const CURATED_KEYS = ['home', 'work', 'chat', 'money'];
+        const curatedItems = CURATED_KEYS.map(k => NAV_ITEMS.find(n => n.key === k)).filter(Boolean);
+        const moreItems = NAV_ITEMS.filter(n => !CURATED_KEYS.includes(n.key));
+        const moreActive = moreItems.some(n => n.key === tab);
+        const MORE_GROUPS = [
+          { key: 'MANAGE', label: 'Manage', items: moreItems.filter(n => n.group === 'MANAGE') },
+          { key: 'OTHER', label: 'Schedule & Growth', items: moreItems.filter(n => n.group !== 'MANAGE') },
+        ];
+        return (
+          <>
+            <div style={{ position:'fixed', bottom:0, left:0, right:0, background:'#fff', borderTop:'1px solid rgba(196,122,46,0.12)', zIndex:200, paddingBottom:'env(safe-area-inset-bottom,0px)', display:'flex' }}>
+              {curatedItems.map(item => {
+                const active = tab===item.key;
+                return (
+                  <button key={item.key} id={`tour-nav-${item.key}`} onClick={() => setTab(item.key)}
+                    style={{ flex:1, minWidth:0, padding:'8px 4px 10px', border:'none', background:active?'rgba(196,122,46,0.06)':'transparent', cursor:'pointer', fontFamily:font, display:'flex', flexDirection:'column', alignItems:'center', gap:3 }}>
+                    <span style={{ color:active?gold:'#BDA282', display:'flex' }}>{item.icon}</span>
+                    <span style={{ fontSize:9, fontWeight:active?700:500, color:active?gold:'#9B7450', whiteSpace:'nowrap' }}>{item.label}</span>
+                  </button>
+                );
+              })}
+              <button onClick={() => setMoreNavOpen(true)}
+                style={{ flex:1, minWidth:0, padding:'8px 4px 10px', border:'none', background:moreActive?'rgba(196,122,46,0.06)':'transparent', cursor:'pointer', fontFamily:font, display:'flex', flexDirection:'column', alignItems:'center', gap:3 }}>
+                <span style={{ color:moreActive?gold:'#BDA282', display:'flex' }}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                </span>
+                <span style={{ fontSize:9, fontWeight:moreActive?700:500, color:moreActive?gold:'#9B7450', whiteSpace:'nowrap' }}>More</span>
               </button>
-            );
-          })}
-        </div>
-      )}
+            </div>
+
+            {/* "More" bottom sheet — everything outside the 4 curated tabs */}
+            {moreNavOpen && (
+              <>
+                <div onClick={() => setMoreNavOpen(false)} style={{ position:'fixed', inset:0, background:'rgba(28,10,4,0.45)', zIndex:300 }} />
+                <div style={{
+                  position:'fixed', bottom:0, left:0, right:0, zIndex:301,
+                  background:'#fff', borderRadius:'20px 20px 0 0',
+                  boxShadow:'0 -8px 32px rgba(139,69,19,0.18)',
+                  maxHeight:'75vh', overflowY:'auto', WebkitOverflowScrolling:'touch',
+                  padding:'10px 18px calc(18px + env(safe-area-inset-bottom,0px))',
+                  fontFamily:font,
+                  animation:'vd-sheet-up 0.22s ease',
+                }}>
+                  <style>{`@keyframes vd-sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
+                  <div style={{ display:'flex', justifyContent:'center', marginBottom:14 }}>
+                    <div style={{ width:36, height:4, borderRadius:2, background:'rgba(196,122,46,0.25)' }} />
+                  </div>
+                  {MORE_GROUPS.filter(g => g.items.length > 0).map(group => (
+                    <div key={group.key} style={{ marginBottom:16 }}>
+                      <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{group.label}</div>
+                      <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:8 }}>
+                        {group.items.map(item => {
+                          const active = tab === item.key;
+                          return (
+                            <button key={item.key} id={`tour-nav-${item.key}`}
+                              onClick={() => { setTab(item.key); setMoreNavOpen(false); }}
+                              style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:5, padding:'12px 4px', borderRadius:12, border:`1.5px solid ${active ? 'rgba(196,122,46,0.4)' : 'rgba(196,122,46,0.12)'}`, background:active?'rgba(196,122,46,0.08)':'#FFFCF7', cursor:'pointer', fontFamily:font }}>
+                              <span style={{ color:active?gold:'#8B5E3C', display:'flex' }}>{item.icon}</span>
+                              <span style={{ fontSize:10, fontWeight:active?700:500, color:active?gold:'#6B3A1F', textAlign:'center', lineHeight:1.2 }}>{item.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        );
+      })()}
 
       {/* First-time dashboard tour */}
       <PageTour pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} />

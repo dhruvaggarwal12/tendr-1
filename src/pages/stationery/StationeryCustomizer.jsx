@@ -5,6 +5,7 @@ import { RENDERERS } from "./TemplateRenderer";
 import HamburgerNav from "../../components/HamburgerNav";
 import SEO from "../../components/SEO";
 import BasicSpeedDial from "../../components/BasicSpeedDial";
+import ResponsiveFlyerStage from "../../components/invitation/ResponsiveFlyerStage";
 
 const font = "'Outfit', sans-serif";
 const BLANK = { coupleName: "", date: "", day: "", time: "", venue: "", rsvp: "" };
@@ -225,9 +226,11 @@ export default function StationeryCustomizer() {
 
         {/* Left — live preview */}
         <div style={{ flex: 1, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "48px 32px", background: "#F3EFE9", overflowX: "auto" }}>
-          <div ref={cardRef} style={{ transformOrigin: "top center", transform: `scale(${textScale})` }}>
-            <Renderer d={data} onChange={onChange} mini={false} ov={ov} />
-          </div>
+          <ResponsiveFlyerStage nativeWidth={420}>
+            <div ref={cardRef} style={{ transformOrigin: "top center", transform: `scale(${textScale})` }}>
+              <Renderer d={data} onChange={onChange} mini={false} ov={ov} />
+            </div>
+          </ResponsiveFlyerStage>
         </div>
 
         {/* Right — sidebar */}
