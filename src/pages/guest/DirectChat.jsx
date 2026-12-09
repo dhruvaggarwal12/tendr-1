@@ -132,6 +132,7 @@ export default function DirectChat() {
       {/* Header */}
       <div style={{
         padding: "14px 20px",
+        paddingTop: "calc(14px + env(safe-area-inset-top, 0px))",
         borderBottom: "1px solid rgba(196,155,48,0.15)",
         background: "rgba(16,12,7,0.95)",
         backdropFilter: "blur(12px)",
@@ -215,6 +216,7 @@ export default function DirectChat() {
       {/* Input */}
       <div style={{
         borderTop: "1px solid rgba(196,155,48,0.15)", padding: "12px 16px",
+        paddingBottom: "calc(12px + env(safe-area-inset-bottom, 0px))",
         background: "rgba(16,12,7,0.95)", backdropFilter: "blur(12px)",
         display: "flex", gap: 10, alignItems: "flex-end",
         position: "sticky", bottom: 0,

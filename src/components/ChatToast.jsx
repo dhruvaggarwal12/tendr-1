@@ -17,7 +17,7 @@ export default function ChatToast({ toast, onDismiss, onView }) {
     <div
       onClick={onView}
       style={{
-        position: "fixed", top: 18, right: 18, zIndex: 999999,
+        position: "fixed", top: "calc(18px + env(safe-area-inset-top, 0px))", right: 18, zIndex: 999999,
         width: "min(90vw, 340px)", background: "#FFFCF5",
         borderRadius: 16, padding: "14px 16px",
         boxShadow: "0 16px 48px rgba(44,26,14,0.28)",

@@ -13080,7 +13080,7 @@ export default function OccasionHub({ occasion }) {
 
       {/* ── In-game ⋮ button (host-only floating button when a live game is open) ── */}
       {open && LIVE_GAME_IDS.has(open) && isHost && room && !showInGameControls && (
-        <button onClick={()=>setShowInGameControls(true)} style={{ position:"fixed", top:16, right:16, zIndex:10200, width:36, height:36, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.20)", background:"rgba(13,8,32,0.85)", backdropFilter:"blur(12px)", color:"rgba(255,255,255,0.80)", fontSize:18, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", lineHeight:1, fontWeight:700 }}>⋮</button>
+        <button onClick={()=>setShowInGameControls(true)} style={{ position:"fixed", top:"calc(16px + env(safe-area-inset-top, 0px))", right:16, zIndex:10200, width:44, height:44, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.20)", background:"rgba(13,8,32,0.85)", backdropFilter:"blur(12px)", color:"rgba(255,255,255,0.80)", fontSize:18, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", lineHeight:1, fontWeight:700 }}>⋮</button>
       )}
 
       {/* ── Participant Pre-Game Ready Overlay ── */}

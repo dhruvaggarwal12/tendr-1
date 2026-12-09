@@ -258,10 +258,10 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
   return (
     <div style={{
       position: "fixed",
-      bottom: 80,
+      bottom: "calc(80px + env(safe-area-inset-bottom, 0px))",
       right: 16,
       width: "min(380px, calc(100vw - 32px))",
-      height: 520,
+      height: "min(520px, 80dvh)",
       background: "#FFFCF5",
       borderRadius: 20,
       boxShadow: "0 8px 40px rgba(139,69,19,0.18), 0 2px 12px rgba(0,0,0,0.1)",

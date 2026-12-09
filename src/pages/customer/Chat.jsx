@@ -904,7 +904,7 @@ const Chat = () => {
         <div
           style={{
             position: "fixed",
-            bottom: 72,
+            bottom: "calc(72px + env(safe-area-inset-bottom, 0px))",
             left: 0,
             right: 0,
             zIndex: 50,

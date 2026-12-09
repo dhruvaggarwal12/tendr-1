@@ -202,7 +202,7 @@ export default function VendorDirectChatPage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100dvh", background: "#FFFCF5", fontFamily: font }}>
-      <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(196,122,46,0.15)", background: "#fff", display: "flex", alignItems: "center", gap: 10, position: "sticky", top: 0, zIndex: 10 }}>
+      <div style={{ padding: "14px 16px", paddingTop: "calc(14px + env(safe-area-inset-top, 0px))", borderBottom: "1px solid rgba(196,122,46,0.15)", background: "#fff", display: "flex", alignItems: "center", gap: 10, position: "sticky", top: 0, zIndex: 10 }}>
         <button onClick={() => navigate('/vendor/chats')} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, display: "flex" }}><ArrowBackIcon style={{ color: INK }} /></button>
         <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(196,122,46,0.14)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: GOLD }}>{visitorName.charAt(0).toUpperCase()}</div>
         <div>
