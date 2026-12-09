@@ -176,6 +176,11 @@ export default function CategoryGallery() {
       <style>{`
         @media (max-width: 600px) { .gallery-masonry { columns: 2 140px !important; } }
         .gallery-masonry > div:hover .gallery-dl-btn { opacity: 1 !important; }
+        /* Touch devices have no hover — show the button at a subtle resting opacity
+           so it's reachable directly in the grid instead of only via the lightbox. */
+        @media (hover: none) and (pointer: coarse) {
+          .gallery-dl-btn { opacity: 0.85 !important; }
+        }
       `}</style>
     </div>
   );

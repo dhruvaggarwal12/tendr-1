@@ -456,7 +456,7 @@ const VendorChat = () => {
                 />
                 <button
                   onClick={() => removePreview(p.id)}
-                  className="absolute -top-2 -right-2 bg-black/70 text-white text-xs rounded-full w-5 h-5"
+                  className="absolute -top-2 -right-2 bg-black/70 text-white text-sm rounded-full w-8 h-8 flex items-center justify-center"
                   title="Remove"
                 >
                   ×

@@ -299,8 +299,19 @@ function NewPostModal({ onClose, onSubmit, authorName }) {
 
   return (
     <>
+      <style>{`
+        @media (max-width: 640px) {
+          .ch-new-post-panel {
+            top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+            transform: none !important; width: 100% !important; max-width: none !important;
+            border-radius: 20px 20px 0 0 !important; max-height: 85vh !important;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            animation: sheet-up 0.26s cubic-bezier(0.4,0,0.2,1);
+          }
+        }
+      `}</style>
       <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,0.4)", backdropFilter: "blur(3px)" }} />
-      <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 2001, width: "min(94vw,560px)", borderRadius: 20, background: CREAM, boxShadow: "0 24px 72px rgba(44,26,14,0.28)", fontFamily: font, display: "flex", flexDirection: "column", maxHeight: "90vh", overflow: "hidden" }}>
+      <div className="ch-new-post-panel" style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 2001, width: "min(94vw,560px)", borderRadius: 20, background: CREAM, boxShadow: "0 24px 72px rgba(44,26,14,0.28)", fontFamily: font, display: "flex", flexDirection: "column", maxHeight: "90vh", overflow: "hidden" }}>
         {/* Header */}
         <div style={{ padding: "18px 22px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
           <div style={{ fontSize: 17, fontWeight: 900, color: BROWN }}>Create a Post</div>

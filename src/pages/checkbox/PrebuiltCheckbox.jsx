@@ -322,9 +322,17 @@ export default function CheckBox() {
                           className="flex flex-col sm:flex-row items-start sm:items-center gap-4 border p-4 rounded-lg bg-gray-50"
                           ref={provided.innerRef}
                           {...provided.draggableProps}
-                          {...provided.dragHandleProps}
                           style={{ ...provided.draggableProps.style, maxWidth: "100vw", boxSizing: "border-box" }}
                         >
+                          {/* Dedicated drag handle — keeps the touch-drag recognizer off the
+                              text fields below, so tapping to edit doesn't fight with reordering. */}
+                          <span
+                            {...provided.dragHandleProps}
+                            aria-label="Drag to reorder"
+                            style={{ cursor: "grab", touchAction: "none", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, color: "#9CA3AF" }}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+                          </span>
                           <input
                             type="checkbox"
                             checked={event.checked}
