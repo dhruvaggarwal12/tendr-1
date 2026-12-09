@@ -286,7 +286,7 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
             {isVendorChat ? "Active chat" : "Usually replies in a few minutes"}
           </div>
         </div>
-        <button onClick={onClose} style={{ background: "rgba(255,255,255,0.2)", border: "none", borderRadius: "50%", width: 30, height: 30, cursor: "pointer", color: "#fff", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+        <button onClick={onClose} style={{ background: "rgba(255,255,255,0.2)", border: "none", borderRadius: "50%", width: 40, height: 40, cursor: "pointer", color: "#fff", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
       </div>
 
       {/* Connection error — visible instead of silently stuck */}
@@ -350,7 +350,7 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
           </button>
         )}
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <label style={{ cursor: chatReady ? "pointer" : "not-allowed", width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0, opacity: chatReady ? 1 : 0.5 }}>
+          <label style={{ cursor: chatReady ? "pointer" : "not-allowed", width: 40, height: 40, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, flexShrink: 0, opacity: chatReady ? 1 : 0.5 }}>
             📎
             <input type="file" accept="image/*" style={{ display: "none" }} onChange={handleImage} disabled={!chatReady} />
           </label>

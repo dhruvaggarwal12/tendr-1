@@ -73,7 +73,7 @@ export default function ChatSafetyMenu({ conversationId, token, otherPartyName, 
   return (
     <div style={{ position: "relative", marginLeft: "auto", flexShrink: 0 }}>
       <button onClick={() => setMenuOpen((o) => !o)} aria-label="Chat options"
-        style={{ width: 32, height: 32, borderRadius: "50%", border: "none", background: "transparent", color: mutedColor, fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        style={{ width: 40, height: 40, borderRadius: "50%", border: "none", background: "transparent", color: mutedColor, fontSize: 20, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
         ⋮
       </button>
 

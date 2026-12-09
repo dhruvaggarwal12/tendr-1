@@ -2495,7 +2495,7 @@ export default function VendorChatModal() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 16px 0', flexShrink: 0 }}>
               <button
                 onClick={() => setRejQvVendor(null)}
-                style={{ background: 'none', border: 'none', fontSize: 20, color: '#9B7450', cursor: 'pointer', padding: '4px 8px' }}
+                style={{ background: 'none', border: 'none', fontSize: 20, color: '#9B7450', cursor: 'pointer', padding: '4px 8px', minWidth: 40, minHeight: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >✕</button>
             </div>
             {/* Cover photo */}

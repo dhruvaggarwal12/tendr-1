@@ -56,7 +56,7 @@ export default function EventDetailsModal({ open, onClose, onSubmit, messagePrev
         <button
           onClick={() => !submitting && onClose()}
           aria-label="Close"
-          style={{ position: "absolute", top: 14, right: 14, width: 30, height: 30, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: submitting ? "not-allowed" : "pointer", fontSize: 15, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center" }}
+          style={{ position: "absolute", top: 14, right: 14, width: 40, height: 40, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: submitting ? "not-allowed" : "pointer", fontSize: 17, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center" }}
         >×</button>
 
         <div style={{ marginBottom: 18, paddingRight: 24 }}>

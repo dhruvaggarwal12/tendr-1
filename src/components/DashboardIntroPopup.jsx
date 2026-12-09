@@ -44,7 +44,7 @@ export default function DashboardIntroPopup() {
         animation: "dashIntroIn 0.3s cubic-bezier(0.34,1.56,0.64,1)",
       }}>
         <div style={{ background: "linear-gradient(135deg,#2C1A0E,#4A2810)", padding: "22px 22px 18px", position: "relative" }}>
-          <button onClick={dismiss} aria-label="Close" style={{ position: "absolute", top: 12, right: 12, width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+          <button onClick={dismiss} aria-label="Close" style={{ position: "absolute", top: 12, right: 12, width: 40, height: 40, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
           <div style={{ fontSize: 34, marginBottom: 8 }}>🗂️</div>
           <h3 style={{ fontSize: 18, fontWeight: 900, color: "#fff", margin: "0 0 4px", letterSpacing: "-0.01em" }}>Your Dashboard is ready</h3>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", margin: 0 }}>Everything about your events, in one place.</p>

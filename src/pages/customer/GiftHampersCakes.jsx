@@ -749,8 +749,8 @@ const GiftHampersCakes = () => {
                   <div style={{ fontSize:17, fontWeight:700, color:"#2C1A0E", fontFamily:"'Cormorant Garamond',Georgia,serif", letterSpacing:"-0.01em" }}>Similar Hampers</div>
                   <div style={{ fontSize:12, color:"#9B7450", marginTop:3, fontFamily:font }}>Visually matched from our collection</div>
                 </div>
-                <button onClick={() => setSimilarSheetOpen(false)} style={{ width:30, height:30, borderRadius:"50%", background:"rgba(44,26,14,0.07)", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#7A5535" strokeWidth="2.2" strokeLinecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>
+                <button onClick={() => setSimilarSheetOpen(false)} style={{ width:40, height:40, borderRadius:"50%", background:"rgba(44,26,14,0.07)", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#7A5535" strokeWidth="2.2" strokeLinecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>
                 </button>
               </div>
 
