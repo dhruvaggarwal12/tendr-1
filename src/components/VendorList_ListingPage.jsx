@@ -449,7 +449,7 @@ const VendorList_ListingPage = ({
                         <button
                           onClick={(e) => { e.stopPropagation(); onToggleCompare?.(vendor); }}
                           title={isSelected ? "In compare list" : "Add to compare"}
-                          style={{ padding: "9px 13px", borderRadius: 10, border: `1.5px solid ${isSelected ? "#C47A2E" : "rgba(0,0,0,0.12)"}`, background: isSelected ? "rgba(196,122,46,0.08)" : "transparent", color: isSelected ? "#C47A2E" : "#9B7450", fontSize: 16, cursor: "pointer", flexShrink: 0, lineHeight: 1 }}
+                          style={{ padding: "9px 13px", minWidth: 40, minHeight: 40, borderRadius: 10, border: `1.5px solid ${isSelected ? "#C47A2E" : "rgba(0,0,0,0.12)"}`, background: isSelected ? "rgba(196,122,46,0.08)" : "transparent", color: isSelected ? "#C47A2E" : "#9B7450", fontSize: 16, cursor: "pointer", flexShrink: 0, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}
                         >
                           {isSelected ? "♥" : "♡"}
                         </button>

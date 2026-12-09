@@ -1816,7 +1816,7 @@ const VendorDetailsPage = () => {
                 <div style={{ fontSize: 17, fontWeight: 800, color: '#2C1A0E' }}>Send Enquiry</div>
                 <div style={{ fontSize: 12, color: '#9B7450', marginTop: 2 }}>Tell us a bit about your event before you chat with {vendor?.name}</div>
               </div>
-              <button onClick={() => setEnquiryOpen(false)} style={{ width: 32, height: 32, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: '#9B7450', fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+              <button onClick={() => setEnquiryOpen(false)} style={{ width: 40, height: 40, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: '#9B7450', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>

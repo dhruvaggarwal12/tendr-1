@@ -304,7 +304,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
           {/* Close */}
           <button
             onClick={() => { if (!isBusy) onClose?.(); }}
-            style={{ position: "absolute", top: 12, right: 12, width: 26, height: 26, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 14, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
+            style={{ position: "absolute", top: 8, right: 8, width: 40, height: 40, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
           >✕</button>
 
           {/* Logo */}

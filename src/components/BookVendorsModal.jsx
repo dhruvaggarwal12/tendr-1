@@ -115,7 +115,7 @@ export default function BookVendorsModal() {
         <button
           onClick={closeBookVendors}
           aria-label="Close"
-          style={{ position: "absolute", top: 16, right: 16, width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}
+          style={{ position: "absolute", top: 12, right: 12, width: 40, height: 40, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 18, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}
         >×</button>
 
         <div style={{ textAlign: "center", marginBottom: 22, paddingRight: 30 }}>
