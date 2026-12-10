@@ -117,7 +117,7 @@ ${slots.map(s => `
 ` : ''}
 <h2>Checklist</h2>
 ${tasks.map(t => `<div class="task-row"><div class="dot"></div>${t.label}</div>`).join('')}
-<footer>tendr.in · Event Planning Platform · Delhi NCR</footer>
+<footer>tendr.co.in · Event Planning Platform${location ? ` · ${location}` : ''}</footer>
 </body>
 </html>`;
 

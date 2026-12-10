@@ -1479,9 +1479,24 @@ function getVendorPackagesRaw(type, {guests=20, venueType="", theme=null, ageGro
 function calibratedPrice(type, occasionName, tierLabel) {
   const calib = (occasionName && packageCalibration[occasionName]?.[type]) || packageCalibration._default[type];
   if (!calib) return null;
-  if (tierLabel === "Essential") return calib.essential;
-  if (tierLabel === "Premium") return calib.premium;
-  return calib.standard;
+  if (tierLabel === "Essential") return collapseDegenerateRange(calib.essential);
+  if (tierLabel === "Premium") return collapseDegenerateRange(calib.premium);
+  return collapseDegenerateRange(calib.standard);
+}
+
+// A researched calibration pair can land with identical low/high bounds when
+// only one or two real vendor prices were found for that occasion+category
+// combo (see packageCalibration.json's "n" field) — shown as e.g. "₹2.5K–2.5K"
+// otherwise, which reads as a display bug rather than what it actually is: a
+// single real price point. Collapses only when both bounds truly match, so a
+// genuine range (even a narrow one) is never altered.
+function collapseDegenerateRange(priceStr) {
+  if (!priceStr) return priceStr;
+  const m = priceStr.match(/^(₹[\d.,]+K?)[–-](₹?[\d.,]+K?)$/);
+  if (!m) return priceStr;
+  const left = m[1];
+  const right = m[2].startsWith("₹") ? m[2] : `₹${m[2]}`;
+  return left === right ? left : priceStr;
 }
 
 // Tendr's own learned "what's included" bullets — see src/data/packageContentCalibration
@@ -1938,17 +1953,28 @@ function estimateCategoryCost(category, occasionName, opts, tierIndex) {
    is the REAL guest-scaled estimated cost of its selected categories once at
    least one of them has an actual package tier chosen (estimateCategoryCost
    reads whatever real-or-synthetic pricing exists for this occasion+category
-   right now); a bucket with no priced category yet falls back to the original
-   28/32/14/12/8/6% historical weight (converted to the same rupee scale so it
-   blends cleanly with the real buckets next to it). This upgrades bucket-by-
-   bucket as the customer picks tiers and as more research gets imported, and
-   is byte-for-byte identical to the old fixed split before anything's
-   selected/priced — no regression for a plan that hasn't gotten that far yet. ── */
+   right now, falling back to that category's popular/Standard tier when no
+   tier index was ever recorded — never silently dropped); a bucket with no
+   priced category yet falls back to the original 28/32/14/12/8/6% historical
+   weight (converted to the same rupee scale so it blends cleanly with the real
+   buckets next to it). This upgrades bucket-by-bucket as the customer picks
+   tiers and as more research gets imported, and is byte-for-byte identical to
+   the old fixed split before anything's selected/priced — no regression for a
+   plan that hasn't gotten that far yet.
+   Entrance experiences, booked fun activities, and gifts are real, already-
+   known costs too (see computeEntryExperienceSpend/computeGiftSpend) — folded
+   into Entertainment and Miscellaneous respectively so the total this
+   function returns actually reconciles with what the plan summary and PDF
+   show for those sections, instead of silently excluding them. ── */
 function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
   const n=Number(total);
   if(!n||n<=0) return null;
   const anySelected = vendors.length > 0;
   const mainVendors = vendors.filter(v=>ALL_VENDORS.includes(v));
+  const {
+    selectedEntryExperiences=[], selectedActivities=[], customActivities=[],
+    gifts=[], giftQuantities={}, ghProducts=[], occasion=null, guests,
+  } = opts;
   const BUCKETS=[
     {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
     {label:"Catering",       color:"#D4A848", cats:["Caterer"],                                                         priorW:32},
@@ -1958,18 +1984,30 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
   ];
   const weighted=BUCKETS.map(b=>{
     const sel=b.cats.filter(c=>mainVendors.includes(c));
-    if(anySelected&&!sel.length) return null;
-    let realCost=0, pricedCount=0;
+    let extra=0;
+    if(b.label==="Entertainment"){
+      extra += computeEntryExperienceSpend(selectedEntryExperiences) || 0;
+      extra += [...selectedActivities,...customActivities].filter(Boolean).reduce((sum,id)=>{
+        const a=ALL_ACTIVITY_ITEMS.find(x=>x.id===id);
+        return sum+(a?(a.priceValue||0):0);
+      },0);
+    }
+    if(anySelected && !sel.length && !extra) return null;
+    let realCost=extra, pricedCount=extra?1:0;
     sel.forEach(c=>{
       const pi=vendorPackages[c];
-      if(pi===undefined) return;
       const cost=estimateCategoryCost(c, opts.occasionName, opts, typeof pi==="number"?pi:undefined);
       if(cost!=null){ realCost+=cost; pricedCount++; }
     });
     const cost=pricedCount>0?realCost:n*b.priorW/100;
     return {label:b.label,color:b.color,cost};
   }).filter(Boolean);
-  weighted.push({label:"Miscellaneous",color:"#7A5535",cost:n*6/100});
+  const giftSpend = gifts.reduce((sum,name)=>{
+    const g=findGiftDetails(name, ghProducts, occasion);
+    const unit=g?(approxCost(g.price,guests||20)||0):0;
+    return sum+unit*(giftQuantities[name]||1);
+  },0);
+  weighted.push({label:"Miscellaneous",color:"#7A5535",cost: giftSpend>0 ? giftSpend : n*6/100});
   const costSum=weighted.reduce((s,c)=>s+c.cost,0);
   if(!costSum) return null;
   return weighted.map(c=>({...c,pct:Math.round(c.cost*100/costSum),amt:Math.round(n*c.cost/costSum)}));
@@ -2978,7 +3016,10 @@ export default function OccasionDetail(){
   const tasksTotal=(occasion.checklist||[]).length;
   const catVendors=vendors.filter(v=>ALL_VENDORS.includes(v));
   const timeline=buildTimeline(date,vendors);
-  const budgetSplit=buildBudgetSplit(budget, vendors, vendorPackages, {guests, venueType, theme, ageGroups, occasionName:occasion.name});
+  const budgetSplit=buildBudgetSplit(budget, vendors, vendorPackages, {
+    guests, venueType, theme, ageGroups, occasionName:occasion.name, occasion,
+    selectedEntryExperiences, selectedActivities, customActivities, gifts, giftQuantities, ghProducts,
+  });
 
   /* vendor link URL */
   const vendorUrl=(cat)=>{

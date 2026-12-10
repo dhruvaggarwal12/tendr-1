@@ -5,7 +5,7 @@ import tendrLogoWhite from "../assets/logos/tendr-logo-secondary.png";
 
 const BRAND_DARK  = "#2C1A0E";
 const BRAND_GOLD  = "#C47A2E";
-const WEBSITE_URL = "https://tendr.in";
+const WEBSITE_URL = "https://tendr.co.in";
 
 // Pre-load assets at module init so all generator functions can use them synchronously
 let _logoDark  = null;
@@ -91,7 +91,7 @@ export function addFooter(doc, pageNum, totalPages) {
   doc.setFontSize(8);
   doc.setTextColor(155, 116, 80);
   // Middle dot U+00B7 is in Latin-1 (Helvetica supports it)
-  doc.text("tendr.in  ·  support@tendr.in  ·  tendr-1.vercel.app", 14, y + 5);
+  doc.text("tendr.co.in  ·  support@tendr.co.in", 14, y + 5);
   doc.text(`Page ${pageNum} of ${totalPages}`, 148, y + 5);
   if (_websiteQR) {
     doc.addImage(_websiteQR, "PNG", 185, y + 0.5, 10, 10);
@@ -618,7 +618,7 @@ export async function generateTimelinePDF({ slots = [], eventSummary = {}, userN
   doc.setFont("helvetica", "normal");
   doc.setFontSize(6.5);
   doc.setTextColor(155, 116, 80);
-  doc.text("tendr.in  ·  contact@tendr.co.in", CX, footerY + 5, { align: "center" });
+  doc.text("tendr.co.in  ·  contact@tendr.co.in", CX, footerY + 5, { align: "center" });
   doc.setFont("helvetica", "italic");
   doc.setFontSize(6);
   doc.setTextColor(196, 122, 46);
@@ -629,7 +629,7 @@ export async function generateTimelinePDF({ slots = [], eventSummary = {}, userN
     doc.setFont("helvetica", "bold");
     doc.setFontSize(6);
     doc.setTextColor(196, 122, 46);
-    doc.text("tendr.in", CX, footerY + 29, { align: "center" });
+    doc.text("tendr.co.in", CX, footerY + 29, { align: "center" });
   }
 
   doc.save("tendr-day-schedule.pdf");
