@@ -415,6 +415,26 @@ function migrateDecorAreaKeys(customDecorObj){
   return out;
 }
 
+/* Venue type → decor focus areas that don't realistically fit there, trimmed from
+   auto-suggestions/defaults only (never from the manual area picker). "hall-space"
+   ("columns", "corner installations", "coordinated venue styling") assumes an
+   actual hall, so it's excluded everywhere except Community Centre. A small
+   Home/Apartment venue being auto-suggested a full "stage-backdrop" setup was the
+   actual bug reported this session, so that's dropped there too. Restaurants are
+   usually pre-decorated and don't allow ceiling installs, so "ceiling-draping" is
+   dropped there as well. */
+const VENUE_UNSUITABLE_DECOR_AREAS = {
+  "Home / Apartment":  ["stage-backdrop", "hall-space"],
+  "Garden / Lawn":      ["hall-space"],
+  "Restaurant":         ["ceiling-draping", "hall-space"],
+  "Rooftop / Terrace":  ["hall-space"],
+  "Community Centre":   [],
+  "Outdoor / Open Air": ["hall-space"],
+};
+// Fallback order used to backfill a pick dropped for venue fit, roughly most- to
+// least- universally appropriate across venues.
+const DECOR_AREA_FALLBACK_ORDER = ["table-seating","personalised","entrance","lighting","photo-booth","stage-backdrop","ceiling-draping","hall-space"];
+
 /* ── Suggest 3 of the 8 focus areas based on occasion/venue/guest count,
    optionally biased by areas matched from an analysed venue photo ── */
 function getSuggestedDecorFocusAreas(occasion, {venueType="", guests=20, matchedAreas=[]}={}) {
@@ -431,6 +451,14 @@ function getSuggestedDecorFocusAreas(occasion, {venueType="", guests=20, matched
   else picks=["stage-backdrop","entrance","lighting"];
   if(outdoor&&!picks.includes("lighting")) picks=[picks[0],picks[1],"lighting"];
   if(large&&!picks.includes("hall-space")) picks=[picks[0],picks[1],"hall-space"];
+
+  const unsuitable=VENUE_UNSUITABLE_DECOR_AREAS[venueType]||[];
+  if(unsuitable.length&&picks.some(p=>unsuitable.includes(p))){
+    const kept=picks.filter(p=>!unsuitable.includes(p));
+    const fill=DECOR_AREA_FALLBACK_ORDER.filter(a=>!unsuitable.includes(a)&&!kept.includes(a));
+    picks=[...kept,...fill].slice(0,3);
+  }
+
   if(matchedAreas.length){
     return [...new Set([...matchedAreas,...picks])].slice(0,3);
   }
@@ -3464,12 +3492,12 @@ export default function OccasionDetail(){
     if(Object.keys(svcPackages).length) setVendorPackages(svcPackages);
 
     // When Decorator is one of the auto-picked services, also auto-pick where
-    // the decor actually goes — Entrance and Stage & Backdrop are the two
-    // locations that matter for almost any occasion — so the plan summary
-    // can show a real "location → items" breakdown instead of just a package
-    // name with no sense of where anything is placed.
+    // the decor actually goes — using the same occasion+venue-aware suggestion
+    // logic shown elsewhere as "✦ suggested", instead of a hardcoded pair — so
+    // the plan summary shows a real "location → items" breakdown that actually
+    // fits the venue (e.g. no "stage-backdrop" default at a small home venue).
     if(svc.includes("Decorator")){
-      const quickDecorAreas=["entrance","stage-backdrop"].filter(id=>DECOR_FOCUS_AREAS[id]);
+      const quickDecorAreas=getSuggestedDecorFocusAreas(occasion,{venueType,guests}).slice(0,2).filter(id=>DECOR_FOCUS_AREAS[id]);
       if(quickDecorAreas.length){
         setDecorFocusAreas(quickDecorAreas);
         setCustomDecor(Object.fromEntries(quickDecorAreas.map(id=>[id,getDecorAreaItems(id, occasion?.id)])));
