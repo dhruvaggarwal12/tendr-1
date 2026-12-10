@@ -185,11 +185,27 @@ function formatActivityPrice(a){
    Show) was removed entirely — it only ever had Tendr's own placeholder pricing with no
    real sourced data behind it, and no research pass is planned to fix that. Only the
    real, catalog-backed Fun Activities list remains. */
+/* Maps each Fun Activity's own real `perfectFor` labels (funActivitiesData.js) to this
+   app's actual occasion ids, so the catalog can be curated per occasion instead of
+   showing all 8 activities everywhere. Occasion types with no equivalent in this app's
+   occasion list (e.g. "Weddings", "Sangeet", "Mehendi functions", "College fests" — see
+   src/data/occasions.js) are left out rather than force-mapped to an unrelated occasion. */
+const ACTIVITY_OCCASION_MAP = {
+  "game-coordinator": ["birthday-party","first-birthday","office-party","get-together"],
+  "magic-show":       ["birthday-party","first-birthday","office-party","anniversary"],
+  "live-teddy":       ["birthday-party","first-birthday","baby-shower","get-together"],
+  "name-plate-making":["birthday-party","office-party","anniversary"],
+  "stone-art":        ["birthday-party","baby-shower","diwali-party","holi-party","navratri-garba"],
+  "dhol":             ["diwali-party","holi-party","navratri-garba","get-together"],
+  "bouncy-castle":    ["birthday-party","first-birthday","get-together"],
+  "tattoo-artist":    ["birthday-party","office-party","diwali-party","holi-party"],
+};
+
 const ALL_ACTIVITIES = {
   games: FUN_ACTIVITIES.map(a=>({
     id:a.id, name:a.name, icon:a.emoji, desc:a.desc,
     price:formatActivityPrice(a), priceValue:a.price, perUnit:!!a.perUnit, unitLabel:a.unitLabel||"",
-    tags:a.tags||[], occasions:[], // no per-occasion curation yet — shown for every occasion
+    tags:a.tags||[], occasions:ACTIVITY_OCCASION_MAP[a.id]||[],
   })),
 };
 
@@ -576,14 +592,29 @@ function getDecorOptions(occasion, {guests=20, venueType="", theme=null, ageGrou
   ];
 }
 
+// A few DECOR_FOCUS_AREAS items are coded to a birthday/anniversary-style numbered
+// milestone or a cartoon character theme (e.g. a real baby-shower plan this app
+// generated showed "Milestone-number display" and "Character cutouts" — neither
+// belongs at a baby shower). They stay in DECOR_FOCUS_AREAS's own item lists
+// unchanged (so an occasion that does want them still can, and the manual item
+// picker keeps full user control); this only trims them out of auto-populated
+// defaults/suggestions for occasions where they don't fit.
+const MILESTONE_CODED_DECOR_ITEMS = ["Character cutouts", "Milestone-number display", "Age / milestone numbers"];
+const MILESTONE_FIT_OCCASIONS = ["birthday-party", "first-birthday", "anniversary", "graduation"];
+function getDecorAreaItems(areaId, occasionId) {
+  const items = DECOR_FOCUS_AREAS[areaId]?.items || [];
+  if (MILESTONE_FIT_OCCASIONS.includes(occasionId)) return items;
+  return items.filter(item => !MILESTONE_CODED_DECOR_ITEMS.includes(item));
+}
+
 // Turns a decor option's item list into one plain-English paragraph, personalised
 // with what's actually been filled in so far (occasion, guest count, venue).
 // Combines the occasion-style package's base items with the full item list of
 // every focus area the customer picked, so "What's included" genuinely reflects
 // what they selected (not just a generic occasion template).
-function buildDecorDisplayItems(opt, decorFocusAreas=[]) {
+function buildDecorDisplayItems(opt, decorFocusAreas=[], occasionId=null) {
   const base = opt.items || [];
-  const fromAreas = decorFocusAreas.flatMap(id => DECOR_FOCUS_AREAS[id]?.items || []);
+  const fromAreas = decorFocusAreas.flatMap(id => getDecorAreaItems(id, occasionId));
   return [...new Set([...base, ...fromAreas])];
 }
 
@@ -2200,7 +2231,7 @@ function buildPlanGroups(occasion, {catVendors=[], vendorPackages={}, guests=20,
       ?dedupeDecorItems(decorFocusAreas.map(id=>({
           location:DECOR_FOCUS_AREAS[id]?.name,
           wasCustomized:!!customDecor[id]?.length,
-          items:(customDecor[id]?.length?customDecor[id]:DECOR_FOCUS_AREAS[id]?.items)||[]
+          items:(customDecor[id]?.length?customDecor[id]:getDecorAreaItems(id, occasion?.id))||[]
         })).filter(g=>g.location&&g.items.length))
         .filter(g=>g.items.length)
         .map(g=>({...g, items:g.items.map(name=>({name, ...estimateDecorQty(name,guests)}))}))
@@ -2523,12 +2554,12 @@ export default function OccasionDetail(){
     const result = {};
     Object.entries(KEYWORD_MAP).forEach(([areaId, keywords])=>{
       if(!keywords.some(kw=>allText.includes(kw))) return;
-      const areaItems = DECOR_FOCUS_AREAS[areaId]?.items||[];
+      const areaItems = getDecorAreaItems(areaId, occasion?.id);
       const matched = areaItems.filter(item=>keywords.some(kw=>item.toLowerCase().includes(kw.split(" ")[0])));
       result[areaId] = matched.length ? matched.slice(0,3) : areaItems.slice(0,2);
     });
     return result;
-  },[]);
+  },[occasion?.id]);
 
   const handleVenueAnalysisDone = useCallback((analysis,photoDataUrl)=>{
     setVenueAnalysis(analysis);
@@ -3441,7 +3472,7 @@ export default function OccasionDetail(){
       const quickDecorAreas=["entrance","stage-backdrop"].filter(id=>DECOR_FOCUS_AREAS[id]);
       if(quickDecorAreas.length){
         setDecorFocusAreas(quickDecorAreas);
-        setCustomDecor(Object.fromEntries(quickDecorAreas.map(id=>[id,DECOR_FOCUS_AREAS[id].items])));
+        setCustomDecor(Object.fromEntries(quickDecorAreas.map(id=>[id,getDecorAreaItems(id, occasion?.id)])));
       }
     }
 
@@ -5030,7 +5061,7 @@ export default function OccasionDetail(){
                           <div style={{display:"flex",flexDirection:"column",gap:8}}>
                             {dOpts.map((opt,oi)=>{
                               const sel=chosen===oi;
-                              const displayItems=buildDecorDisplayItems(opt,decorFocusAreas);
+                              const displayItems=buildDecorDisplayItems(opt,decorFocusAreas,occasion?.id);
                               const itemsToShow=(sel&&editedPackageItems!==null)?editedPackageItems:displayItems;
                               const isExpanded=expandedStyleIdx===oi||(sel&&editedPackageItems!==null);
                               const visibleItems=isExpanded?itemsToShow:itemsToShow.slice(0,3);
