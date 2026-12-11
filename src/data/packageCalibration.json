@@ -228,10 +228,10 @@
   },
   "Bachelorette / Bachelor Party": {
     "Decorator": {
-      "essential": "₹4K–6.5K",
-      "standard": "₹7.5K–10K",
-      "premium": "₹16K+",
-      "n": 1,
+      "essential": "₹1.9K–3.5K",
+      "standard": "₹6.5K–10K",
+      "premium": "₹15.1K+",
+      "n": 7,
       "basis": "real-data"
     },
     "DJ": {
@@ -246,6 +246,34 @@
       "standard": "₹47K–65K",
       "premium": "₹100K+",
       "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.2K–1.4K",
+      "standard": "₹1.7K–1.8K",
+      "premium": "₹3.2K+",
+      "n": 4,
+      "basis": "real-data"
+    },
+    "Photographer": {
+      "essential": "₹3.6K",
+      "standard": "₹4K",
+      "premium": "₹4K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹7K",
+      "standard": "₹10K",
+      "premium": "₹10K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹14K",
+      "standard": "₹16K",
+      "premium": "₹16K+",
+      "n": 2,
       "basis": "real-data"
     }
   },
@@ -476,10 +504,17 @@
   },
   "Gender Reveal": {
     "Decorator": {
-      "essential": "₹2.5K–3.5K",
-      "standard": "₹3.5K–5.5K",
-      "premium": "₹7K+",
-      "n": 2,
+      "essential": "₹3.7K–4.5K",
+      "standard": "₹5.5K–18K",
+      "premium": "₹22.5K+",
+      "n": 5,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.5K–2.3K",
+      "standard": "₹3K–5K",
+      "premium": "₹6.8K+",
+      "n": 7,
       "basis": "real-data"
     }
   },
@@ -581,9 +616,9 @@
     },
     "Decorator": {
       "essential": "₹2K–3K",
-      "standard": "₹3.5K–8K",
+      "standard": "₹3.4K–3.9K",
       "premium": "₹8K+",
-      "n": 4,
+      "n": 10,
       "basis": "real-data"
     },
     "Photographer": {
@@ -594,10 +629,10 @@
       "basis": "real-data"
     },
     "Caterer": {
-      "essential": "₹10K–16K",
-      "standard": "₹19K–22K",
+      "essential": "₹6K–10.1K",
+      "standard": "₹16K–22K",
       "premium": "₹23K+",
-      "n": 6,
+      "n": 10,
       "basis": "real-data"
     },
     "Lighting Setup": {
@@ -654,10 +689,10 @@
       "basis": "real-data"
     },
     "Caterer": {
-      "essential": "₹6.5K–9K",
-      "standard": "₹9K–47K",
-      "premium": "₹60K+",
-      "n": 2,
+      "essential": "₹4K–6.3K",
+      "standard": "₹7K–9K",
+      "premium": "₹11K+",
+      "n": 11,
       "basis": "real-data"
     },
     "Entertainer": {
