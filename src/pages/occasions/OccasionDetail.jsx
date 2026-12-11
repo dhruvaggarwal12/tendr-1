@@ -2038,7 +2038,7 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
     {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
     {label:"Catering",       color:"#D4A848", cats:["Caterer"],                                                         priorW:32},
     {label:"Photography",    color:"#B8956A", cats:["Photographer","Videographer"],                                    priorW:14},
-    {label:"Entertainment",  color:"#9B7450", cats:["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host"], priorW:12},
+    {label:"Entertainment",  color:"#9B7450", cats:["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host","Sound System"], priorW:12},
     {label:"Cake & Sweets",  color:"#8B6545", cats:["Cake Artist"],                                                     priorW:8},
   ];
   const weighted=BUCKETS.map(b=>{
