@@ -184,10 +184,10 @@
       "basis": "real-data"
     },
     "Decorator": {
-      "essential": "₹2K–2K",
-      "standard": "₹2.5K–2.5K",
-      "premium": "₹5K+",
-      "n": 3,
+      "essential": "₹2K–2.4K",
+      "standard": "₹2.5K",
+      "premium": "₹6K+",
+      "n": 6,
       "basis": "real-data"
     },
     "Emcee / Host": {
@@ -251,10 +251,10 @@
   },
   "Birthday Party": {
     "Balloon Artist": {
-      "essential": "₹1.3K–1.5K",
-      "standard": "₹2K–3K",
-      "premium": "₹3K+",
-      "n": 9,
+      "essential": "₹1.3K–2K",
+      "standard": "₹3K–3.4K",
+      "premium": "₹5K+",
+      "n": 13,
       "basis": "real-data"
     },
     "Cake Artist": {
@@ -272,10 +272,10 @@
       "basis": "real-data"
     },
     "DJ": {
-      "essential": "₹6K–10K",
+      "essential": "₹6K–11K",
       "standard": "₹14K–50K",
       "premium": "₹50K+",
-      "n": 4,
+      "n": 7,
       "basis": "real-data"
     },
     "Emcee / Host": {
@@ -293,17 +293,17 @@
       "basis": "real-data"
     },
     "Photographer": {
-      "essential": "₹7.5K–7.5K",
-      "standard": "₹15K–15K",
+      "essential": "₹4K–6.5K",
+      "standard": "₹15K",
       "premium": "₹16K+",
-      "n": 3,
+      "n": 6,
       "basis": "real-data"
     },
     "Sound System": {
-      "essential": "₹1.8K–2.5K",
-      "standard": "₹2.5K–3.5K",
-      "premium": "₹4.5K+",
-      "n": 2,
+      "essential": "₹1.3K–2.5K",
+      "standard": "₹3.2K–3.5K",
+      "premium": "₹5K+",
+      "n": 6,
       "basis": "real-data"
     },
     "Videographer": {
@@ -328,10 +328,10 @@
       "basis": "real-data"
     },
     "Photo Booth": {
-      "essential": "₹7K–11K",
-      "standard": "₹13K–17K",
-      "premium": "₹27K+",
-      "n": 1,
+      "essential": "₹3.5K–5K",
+      "standard": "₹8K–15K",
+      "premium": "₹20K+",
+      "n": 5,
       "basis": "real-data"
     },
     "Lighting Setup": {
@@ -506,10 +506,10 @@
       "basis": "real-data"
     },
     "Sound System": {
-      "essential": "₹700–1.1K",
+      "essential": "₹700–1.2K",
       "standard": "₹1.3K–1.7K",
-      "premium": "₹2.5K+",
-      "n": 1,
+      "premium": "₹3.2K+",
+      "n": 6,
       "basis": "real-data"
     },
     "Caterer": {
@@ -781,10 +781,10 @@
       "basis": "real-data"
     },
     "Live Band": {
-      "essential": "₹25K–30K",
-      "standard": "₹40K–50K",
-      "premium": "₹50K+",
-      "n": 4,
+      "essential": "₹25K–35K",
+      "standard": "₹45K–75K",
+      "premium": "₹85K+",
+      "n": 11,
       "basis": "real-data"
     },
     "Photographer": {
@@ -816,10 +816,10 @@
       "basis": "real-data"
     },
     "Photo Booth": {
-      "essential": "₹14K–20K",
-      "standard": "₹20K–32K",
-      "premium": "₹41K+",
-      "n": 2,
+      "essential": "₹3.5K–5K",
+      "standard": "₹8K–20K",
+      "premium": "₹31.5K+",
+      "n": 6,
       "basis": "real-data"
     },
     "Lighting Setup": {
