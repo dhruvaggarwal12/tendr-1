@@ -395,13 +395,35 @@
     }
   },
   "_cakeArtistEnrichment": {
-    "_note": "Cake Artist enrichment. byGuestBand combines two independent vendors (research pass 2026-11-27): FNP (10-12 and 20-24 servings) and YummyCake, Delhi NCR (25-30, 35-40, 45-50 servings) — vendor-specific serving counts, non-overlapping; gaps between stated bands (13-19, 31-34, 41-44 servings, and above 50) intentionally left unfilled. byOccasion added 2026-11-27 from TheBakers, Gurgaon and Delhi — design-only differences (occasion-specific decoration/motif), not occasion-specific flavours; their general online menu's flavour range is unrelated to occasion.",
+    "_note": "Cake Artist enrichment. byGuestBand combines two independent vendors (research pass 2026-11-27): FNP (10-12 and 20-24 servings) and YummyCake, Delhi NCR (25-30, 35-40, 45-50 servings) — vendor-specific serving counts, non-overlapping; gaps between stated bands (13-19, 31-34, 41-44 servings, and above 50) intentionally left unfilled. byOccasion added 2026-11-27 from TheBakers, Gurgaon and Delhi — design-only differences (occasion-specific decoration/motif), not occasion-specific flavours; their general online menu's flavour range is unrelated to occasion. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, a second Baby Shower source, Newborn Welcome, Naming Ceremony, Housewarming, Graduation Celebration, Retirement Party, Diwali Party) — vendor name/city only, source links not recoverable from PDF text extraction.",
     "byOccasion": {
       "Baby Shower": [
-        "Cake decorated with a baby bottle and baby shoes design"
+        "Cake decorated with a baby bottle and baby shoes design",
+        "A custom fondant centrepiece for the shower, with the design brief focused on the expecting parent and a shower message"
       ],
       "Anniversary Celebration": [
         "Floral cake design for milestone 25th/50th anniversaries, or a cake featuring a couple's portrait"
+      ],
+      "First Birthday": [
+        "Dedicated smash cake for the child's photo moment, in a pastel buttercream ruffle design — can be ordered separately from the cake served to guests"
+      ],
+      "Newborn Welcome": [
+        "Welcome-home message and baby motifs centre the design on the arrival; one vendor's range uses blue ombré styling"
+      ],
+      "Naming Ceremony": [
+        "Fondant cradle and ceremony motifs; a two-tier example uses red tiers with gold medallions"
+      ],
+      "Housewarming": [
+        "House-shaped cake, or a design centred on a front door and keys"
+      ],
+      "Graduation Celebration": [
+        "Cap-and-scroll or book-shaped cake as a shared centrepiece; graduation-themed cupcakes offered for individual servings"
+      ],
+      "Retirement Party": [
+        "Army, Navy, Air Force or police retirement design, detailed to match the retiree's career or service branch"
+      ],
+      "Diwali Party": [
+        "Four diyas with a rangoli centrepiece and a Diwali topper; a separate festive cupcake collection offers individual servings"
       ]
     },
     "byTag": {},
@@ -447,13 +469,30 @@
     }
   },
   "_balloonArtistEnrichment": {
-    "_note": "Balloon Artist enrichment. byGuestBand sourced 2026-11-27 from Little Celebrations, Noida — a bespoke full-party package vendor, not a balloon-only decorator; only the balloon-count/backdrop-size portions of their package were extracted, the rest (host, cake, games) is out of scope for this category. byOccasion added 2026-11-27 from CherishX, Delhi NCR — a genuine balloon-installation vendor, occasion-specific physical inclusions (not just a generic 'Balloon Surprise' with selectable colours).",
+    "_note": "Balloon Artist enrichment. byGuestBand sourced 2026-11-27 from Little Celebrations, Noida — a bespoke full-party package vendor, not a balloon-only decorator; only the balloon-count/backdrop-size portions of their package were extracted, the rest (host, cake, games) is out of scope for this category. byOccasion added 2026-11-27 from CherishX, Delhi NCR — a genuine balloon-installation vendor, occasion-specific physical inclusions (not just a generic 'Balloon Surprise' with selectable colours). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, Baby Shower, Newborn Welcome, Naming Ceremony, Office Party, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction. The source's 8th row (Birthday Party, Zappi, Mumbai) documents a live balloon-twisting performer rather than an installation, which the source itself notes may belong under a different category than this installation-based Balloon Artist content model — deliberately excluded here, flagged for a product decision rather than silently merged either way.",
     "byOccasion": {
       "First Birthday": [
-        "White-and-gold balloon arch, a month 1-12 photo bunting and 12 printed photos"
+        "White-and-gold balloon arch, a month 1-12 photo bunting and 12 printed photos",
+        "A CoComelon-themed installation builds the child's name and age into the backdrop with clear bobo balloons, clouds, a rainbow and a character standee"
       ],
       "Newborn Welcome": [
-        "Balloon pillars with baby-face, shoe, pram and toe foil balloons, plus silver WELCOME letters"
+        "Balloon pillars with baby-face, shoe, pram and toe foil balloons, plus silver WELCOME letters",
+        "A balloon arch placed at the entrance, alongside welcome-wording and baby-foil balloons decorating the homecoming room"
+      ],
+      "Baby Shower": [
+        "Balloon arch framing a butterfly board, teddy and warm lights for portraits; a separate package adds a Mom-to-Be sash and tiara"
+      ],
+      "Naming Ceremony": [
+        "Naming backdrop with BABY letter foils and ribbon-hung balloons; confirm actual name lettering or a timed reveal separately"
+      ],
+      "Office Party": [
+        "Bulk, brand-coloured balloon arrangements across entrances, stages or the venue — scope depends on palette, zones and scale"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "Champagne-bottle, ring and drinks-glass foil balloons distinguish the bridal-party installation"
+      ],
+      "Holi Party": [
+        "Multicolour balloon wall as a festival photo backdrop; optional arches and themed cutouts available separately"
       ]
     },
     "byTag": {},
@@ -483,25 +522,66 @@
     }
   },
   "_videographerEnrichment": {
-    "_note": "Videographer occasion-specific enrichment (research pass 2026-11-27, MyShoot, Chennai — single-vendor occasion booking pages). The coverage duration and edited-video deliverable are shared across occasions; only the ceremony/ritual coverage itself changes, which is what's captured here. No separate video-only shot list is published (the source describes overall event coverage).",
+    "_note": "Videographer occasion-specific enrichment (research pass 2026-11-27, MyShoot, Chennai — single-vendor occasion booking pages). The coverage duration and edited-video deliverable are shared across occasions; only the ceremony/ritual coverage itself changes, which is what's captured here. No separate video-only shot list is published (the source describes overall event coverage). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Baby Shower source, First Birthday, Naming Ceremony, Anniversary Celebration, Graduation Celebration, Farewell Party, Retirement Party, Bachelorette/Bachelor Party) — vendor name/city only, source links not recoverable from PDF text extraction.",
     "byOccasion": {
       "Baby Shower": [
-        "Coverage of elders placing bangles on the mother-to-be, the Seemantham puja steps and the aarthi"
+        "Coverage of elders placing bangles on the mother-to-be, the Seemantham puja steps and the aarthi",
+        "A second source corroborates Seemantha coverage, adding haldi-kumkum, filling the lap and blessings to the ritual sequence"
       ],
       "Housewarming": [
         "Coverage of the homam ritual through to the final offering, the family's first entry into the home and the ceremonial milk-boiling"
+      ],
+      "First Birthday": [
+        "Cinematic first-birthday film, with a combined naming-and-first-birthday keepsake also offered; films, highlights and reels kept as distinct deliverable formats"
+      ],
+      "Naming Ceremony": [
+        "Half- or full-day photo-and-film coverage; where two ceremonies are combined, a twin-focused film follows both cradles and the family's welcome"
+      ],
+      "Anniversary Celebration": [
+        "Short cinematic edit combining new footage with archival wedding-memory material"
+      ],
+      "Graduation Celebration": [
+        "Institutional convocation broadcast with multi-camera coverage of the procession, addresses and degree awards, live graphics, simultaneous streams and backup encoding"
+      ],
+      "Farewell Party": [
+        "Executive farewell tribute covering the outgoing leader's contribution and the organisation's growth"
+      ],
+      "Retirement Party": [
+        "Short tribute film following the retiree's last day and career, with original score and dialogue processing"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "Traditional video, cinematic film or photo-plus-teaser options, anchored around bridal-group, cocktail and poolside scenes"
       ]
     },
     "byTag": {}
   },
   "_entertainerEnrichment": {
-    "_note": "Entertainer occasion-specific enrichment (research pass 2026-11-27), two independent sources: Party Point, Delhi NCR (Birthday Party) and Illusionist Rajan's marketplace profile (Office Party cross-check). Same base magic-trick repertoire, but occasion changes format and emphasis — a dedicated birthday-child trick vs. corporate mentalism with a paid logo/product-reveal add-on. byAgeGroup.kids added 2026-11-27, corroborated by 3 independent performers (Rahul Krishnan/Aarav Events, Hyderabad; Magician Zenia; Pradeep Tyson) — all confirm a visual/interactive kids' magic format with balloon twisting, mascot or bubble-making as separate add-ons, versus an adult mind-reading/mentalism format (already reflected in the existing non-kids raw items). Teens and Seniors were researched but returned no distinct confirmed entertainer format (Party Point's kids/teens game-zone package is single-vendor and doesn't show a teen-specific difference) — no entry added for those.",
+    "_note": "Entertainer occasion-specific enrichment (research pass 2026-11-27), two independent sources: Party Point, Delhi NCR (Birthday Party) and Illusionist Rajan's marketplace profile (Office Party cross-check). Same base magic-trick repertoire, but occasion changes format and emphasis — a dedicated birthday-child trick vs. corporate mentalism with a paid logo/product-reveal add-on. byAgeGroup.kids added 2026-11-27, corroborated by 3 independent performers (Rahul Krishnan/Aarav Events, Hyderabad; Magician Zenia; Pradeep Tyson) — all confirm a visual/interactive kids' magic format with balloon twisting, mascot or bubble-making as separate add-ons, versus an adult mind-reading/mentalism format (already reflected in the existing non-kids raw items). Teens and Seniors were researched but returned no distinct confirmed entertainer format (Party Point's kids/teens game-zone package is single-vendor and doesn't show a teen-specific difference) — no entry added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Birthday Party source, First Birthday, Baby Shower, Bachelorette/Bachelor Party, Holi Party, Diwali Party, Kitty Party). A second Office Party source (Rakesh Syam, Bangalore, interactive mentalism with employee participation) corroborates the existing Office Party entry without adding new content, so no duplicate bullet was added. Vendor name/city only, source links not recoverable from PDF text extraction.",
     "byOccasion": {
       "Birthday Party": [
-        "45-60 minute interactive magic show with audience participation and a dedicated trick for the birthday child"
+        "45-60 minute interactive magic show with audience participation and a dedicated trick for the birthday child",
+        "A second source corroborates a children’s format: a two-hour package of games, ventriloquism, comedy magic and small prizes, with bubble shows and juggling also offered"
       ],
       "Office Party": [
         "Comedy magic, mentalism and mind-reading suited to a corporate crowd, with a company logo or product reveal available as a paid add-on"
+      ],
+      "First Birthday": [
+        "Gentle games for older siblings and cousins, timed around the baby's nap and feeding schedule"
+      ],
+      "Baby Shower": [
+        "Hosted belly-guessing, diaper-change race and baby-food-tasting games with prizes — overlaps with Emcee / Host where the entertainer also handles announcements"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "Private group tarot reading, structured for groups of 5, 10, 15 or 20"
+      ],
+      "Holi Party": [
+        "Two-player Punjabi dhol act, bookable separately from a full Holi event package"
+      ],
+      "Diwali Party": [
+        "Guided diya or card painting for a take-home item; a separate rangoli workshop is offered as a festive employee activity"
+      ],
+      "Kitty Party": [
+        "45-60 minutes of coordinator-led Housie or Truth/Dare; a lighter tier offers staff help running Tambola tickets"
       ]
     },
     "byAgeGroup": {
@@ -570,10 +650,29 @@
     }
   },
   "_photoBoothEnrichment": {
-    "_note": "Photo Booth occasion-specific enrichment (research pass 2026-11-27), two independent sources corroborating the same Office Party pattern: Rockstar Events, Hyderabad and Magik Moments (India-wide). Their general prop menus (glasses, hats, masks, message boards) are selectable configurations, not occasion-specific; only the Office Party corporate-branding option is a genuine stated content difference. Birthday Party and Baby Shower listings named no occasion-specific items, so no enrichment added for those.",
+    "_note": "Photo Booth occasion-specific enrichment (research pass 2026-11-27), two independent sources corroborating the same Office Party pattern: Rockstar Events, Hyderabad and Magik Moments (India-wide). Their general prop menus (glasses, hats, masks, message boards) are selectable configurations, not occasion-specific; only the Office Party corporate-branding option is a genuine stated content difference. Birthday Party and Baby Shower listings named no occasion-specific items, so no enrichment added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (7 further occasions: Birthday Party, Baby Shower, Anniversary Celebration, Graduation Celebration, a second Office Party source, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction.",
     "byOccasion": {
       "Office Party": [
-        "Company-logo backdrop wall with branded props, prints and digital overlays for a corporate crowd"
+        "Company-logo backdrop wall with branded props, prints and digital overlays for a corporate crowd",
+        "AI-generated portrait booth with a branded wrap and print frame, offering multiple portrait looks and an attendant — seen at a company family day"
+      ],
+      "Birthday Party": [
+        "Three-hour kid-friendly booth (ages 5-12) with 50+ props and unlimited prints; name-personalised props available as an upgrade"
+      ],
+      "Baby Shower": [
+        "Themed instant-print frames and a signing album create a photo-and-message keepsake for the baby; a 360-degree booth option is also offered for shareable video clips"
+      ],
+      "Anniversary Celebration": [
+        "Anniversary-themed printed photo props on sticks — a prop-kit add-on rather than a full booth; camera, operator and printing need separate confirmation"
+      ],
+      "Graduation Celebration": [
+        "Magic Mirror booth with a post-event online gallery, as used at a university convocation; print and prop allowances unspecified by the source"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "Bridal-themed backdrop with an optional 20-piece prop kit (Team Bride signs, rings, glasses and drink shapes) — closer to a selfie corner with props than a full staffed booth"
+      ],
+      "Holi Party": [
+        "Branded festival photo zone or walk-up frame with powder-themed graphics; camera and prints unspecified by the source"
       ]
     },
     "byTag": {}
