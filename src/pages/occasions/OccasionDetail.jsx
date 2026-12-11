@@ -226,20 +226,21 @@ function getActivitySuggestions(occasion, {ageGroups=[], theme=null}) {
   for(const {key} of ACTIVITY_TYPES) {
     const scored = (ALL_ACTIVITIES[key]||[]).map(a => {
       let score = 0;
-      // Items with no curated occasions list (the real Fun Activities catalog —
-      // not yet curated per-occasion) always clear the filter below.
+      // Items with no curated occasions list always clear the filter below —
+      // occasions is now populated for all 8 real Fun Activities (ACTIVITY_OCCASION_MAP),
+      // so this branch only matters if a future catalog addition skips curation.
       if(a.occasions.length ? a.occasions.includes(id) : true) score += 4;
       if(hasKids && a.tags.includes("kids")) score += 2;
       if(!hasKids && a.tags.includes("kids") && !a.tags.some(t=>["all","food","adult","craft"].includes(t))) score -= 2;
       if(hasSeniors && a.tags.includes("adult")) score += 1;
-      // Mixed age conflict: penalise loud acts, boost quiet/visual ones
-      if(mixedAge && (a.id==="DJ"||a.id.startsWith("band-")||a.id==="fire-led")) score -= 3;
-      if(mixedAge && (a.id==="diy-photo-booth"||a.id==="craft-station"||a.id==="balloon-artist"||a.id==="face-painting"||a.id==="tambola")) score += 2;
-      if(tags.includes("bollywood") && (a.id==="bollywood-dancer"||a.id==="antakshari"||a.id==="band-bollywood")) score += 2;
-      if(tags.includes("neon") && a.id==="fire-led") score += 2;
-      if(tags.includes("sufi")||tags.includes("ghazal")) { if(a.id==="band-sufi") score += 3; }
-      if(id==="office-party" && a.id==="anchor-corporate") score += 3;
-      if((id==="baby-shower"||id==="first-birthday") && a.id==="anchor-kids") score += 3;
+      // Mixed age conflict: penalise the loud act, boost quiet/visual ones.
+      // DJ/Live Band/Emcee are vendor categories booked separately (not Fun Activities),
+      // so the only genuinely "loud" item left in this 8-item catalog is the dhol player.
+      if(mixedAge && a.id==="dhol") score -= 3;
+      if(mixedAge && ["stone-art","tattoo-artist","name-plate-making","live-teddy"].includes(a.id)) score += 2;
+      if(tags.includes("bollywood") && a.id==="dhol") score += 2;
+      if(id==="office-party" && a.id==="game-coordinator") score += 3;
+      if((id==="baby-shower"||id==="first-birthday") && a.id==="live-teddy") score += 3;
       return {...a, score};
     }).filter(a=>a.score>0).sort((a,b)=>b.score-a.score);
     // "games" is the only category now — the real, fixed Fun Activities catalog —
@@ -274,10 +275,10 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
   const hasKids   = (ageGroups||[]).includes("Kids")||(ageGroups||[]).includes("Toddlers");
   const hasCaterer= vendors.includes("Caterer");
   const hasDJ     = vendors.includes("DJ");
-  const hasBand   = vendors.includes("Live Band") || selectedActivities.some(a=>a.startsWith("band-"));
+  const hasBand   = vendors.includes("Live Band");
   const hasPhotog = vendors.includes("Photographer")||vendors.includes("Videographer");
   const hasDecor  = vendors.includes("Decorator");
-  const hasAnchor = vendors.includes("Emcee / Host")||selectedActivities.some(a=>a.startsWith("anchor"));
+  const hasAnchor = vendors.includes("Emcee / Host");
   const hasEntertainment = selectedActivities.length>0;
 
   const slots = [];
@@ -296,10 +297,10 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     if(hasAnchor) add("7:45 PM","Opening Address & Welcome","Anchor introduces the evening — MD/Director gives year-in-review address","highlight");
     else add("7:45 PM","Welcome by Leadership","Opening speech by management, team acknowledgements");
     if(hasCaterer) add("8:15 PM","Dinner Buffet Opens","Full buffet service begins — team seated or mingling");
-    if(selectedActivities.some(a=>["quiz","dumb-charades","tambola","karaoke","treasure-hunt"].includes(a))) add("8:30 PM","Team Game / Activity Round",hasAnchor?"Anchor leads the team activity — trivia, dumb charades or team challenge":"Team activity begins — trivia, dumb charades or challenge","fun");
-    if(selectedActivities.some(a=>["standup","mimicry","mentalist"].includes(a))) add("9:00 PM","Live Entertainment Set","Performer takes the stage — comedy or live act","fun");
+    if(selectedActivities.includes("game-coordinator")) add("8:30 PM","Team Game / Activity Round",hasAnchor?"Anchor leads the team activity — games led by a dedicated game coordinator":"Team activity begins — games led by a dedicated game coordinator","fun");
+    if(selectedActivities.includes("magic-show")) add("9:00 PM","Live Entertainment Set","Performer takes the stage — magic show","fun");
     add("9:30 PM","🏆 Awards & Recognition Ceremony","Category winners announced, trophies / mementos presented on stage","highlight");
-    if(hasDJ||hasBand||selectedActivities.some(a=>a.startsWith("band-"))) add("10:15 PM","Dance Floor Opens","DJ / Band kicks in — high energy floor, everyone joins");
+    if(hasDJ||hasBand) add("10:15 PM","Dance Floor Opens","DJ / Band kicks in — high energy floor, everyone joins");
     add("11:00 PM","Desserts & Group Photo","Dessert station opens, all-team group photo, event wraps up");
     add("11:30 PM","Farewell","Event concludes — team disperses");
   } else if(isAnniv) {
@@ -310,17 +311,16 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     if(hasCaterer) add("7:45 PM","Dinner / Starters Served","Starters served at tables or buffet opens");
     if(hasAnchor) add("8:00 PM","Anchor Sets the Tone","Anchor welcomes everyone and guides the evening flow");
     add("8:15 PM","Speeches & Memory Sharing","Family and friends share favourite memories — toasts raised","highlight");
-    if(selectedActivities.includes("couple-games")) add("8:30 PM","Couple Games","Shoe game, predictions, audience participation — hilarious & heartwarming","fun");
-    if(selectedActivities.some(a=>a.startsWith("band-"))||hasBand) add("8:30 PM","Live Music Set","Band plays romantic hits — background music during dinner","fun");
+    if(selectedActivities.includes("game-coordinator")) add("8:30 PM","Couple Games","Shoe game, predictions, audience participation — hilarious & heartwarming","fun");
+    if(hasBand) add("8:30 PM","Live Music Set","Band plays romantic hits — background music during dinner","fun");
     add("9:00 PM","🎂 Anniversary Cake Cutting","Cake cutting with family gathered — beautiful captured moment","highlight");
     if(hasDJ||hasBand) add("9:30 PM","Dance Floor Opens","Couple's first dance, then open floor for all guests","fun");
-    else if(selectedActivities.some(a=>["antakshari","karaoke","tambola"].includes(a))) add("9:30 PM","Group Activity","Antakshari / tambola / karaoke — everyone joins in","fun");
     add("10:30 PM","Desserts & Group Photos","Dessert table opens, family group photo, guests depart");
   } else if(isBabyEvt&&id==="baby-shower") {
     add("11:00 AM","Venue Setup","Decorator finalizes pastel setup, caterer prepares high tea","setup");
     add("11:30 AM","Guests Arrive","Welcome tea, snacks served — guests settle and mingle");
     add("12:00 PM","Baby Shower Games Begin","Host leads the group — bingo, prediction cards, price guessing","fun");
-    if(selectedActivities.includes("craft-station")) add("12:30 PM","Onesie / Craft Station","Guests decorate a onesie or make a craft gift for the baby","fun");
+    if(selectedActivities.includes("stone-art")) add("12:30 PM","Stone Art Station","Guests paint keepsake stone art as a craft activity for the baby","fun");
     if(hasCaterer) add("1:00 PM","Lunch / High Tea Served","Full food service — guests eat and chat");
     add("1:45 PM","Gift Opening Ceremony","Mom-to-be opens all gifts, guests cheer and react — lots of photos","highlight");
     add("2:15 PM","🎂 Cake Cutting","Baby shower cake cut — theme moment","highlight");
@@ -339,7 +339,7 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     add("10:30 AM","Setup","Decorator and caterer finalize — balloon arch, kids setup all ready","setup");
     add("11:00 AM","Guests Arrive","Welcome drinks for adults, juice for kids — little ones start playing");
     if(hasPhotog) add("11:15 AM","Candid Play Shots","Photographer captures the birthday baby and guests arriving");
-    if(selectedActivities.some(a=>["magician","clown","puppet-show","balloon-artist","anchor-kids"].includes(a))) add("11:30 AM","Kids Entertainment Show","Magician / clown / puppet show — little guests completely hooked","fun");
+    if(selectedActivities.some(a=>["magic-show","live-teddy"].includes(a))) add("11:30 AM","Kids Entertainment Show","Magic show / mascot visit — little guests completely hooked","fun");
     if(hasCaterer) add("12:00 PM","Lunch / Kids Menu Opens","Kids meal + adult buffet begins");
     add("12:45 PM","🎂 Smash Cake Moment","Birthday baby gets their own smash cake — this is THE photo moment","highlight");
     add("1:00 PM","Main Cake Cutting","Everyone gathers, Happy Birthday sung, family cake cut together","highlight");
@@ -352,7 +352,7 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     add("11:30 AM","House Tour & Blessings Round","Guests tour the home, elders bless each room");
     if(hasCaterer) add("12:30 PM","Lunch Served","Traditional housewarming meal — guests seated");
     add("1:30 PM","Gifts & Community Blessings","Gifts placed in the home, informal gifting and blessings");
-    if(selectedActivities.some(a=>["tambola","antakshari","dumb-charades"].includes(a))) add("2:30 PM","Post-lunch Fun","Tambola / antakshari — keeping the celebration alive after lunch","fun");
+    if(selectedActivities.includes("game-coordinator")) add("2:30 PM","Post-lunch Fun","Group games — keeping the celebration alive after lunch","fun");
     add("4:00 PM","Evening Chai & Mithai","Tea, sweets served, guests enjoy the new home space");
     add("5:30 PM","Farewell","Event wraps up — guests depart with blessings");
   } else {
@@ -360,15 +360,14 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     const startHour = guests>50 ? 19 : 19;
     add("5:30 PM","Venue & Setup Complete","All décor, stalls and setup ready before guests arrive","setup");
     add("6:00 PM","Doors Open — Guests Arrive",hasPhotog?"Photographer captures arrivals — candid entry shots":"Welcome drinks served, guests arrive and settle in");
-    if(selectedActivities.some(a=>["chaat-stall","mocktail-bar","turkish-icecream","candy-floss","popcorn-cart"].includes(a))) add("6:15 PM","Stalls Open","Food and fun stalls begin — guests explore and enjoy","fun");
-    if(selectedActivities.some(a=>["mehendi-stall","face-painting","tattoo-stall","caricature"].includes(a))) add("6:30 PM","Activity Stalls Running","Mehendi / face painting / caricature stalls running — queues forming","fun");
+    if(selectedActivities.some(a=>["tattoo-artist","stone-art"].includes(a))) add("6:30 PM","Activity Stalls Running","Tattoo art / stone art station running — queues forming","fun");
     if(hasCaterer) add("7:00 PM","Starters Served","Starter round begins — waiters serve / live counter opens");
     if(hasAnchor) add("7:30 PM","Anchor Kicks Off","Anchor welcomes guests, sets the mood, introductions made");
-    if(selectedActivities.some(a=>["tambola","quiz","dumb-charades","treasure-hunt","karaoke"].includes(a))) add("7:45 PM","Games & Group Activity","Main activity session — high energy, everyone participates","fun");
-    if(selectedActivities.some(a=>["magician","standup","bollywood-dancer","mimicry","fire-led","bhangra-troupe"].includes(a))) add("8:00 PM","Live Performance / Show","Performer / show takes centre stage — the wow moment of the evening","highlight");
+    if(selectedActivities.includes("game-coordinator")) add("7:45 PM","Games & Group Activity","Main activity session — high energy, everyone participates","fun");
+    if(selectedActivities.includes("magic-show")) add("8:00 PM","Live Performance / Show","Magic show takes centre stage — the wow moment of the evening","highlight");
     if(hasCaterer) add("8:30 PM","Main Course Opens","Dinner buffet begins — full service");
     add("9:00 PM","🎂 Cake Cutting","Everyone gathers for the birthday moment — candles lit, song sung","highlight");
-    if(hasDJ||hasBand||selectedActivities.some(a=>a.startsWith("band-"))) add("9:30 PM","Dance Floor Opens / Live Music","DJ set / band takes the stage — everyone on the floor","fun");
+    if(hasDJ||hasBand) add("9:30 PM","Dance Floor Opens / Live Music","DJ set / band takes the stage — everyone on the floor","fun");
     add("10:45 PM","Desserts & Group Photo","Dessert station opens, big group photo, event begins to wind down");
     add("11:00 PM","Farewell","Guests receive return gifts and head home — event concludes");
   }
