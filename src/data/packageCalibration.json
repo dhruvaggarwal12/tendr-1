@@ -421,6 +421,13 @@
       "premium": "₹100K+",
       "n": 1,
       "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.2K–1.4K",
+      "standard": "₹2.4K",
+      "premium": "₹4.4K+",
+      "n": 4,
+      "basis": "real-data"
     }
   },
   "First Birthday": {
@@ -719,6 +726,13 @@
       "premium": "₹4.5K+",
       "n": 1,
       "basis": "real-data"
+    },
+    "Live Band": {
+      "essential": "₹50K–60K",
+      "standard": "₹60K–70K",
+      "premium": "₹70K+",
+      "n": 2,
+      "basis": "real-data"
     }
   },
   "Newborn Welcome": {
@@ -850,6 +864,13 @@
       "standard": "₹12K–16K",
       "premium": "₹25K+",
       "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.7K",
+      "standard": "₹3.2K–3.6K",
+      "premium": "₹4.3K+",
+      "n": 4,
       "basis": "real-data"
     }
   }
