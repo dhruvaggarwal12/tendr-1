@@ -2368,6 +2368,14 @@ const css=`
      width) by default, side by side once there's room for both labels on one line. */
   .od-quickplan-ctas{display:flex;flex-direction:column;gap:5px;width:auto;max-width:170px;margin-left:auto;}
   @media(min-width:768px){.od-quickplan-ctas{flex-direction:row;max-width:none;gap:10px;}}
+  /* The step wizard's content column (and its footer's button row) was a flat
+     680px at every screen size, so desktop rendered as a narrow phone-width
+     strip in a sea of empty space. 680px stays the default — phones/tablets
+     are unchanged — only >=1024px gets wider, and only moderately, since this
+     column holds single-column prose/accordion content, not a grid. */
+  .od-content-col{max-width:680px;}
+  @media(min-width:1024px){.od-content-col{max-width:820px;}}
+  @media(min-width:1440px){.od-content-col{max-width:920px;}}
   /* 100vh is set inline as a safe fallback for WebViews (e.g. WhatsApp's in-app browser) that
      don't size dvh correctly, which otherwise left a gap between the step footer and the
      fixed bottom nav. Real browsers that support dvh get the more accurate dynamic height. */
@@ -3849,7 +3857,7 @@ export default function OccasionDetail(){
       )}
 
       {/* content */}
-      <div ref={contentRef} style={{flex:1,overflowY:"auto",padding:`28px 20px ${step>0&&step!==7?150:32}px`,maxWidth:680,margin:"0 auto",width:"100%",boxSizing:"border-box",scrollBehavior:"smooth",position:"relative",zIndex:2}}>
+      <div ref={contentRef} className="od-content-col" style={{flex:1,overflowY:"auto",padding:`28px 20px ${step>0&&step!==7?150:32}px`,margin:"0 auto",width:"100%",boxSizing:"border-box",scrollBehavior:"smooth",position:"relative",zIndex:2}}>
 
         {/* ══ STEP 0: CUSTOM OCCASION — name & describe ══ */}
         {step===0&&isCustomOccasion&&(
@@ -4185,8 +4193,8 @@ export default function OccasionDetail(){
 
             {/* Others modal — full service list */}
             {showVenueOthersModal&&(
-              <div onClick={()=>setShowVenueOthersModal(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.45)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",padding:"16px"}}>
-                <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:20,padding:"20px 20px 28px",width:"100%",maxWidth:480,maxHeight:"75vh",overflowY:"auto",boxSizing:"border-box"}}>
+              <div onClick={()=>setShowVenueOthersModal(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.45)",zIndex:200,display:"flex",alignItems:"flex-end",justifyContent:"center",padding:"16px"}}>
+                <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"20px 20px 0 0",padding:"20px 20px 28px",width:"100%",maxWidth:480,maxHeight:"75vh",overflowY:"auto",boxSizing:"border-box"}}>
                   <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16}}>
                     <div>
                       <div style={{fontSize:14,fontWeight:800,color:ink}}>What else does your venue provide?</div>
@@ -4218,8 +4226,8 @@ export default function OccasionDetail(){
                 `notesKeywords` state feeds both the quick-plan vendor picks (startQuickPlan)
                 and the manual Services-step "From your notes" suggestion hint. */}
             {notesPromptOpen&&(
-              <div onClick={()=>setNotesPromptOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.45)",zIndex:400,display:"flex",alignItems:"center",justifyContent:"center",padding:"16px"}}>
-                <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:20,padding:"22px 20px 24px",width:"100%",maxWidth:480,maxHeight:"80vh",overflowY:"auto",boxSizing:"border-box"}}>
+              <div onClick={()=>setNotesPromptOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.45)",zIndex:400,display:"flex",alignItems:"flex-end",justifyContent:"center",padding:"16px"}}>
+                <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"20px 20px 0 0",padding:"22px 20px 24px",width:"100%",maxWidth:480,maxHeight:"80vh",overflowY:"auto",boxSizing:"border-box"}}>
                   <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:14}}>
                     <div>
                       <div style={{fontSize:15,fontWeight:800,color:ink}}>Anything we should know?</div>
@@ -5863,10 +5871,11 @@ export default function OccasionDetail(){
               gift:<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 8 12 8z"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C15 3 12 8 12 8z"/></svg>,
             };
             // ── Journey cards — screen 2 of the story. Compact, equal-height stage cards
-            // in one row on desktop (no horizontal scroll), a swipeable carousel on
-            // mobile. A thin connector line threads behind the numbered badges to read as
-            // a sequence, not four unrelated boxes. Short, uniform copy keeps every card
-            // the same size instead of the first looking crowded and the rest empty.
+            // in one row on desktop (no horizontal scroll); a plain vertical stack on
+            // phones (<480px), 2 per row from 480px up. A thin connector line threads
+            // behind the numbered badges on desktop to read as a sequence, not four
+            // unrelated boxes. Short, uniform copy keeps every card the same size
+            // instead of the first looking crowded and the rest empty.
             const renderJourneyCards=(beats)=>(
               <div className="od-journey-row" style={{position:"relative"}}>
                 <style>{`
@@ -6492,7 +6501,7 @@ export default function OccasionDetail(){
           instead of being the one clear action on that step. */}
       {step>0&&step!==7&&!notesPromptOpen&&(
         <div className="od-step-footer" style={{position:"fixed",left:0,right:0,bottom:0,background:"rgba(253,250,245,0.72)",backdropFilter:"blur(20px) saturate(180%)",WebkitBackdropFilter:"blur(20px) saturate(180%)",borderTop:"1px solid rgba(28,9,0,0.12)",boxShadow:"0 -10px 28px rgba(28,9,0,0.10)",padding:"8px 20px calc(8px + env(safe-area-inset-bottom,0px))",zIndex:50}}>
-          <div style={{maxWidth:680,margin:"0 auto",display:"flex",gap:8,justifyContent:"space-between",alignItems:"center"}}>
+          <div className="od-content-col" style={{margin:"0 auto",display:"flex",gap:8,justifyContent:"space-between",alignItems:"center"}}>
             {step>0&&<button onClick={back} style={{...btnGhost,background:"#fff",boxShadow:"0 2px 8px rgba(28,9,0,0.06)"}}>← Back</button>}
             {step===1&&canNext()?(
               <div className="od-quickplan-ctas">
