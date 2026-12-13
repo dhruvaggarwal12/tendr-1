@@ -1000,7 +1000,24 @@ function getEssentialCategories(occasion) {
 // size/enquiry, never tied to a guest count or treated as a default inclusion.
 const BALLOON_RECOMMENDED_OCCASIONS = new Set(["birthday-party","first-birthday","baby-shower","kitty-party"]);
 
-function getRecommended(occasion, theme, ageGroups, venueType, budget, guests) {
+// Mirrors guestBandOf()/venueBucketOf() in tendr_backend_dhruv/src/routes/recommendations.js
+// exactly, so a categoryInsights key built here matches one the backend returns.
+function guestBandOf(guestCount) {
+  const g = Number(guestCount) || 0;
+  if (g < 30) return "small";
+  if (g < 100) return "medium";
+  if (g < 300) return "large";
+  return "xlarge";
+}
+function venueBucketOf(venueType) {
+  const v = (venueType || "").toLowerCase();
+  if (/garden|outdoor|farmhouse|rooftop/.test(v)) return "outdoor";
+  if (/banquet|hall|community/.test(v)) return "hall";
+  return "other";
+}
+const CATEGORY_INSIGHT_PROMOTE_THRESHOLD = 0.5; // conversion rate above which real bookings promote a category
+
+function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, categoryInsights) {
   const recs = new Set(getEssentialCategories(occasion));
   if(BALLOON_RECOMMENDED_OCCASIONS.has(occasion.id)) recs.add("Balloon Artist");
   const venue=(venueType||"").toLowerCase();
@@ -1053,11 +1070,29 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests) {
     if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
   });
 
+  // Real-booking expansion: once enough actual customers for this occasion +
+  // this guest band + this venue type ended up booking (not just shown) a
+  // category, that real adoption rate promotes it here too — the "learns from
+  // real customer data" layer, fed by GET /recommendations/category-insights.
+  // Additive-only, same shape as the two loops above, and gated by the same
+  // minimum-sample check the backend already applies (thin data returns
+  // nothing, so this is a no-op until real volume exists). Never touches
+  // getEssentialCategories() — core stays purely evidence-driven.
+  if(categoryInsights){
+    const band=guestBandOf(guests), bucket=venueBucketOf(venueType);
+    ALL_VENDORS.forEach(cat=>{
+      if(recs.has(cat)) return;
+      const info=categoryInsights[`${cat}::${band}::${bucket}`];
+      if(!info || info.conversionRate<CATEGORY_INSIGHT_PROMOTE_THRESHOLD) return;
+      if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
+    });
+  }
+
   return recs;
 }
 
-function getSmartVendors(occasion, theme, ageGroups, venueType, budget, guests, max=7) {
-  const recs = getRecommended(occasion, theme, ageGroups, venueType, budget, guests);
+function getSmartVendors(occasion, theme, ageGroups, venueType, budget, guests, max=7, categoryInsights) {
+  const recs = getRecommended(occasion, theme, ageGroups, venueType, budget, guests, categoryInsights);
   const base = getEssentialCategories(occasion);
   // Essential categories always come first; among the extra recommended ones, real
   // guest-matched pricing data decides which gets picked first when the real-cost
@@ -2640,6 +2675,13 @@ export default function OccasionDetail(){
   // stronger than inferring popularity from vendor marketing copy.
   const { startSession, trackClick, trackSelect, trackDeselect, trackIgnored } = useRecommendationTracking();
 
+  // Real booking-outcome adoption rate per category, bucketed by this occasion's
+  // guest count/venue type — GET /recommendations/category-insights. Additive-only
+  // signal consumed in getRecommended() below to promote a category into the
+  // "Most people add these" tier once enough real bookings back it for a matching
+  // bucket; never touches getEssentialCategories()/the core tier.
+  const [categoryInsights,setCategoryInsights]=useState({});
+
   // Nudges a fixed-formula score using this occasion's own quick-plan history —
   // conservative on purpose (same shape as the Price Estimator's benchmark
   // blending): only kicks in once a pick has enough checked samples, capped so a
@@ -2820,6 +2862,18 @@ export default function OccasionDetail(){
     return ()=>{ cancelled=true; };
   },[occasion?.name]);
 
+  // Fetches this occasion's real vendor-category booking outcomes (see
+  // categoryInsights above) — same shape as the quick-plan fetch just above.
+  useEffect(()=>{
+    if(!occasion?.name) return;
+    let cancelled=false;
+    fetch(`${BASE_URL}/recommendations/category-insights?occasion=${encodeURIComponent(occasion.name)}`)
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{ if(!cancelled && d?.insights) setCategoryInsights(d.insights); })
+      .catch(()=>{});
+    return ()=>{ cancelled=true; };
+  },[occasion?.name]);
+
   // Real, guest-aware budget for THIS plan — sums the actually-selected vendors'
   // (guest-scaled) packages, then blends toward the real average of what paid
   // customers spent on a similar occasion (same backend/engine the standalone
@@ -2965,7 +3019,7 @@ export default function OccasionDetail(){
   const border = themed ? `rgba(${goldRgb},0.2)` : BRAND_BORDER;
   const occAccent = themed ? gold : (OCC_ACCENT[slug]||gold);
   const equipment=getEquipment(slug,guests);
-  const recommended=getRecommended(occasion,theme,ageGroups,venueType,budget,guests);
+  const recommended=getRecommended(occasion,theme,ageGroups,venueType,budget,guests,categoryInsights);
 
   // Fire the real-customer tracking session once the customer actually reaches the
   // Services step (step 3) — same "shown" moment EventPlanning.jsx uses. Guarded
@@ -2977,8 +3031,11 @@ export default function OccasionDetail(){
       guestCount: Number(guests)||0,
       budgetRange: budget ? String(budget) : "",
       city: city||"",
+      venueType: venueType||"",
+      ageGroups: ageGroups||[],
       userId: null,
       recommendedServices: [...recommended],
+      essentialServices: getEssentialCategories(occasion),
     });
   },[step, occasion?.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -3260,7 +3317,7 @@ export default function OccasionDetail(){
     }catch{}
   };
 
-  const smartVendors=getSmartVendors(occasion,theme,ageGroups,venueType,budget,guests);
+  const smartVendors=getSmartVendors(occasion,theme,ageGroups,venueType,budget,guests,7,categoryInsights);
   const mainVendors=vendors.filter(v=>ALL_VENDORS.includes(v));
   const allVendorsChosen=mainVendors.length>0&&mainVendors.every(v=>vendorPackages[v]!==undefined&&vendorPackages[v]!==null);
   // per-vendor budget allocation (used for package tier highlighting)

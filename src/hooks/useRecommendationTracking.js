@@ -26,20 +26,26 @@ function patch(path, body) {
 export function useRecommendationTracking() {
   const sessionRef = useRef(null); // { sessionId, recommendedServices[] }
 
-  // Call once when the strip renders with a valid event type
-  const startSession = useCallback(({ eventType, guestCount, budgetRange, city, userId, recommendedServices }) => {
+  // Call once when the strip renders with a valid event type. `essentialServices`
+  // (optional) is the subset of `recommendedServices` shown in the essential/core
+  // tier — everything else is tagged "recommended" — so later analysis can tell
+  // which bucket a category was in without ever feeding back into which
+  // categories count as essential (that stays purely evidence-driven).
+  const startSession = useCallback(({ eventType, guestCount, budgetRange, city, venueType, ageGroups, userId, recommendedServices, essentialServices }) => {
     if (sessionRef.current?.eventType === eventType) return; // already started for this event type
 
+    const essentialSet = new Set(essentialServices || []);
     const items = recommendedServices.map((name, i) => ({
       name,
       type: "service",
       score: i + 1,
+      tier: essentialSet.has(name) ? "essential" : "recommended",
     }));
 
     fetch(`${BASE_URL}/recommendations/session`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: userId || null, eventType, guestCount, budgetRange, city, items }),
+      body: JSON.stringify({ userId: userId || null, eventType, guestCount, budgetRange, city, venueType: venueType || "", ageGroups: ageGroups || [], items }),
     })
       .then(r => r.json())
       .then(({ sessionId }) => {
