@@ -1098,8 +1098,10 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
 
   // Conditional tier rules sourced from occasionCategoryEvidence.json's
   // `condition` rows (Tendr_Vendor_Necessity_Tiers.pdf + the 13 Dec 2026
-  // Tendr_Vendor_Booking_Tiers_and_Conditions.pdf) — the ones specific enough
-  // to check against real guest-count/venue-type inputs, actually wired into
+  // Tendr_Vendor_Booking_Tiers_and_Conditions.pdf covering Decorator/Caterer/
+  // DJ/Photographer/Videographer, and Tendr_Situational_Vendor_Booking_Tiers_
+  // and_Conditions.pdf covering the other 9 categories) — the ones specific
+  // enough to check against real guest-count/venue-type inputs, actually wired into
   // code rather than left as documentation. All categories are treated
   // equally here by design: a rule can demote a category out of the recs set
   // or promote one in regardless of whether it's normally core/commonly-
@@ -1146,6 +1148,79 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
       matches: () => venueType==="Garden / Lawn" },
     { occasion: "Get-Together / House Party", category: "Caterer", action: "promote",
       matches: () => venueType==="Home / Apartment" && Number(guests) > 50 },
+
+    // The remaining 9 categories (Florist, Entertainer, Photo Booth, Live Band,
+    // Emcee / Host, Lighting Setup, Sound System, Balloon Artist, Cake Artist) —
+    // same sourced guest-count/venue/age-group conditions, from
+    // Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf (13 Dec 2026).
+    { occasion: "Anniversary Celebration", category: "Lighting Setup", action: "demote",
+      matches: () => Number(guests)>=10 && Number(guests)<=25 && venueType==="Garden / Lawn" },
+    { occasion: "Anniversary Celebration", category: "Sound System", action: "demote",
+      matches: () => Number(guests)>=10 && Number(guests)<=25 && venueType==="Garden / Lawn" },
+    { occasion: "Baby Shower", category: "Entertainer", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Bachelorette / Bachelor Party", category: "Sound System", action: "promote",
+      matches: () => Number(guests)>=20 && Number(guests)<=50 && venueType==="Garden / Lawn" },
+    { occasion: "Birthday Party", category: "Entertainer", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Birthday Party", category: "Entertainer", action: "promote",
+      matches: () => ageGroups.includes("Toddlers") },
+    { occasion: "Birthday Party", category: "Photo Booth", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Birthday Party", category: "Emcee / Host", action: "promote",
+      matches: () => ageGroups.includes("Toddlers") },
+    { occasion: "Birthday Party", category: "Emcee / Host", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Birthday Party", category: "Sound System", action: "demote",
+      matches: () => Number(guests) < 30 && venueType==="Home / Apartment" },
+    { occasion: "Birthday Party", category: "Balloon Artist", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Diwali Party", category: "Lighting Setup", action: "promote",
+      matches: () => Number(guests)>=150 && Number(guests)<=300 && venueType==="Garden / Lawn" },
+    { occasion: "Diwali Party", category: "Lighting Setup", action: "promote",
+      matches: () => Number(guests)>=50 && Number(guests)<=120 && venueType==="Rooftop / Terrace" },
+    { occasion: "Diwali Party", category: "Sound System", action: "promote",
+      matches: () => Number(guests)>=150 && Number(guests)<=300 && venueType==="Garden / Lawn" },
+    { occasion: "Farewell Party", category: "Photo Booth", action: "promote",
+      matches: () => venueType==="Garden / Lawn" },
+    { occasion: "Farewell Party", category: "Live Band", action: "promote",
+      matches: () => Number(guests)>=100 && Number(guests)<=400 },
+    { occasion: "Farewell Party", category: "Emcee / Host", action: "promote",
+      matches: () => Number(guests)>=100 && Number(guests)<=400 },
+    { occasion: "Farewell Party", category: "Sound System", action: "demote",
+      matches: () => Number(guests)>=6 && Number(guests)<=15 && venueType==="Restaurant" },
+    { occasion: "First Birthday", category: "Balloon Artist", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Get-Together / House Party", category: "Lighting Setup", action: "promote",
+      matches: () => venueType==="Rooftop / Terrace" },
+    { occasion: "Get-Together / House Party", category: "Lighting Setup", action: "promote",
+      matches: () => venueType==="Garden / Lawn" },
+    { occasion: "Get-Together / House Party", category: "Sound System", action: "promote",
+      matches: () => Number(guests) > 50 && venueType==="Rooftop / Terrace" },
+    { occasion: "Get-Together / House Party", category: "Sound System", action: "promote",
+      matches: () => Number(guests) > 50 && venueType==="Garden / Lawn" },
+    { occasion: "Holi Party", category: "Sound System", action: "demote",
+      matches: () => Number(guests) < 30 && venueType==="Home / Apartment" },
+    { occasion: "Housewarming", category: "Florist", action: "demote",
+      matches: () => Number(guests) < 30 && venueType==="Home / Apartment" },
+    { occasion: "Naming Ceremony", category: "Florist", action: "demote",
+      matches: () => Number(guests)>=15 && Number(guests)<=30 && venueType==="Home / Apartment" },
+    { occasion: "Naming Ceremony", category: "Entertainer", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Office Party", category: "Live Band", action: "promote",
+      matches: () => Number(guests)>=200 && Number(guests)<=400 },
+    { occasion: "Office Party", category: "Emcee / Host", action: "demote",
+      matches: () => Number(guests)>=20 && Number(guests)<=60 && venueType==="Restaurant" },
+    { occasion: "Office Party", category: "Lighting Setup", action: "demote",
+      matches: () => Number(guests)>=20 && Number(guests)<=60 && venueType==="Restaurant" },
+    { occasion: "Office Party", category: "Sound System", action: "demote",
+      matches: () => Number(guests)>=20 && Number(guests)<=60 && venueType==="Restaurant" },
+    { occasion: "Office Party", category: "Balloon Artist", action: "promote",
+      matches: () => ageGroups.includes("Kids") },
+    { occasion: "Retirement Party", category: "Emcee / Host", action: "demote",
+      matches: () => Number(guests) < 25 && venueType==="Home / Apartment" },
+    { occasion: "Retirement Party", category: "Sound System", action: "demote",
+      matches: () => Number(guests) < 25 && venueType==="Home / Apartment" },
   ];
   CONDITIONAL_TIER_RULES.forEach(rule=>{
     if(occasion.name!==rule.occasion || !rule.matches()) return;

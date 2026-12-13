@@ -30,9 +30,9 @@
   {
     "occasion": "Birthday Party",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Eventibe birthday planning guide; https://eventibe.in/events/birthdays/",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Noida Sweets & Bakers • Birthday cake guide; Mytribe • Kids birthday planning — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Birthday Party",
@@ -79,9 +79,9 @@
   {
     "occasion": "Baby Shower",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "mytribe baby shower guide; https://mytribe.in/guides/baby-showers-in-bengaluru",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Pampers India • Baby shower checklist; SMOOR · Bangalore, Mumbai and Delhi — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Anniversary Celebration",
@@ -170,9 +170,9 @@
   {
     "occasion": "First Birthday",
     "category": "Entertainer",
-    "tier": "optional",
-    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Mytribe • First birthday budgets & activities; Mytribe • Kids entertainment by age — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "First Birthday",
@@ -184,9 +184,9 @@
   {
     "occasion": "First Birthday",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "mytribe first birthday guide; https://mytribe.in/guides/first-birthday-parties-in-bengaluru",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Mytribe • First birthday budgets & activities; Liliyum / Crave by Leena · Bangalore — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Bachelorette / Bachelor Party",
@@ -247,9 +247,9 @@
   {
     "occasion": "Graduation Celebration",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "MrCake graduation book cake product; https://mrcake.in/product/graduation-book-cake/",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Aubree / Crave by Leena · Bangalore / MrCake · Delhi NCR • Graduation Celebration offering — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Birthday Party",
@@ -345,9 +345,9 @@
   {
     "occasion": "Anniversary Celebration",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Cinnamon Bakery; https://www.cinnamonbakery.co.in/custom-cakes",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Flowers and Cakes • Anniversary cake selection guide — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Naming Ceremony",
@@ -359,9 +359,9 @@
   {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Bento Cakes Noida; https://bentocakesnoida.in/products/bride-to-be-themed-cake",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Mytribe • Bachelorette requests & packages — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Birthday Party",
@@ -422,9 +422,9 @@
   {
     "occasion": "First Birthday",
     "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Anu Manocha; https://anumanocha.com/services/social-celebrations/",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Mytribe • Kids entertainment by age — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Bachelorette / Bachelor Party",
@@ -443,9 +443,9 @@
   {
     "occasion": "Baby Shower",
     "category": "Florist",
-    "tier": "optional",
-    "source": "SSV Decor & Events / mytribe; https://mytribe.in/ssv_decors/social-religious-event-decoration",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Pampers India • Baby shower checklist; I Love Villa • Baby shower formats — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Anniversary Celebration",
@@ -457,9 +457,9 @@
   {
     "occasion": "Naming Ceremony",
     "category": "Florist",
-    "tier": "optional",
-    "source": "V S Events / mytribe; https://mytribe.in/v_s_events_and_decoration/cultural-family-ceremony-decoration",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "EventWalaa • Namkaran planning; Happiffie • Naming/first birthday guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Birthday Party",
@@ -471,9 +471,9 @@
   {
     "occasion": "Anniversary Celebration",
     "category": "Live Band",
-    "tier": "optional",
-    "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Effortless Events • Music by occasion and guest count — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Bachelorette / Bachelor Party",
@@ -513,16 +513,16 @@
   {
     "occasion": "Birthday Party",
     "category": "Sound System",
-    "tier": "optional",
-    "source": "JesVenues; https://www.jesvenues.com/services/av/sound-system-delhi.html",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Evnting • Birthday rentals, 50 guests — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Anniversary Celebration",
     "category": "Sound System",
-    "tier": "optional",
-    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
-    "lastVerified": "2026-11-26"
+    "tier": "commonly-chosen",
+    "source": "Effortless Events • Anniversary guest formats — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Naming Ceremony",
@@ -719,21 +719,21 @@
   {
     "occasion": "Navratri / Garba Night",
     "category": "Lighting Setup",
-    "tier": "core",
-    "source": "BharatEvent - Navratri guide — \"Guide describes lights as necessary for dance event\" (context: society/community night) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R014)",
-    "lastVerified": "2026-12-12"
+    "tier": "commonly-chosen",
+    "source": "BharatEvent • Pune Navratri dandiya guide; UtsavMandal • Society garba planning — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Navratri / Garba Night",
     "category": "Sound System",
-    "tier": "core",
-    "source": "Snapmeet - Dandiya planning guide — \"Sound coverage identified as central to music programme\" (context: large dance floor) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R015)",
-    "lastVerified": "2026-12-12"
+    "tier": "commonly-chosen",
+    "source": "BharatEvent • Pune Navratri dandiya guide; UtsavMandal • Society garba planning — situational tier/condition research, medium confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Navratri / Garba Night",
     "category": "Sound System",
-    "tier": "core",
+    "tier": "commonly-chosen",
     "source": "Snapmeet - Dandiya planning guide — \"“your sound setup needs to cover the entire dance floor”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R016)",
     "lastVerified": "2026-12-12",
     "condition": "community event; coverage must extend across entire dance floor"
@@ -821,9 +821,9 @@
   {
     "occasion": "Diwali Party",
     "category": "Entertainer",
-    "tier": "commonly-chosen",
-    "source": "BharatEvent - office Diwali guide — \"Team games and entertainment in programme\" (context: office celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R028)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "CraftLady · Delhi NCR / engage4more • Diwali Party offering — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Diwali Party",
@@ -835,9 +835,9 @@
   {
     "occasion": "Diwali Party",
     "category": "Live Band",
-    "tier": "commonly-chosen",
-    "source": "Eventibe - Diwali planning guide — \"Live act is an alternative to DJ; band specifically unconfirmed\" (context: banquet music format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R030)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "ET Now Luxe • Diwali home party trends — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Diwali Party",
@@ -850,23 +850,23 @@
   {
     "occasion": "Diwali Party",
     "category": "Emcee / Host",
-    "tier": "commonly-chosen",
-    "source": "BharatEvent - office Diwali guide — \"Anchor included among entertainment choices\" (context: office celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R032)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Eventibe • Diwali planning guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Diwali Party",
     "category": "Lighting Setup",
-    "tier": "commonly-chosen",
-    "source": "Eventibe - Diwali planning guide — \"Lighting forms major part of decor budget\" (context: banquet or lawn format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R033)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Eventibe • Diwali planning guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Diwali Party",
     "category": "Sound System",
-    "tier": "commonly-chosen",
-    "source": "BharatEvent - office Diwali guide — \"Sound booking in timeline; requirement varies by venue\" (context: office programme with AV) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R034)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Eventibe • Diwali planning guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Diwali Party",
@@ -1065,9 +1065,9 @@
   {
     "occasion": "Holi Party",
     "category": "Entertainer",
-    "tier": "commonly-chosen",
-    "source": "Floodlightz Events - Stonex Holi case study — \"Interactive employee games and entertainment documented in case\" (context: organised corporate Holi) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R062)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Vqueue · Delhi NCR • Holi Party offering; TicVento • Society Holi planning — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Holi Party",
@@ -1086,9 +1086,9 @@
   {
     "occasion": "Holi Party",
     "category": "Emcee / Host",
-    "tier": "commonly-chosen",
-    "source": "Floodlightz Events - Stonex Holi case study — \"Professional emcee included in documented event\" (context: structured corporate celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R065)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "TicVento • Society Holi planning — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Holi Party",
@@ -1468,9 +1468,9 @@
   {
     "occasion": "Retirement Party",
     "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Anchor Aiman - farewell guide — \"Family or colleague handles shorter session; professional anchor suggested for large retirement\" (context: small lunch) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R118)",
-    "lastVerified": "2026-12-12"
+    "tier": "commonly-chosen",
+    "source": "BharatEvent • Pune retirement guide; Mytribe • Retirement and milestones — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Retirement Party",
@@ -1490,9 +1490,9 @@
   {
     "occasion": "Retirement Party",
     "category": "Sound System",
-    "tier": "optional",
-    "source": "Eventic - retirement checklist — \"Test music equipment; PA hire not specified\" (context: playlist or speech setup) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R121)",
-    "lastVerified": "2026-12-12"
+    "tier": "commonly-chosen",
+    "source": "Vqueue • Retirement packages; Mytribe • Retirement and milestones — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Retirement Party",
@@ -1591,9 +1591,9 @@
   {
     "occasion": "Office Party",
     "category": "Live Band",
-    "tier": "commonly-chosen",
-    "source": "Buddy On Stage - corporate entertainment guide — \"Band listed as alternative entertainment\" (context: 200-400 pax annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R136)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Buddy On Stage • Office event size guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Office Party",
@@ -1876,9 +1876,9 @@
   {
     "occasion": "Farewell Party",
     "category": "Photo Booth",
-    "tier": "commonly-chosen",
-    "source": "Effortless Events - farmhouse farewell guide — \"Photo booth at guest arrival and checklist\" (context: school or college farmhouse farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R175)",
-    "lastVerified": "2026-12-12"
+    "tier": "optional",
+    "source": "Effortless Events • Farmhouse farewell formats — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "Farewell Party",
@@ -2087,5 +2087,166 @@
     "source": "Mytribe - Retirement and milestone party guide - medium confidence (Tendr_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
     "lastVerified": "2026-12-13",
     "condition": "venueType = Home / Apartment"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Funzoop · Delhi NCR • Anniversary Celebration offering — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Anniversary Celebration",
+    "category": "Lighting Setup",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events • Anniversary guest formats — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Baby Shower",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Pampers India • Baby shower checklist — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Mytribe • Bachelorette requests & packages — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "CherishX · Pune / Funzoop · Delhi NCR • Bachelorette / Bachelor Party offering — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Mytribe • Bachelorette requests & packages — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Bachelorette / Bachelor Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Effortless Events • Music by occasion and guest count — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Mytribe • First birthday budgets & activities — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "First Birthday",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Buddy On Stage • Kids birthday entertainment — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Gender Reveal",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Amazine Events • Graduation/farewell services — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Amazine Events • Graduation/farewell services — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "The PhotoBooth Company · Mumbai • Graduation Celebration offering — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Convention India • College theme parties — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Amazine Events • Graduation/farewell services — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Amazine Events • Graduation/farewell services — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Graduation Celebration",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "Amazine Events • Graduation/farewell services; Convention India • College theme parties — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Happiffie • Naming/first birthday guide — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "occasion": "Naming Ceremony",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "EventWalaa • Namkaran planning — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
+    "lastVerified": "2026-12-13"
   }
 ]
