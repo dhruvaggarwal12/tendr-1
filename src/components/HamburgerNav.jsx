@@ -616,6 +616,19 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               )}
             </div>
           )}
+
+          {/* Always reachable regardless of login state — required by App Store /
+              Play Store review, not just present somewhere on the website. */}
+          <div style={{ padding: "10px 16px 14px", display: "flex", justifyContent: "center", gap: 14, borderTop: token && user ? "none" : "1px solid rgba(196,122,46,0.1)" }}>
+            <button onClick={() => { close(); navigate("/privacy"); }}
+              style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", fontSize: 10.5, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+              Privacy Policy
+            </button>
+            <button onClick={() => { close(); navigate("/terms"); }}
+              style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", fontSize: 10.5, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+              Terms of Service
+            </button>
+          </div>
           </div>
         </aside>
         )}
@@ -980,6 +993,18 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   Delete Account
                 </button>
               )}
+              {/* Always reachable regardless of login state — required by App Store /
+                  Play Store review, not just present somewhere on the website. */}
+              <div style={{ display: "flex", justifyContent: "center", gap: 14, marginBottom: 10 }}>
+                <button onClick={() => { navigate("/privacy"); close(); }}
+                  style={{ background: "none", border: "none", color: "#9B7450", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+                  Privacy Policy
+                </button>
+                <button onClick={() => { navigate("/terms"); close(); }}
+                  style={{ background: "none", border: "none", color: "#9B7450", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+                  Terms of Service
+                </button>
+              </div>
               <p style={{ fontSize: 11, color: "#bbb", textAlign: "center", margin: 0 }}>tendr.co.in · Delhi NCR</p>
             </div>
           </div>

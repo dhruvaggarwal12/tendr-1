@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
+import { Capacitor } from '@capacitor/core';
 import { logout } from '../../redux/authSlice';
 import VendorAvailabilityCalendar from '../../components/VendorAvailabilityCalendar';
 import PageTour from '../../components/PageTour';
@@ -2295,6 +2296,13 @@ const [tab, setTab] = useState('home');
   const [upgradeError, setUpgradeError] = useState('');
   const handleUpgradePlan = async () => {
     setUpgradeError('');
+    // Apple disallows a paid-upgrade checkout inside the app binary itself
+    // (Guideline 3.1.1) unless it goes through StoreKit/IAP — send the vendor to
+    // this same page in Safari instead of opening Razorpay in the wrapped webview.
+    if (Capacitor.getPlatform() === 'ios') {
+      window.open(window.location.href, '_blank', 'noopener');
+      return;
+    }
     setUpgrading(true);
     try {
       const orderRes = await fetch(`${BASE_URL}/vendor-plan/create-order`, {
@@ -3382,6 +3390,12 @@ const [tab, setTab] = useState('home');
               <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'rgba(220,38,38,0.7)', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10 }}>
                 {dsic(<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></>)} {t('navSignOut')}
               </button>
+              {/* Always reachable regardless of login state — required by App Store /
+                  Play Store review, not just present somewhere on the website. */}
+              <div style={{ display:'flex', justifyContent:'center', gap:12, marginTop:8 }}>
+                <button onClick={() => navigate('/privacy')} style={{ background:'none', border:'none', color:'#9B7450', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Privacy Policy</button>
+                <button onClick={() => navigate('/terms')} style={{ background:'none', border:'none', color:'#9B7450', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Terms of Service</button>
+              </div>
             </div>
           </div>
         );
@@ -3474,6 +3488,9 @@ const [tab, setTab] = useState('home');
                   <button onClick={() => { navigate('/vendor/chats'); setProfileOpen(false); }} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('navChats')}</button>
                   <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', margin:'4px 0' }} />
                   <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:'#DC2626', cursor:'pointer', fontFamily:font }}>{t('navSignOut')}</button>
+                  <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', margin:'4px 0' }} />
+                  <button onClick={() => { navigate('/privacy'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'#9B7450', cursor:'pointer', fontFamily:font }}>Privacy Policy</button>
+                  <button onClick={() => { navigate('/terms'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'#9B7450', cursor:'pointer', fontFamily:font }}>Terms of Service</button>
                 </div>
               )}
             </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Capacitor } from "@capacitor/core";
 
 const font = "'Outfit', sans-serif";
 const FD = "'Cormorant Garamond', Georgia, serif";
@@ -123,6 +124,13 @@ export default function VendorPricing() {
     const token = localStorage.getItem("vendorToken");
     if (!token) { navigate("/vendor/login"); return; }
     if (planId === "free") return;
+    // Apple disallows a paid-subscription checkout inside the app binary itself
+    // (Guideline 3.1.1) unless it goes through StoreKit/IAP — send the vendor to
+    // this same page in Safari instead of opening Razorpay in the wrapped webview.
+    if (Capacitor.getPlatform() === "ios") {
+      window.open(window.location.href, "_blank", "noopener");
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch(`${import.meta.env.VITE_BASE_URL}/subscriptions/vendor/subscribe`, {
