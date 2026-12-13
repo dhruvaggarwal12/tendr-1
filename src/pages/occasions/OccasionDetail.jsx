@@ -368,7 +368,6 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     add("5:30 PM","Farewell","Event wraps up — guests depart with blessings");
   } else {
     // Default: birthday-party, get-together
-    const startHour = guests>50 ? 19 : 19;
     add("5:30 PM","Venue & Setup Complete","All décor, stalls and setup ready before guests arrive","setup");
     add("6:00 PM","Doors Open — Guests Arrive",hasPhotog?"Photographer captures arrivals — candid entry shots":"Welcome drinks served, guests arrive and settle in");
     if(selectedActivities.some(a=>["tattoo-artist","stone-art"].includes(a))) add("6:30 PM","Activity Stalls Running","Tattoo art / stone art station running — queues forming","fun");
@@ -390,11 +389,29 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
   // (collected as a required field in step 1) instead of a generic placeholder hour.
   const wantedStart = parseClockTime(startTime);
   const templateStart = visible.length ? parseClockTime(visible[0].time) : null;
-  if (wantedStart!=null && templateStart!=null && wantedStart!==templateStart) {
-    const delta = wantedStart - templateStart;
-    return visible.map(s=>({...s, time: formatClockTime(parseClockTime(s.time)+delta)}));
+  const shifted = (wantedStart!=null && templateStart!=null && wantedStart!==templateStart)
+    ? visible.map(s=>({...s, time: formatClockTime(parseClockTime(s.time)+(wantedStart-templateStart))}))
+    : visible;
+
+  // A bigger crowd genuinely takes longer to move through each phase (buffet line,
+  // seating, photo moments) than a small one, so stretch the gap between slots
+  // instead of showing the same pace for 20 and 300 guests. Same guest bands used
+  // for venue/pricing logic elsewhere: "large" adds 5 min per slot, "xlarge" adds
+  // 10 — cumulative, so later moments drift more than earlier ones.
+  const g = Number(guests) || 0;
+  const perSlotPadding = g>=300 ? 10 : g>=100 ? 5 : 0;
+  const paced = perSlotPadding
+    ? shifted.map((s,i)=>({...s, time: formatClockTime(parseClockTime(s.time)+i*perSlotPadding)}))
+    : shifted;
+
+  // Outdoor venues lose natural light at dusk, so it's worth flagging on the very
+  // first moment guests see the space — same OUTDOOR_VENUE_TYPES set the
+  // recommendation/venue-boost logic above uses.
+  if (OUTDOOR_VENUE_TYPES.has(venueType) && paced.length) {
+    paced[0] = {...paced[0], desc: `${paced[0].desc} (outdoor venue — have lighting ready before dusk)`};
   }
-  return visible;
+
+  return paced;
 }
 
 // True when any slot falls between midnight and 5 AM — not a bug (a late
