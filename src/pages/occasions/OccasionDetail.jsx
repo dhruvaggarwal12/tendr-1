@@ -21,6 +21,7 @@ import { priceRangeOf, approxCost } from "../../utils/occasionPricingLookup";
 import { recommendPackageTier, rankRecommendedCategories, getCategoryDataConfidence, getEvidenceBackedCategories } from "../../utils/occasionRecommendationEngine";
 import packageCalibration from "../../data/packageCalibration.json";
 import packageContentCalibration from "../../data/packageContentCalibration.json";
+import occasionTimelineResearch from "../../data/occasionTimelineResearch.json";
 import HamburgerNav from "../../components/HamburgerNav";
 import SEO from "../../components/SEO";
 import tendrLogoImg from "../../assets/logos/tendr-logo-secondary.png";
@@ -281,6 +282,40 @@ function formatClockTime(mins) {
 // time, since all that's needed is an approximate start, not a minute-exact one.
 const EVENT_START_TIME_OPTIONS = Array.from({length:34},(_,i)=>formatClockTime(7*60+i*30));
 
+// Anniversary Celebration's only real, paired guest-count-linked timing evidence
+// (occasionTimelineResearch.json's guestCountEvidence: 50 guests = 180 total min,
+// 100 guests = 210 total min, concentrated mostly in dinner). Each entry's minutes are
+// added to every slot AFTER the named slot's title, once that title has been passed —
+// the named slot itself keeps its usual time; everything downstream of it drifts later.
+const ANNIVERSARY_GUEST_COUNT_DELTAS = [
+  { afterTitle: "Guests Arrive", minutes: 5 },
+  { afterTitle: "Dinner / Starters Served", minutes: 20 },
+  { afterTitle: "Speeches & Memory Sharing", minutes: 5 },
+  { afterTitle: "Couple Games", minutes: 5 },
+  { afterTitle: "Live Music Set", minutes: 5 },
+];
+
+// Scales linearly from 0 at the sourced low-guest data point to the full observed
+// delta at the sourced high-guest point (and beyond), rather than inventing a data
+// point past what Tendr_Event_Day_Timeline_Research.pdf actually measured. No other
+// occasion gets a guest-count time adjustment — the same research found guest count
+// alone is not a reliable duration predictor everywhere else.
+function applyAnniversaryGuestCountDeltas(slotsIn, occasionName, guests) {
+  if (occasionName !== "Anniversary Celebration" || !slotsIn.length) return slotsIn;
+  const bands = occasionTimelineResearch["Anniversary Celebration"]?.guestCountEvidence?.guestBands;
+  const lowGuests = bands?.[0]?.guests ?? 50;
+  const highGuests = bands?.[1]?.guests ?? 100;
+  const scale = guests<=lowGuests ? 0 : guests>=highGuests ? 1 : (guests-lowGuests)/(highGuests-lowGuests);
+  if (scale<=0) return slotsIn;
+  let cumulative = 0;
+  return slotsIn.map(s => {
+    const out = cumulative ? {...s, time: formatClockTime(parseClockTime(s.time)+cumulative)} : s;
+    const bump = ANNIVERSARY_GUEST_COUNT_DELTAS.find(d=>d.afterTitle===s.title);
+    if (bump) cumulative += Math.round(bump.minutes*scale);
+    return out;
+  });
+}
+
 function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[], venueType="", ageGroups=[], startTime=""}) {
   const id        = occasion?.id||"";
   const hasKids   = (ageGroups||[]).includes("Kids")||(ageGroups||[]).includes("Toddlers");
@@ -393,16 +428,18 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     ? visible.map(s=>({...s, time: formatClockTime(parseClockTime(s.time)+(wantedStart-templateStart))}))
     : visible;
 
-  // A bigger crowd genuinely takes longer to move through each phase (buffet line,
-  // seating, photo moments) than a small one, so stretch the gap between slots
-  // instead of showing the same pace for 20 and 300 guests. Same guest bands used
-  // for venue/pricing logic elsewhere: "large" adds 5 min per slot, "xlarge" adds
-  // 10 — cumulative, so later moments drift more than earlier ones.
+  // Real event-day timeline research (Tendr_Event_Day_Timeline_Research.pdf, 13 Dec
+  // 2026) found that guest count alone is NOT a reliable duration predictor — venue
+  // slots commonly stay fixed even when attendance doubles (e.g. a kids'-party venue
+  // selling the same 3-hour slot for both 20-50 and 50-120 guests). A previous version
+  // of this function stretched every occasion's slots by guest count uniformly; that
+  // guess is now unsupported and has been removed. The one occasion with real, paired
+  // guest-count-linked evidence is Anniversary Celebration (see
+  // occasionTimelineResearch.json's guestCountEvidence) — only that occasion gets a
+  // guest-count time adjustment, scaled from the real 50-vs-100-guest data points and
+  // weighted toward dinner, where almost all of the real extra time was observed.
   const g = Number(guests) || 0;
-  const perSlotPadding = g>=300 ? 10 : g>=100 ? 5 : 0;
-  const paced = perSlotPadding
-    ? shifted.map((s,i)=>({...s, time: formatClockTime(parseClockTime(s.time)+i*perSlotPadding)}))
-    : shifted;
+  const paced = applyAnniversaryGuestCountDeltas(shifted, occasion?.name, g);
 
   // Outdoor venues lose natural light at dusk, so it's worth flagging on the very
   // first moment guests see the space — same OUTDOOR_VENUE_TYPES set the

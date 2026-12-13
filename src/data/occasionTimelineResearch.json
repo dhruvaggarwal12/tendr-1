@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "note": "Real published event-day schedules and venue booking-window evidence from Tendr_Event_Day_Timeline_Research.pdf, captured 13 Dec 2026. Reference data only — buildItinerary() in OccasionDetail.jsx does not currently generate slots from a total-duration/phase-split model, so this is not wired into per-slot timing except for Anniversary Celebration's guest-count effect (see ANNIVERSARY_GUEST_COUNT_DELTAS in OccasionDetail.jsx), which is the one occasion with real paired guest-count-linked duration evidence. The research's own headline finding: guest count alone is not a reliable duration predictor — venue slots often stay constant even when attendance doubles — so no other occasion should get a guest-count-driven time adjustment from this source. Gender Reveal has no credible Indian-market timeline data and is separately flagged (not a timeline question) for a legal/compliance review: sections 5-6 of the PC-PNDT Act prohibit prenatal sex disclosure, and the research recommends Tendr not facilitate that.",
+    "source": "Tendr_Event_Day_Timeline_Research.pdf",
+    "dateCaptured": "2026-12-13"
+  },
+  "Birthday Party": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 150,
+    "maxDurationMinutes": 240,
+    "startWindow": "4-7 PM",
+    "confidence": "high",
+    "phaseAllocationMinutes": { "arrival": 30, "main": 45, "highlight": 15, "food": 60, "close": 30 },
+    "source": "Birthday Bazaar (Greater Noida West clubhouse schedule), Zingo Kids, The Haven Coffee House, Upendar Caterers"
+  },
+  "Anniversary Celebration": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 180,
+    "maxDurationMinutes": 240,
+    "startWindow": "6-7 PM",
+    "confidence": "high",
+    "phaseAllocationMinutes": { "arrival": 35, "main": 65, "highlight": 5, "food": 40, "close": 35 },
+    "source": "Pradhan Banquet, Kolkata (paired 50 vs. 100 guest programme, same 6 PM start); Effortless Events farmhouse anniversary example",
+    "guestCountEvidence": {
+      "note": "Only occasion in this research with a real, paired, same-venue guest-count comparison. 50 guests = 180 total min; 100 guests = 210 total min. The +30 min is concentrated in dinner (+20), with smaller bumps to arrival (+5), speeches (+5) and performance (+5); departures actually shrinks (-5).",
+      "guestBands": [
+        { "guests": 50, "totalMinutes": 180 },
+        { "guests": 100, "totalMinutes": 210 }
+      ]
+    }
+  },
+  "Housewarming": {
+    "defaultDurationMinutes": 300,
+    "minDurationMinutes": 240,
+    "maxDurationMinutes": 360,
+    "startWindow": "Morning / ritual",
+    "confidence": "medium",
+    "phaseAllocationMinutes": { "arrival": 30, "main": 180, "highlight": "in ritual", "food": 60, "close": 30 },
+    "source": "ShareInvite housewarming schedule, InviteFlow invitation example, inviteeq ceremony duration, EventWalaa puja and reception"
+  },
+  "Office Party": {
+    "defaultDurationMinutes": 240,
+    "minDurationMinutes": 180,
+    "maxDurationMinutes": 420,
+    "startWindow": "5-7 PM",
+    "confidence": "medium",
+    "phaseAllocationMinutes": { "arrival": 30, "main": 90, "highlight": 30, "food": 60, "close": 30 },
+    "source": "RareAct annual day (Pune, 4h evening format), EventsCookie sample agenda (300-1,000 person annual day, 7h), 3Cheer NCR office parties"
+  },
+  "Baby Shower": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 180,
+    "maxDurationMinutes": 240,
+    "startWindow": "Late morning / afternoon",
+    "confidence": "medium",
+    "phaseAllocationMinutes": { "arrival": 30, "main": 75, "highlight": 15, "food": 40, "close": 20 },
+    "source": "CIGNITE Godh Bharai timeline, Birthday Bazaar Noida baby shower, Delhi Event Company baby shower"
+  },
+  "First Birthday": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 120,
+    "maxDurationMinutes": 180,
+    "startWindow": "Late afternoon",
+    "confidence": "medium-high",
+    "phaseAllocationMinutes": { "arrival": 30, "main": 45, "highlight": 15, "food": 60, "close": 30 },
+    "source": "Celebrations Party Planner (Gurgaon schedule), Planit Mumbai, Mytribe Bengaluru"
+  },
+  "Gender Reveal": {
+    "defaultDurationMinutes": null,
+    "confidence": "low",
+    "note": "No credible India-specific standalone timeline or guest-count/venue duration comparison was established — excluded from validated defaults. Separately: the research flags that sections 5-6 of India's PC-PNDT Act prohibit prenatal sex determination and communication of fetal sex, and recommends Tendr not facilitate prenatal sex disclosure — a product/legal question, not a timing one; not addressed by this data file.",
+    "source": "Doodlora Studio (international example, not validated for Indian market), India Code PC-PNDT Act sections 5 and 6"
+  }
+}
