@@ -84,69 +84,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Housewarming",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "mytribe housewarming/gruhapravesha guide; https://mytribe.in/guides/housewarming-gruhapravesha-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Catezo office-party catering guide; https://catezo.com/functions/office-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "VenueLook corporate event checklist; https://www.venuelook.com/event-planning-tools/event-checklist?template=corporate",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Anniversary Celebration",
     "category": "Caterer",
     "tier": "core",
@@ -175,13 +112,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Partie house party checklist India; https://partie.in/blog/house-party-checklist-india",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Naming Ceremony",
     "category": "Decorator",
     "tier": "core",
@@ -207,20 +137,6 @@
     "category": "Videographer",
     "tier": "core",
     "source": "mytribe naming ceremony guide; https://mytribe.in/guides/naming-ceremonies-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "mytribe welcome-baby decorations guide; https://mytribe.in/guides/welcome-baby-decorations-in-bengaluru",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "mytribe welcome-baby decorations guide; https://mytribe.in/guides/welcome-baby-decorations-in-bengaluru",
     "lastVerified": "2026-11-26"
   },
   {
@@ -273,34 +189,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Retirement Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "BharatEvent retirement party guide; https://bharatevent.com/occasions/retirement-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Decorator",
     "tier": "core",
@@ -326,41 +214,6 @@
     "category": "DJ",
     "tier": "core",
     "source": "Effortless Events bachelorette party farmhouse guide; https://effortlessevents.in/blogs/bachelorette-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "Eventibe Diwali party planning guide; https://eventibe.in/guides/diwali-party-planning-guide/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "TicVento apartment Holi guide; https://ticvento.com/resources/apartment-holi-guide/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -427,90 +280,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Farewell Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Effortless Events farewell party farmhouse guide; https://effortlessevents.in/blogs/farewell-party-farmhouse-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Kittylogy package configurator; https://www.kittylogy.com/",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Videographer",
     "tier": "core",
@@ -525,45 +294,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Office Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Anniversary Celebration",
     "category": "Videographer",
     "tier": "core",
     "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Dream Pictures / mytribe; https://mytribe.in/birthday_party_photography/event-photography",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "DJ Point India (Jaipur); https://www.djpointindia.com/service/retirement-party-celebration",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-delhi/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-delhi/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -581,41 +315,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "Birthday Bazaar DJ catalog; https://www.birthday-bazaar.com/party/dj-for-birthday-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "DJ Point India (Jaipur); https://www.djpointindia.com/service/retirement-party-celebration",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "DJ",
-    "tier": "core",
-    "source": "Mithila Events DJ catalog; https://mithilaeventsnoida.com/dj-sound-service-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Fotuwalle by DHP Labs; https://www.fotuwallebydhplabs.com/event-photography-gurgaon",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Dream Pictures / mytribe; https://mytribe.in/perfectclic.k/event-photography-videography/welcome-baby-traditional-ceremonies",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Graduation Celebration",
     "category": "Photographer",
     "tier": "core",
@@ -623,45 +322,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Diwali Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Arun Kumar / mytribe; https://mytribe.in/arunkphotography/event-photography-videography/festivals-cultural-celebrations",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Navratri / Garba Night",
     "category": "Photographer",
     "tier": "core",
     "source": "Impresio Studio; https://www.theimpressio.in/festival-photographer-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "Pixelora Visuals / Wedding Eventwala; https://www.weddingeventwala.com/services/pixelora-visuals-556",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "The Big Chef; https://www.biggchef.com/house-party-events",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -676,13 +340,6 @@
     "category": "Caterer",
     "tier": "core",
     "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "The Big Chef; https://www.biggchef.com/house-party-events",
     "lastVerified": "2026-11-26"
   },
   {
@@ -714,31 +371,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Housewarming",
-    "category": "DJ",
-    "tier": "core",
-    "source": "DJ Point Sound and Event Solution (Jaipur); https://www.djpointindia.com/service/social-event-planning",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "CherishX Guides (Kroll's office party case study); https://blog.cherishx.com/candyland-theme-party-decoration-in-krolls-corporate-office/",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Anniversary Celebration",
     "category": "Decorator",
     "tier": "core",
     "source": "CherishX Roseate Radiance anniversary decoration; https://cherishx.com/experience/4663/delhi-ncr/roseate-radiance-anniversary-decoration",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "Pink Blue Events / mytribe; https://mytribe.in/pinkblueevents/festive-religious-event-planning",
     "lastVerified": "2026-11-26"
   },
   {
@@ -749,45 +385,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Holi Party",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "CherishX Kanpur Holi event decoration; https://cherishx.com/experiences/kanpur/holi-event-decoration",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Photokart; https://photokart.co.in/",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Videographer",
     "tier": "core",
     "source": "Vivan Films bachelorette videography; https://www.vivanfilms.com/services/bachelorette",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Videographer",
-    "tier": "core",
-    "source": "Pixelora Visuals / Wedding Eventwala; https://www.weddingeventwala.com/services/pixelora-visuals-556",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Bento Cakes Noida; https://bentocakesnoida.in/products/welcome-new-home-cake-copy",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Simran Bakers / Cakesify; https://www.cakesify.com/store/simran-bakers/corporate-theme-cake-xWAvLkLKM0/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -805,27 +406,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Newborn Welcome",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Giftlaya; https://giftlaya.com/cakes/newborn-welcome",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Roop Cakes / mytribe; https://mytribe.in/roopcakes/custom-themed-cakes/baby-showers-new-beginnings",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Roop Cakes / mytribe; https://mytribe.in/roopcakes/custom-themed-cakes/baby-showers-new-beginnings",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Cake Artist",
     "tier": "optional",
@@ -833,45 +413,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Diwali Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Winni; https://www.winni.in/diwali/cake",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Bento Cakes Noida; https://bentocakesnoida.in/collections/holi-cakes-collection",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Balloon Artist",
     "tier": "optional",
     "source": "Plan My Day / mytribe; https://mytribe.in/planmyday.in/birthday-party-planning",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "Party Decoration India; https://partydecorationindia.com/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
     "lastVerified": "2026-11-26"
   },
   {
@@ -896,45 +441,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Farewell Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "CherishX; https://cherishx.com/experience/7086/delhi-ncr/golden-farewell-retirement-decor",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "CherishX; https://cherishx.com/experience/7086/delhi-ncr/golden-farewell-retirement-decor",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Balloon Artist",
     "tier": "optional",
     "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "BookMyDeco (Chandigarh Tricity); https://www.bookmydeco.in/pages/festival-decoration.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
     "lastVerified": "2026-11-26"
   },
   {
@@ -952,13 +462,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "StarClinch; https://form.starclinch.com/book-anchor-online/e--house-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Naming Ceremony",
     "category": "Emcee / Host",
     "tier": "optional",
@@ -973,31 +476,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Farewell Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Anu Manocha; https://anumanocha.com/services/social-celebrations/",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Emcee / Host",
     "tier": "optional",
     "source": "Saurav Suryavanshi; https://www.sauravsuryavanshi.com/services/wedding-social-celebrations/bachelorette-party",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Anu Manocha; https://anumanocha.com/services/festivals-cultural-events/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Anu Manocha; https://anumanocha.com/services/festivals-cultural-events/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1022,28 +504,7 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Housewarming",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "SSV Decor & Events / mytribe; https://mytribe.in/ssv_decors/social-religious-event-decoration",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "SFlowers Galleria; https://sflowersgalleria.com/events/corporate-event-office-decoration",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Anniversary Celebration",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/event",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
     "category": "Florist",
     "tier": "optional",
     "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/event",
@@ -1057,59 +518,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Newborn Welcome",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "Dark Sutra; https://darksutra.com/packages/welcome-baby-decoration/welcome-baby-package-6/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "Giftlaya; https://giftlaya.com/office-decorations",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "Black Tulip Flowers; https://blacktulipflowers.in/pages/corporate",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "CherishX (Lucknow); https://cherishx.com/experiences/lucknow/flower-decorations",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "SFlowers Galleria; https://sflowersgalleria.com/events/corporate-event-office-decoration",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Live Band",
     "tier": "optional",
     "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Housewarming",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Antara / Bhajan Jamming; https://bhajanjamming.com/host/home/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1120,31 +532,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Retirement Party",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "MK Live India / Occaza; https://www.occaza.com/services/1831845a-27a4-43b2-b42b-4b7df147106?occasion=Pre-wedding",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Bachelorette / Bachelor Party",
     "category": "Live Band",
     "tier": "optional",
     "source": "MK Live India / Occaza; https://www.occaza.com/services/1831845a-27a4-43b2-b42b-4b7df147106?occasion=Pre-wedding",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Sameer Khan Niazi / mytribe; https://mytribe.in/sameerkhanniazi_official/live-band-for-private-corporate-events/corporate-gigs-private-parties",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1163,20 +554,6 @@
   },
   {
     "occasion": "Baby Shower",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "Retreat Arcade; https://www.retreatarcade.in/services/photo-booth-rental-services/delhi/flower-wall-photo-booth-rental",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
     "category": "Photo Booth",
     "tier": "optional",
     "source": "KumaBooth; https://www.kumabooth.in/party-photo-booth",
@@ -1197,24 +574,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Diwali Party",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "Bamigos; https://www.bamigos.com/photo-booth-for-diwali",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Sound System",
     "tier": "optional",
     "source": "JesVenues; https://www.jesvenues.com/services/av/sound-system-delhi.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Birthday Bazaar; https://www.birthday-bazaar.com/post/corporate-event-decoration-delhi",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1225,31 +588,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Light & Sound Online; https://www.lightandsoundonline.com/event-equipment-rent-delhi.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Naming Ceremony",
     "category": "Sound System",
     "tier": "optional",
     "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "My Birthday Organizer; https://www.mybirthdayorganizer.in/rain-dance-setup-holi-party-in-delhi-noida-gurgaon-jaipur/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1260,13 +602,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Office Party",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "CherishX; https://cherishx.com/experiences/delhi-ncr/corporate-event-planner",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Anniversary Celebration",
     "category": "Entertainer",
     "tier": "optional",
@@ -1274,21 +609,7 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Get-Together / House Party",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Naming Ceremony",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Newborn Welcome",
     "category": "Entertainer",
     "tier": "optional",
     "source": "Pradeep Tyson / mytribe; https://mytribe.in/magiciantyson/private-party-family-event-entertainment",
@@ -1302,52 +623,10 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Diwali Party",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "engage4more; https://engage4more.com/diwali-celebration/activities/festive-live-entertainment-shows",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "Magical Rashmi / mytribe; https://mytribe.in/magicalrashmiofficial/magic-mentalism-shows/festive-cultural-celebrations",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Lighting Setup",
     "tier": "optional",
     "source": "Light & Sound Online; https://www.lightandsoundonline.com/lighting-stage-equipment-rent-delhi.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Office Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "Birthday Bazaar; https://www.birthday-bazaar.com/post/corporate-event-decoration-delhi",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Get-Together / House Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "Light & Sound Online; https://www.lightandsoundonline.com/event-equipment-rent-delhi.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Farewell Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "RentMyEvent; https://rentmyevent.in/blog/corporate-event-planning-complete-setup-delhi-ncr",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Holi Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "My Birthday Organizer; https://www.mybirthdayorganizer.in/rain-dance-setup-holi-party-in-delhi-noida-gurgaon-jaipur/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -1386,13 +665,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Kitty Party",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Baby Shower",
     "category": "Sound System",
     "tier": "optional",
@@ -1401,20 +673,6 @@
   },
   {
     "occasion": "First Birthday",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Diwali Party",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Kitty Party",
     "category": "Sound System",
     "tier": "optional",
     "source": "Mithila Events (Noida); https://mithilaeventsnoida.com/dj-sound-service-noida/",
@@ -1449,10 +707,1343 @@
     "lastVerified": "2026-11-27"
   },
   {
+    "occasion": "Navratri/Garba Night",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - Navratri guide — \"Decorator appears in booking timeline\" (context: society/community celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R001)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - Navratri guide — \"Stalls and snacks listed; vendor hire depends on format\" (context: society or community gathering with food stalls) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R002)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - Navratri guide — \"DJ or live band listed as alternatives\" (context: dance-led community night) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R003)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "BharatEvent - Navratri guide — \"Explicit alternative: DJ or live band; do not book both automatically.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R004)",
+    "lastVerified": "2026-12-12",
+    "condition": "when a live band provides the dance music"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "Snapmeet - Dandiya planning guide — \"Professional photography not specified in checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R005)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Snapmeet - Dandiya planning guide — \"Professional filming not specified in checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R006)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "BharatEvent - Navratri guide — \"Theme and pandal listed; florist not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R007)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Entertainer",
+    "tier": "commonly-chosen",
+    "source": "Snapmeet - Dandiya planning guide — \"Traditional performances and contests are listed\" (context: college or society programme with performances) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R008)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Snapmeet - Dandiya planning guide — \"Booth listed as possible activity\" (context: college programme) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R009)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Snapmeet - Dandiya planning guide — \"College event guide includes booth among possible activities.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R010)",
+    "lastVerified": "2026-12-12",
+    "condition": "college programme with dress competitions and activities"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Live Band",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - Navratri guide — \"Band or DJ listed as alternatives\" (context: live music format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R011)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "BharatEvent - Navratri guide — \"Same alternative as DJ; live music is not individually necessary.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R012)",
+    "lastVerified": "2026-12-12",
+    "condition": "when DJ provides dance music"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Snapmeet - Dandiya planning guide — \"Dedicated anchor not identified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R013)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Lighting Setup",
+    "tier": "core",
+    "source": "BharatEvent - Navratri guide — \"Guide describes lights as necessary for dance event\" (context: society/community night) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R014)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Sound System",
+    "tier": "core",
+    "source": "Snapmeet - Dandiya planning guide — \"Sound coverage identified as central to music programme\" (context: large dance floor) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R015)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Sound System",
+    "tier": "core",
+    "source": "Snapmeet - Dandiya planning guide — \"“your sound setup needs to cover the entire dance floor”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R016)",
+    "lastVerified": "2026-12-12",
+    "condition": "community event; coverage must extend across entire dance floor"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "BharatEvent - Navratri guide — \"Dedicated balloon artist absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R017)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Navratri/Garba Night",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "BharatEvent - Navratri guide — \"Cake absent from food-stall plan\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R018)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "Eventibe - Diwali planning guide — \"Decor vendor walkthrough and focal entrance recommended\" (context: banquet/lawn party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R019)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Home budget and focal styling guidance support a smaller DIY setup.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R020)",
+    "lastVerified": "2026-12-12",
+    "condition": "home gathering with host-led lights and focal entrance"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Eventibe - Diwali planning guide — \"Catering in sample budget; home food is a different format\" (context: 150-person banquet party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R021)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "Eventibe - Diwali planning guide — \"DJ or live act budgeted\" (context: 150-person banquet party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R022)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Entertainment budget includes DJ/live act alternatives and checklist confirms playlist.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R023)",
+    "lastVerified": "2026-12-12",
+    "condition": "live act chosen for banquet music or home playlist"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Photographer",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - office Diwali guide — \"Photographer in planning timeline\" (context: office celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R024)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "BharatEvent - office Diwali guide — \"Video coverage not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R025)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Lighting emphasised over floral expenditure\" — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R026)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"“warm uplights do more than any floral spend.”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R027)",
+    "lastVerified": "2026-12-12",
+    "condition": "limited decor budget prioritising lights"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Entertainer",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - office Diwali guide — \"Team games and entertainment in programme\" (context: office celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R028)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Simple backdrop, light and props suggested; no staffed booth required\" (context: photo corner if desired) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R029)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Live Band",
+    "tier": "commonly-chosen",
+    "source": "Eventibe - Diwali planning guide — \"Live act is an alternative to DJ; band specifically unconfirmed\" (context: banquet music format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R030)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Entertainment alternatives; live act is broader than band.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R031)",
+    "lastVerified": "2026-12-12",
+    "condition": "DJ or other live act chosen"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - office Diwali guide — \"Anchor included among entertainment choices\" (context: office celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R032)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Lighting Setup",
+    "tier": "commonly-chosen",
+    "source": "Eventibe - Diwali planning guide — \"Lighting forms major part of decor budget\" (context: banquet or lawn format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R033)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - office Diwali guide — \"Sound booking in timeline; requirement varies by venue\" (context: office programme with AV) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R034)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Balloon artist not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R035)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Diwali Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Eventibe - Diwali planning guide — \"Dessert recommended, specialised cake not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R036)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Small decor spend; host organises space and supplies\" (context: regular monthly kitty at home) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R037)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Prakash Caterers - kitty catering guide — \"Vendor guide gives catered snack and lunch formats\" (context: 15-40 guests, home or clubhouse) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R038)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"“Many hosts make one signature dish at home”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R039)",
+    "lastVerified": "2026-12-12",
+    "condition": "regular 8-25-person home kitty; signature dish plus local shop food"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"DJ absent from hosting checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R040)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Professional photographer absent from hosting checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R041)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Professional videographer absent from hosting checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R042)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Florist absent from hosting checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R043)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Parentoven - kitty games — \"Games and prize planning can be handled by organiser\" (context: host-led games) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R044)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Parentoven - kitty games — \"Checklist for organiser to pick and run games.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R045)",
+    "lastVerified": "2026-12-12",
+    "condition": "regular kitty with games led by host"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Photo booth absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R046)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Live band absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R047)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Host manages sessions and prizes\" (context: host-led monthly kitty) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R048)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Separate lighting hire not identified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R049)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Separate PA hire not identified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R050)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "KittyParty.club - hosting checklist — \"Balloon artist not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R051)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Kitty Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Prakash Caterers - kitty catering guide — \"Desserts listed without a separate cake requirement\" (context: afternoon snacks or lunch) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R052)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "TicVento - apartment Holi guide — \"Decoration checklist supports simple focal elements\" (context: society celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R053)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"“a few well-placed elements go a long way.”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R054)",
+    "lastVerified": "2026-12-12",
+    "condition": "low-budget society celebration using few placed elements"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "TicVento - apartment Holi guide — \"Food planning part of event guide\" (context: society celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R055)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "TicVento - apartment Holi guide — \"DJ offered alongside speaker and playlist\" (context: dance-led society party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R056)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"“Hire a DJ or set up a Bluetooth speaker”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R057)",
+    "lastVerified": "2026-12-12",
+    "condition": "dry courtyard event using a speaker and playlist"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "Om Kosh - society Holi budgeting — \"Guide groups DJ with rain-dance equipment and cleanup.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R058)",
+    "lastVerified": "2026-12-12",
+    "condition": "rain dance format"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Sharing event photos suggested; photographer booking not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R059)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Video vendor not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R060)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Garlands and torans suggested; professional florist not required by checklist\" (context: simple home/society decor) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R061)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Entertainer",
+    "tier": "commonly-chosen",
+    "source": "Floodlightz Events - Stonex Holi case study — \"Interactive employee games and entertainment documented in case\" (context: organised corporate Holi) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R062)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Floodlightz Events - Stonex Holi case study — \"Branded photo zones documented; staffed booth not established\" (context: organised corporate Holi) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R063)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Live band not specified; recorded music alternative offered\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R064)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "Floodlightz Events - Stonex Holi case study — \"Professional emcee included in documented event\" (context: structured corporate celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R065)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Separate lighting package absent from checklist\" (context: daytime society event) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R066)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "TicVento - apartment Holi guide — \"Sound check and speaker or DJ setup recommended\" (context: society music programme) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R067)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Guide offers consumer speaker as alternative to DJ.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R068)",
+    "lastVerified": "2026-12-12",
+    "condition": "host already has suitable Bluetooth speaker"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Live balloon artist absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R069)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Holi Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "TicVento - apartment Holi guide — \"Cake artist not included in festival checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R070)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "Balloonzaa - newborn welcome decor ideas — \"Handmade detail and existing furniture offered as alternative\" (context: quiet homecoming or very small budget) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R071)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "Balloonzaa - newborn welcome decor ideas — \"Guide suggests one handmade detail and existing household furniture.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R072)",
+    "lastVerified": "2026-12-12",
+    "condition": "low-budget welcome under ₹500"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Food for visitors may be planned later; professional caterer not identified as mandatory\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R073)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Guide distinguishes homecoming from later celebration; food is for visiting adults.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R074)",
+    "lastVerified": "2026-12-12",
+    "condition": "quiet return home, celebration on another date"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"DJ not specified\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R075)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Photography explicitly optional\" (context: family-paced visit) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R076)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"“keep photography optional.”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R077)",
+    "lastVerified": "2026-12-12",
+    "condition": "parents want rest; pause or cancel session"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Video provider not listed\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R078)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Balloonzaa - newborn welcome decor ideas — \"Flowers are one choice alongside family photo or quiet room\" (context: parents request entrance flowers) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R079)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Entertainer not included\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R080)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Photo booth not included\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R081)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Live band not included\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R082)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Emcee not included\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R083)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Funtook - newborn welcome checklist — \"Nearby power needed; lighting is part of decoration\" (context: decor design includes neon or fairy lights) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R084)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Dedicated sound system not identified\" (context: quiet homecoming) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R085)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Balloonzaa - newborn welcome decor ideas — \"Balloon installation examples, no separate live balloon act required\" (context: decorated homecoming) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R086)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Newborn Welcome",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Yojno - newborn welcome guide — \"Cake artist not specified in homecoming checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R087)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "Sutradhara - housewarming planning — \"Simple floral entrance and basic setup suffice\" (context: intimate ceremony) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R088)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "Sutradhara - housewarming planning — \"“Larger functions benefit from a decorator and catering”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R089)",
+    "lastVerified": "2026-12-12",
+    "condition": "larger function"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Sutradhara - housewarming planning — \"Guide recommends larger functions use decorator and catering\" (context: larger gathering) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R090)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Ojhaji - housewarming food — \"Vendor guide links outside catering to incomplete kitchen and guest volume.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R091)",
+    "lastVerified": "2026-12-12",
+    "condition": "new kitchen not ready to cook for a crowd"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "EventWalaa - griha pravesh guide — \"Bhajans/kirtan discussed; DJ not prescribed\" (context: ritual-led housewarming) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R092)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Professional photographer or family phone offered\" (context: family photos) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R093)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Separate filming provider not identified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R094)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Florist",
+    "tier": "commonly-chosen",
+    "source": "SpendixAI - griha pravesh checklist — \"Flowers and mango leaves listed for ritual; professional florist not specified\" (context: ritual decor) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R095)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "EventWalaa - griha pravesh guide — \"Dedicated entertainer not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R096)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Photo booth not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R097)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "EventWalaa - griha pravesh guide — \"Live band not required by guide; religious music is conditional\" (context: bhajan or kirtan chosen) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R098)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Sutradhara - housewarming planning — \"Dedicated event host absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R099)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Lighting listed within decor; independent lighting vendor not specified\" (context: simple ritual decor) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R100)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Sound system listed among larger-event rentals\" (context: larger gathering at home) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R101)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "SpendixAI - griha pravesh checklist — \"Sound rental appears among larger-event equipment; verify venue provision.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R102)",
+    "lastVerified": "2026-12-12",
+    "condition": "larger gathering at home or amplified bhajans/kirtan"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "EventWalaa - griha pravesh guide — \"Amplification is conditional on choosing loudspeaker for devotional music.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R103)",
+    "lastVerified": "2026-12-12",
+    "condition": "quiet ceremony without amplified music"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Balloon artist absent from ritual checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R104)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Housewarming",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "SpendixAI - griha pravesh checklist — \"Prasad and sweets identified; separate cake not identified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R105)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "BharatEvent - retirement guide — \"Backdrop supplier listed in vendor table\" (context: party hall/restaurant celebration (40-150 guests)) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R106)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Eventic - retirement checklist — \"Checklist recommends caterer and menu\" (context: meal-led gathering) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R107)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "3Cheer Events - farewell and retirement guide — \"Planner recommends proper catering for longer-tenure or senior exit offsite.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R108)",
+    "lastVerified": "2026-12-12",
+    "condition": "long-tenure retirement marked with offsite evening"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Eventic - retirement checklist — \"Playlist and music setup recommended; DJ vendor not identified\" (context: speech-led format) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R109)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Photographer",
+    "tier": "commonly-chosen",
+    "source": "Eventic - retirement checklist — \"Photographer or videographer recommended\" (context: tribute event) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R110)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"“Photographer, or one guest asked to take photos”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R111)",
+    "lastVerified": "2026-12-12",
+    "condition": "a guest volunteers to take photos"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Videographer",
+    "tier": "commonly-chosen",
+    "source": "Eventic - retirement checklist — \"Video or photographer suggested; archival clips also collected\" (context: tribute event) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R112)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Memory book or slideshow can be assembled from collected material.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R113)",
+    "lastVerified": "2026-12-12",
+    "condition": "family uses an existing photo montage or guest messages"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Bouquet checklist item; full florist service not identified\" (context: bouquet as part of honouring retiree) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R114)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Professional entertainer not listed in speech-led itinerary\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R115)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Photo booth not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R116)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Live band not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R117)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anchor Aiman - farewell guide — \"Family or colleague handles shorter session; professional anchor suggested for large retirement\" (context: small lunch) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R118)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "Anchor Aiman - farewell guide — \"“For large retirements or senior exits, a professional anchor keeps the flow warm and on time.”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R119)",
+    "lastVerified": "2026-12-12",
+    "condition": "large retirement or senior departure"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Dedicated lighting hire not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R120)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Eventic - retirement checklist — \"Test music equipment; PA hire not specified\" (context: playlist or speech setup) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R121)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Inviteeq - retirement guide — \"Balloon artist not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R122)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Cake Artist",
+    "tier": "commonly-chosen",
+    "source": "Eventic - retirement checklist — \"Order a themed cake or dessert, so cake itself is substitutable\" (context: career milestone) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R123)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Retirement Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Eventic - retirement checklist — \"Guide offers cake or dessert.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R124)",
+    "lastVerified": "2026-12-12",
+    "condition": "other dessert featuring career highlights chosen"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "Mithila Events - workplace party packages — \"Stage and branding in vendor package\" (context: annual day or awards evening) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R125)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "EventWalaa - office party venue guide — \"Bring caterer to hall; restaurant usually supplies food\" (context: party hall or larger meal-led event) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R126)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "EventWalaa - office party venue guide — \"“Restaurants usually include food and service in a per-person price”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R127)",
+    "lastVerified": "2026-12-12",
+    "condition": "restaurant private area, typically under 40 guests"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Headline comedian or DJ in sample entertainment budget\" (context: 60-150 pax office social) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R128)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Sample budget lists comic or DJ as alternatives.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R129)",
+    "lastVerified": "2026-12-12",
+    "condition": "60-150 pax with headline comedy act"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Photographer",
+    "tier": "commonly-chosen",
+    "source": "Celebrations Party Planner - annual day checklist — \"Photographer in planner's budget checklist\" (context: annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R130)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Videographer",
+    "tier": "commonly-chosen",
+    "source": "Celebrations Party Planner - annual day checklist — \"Videography in planner's budget checklist\" (context: annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R131)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Celebrations Party Planner - annual day checklist — \"Separate florist category absent from budget checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R132)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Entertainer",
+    "tier": "commonly-chosen",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Comedy, band or DJ offered as headline choices\" (context: annual day or team social) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R133)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "HORA - corporate party venue guide — \"Photo booth among venue add-on activities\" (context: annual party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R134)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "HORA - corporate party venue guide — \"Guide explicitly describes booths as add-ons.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R135)",
+    "lastVerified": "2026-12-12",
+    "condition": "annual party venue offers activity add-on"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Live Band",
+    "tier": "commonly-chosen",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Band listed as alternative entertainment\" (context: 200-400 pax annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R136)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "HORA - corporate party venue guide — \"Live music appears in activity add-on group.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R137)",
+    "lastVerified": "2026-12-12",
+    "condition": "annual party venue offers live music as add-on"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Emcee across evening in sample budget\" (context: 200-400 pax annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R138)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "Buddy On Stage - corporate entertainment guide — \"Sample entertainment budget increases scope to emcee plus headline act.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R139)",
+    "lastVerified": "2026-12-12",
+    "condition": "200-400 pax annual day with programme throughout evening"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Lighting Setup",
+    "tier": "commonly-chosen",
+    "source": "Celebrations Party Planner - annual day checklist — \"Lighting in AV budget\" (context: annual day) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R140)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Lighting Setup",
+    "tier": "core",
+    "source": "EventWalaa - office party venue guide — \"Stage lighting appears in explicit whole-office venue requirements.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R141)",
+    "lastVerified": "2026-12-12",
+    "condition": "whole-office annual day/year-end with stage"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "EventWalaa - office party venue guide — \"Mic for small team speeches; sound system for full-scale annual day\" (context: speech or annual day format) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R142)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Sound System",
+    "tier": "core",
+    "source": "EventWalaa - office party venue guide — \"Guide says whole-office format needs sound that reaches back of venue.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R143)",
+    "lastVerified": "2026-12-12",
+    "condition": "whole-office annual day/year-end with stage"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Mithila Events - workplace party packages — \"Separate live balloon artist not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R144)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Office Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "3Cheer Events - farewell and retirement guide — \"Cake in farewell template; general office-party need not established\" (context: short office send-off) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R145)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Decorator",
+    "tier": "optional",
+    "source": "Garniche - house party checklist — \"Host can order supplies and set them up\" (context: informal home party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R146)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Catering crew explicitly unnecessary in guide\" (context: small social at home) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R147)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "Garniche - house party checklist — \"Checklist gives self-cooking prep alternative to private chef.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R148)",
+    "lastVerified": "2026-12-12",
+    "condition": "host self-cooks"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "AFTERVÉ - house party checklist — \"Checklist says order food or arrange caterer; separate staffed catering scope must be confirmed.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R149)",
+    "lastVerified": "2026-12-12",
+    "condition": "food ordered externally or larger hosted meal"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"DJ not needed for normal gathering\" (context: ordinary home get-together) — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R150)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Guide says normal house party can work without a DJ.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R151)",
+    "lastVerified": "2026-12-12",
+    "condition": "host has collaborative playlist and speaker"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Photographer",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Professional photography not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R152)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Videography not specified\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R153)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Garniche - house party checklist — \"Florist absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R154)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Paid entertainer absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R155)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Photo Booth",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Photo booth absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R156)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Live band absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R157)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Dedicated anchor absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R158)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Garniche - house party checklist — \"Candles or fairy lights set up by host\" (context: home ambience) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R159)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Lighting Setup",
+    "tier": "commonly-chosen",
+    "source": "AFTERVÉ - house party checklist — \"Guide includes lights and backup power for outdoor settings; hire only if unavailable.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R160)",
+    "lastVerified": "2026-12-12",
+    "condition": "terrace or lawn"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Garniche - house party checklist — \"Charge Bluetooth speaker for playlist\" (context: ordinary home party) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R161)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "AFTERVÉ - house party checklist — \"Checklist says arrange DJ or speakers, no stated guest threshold.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R162)",
+    "lastVerified": "2026-12-12",
+    "condition": "dance-led party needs more than existing speaker"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Balloons in decoration budget; separate artist absent\" — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R163)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Get-Together / House Party",
+    "category": "Cake Artist",
+    "tier": "optional",
+    "source": "Partie - house party in India — \"Cake not specified in informal party checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R164)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Decorator",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events - farmhouse farewell guide — \"Stage backdrop in checklist\" (context: school or college farmhouse farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R165)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events - farmhouse farewell guide — \"Lunch buffet listed; larger evening requires catering in office planner\" (context: farmhouse celebration) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R166)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Caterer",
+    "tier": "optional",
+    "source": "3Cheer Events - farewell and retirement guide — \"Simple office option compared with larger offsite catered evening.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R167)",
+    "lastVerified": "2026-12-12",
+    "condition": "small office farewell with light snacks"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Caterer",
+    "tier": "commonly-chosen",
+    "source": "3Cheer Events - farewell and retirement guide — \"Guide recommends full catering for larger department format.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R168)",
+    "lastVerified": "2026-12-12",
+    "condition": "larger department offsite evening"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "DJ",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events - farmhouse farewell guide — \"DJ and dance floor in sample programme\" (context: dance-led farmhouse farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R169)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "DJ",
+    "tier": "optional",
+    "source": "Anchor Aiman - office farewell guide — \"60-90-minute programme uses tribute and game; no DJ prescribed.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R170)",
+    "lastVerified": "2026-12-12",
+    "condition": "short office tribute or small lunch"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Photographer",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events - farmhouse farewell guide — \"Group photos in timeline; paid photographer not specified\" (context: farmhouse group event) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R171)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Videographer",
+    "tier": "optional",
+    "source": "Anchor Aiman - office farewell guide — \"Memory wall or video montage offered; professional filming not specified\" (context: speech-led office send-off) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R172)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Florist",
+    "tier": "optional",
+    "source": "Anchor Aiman - office farewell guide — \"Florist not listed separately\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R173)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Entertainer",
+    "tier": "optional",
+    "source": "Anchor Aiman - office farewell guide — \"One team-led game recommended; paid act not specified\" (context: small office send-off) — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R174)",
+    "lastVerified": "2026-12-12"
+  },
+  {
     "occasion": "Farewell Party",
     "category": "Photo Booth",
     "tier": "commonly-chosen",
-    "source": "VR Ashwa (https://www.vrashwa.com/photo-booth-on-rent-for-weddings-parties-events-in-india/) + KumaBooth (https://www.kumabooth.in/) — described as a standard feature for school farewell parties; FAQ identifies farewells among occasions where its booths are a hit (evidence specific to school/college-format farewells, not workplace farewells)",
-    "lastVerified": "2026-11-27"
+    "source": "Effortless Events - farmhouse farewell guide — \"Photo booth at guest arrival and checklist\" (context: school or college farmhouse farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R175)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Live Band",
+    "tier": "optional",
+    "source": "Effortless Events - farmhouse farewell guide — \"Live band absent from checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R176)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Emcee / Host",
+    "tier": "optional",
+    "source": "Anchor Aiman - office farewell guide — \"Colleague-led short tribute is sufficient\" (context: small colleague farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R177)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Emcee / Host",
+    "tier": "commonly-chosen",
+    "source": "Anchor Aiman - farewell guide — \"Professional anchor recommended to maintain programme flow.\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R178)",
+    "lastVerified": "2026-12-12",
+    "condition": "large retirement or senior exit"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Lighting Setup",
+    "tier": "optional",
+    "source": "Effortless Events - farmhouse farewell guide — \"Independent lighting vendor not identified in checklist\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R179)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "Effortless Events - farmhouse farewell guide — \"DJ, sound and mic appear together in checklist\" (context: farmhouse with speeches and dance) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R180)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Sound System",
+    "tier": "commonly-chosen",
+    "source": "Seezen - farewell planning guide — \"Guide matches hall and stage/mic to larger guest band.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R181)",
+    "lastVerified": "2026-12-12",
+    "condition": "30+ guests at banquet or family retirement-style farewell"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Sound System",
+    "tier": "optional",
+    "source": "Seezen - farewell planning guide — \"Small group/conversation format, separate PA not listed.\" — condition inferred from documented format, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R182)",
+    "lastVerified": "2026-12-12",
+    "condition": "6-15 people café lunch or hi-tea"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Balloon Artist",
+    "tier": "optional",
+    "source": "Effortless Events - farmhouse farewell guide — \"Dedicated balloon artist not listed\" — omission or limited evidence, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R183)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Cake Artist",
+    "tier": "commonly-chosen",
+    "source": "3Cheer Events - farewell and retirement guide — \"Cake is part of the simple gathering format\" (context: short office farewell) — checklist/package inference, Inferred (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R184)",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "occasion": "Farewell Party",
+    "category": "Cake Artist",
+    "tier": "commonly-chosen",
+    "source": "3Cheer Events - farewell and retirement guide — \"“cake, a few speeches, a card everyone signs”\" — explicit guidance or alternative, Direct (Tendr_Vendor_Necessity_Tiers.pdf, captured 12 Dec 2026, row R185)",
+    "lastVerified": "2026-12-12",
+    "condition": "small in-office send-off"
   }
 ]
