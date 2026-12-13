@@ -1070,6 +1070,33 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
     if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
   });
 
+  // Conditional exclusions from Tendr_Vendor_Necessity_Tiers.pdf's `condition`
+  // rows (occasionCategoryEvidence.json) — the first ones actually wired into
+  // code rather than left as documentation. Each demotes a category's base
+  // "commonly-chosen" tier back to optional for the specific guest count/venue
+  // the research found it stops being a default add — never removes a category
+  // from getEssentialCategories()'s set, so the "Every [occasion] books these"
+  // tier is untouched regardless of any of these matching.
+  const essentialSet = getEssentialCategories(occasion);
+  const CONDITIONAL_EXCLUSIONS = [
+    // R127: "Restaurants usually include food and service in a per-person price"
+    { occasion: "Office Party", category: "Caterer",
+      matches: () => venue.includes("restaurant") && Number(guests) < 40 },
+    // R182: small group/conversation format, separate PA not listed
+    { occasion: "Farewell Party", category: "Sound System",
+      matches: () => Number(guests) >= 6 && Number(guests) <= 15 },
+    // R039: "Many hosts make one signature dish at home"
+    { occasion: "Kitty Party", category: "Caterer",
+      matches: () => venue.includes("home") && Number(guests) >= 8 && Number(guests) <= 25 },
+    // R020: home budget and focal styling guidance support a smaller DIY setup
+    { occasion: "Diwali Party", category: "Decorator",
+      matches: () => venue.includes("home") },
+  ];
+  CONDITIONAL_EXCLUSIONS.forEach(rule=>{
+    if(occasion.name!==rule.occasion || essentialSet.includes(rule.category)) return;
+    if(recs.has(rule.category) && rule.matches()) recs.delete(rule.category);
+  });
+
   // Real-booking expansion: once enough actual customers for this occasion +
   // this guest band + this venue type ended up booking (not just shown) a
   // category, that real adoption rate promotes it here too — the "learns from
