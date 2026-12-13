@@ -28,6 +28,18 @@ const HeartIcon = ({ color = "#7DD3FC", size = 22 }) => (
     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
   </svg>
 );
+// The main button's own resting face — deliberately generic (not the shortlist
+// bag, or any other single slot's icon) since it represents whichever slots
+// happen to be active, not any one of them specifically. The bag/heart/
+// clipboard icons only ever appear inside the popped-open stack below.
+const GlassIcon = ({ color = GOLD, size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+  </svg>
+);
 
 // Shared "glass" floating launcher — merges the three slots (vendor shortlist,
 // the Fun Activities/Gift Hampers/Stationery extras cart, and "In Planning")
@@ -142,7 +154,7 @@ export default function FloatingLauncher() {
           onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.07)"; e.currentTarget.style.boxShadow = "0 12px 36px rgba(44,26,14,0.28)"; }}
           onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 8px 28px rgba(44,26,14,0.2)"; }}
         >
-          <BagIcon />
+          <GlassIcon />
           <span style={{ position: "absolute", top: -4, right: -4, width: 20, height: 20, borderRadius: "50%", background: GOLD, color: "#fff", fontSize: 11, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, border: `2px solid ${CREAM}`, animation: "fl-pop 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
             {totalBadge}
           </span>
