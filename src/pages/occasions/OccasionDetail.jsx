@@ -1079,31 +1079,64 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
     if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
   });
 
-  // Conditional exclusions from Tendr_Vendor_Necessity_Tiers.pdf's `condition`
-  // rows (occasionCategoryEvidence.json) — the first ones actually wired into
-  // code rather than left as documentation. Each demotes a category's base
-  // "commonly-chosen" tier back to optional for the specific guest count/venue
-  // the research found it stops being a default add — never removes a category
-  // from getEssentialCategories()'s set, so the "Every [occasion] books these"
-  // tier is untouched regardless of any of these matching.
-  const essentialSet = getEssentialCategories(occasion);
-  const CONDITIONAL_EXCLUSIONS = [
-    // R127: "Restaurants usually include food and service in a per-person price"
-    { occasion: "Office Party", category: "Caterer",
-      matches: () => venueType==="Restaurant" && Number(guests) < 40 },
-    // R182: small group/conversation format, separate PA not listed
-    { occasion: "Farewell Party", category: "Sound System",
+  // Conditional tier rules sourced from occasionCategoryEvidence.json's
+  // `condition` rows (Tendr_Vendor_Necessity_Tiers.pdf + the 13 Dec 2026
+  // Tendr_Vendor_Booking_Tiers_and_Conditions.pdf) — the ones specific enough
+  // to check against real guest-count/venue-type inputs, actually wired into
+  // code rather than left as documentation. All categories are treated
+  // equally here by design: a rule can demote a category out of the recs set
+  // or promote one in regardless of whether it's normally core/commonly-
+  // chosen/optional, since these are sourced, event-detail-specific findings
+  // rather than a general claim about the whole occasion.
+  const CONDITIONAL_TIER_RULES = [
+    // Demotions: sourced guest-count/venue scenarios where a usually-included
+    // category is commonly skipped.
+    { occasion: "Office Party", category: "Caterer", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=20 && Number(guests)<=60 },
+    { occasion: "Office Party", category: "Decorator", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=20 && Number(guests)<=60 },
+    { occasion: "Office Party", category: "DJ", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=20 && Number(guests)<=60 },
+    { occasion: "Farewell Party", category: "Sound System", action: "demote",
       matches: () => Number(guests) >= 6 && Number(guests) <= 15 },
-    // R039: "Many hosts make one signature dish at home"
-    { occasion: "Kitty Party", category: "Caterer",
+    { occasion: "Farewell Party", category: "Decorator", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=6 && Number(guests)<=15 },
+    { occasion: "Farewell Party", category: "Caterer", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=20 && Number(guests)<=60 },
+    { occasion: "Farewell Party", category: "Photographer", action: "demote",
+      matches: () => venueType==="Restaurant" && Number(guests)>=6 && Number(guests)<=15 },
+    { occasion: "Kitty Party", category: "Caterer", action: "demote",
       matches: () => venueType==="Home / Apartment" && Number(guests) >= 8 && Number(guests) <= 25 },
-    // R020: home budget and focal styling guidance support a smaller DIY setup
-    { occasion: "Diwali Party", category: "Decorator",
+    { occasion: "Kitty Party", category: "Caterer", action: "demote",
+      matches: () => venueType==="Restaurant" },
+    { occasion: "Diwali Party", category: "Decorator", action: "demote",
       matches: () => venueType==="Home / Apartment" },
+    { occasion: "Housewarming", category: "Decorator", action: "demote",
+      matches: () => venueType==="Home / Apartment" && Number(guests) < 30 },
+    { occasion: "Naming Ceremony", category: "Decorator", action: "demote",
+      matches: () => venueType==="Home / Apartment" && Number(guests)>=15 && Number(guests)<=30 },
+    { occasion: "Naming Ceremony", category: "Caterer", action: "demote",
+      matches: () => venueType==="Home / Apartment" && Number(guests)>=15 && Number(guests)<=30 },
+    { occasion: "Retirement Party", category: "Photographer", action: "demote",
+      matches: () => venueType==="Home / Apartment" },
+    // Promotions: sourced guest-count/venue scenarios where a usually-skipped
+    // category becomes a common add.
+    { occasion: "Anniversary Celebration", category: "Videographer", action: "promote",
+      matches: () => venueType==="Garden / Lawn" && Number(guests)>=60 && Number(guests)<=150 },
+    { occasion: "Diwali Party", category: "DJ", action: "promote",
+      matches: () => venueType==="Garden / Lawn" && Number(guests)>=120 && Number(guests)<=400 },
+    { occasion: "Farewell Party", category: "DJ", action: "promote",
+      matches: () => venueType==="Garden / Lawn" },
+    { occasion: "Get-Together / House Party", category: "Caterer", action: "promote",
+      matches: () => venueType==="Home / Apartment" && Number(guests) > 50 },
   ];
-  CONDITIONAL_EXCLUSIONS.forEach(rule=>{
-    if(occasion.name!==rule.occasion || essentialSet.includes(rule.category)) return;
-    if(recs.has(rule.category) && rule.matches()) recs.delete(rule.category);
+  CONDITIONAL_TIER_RULES.forEach(rule=>{
+    if(occasion.name!==rule.occasion || !rule.matches()) return;
+    if(rule.action==="demote") {
+      recs.delete(rule.category);
+    } else if(!recs.has(rule.category) && categoryFitsBudget(rule.category, occasion.name, budget, guests, venueType, theme, ageGroups)) {
+      recs.add(rule.category);
+    }
   });
 
   // Real-booking expansion: once enough actual customers for this occasion +
