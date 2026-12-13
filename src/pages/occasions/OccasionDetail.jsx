@@ -86,6 +86,17 @@ const VENUE_TYPES = [
   { id:"Outdoor / Open Air",icon:"☀️" },
 ];
 
+// Canonical venue classification used by the recommendation logic below (the
+// generic Lighting/Sound boost, venueBucketOf, and the conditional-exclusion
+// rules) -- exact matches against VENUE_TYPES' real ids, not substring
+// guessing. venueType can only ever be one of these 6 ids or "" (set from the
+// venue picker buttons / restored from a saved snapshot of one), so a venue
+// never matches more than one bucket here, unlike the old substring checks
+// which also listed "farmhouse"/"banquet"/"hall" -- words that don't appear
+// in any of the 6 real options and so could never actually match anything.
+const OUTDOOR_VENUE_TYPES = new Set(["Garden / Lawn", "Outdoor / Open Air", "Rooftop / Terrace"]);
+const HALL_VENUE_TYPES = new Set(["Community Centre"]);
+
 const ALL_VENDORS = [
   "Decorator","Caterer","DJ","Photographer","Videographer",
   "Florist","Entertainer","Photo Booth","Live Band","Emcee / Host",
@@ -1010,9 +1021,8 @@ function guestBandOf(guestCount) {
   return "xlarge";
 }
 function venueBucketOf(venueType) {
-  const v = (venueType || "").toLowerCase();
-  if (/garden|outdoor|farmhouse|rooftop/.test(v)) return "outdoor";
-  if (/banquet|hall|community/.test(v)) return "hall";
+  if (OUTDOOR_VENUE_TYPES.has(venueType)) return "outdoor";
+  if (HALL_VENUE_TYPES.has(venueType)) return "hall";
   return "other";
 }
 const CATEGORY_INSIGHT_PROMOTE_THRESHOLD = 0.5; // conversion rate above which real bookings promote a category
@@ -1020,12 +1030,11 @@ const CATEGORY_INSIGHT_PROMOTE_THRESHOLD = 0.5; // conversion rate above which r
 function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, categoryInsights) {
   const recs = new Set(getEssentialCategories(occasion));
   if(BALLOON_RECOMMENDED_OCCASIONS.has(occasion.id)) recs.add("Balloon Artist");
-  const venue=(venueType||"").toLowerCase();
-  if(venue.includes("garden")||venue.includes("outdoor")||venue.includes("farmhouse")||venue.includes("rooftop")) {
+  if(OUTDOOR_VENUE_TYPES.has(venueType)) {
     recs.add("Lighting Setup");
     recs.add("Sound System"); // open-air needs amplification, not just lighting
   }
-  if(venue.includes("banquet")||venue.includes("hall")||venue.includes("community")) {
+  if(HALL_VENUE_TYPES.has(venueType)) {
     recs.add("Sound System");
     recs.add("Lighting Setup"); // enclosed hall-type venues benefit from both, not just audio
   }
@@ -1066,7 +1075,7 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
     if(!ALL_VENDORS.includes(cat)||recs.has(cat)) return;
     // The one sourced caveat from that research: Navratri/Garba lighting recommendations
     // were found for organised society/community/college events, not small home setups.
-    if(occasion.name==="Navratri / Garba Night" && cat==="Lighting Setup" && venue.includes("home")) return;
+    if(occasion.name==="Navratri / Garba Night" && cat==="Lighting Setup" && venueType==="Home / Apartment") return;
     if(categoryFitsBudget(cat, occasion.name, budget, guests, venueType, theme, ageGroups)) recs.add(cat);
   });
 
@@ -1081,16 +1090,16 @@ function getRecommended(occasion, theme, ageGroups, venueType, budget, guests, c
   const CONDITIONAL_EXCLUSIONS = [
     // R127: "Restaurants usually include food and service in a per-person price"
     { occasion: "Office Party", category: "Caterer",
-      matches: () => venue.includes("restaurant") && Number(guests) < 40 },
+      matches: () => venueType==="Restaurant" && Number(guests) < 40 },
     // R182: small group/conversation format, separate PA not listed
     { occasion: "Farewell Party", category: "Sound System",
       matches: () => Number(guests) >= 6 && Number(guests) <= 15 },
     // R039: "Many hosts make one signature dish at home"
     { occasion: "Kitty Party", category: "Caterer",
-      matches: () => venue.includes("home") && Number(guests) >= 8 && Number(guests) <= 25 },
+      matches: () => venueType==="Home / Apartment" && Number(guests) >= 8 && Number(guests) <= 25 },
     // R020: home budget and focal styling guidance support a smaller DIY setup
     { occasion: "Diwali Party", category: "Decorator",
-      matches: () => venue.includes("home") },
+      matches: () => venueType==="Home / Apartment" },
   ];
   CONDITIONAL_EXCLUSIONS.forEach(rule=>{
     if(occasion.name!==rule.occasion || essentialSet.includes(rule.category)) return;
