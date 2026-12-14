@@ -4,8 +4,14 @@
     "note": "Tendr's own 'what's included' bullet lists, rewritten per category from patterns observed across real vendor includes/excludes text collected in occasionVendorPricing.json (grouped by low/mid/high real price). Never a direct quote of any one vendor — a synthesis of what low vs. mid vs. high-priced real packages in that category typically contain. Category-level only (not per-occasion) given the data volume needed to do this reliably per occasion."
   },
   "_decoratorEnrichment": {
-    "_note": "Decorator-only venue/theme enrichment, synthesized from real theme-specific vendor packages (research pass 2026-11-26) — the one category with enough real theme/venue evidence (14 of 18 occasions) to go beyond a flat category-level description. byOccasion is checked first (most specific real evidence); byTag adds broader cross-occasion accents when the customer's theme tags match. Both are additive layers on top of the base Decorator items, never a replacement. Widened 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf — new Get-Together / House Party and Office Party entries, plus a second corroborating bullet for Bachelorette / Bachelor Party, Baby Shower and Holi Party, all from standalone priced (D-tagged) listings; the PDF's own 'Vqueue warning' (Birthday, Bachelorette, Farewell, Kitty and Retirement bundles reusing one generic whole-event catalogue at identical prices) was treated as non-occasion-specific and excluded. A Gender Reveal entry was added in that pass but removed 14 Dec 2026 when the occasion itself was removed app-wide (PC-PNDT Act prenatal-disclosure concern). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Decorator-only venue/theme enrichment, synthesized from real theme-specific vendor packages (research pass 2026-11-26) — the one category with enough real theme/venue evidence (14 of 18 occasions) to go beyond a flat category-level description. byOccasion is checked first (most specific real evidence); byTag adds broader cross-occasion accents when the customer's theme tags match. Both are additive layers on top of the base Decorator items, never a replacement. Widened 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf — new Get-Together / House Party and Office Party entries, plus a second corroborating bullet for Bachelorette / Bachelor Party, Baby Shower and Holi Party, all from standalone priced (D-tagged) listings; the PDF's own 'Vqueue warning' (Birthday, Bachelorette, Farewell, Kitty and Retirement bundles reusing one generic whole-event catalogue at identical prices) was treated as non-occasion-specific and excluded. A Gender Reveal entry was added in that pass but removed 14 Dec 2026 when the occasion itself was removed app-wide (PC-PNDT Act prenatal-disclosure concern). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Birthday Party (High) and Kitty Party (Medium) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Birthday Party": [
+        "150 metallic balloons in three colours, a half-garland, a 16-inch age foil, a birthday banner, metallic curtains, a butterfly set and ribbons"
+      ],
+      "Kitty Party": [
+        "A balloon background, styled tables and a photo corner — quantities and duration aren't published"
+      ],
       "Baby Shower": [
         "Marigolds, diyas and rangoli accents for a traditional setup",
         "Price tiers also run from a simple balloon-ring installation, through a named backdrop with pastel balloon clouds and organza draping, up to a boho-styled setup with cane arches, macrame and pampas accents"
@@ -99,8 +105,20 @@
     }
   },
   "_catererEnrichment": {
-    "_note": "Caterer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Caterer items, Premium tier only — same pattern as _decoratorEnrichment. byAgeGroup added 2026-11-27 from 3 independent birthday caterers (Eden Caterers, Bengaluru; Shree Ram Caterers, Noida; Shree Radhe Caterers, Ahmedabad): all three corroborate a separate kids' food counter, 2 of 3 corroborate a distinct teen-oriented spread, and Eden publishes a full elders' menu (directionally corroborated by Shree Ram's 'reduce spice, more traditional dishes' note, though Shree Ram has no fixed menu). Applied in addition to the existing kids-vs-adults raw hardcoded swap, never a replacement. Widened 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf (548 real vendor-package observations, D/B/G/U evidence-hierarchy tagged) — new Anniversary Celebration, Birthday Party, Get-Together / House Party, Office Party and Retirement Party entries, plus a second corroborating bullet added to Housewarming and Kitty Party, all from standalone priced (D-tagged) vendor listings only; generic/bundle-reused (G/low-confidence-B) rows from that PDF were not used. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Caterer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Caterer items, Premium tier only — same pattern as _decoratorEnrichment. byAgeGroup added 2026-11-27 from 3 independent birthday caterers (Eden Caterers, Bengaluru; Shree Ram Caterers, Noida; Shree Radhe Caterers, Ahmedabad): all three corroborate a separate kids' food counter, 2 of 3 corroborate a distinct teen-oriented spread, and Eden publishes a full elders' menu (directionally corroborated by Shree Ram's 'reduce spice, more traditional dishes' note, though Shree Ram has no fixed menu). Applied in addition to the existing kids-vs-adults raw hardcoded swap, never a replacement. Widened 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf (548 real vendor-package observations, D/B/G/U evidence-hierarchy tagged) — new Anniversary Celebration, Birthday Party, Get-Together / House Party, Office Party and Retirement Party entries, plus a second corroborating bullet added to Housewarming and Kitty Party, all from standalone priced (D-tagged) vendor listings only; generic/bundle-reused (G/low-confidence-B) rows from that PDF were not used. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Naming Ceremony (High), First Birthday (Medium), Graduation Celebration (High) and Farewell Party (High) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Naming Ceremony": [
+        "A sattvik suggested menu: peas pulao and jeera rice, dal fry, matar paneer, aloo gobi, poori, phulka, samosa and rasgulla, with raita, salad, papad, water and tableware — final menu and service format to confirm"
+      ],
+      "First Birthday": [
+        "A first-birthday menu guide distinguishes an Ayush Homam ritual meal (vada, beans poriyal, kootu, lemon rice, sambar, rasam, milk payasam, curd rice) from the separate party menu — a sample menu, not a contracted service"
+      ],
+      "Graduation Celebration": [
+        "Graduation-specific full-service catering offers seated meals, banquets or finger food with trained chefs and wait staff, including vegetarian and egg-free dietary customization — menu quote required"
+      ],
+      "Farewell Party": [
+        "A farewell/college-specific menu with chicken Hyderabadi biryani, veg dum biryani and egg biryani options, with campus delivery and setup integrated into the per-plate quote"
+      ],
       "Housewarming": [
         "Gruhapravesam-style breakfast with pongal and sweet pongal, banana-leaf lunch, vadai and sweets — caterer brings own cooking vessels so the new kitchen isn't used first",
         "A separate real 20/40/60-guest matrix (same vendor family as Birthday Party and Get-Together / House Party) runs 4/6/8 courses by tier, with a live food station reserved for the top tier and helper staffing scaling with headcount within each tier"
@@ -178,8 +196,26 @@
     }
   },
   "_djEnrichment": {
-    "_note": "DJ occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base DJ items, Premium tier only — same pattern as _decoratorEnrichment. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "DJ occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base DJ items, Premium tier only — same pattern as _decoratorEnrichment. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Baby Shower, Anniversary Celebration, Kitty Party (Medium), Office Party, Get-Together / House Party (High) and Farewell Party (Medium) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Baby Shower": [
+        "An occasion-specific 3-hour baby shower package explicitly lists a DJ with 2 speakers; a smaller variant omits the DJ"
+      ],
+      "Anniversary Celebration": [
+        "A 4-5 hour private-celebration DJ performance with audience-led dance music — one real 25th-anniversary booking is documented, though equipment detail isn't confirmed"
+      ],
+      "Kitty Party": [
+        "A small-party DJ option expressly covers kitty gatherings with venue-sized speakers, dance lights and cordless mics — the same option is also used for birthdays/house parties, so it isn't a unique kitty repertoire"
+      ],
+      "Office Party": [
+        "An office-specific set covers Bollywood, Punjabi, commercial and retro music adjusted to the crowd, with artist sourcing and sound coordination offered"
+      ],
+      "Get-Together / House Party": [
+        "A house-party standard tier covers up to 70 guests with 2 top speakers and a professional controller for up to 5 hours; an artist-only tier runs up to 4 hours for venues that already have equipment"
+      ],
+      "Farewell Party": [
+        "A campus farewell tender specifies a named DJ for a 2-hour slot with a DJM mixer and 2-4 CDJs, plus an artist table and console — a buyer requirement, not a confirmed completed booking"
+      ],
       "Birthday Party": [
         "Music adapted for both kids and adults, with dedicated moments built in for cake-cutting, the birthday song and games"
       ],
@@ -249,8 +285,20 @@
     }
   },
   "_soundSystemEnrichment": {
-    "_note": "Sound System enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line spanning Birthday Party through large festivals/corporate events; no venue split stated for this family. Matched only when the guest count falls inside a stated band — never interpolated; there is a genuine, unmatched gap between 200 and 300 guests in the source data, left as a gap rather than invented. byTag.outdoor added 2026-11-27 from two independent AV vendors (INDIATECH247, Delhi NCR and Pani Productions, Bengaluru) documenting real outdoor-specific equipment/setup changes, not just price. Florist, Entertainer and Live Band were also researched for an indoor/outdoor content split this round but returned nothing usable (wedding-mandap-specific design practices, logistics-only adaptation with no stated content change, and stage-size technical riders respectively) — no enrichment added for those. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Rental World, EventsAdda, ProjectorForRent and others, Hyderabad/Delhi NCR) — occasion-specific package/venue considerations, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Sound System enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line spanning Birthday Party through large festivals/corporate events; no venue split stated for this family. Matched only when the guest count falls inside a stated band — never interpolated; there is a genuine, unmatched gap between 200 and 300 guests in the source data, left as a gap rather than invented. byTag.outdoor added 2026-11-27 from two independent AV vendors (INDIATECH247, Delhi NCR and Pani Productions, Bengaluru) documenting real outdoor-specific equipment/setup changes, not just price. Florist, Entertainer and Live Band were also researched for an indoor/outdoor content split this round but returned nothing usable (wedding-mandap-specific design practices, logistics-only adaptation with no stated content change, and stage-size technical riders respectively) — no enrichment added for those. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Rental World, EventsAdda, ProjectorForRent and others, Hyderabad/Delhi NCR) — occasion-specific package/venue considerations, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Baby Shower, Kitty Party, Holi Party and Farewell Party entries (all Medium); the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Baby Shower": [
+        "Two speakers are included with the DJ in a specifically described baby-shower tier covering a 3-hour overall event slot — no independent sound hire or mic specs published"
+      ],
+      "Kitty Party": [
+        "A small-party DJ/sound option explicitly covers kitty gatherings, with venue-sized speakers, wireless mics and dance lamps — speaker size/number isn't stated and the DJ is bundled in"
+      ],
+      "Holi Party": [
+        "A campus Holi rental spec calls for 4 tops and 4 bass speakers on the ritual day, stepping up to 16 tops and 14 bass speakers the next day, plus a PA system, 4 wired/wireless mics, 2 mic stands and 2 podium mics — a procurement specification at campus scale, not a confirmed award"
+      ],
+      "Farewell Party": [
+        "An institutional farewell scope requests 12 line-array speakers, 8 subs, 4 sidefills, 4 monitors, a digital mixer, 4 cordless and 2 podium microphones — a procurement specification, not an awarded vendor package"
+      ],
       "Birthday Party": [
         "For cake announcements and music, start with a single portable powered speaker and mic; a staffed party can step up to two boxes, a mixer and two wireless mics."
       ],
@@ -307,8 +355,17 @@
     }
   },
   "_lightingSetupEnrichment": {
-    "_note": "Lighting Setup enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line, same family as _soundSystemEnrichment. Matched only when the guest count falls inside a stated band — never interpolated; same unmatched 200-300 guest gap as Sound System. byTag.outdoor added 2026-11-27, primarily from INDIATECH247 (Delhi NCR) — truss mounting, weather-rated fixtures and pole-mounted LED bars added outdoors vs. the indoor PAR-can/moving-head/profile-spot baseline; the weatherproofing detail is corroborated by a second vendor (S S Sound & Events), though no matching indoor rig from that vendor was found for full comparison. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Born To Party, Namma Visuals, Pratik Decorators, ProjectorForRent and others) — occasion-specific package/venue considerations, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Lighting Setup enrichment. byGuestBand from Artist Management Companies (research pass 2026-11-27) — confirmed Basic/Professional/Premium rental line, same family as _soundSystemEnrichment. Matched only when the guest count falls inside a stated band — never interpolated; same unmatched 200-300 guest gap as Sound System. byTag.outdoor added 2026-11-27, primarily from INDIATECH247 (Delhi NCR) — truss mounting, weather-rated fixtures and pole-mounted LED bars added outdoors vs. the indoor PAR-can/moving-head/profile-spot baseline; the weatherproofing detail is corroborated by a second vendor (S S Sound & Events), though no matching indoor rig from that vendor was found for full comparison. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Born To Party, Namma Visuals, Pratik Decorators, ProjectorForRent and others) — occasion-specific package/venue considerations, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Holi Party (Medium), Housewarming (High) and Farewell Party (Medium) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Holi Party": [
+        "A campus Holi tender specifies 600ft of string lights along the gate-to-sports-complex entry plus 50ft of green LED lights for a tree — a requested installation at campus scale, not a completed booking"
+      ],
+      "Housewarming": [
+        "A building lighting installation of warm-white LED strings, offered as a 30-set or 90-set package with 2 or 3 days of service — terrace/balcony support is required, other decor excluded"
+      ],
+      "Farewell Party": [
+        "A bespoke campus production calls for 20 LED pars, 10-20 washes, 8 pars, 20 beam fixtures, 4 blinders, 10 strobes, a follow spot and a 40x24ft truss — a requested spec, not a confirmed booking"
+      ],
       "Birthday Party": [
         "A PAR/focus light add-on is enough to light the backdrop or cake corner; a moving-head dance rig is a separate, pricier package."
       ],
@@ -361,8 +418,20 @@
     }
   },
   "_photographerEnrichment": {
-    "_note": "Photographer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Photographer items, Premium tier only — same pattern as _decoratorEnrichment. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Photographer occasion-specific enrichment, synthesized from real occasion-tailored vendor packages (research pass 2026-11-27). Additive layer on top of the base Photographer items, Premium tier only — same pattern as _decoratorEnrichment. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Anniversary Celebration, Bachelorette / Bachelor Party, Kitty Party and Get-Together / House Party entries (all Medium); the PDF's own Partial/Not-found rows were excluded (including the Graduation Celebration row, which the source itself flags as a formal convocation tender, not a private party).",
     "byOccasion": {
+      "Anniversary Celebration": [
+        "A dedicated anniversary offering covers couple portraits and anniversary-specific coverage choices, though photo count and duration aren't confirmed"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "Bachelorette coverage spans bride-to-be portraits, group candids and poolside/cocktail party scenes, with traditional, candid and pro photo-style choices"
+      ],
+      "Kitty Party": [
+        "A vendor specifically covers kitty gatherings with candids, group photographs and host portraits, though counts and hours aren't published"
+      ],
+      "Get-Together / House Party": [
+        "Home gatherings are expressly covered with candid guest moments, group photos and host portraits, including outdoor and low-light venue coverage"
+      ],
       "Birthday Party": [
         "Pre-arrival shots of the themed backdrop, cake table and return gifts, plus dedicated cake-cutting and games coverage"
       ],
@@ -395,8 +464,17 @@
     "byTag": {}
   },
   "_liveBandEnrichment": {
-    "_note": "Live Band occasion-agnostic guest-count enrichment (research pass 2026-11-27, Magnevents agency booking menu, India — single source; the one other candidate, Yogi Music/SoulStrings, had internally conflicting labels/instrument counts and was rejected). Agency package, not an artist-specific contract — capacity bands as published overlap at their boundaries (30-100/100-500/500+); the shared boundary guest count is resolved to the richer/higher tier. No indoor/outdoor split published. Entertainer, Photo Booth, Florist and Emcee/Host returned no usable guest-band family this round (single conflicting source or occasion-format-only differences, not capacity) — left without enrichment rather than forcing weak evidence. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Spectrum World, Tune and Tune, Parin Mehta, Pramod Music, Magnevents and others) — occasion-specific repertoire/format, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Live Band occasion-agnostic guest-count enrichment (research pass 2026-11-27, Magnevents agency booking menu, India — single source; the one other candidate, Yogi Music/SoulStrings, had internally conflicting labels/instrument counts and was rejected). Agency package, not an artist-specific contract — capacity bands as published overlap at their boundaries (30-100/100-500/500+); the shared boundary guest count is resolved to the richer/higher tier. No indoor/outdoor split published. Entertainer, Photo Booth, Florist and Emcee/Host returned no usable guest-band family this round (single conflicting source or occasion-format-only differences, not capacity) — left without enrichment rather than forcing weak evidence. byOccasion added 2026-12-11 from Tendr_Vendor_Price_Research.pdf (Spectrum World, Tune and Tune, Parin Mehta, Pramod Music, Magnevents and others) — occasion-specific repertoire/format, not just price. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Baby Shower (Medium), Diwali Party (High) and Housewarming (Medium) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Baby Shower": [
+        "A Bengaluru live set offers two performers for 2 hours with guest sound and recording, plus an occasion-specific lullaby/custom song — worth confirming whether a two-piece ensemble meets this category's definition of a band"
+      ],
+      "Diwali Party": [
+        "A festive classical opening followed by Bollywood/Desi pop, with live vocalists, drums and guitar — the vendor's rider lists two 15-inch tops, two 18-inch subs, four wireless mics and a touring sound engineer, though rider-hire inclusion should be confirmed"
+      ],
+      "Housewarming": [
+        "The same provider also offers housewarming bhajans: a two-performer, 2-hour live set with guest sound and recording — a devotional format distinct from the usual dance-band booking"
+      ],
       "Birthday Party": [
         "Personal song dedications or an interactive set suit a milestone birthday; stage and smoke effects depend on the venue."
       ],
@@ -450,8 +528,26 @@
     }
   },
   "_cakeArtistEnrichment": {
-    "_note": "Cake Artist enrichment. byGuestBand combines two independent vendors (research pass 2026-11-27): FNP (10-12 and 20-24 servings) and YummyCake, Delhi NCR (25-30, 35-40, 45-50 servings) — vendor-specific serving counts, non-overlapping; gaps between stated bands (13-19, 31-34, 41-44 servings, and above 50) intentionally left unfilled. byOccasion added 2026-11-27 from TheBakers, Gurgaon and Delhi — design-only differences (occasion-specific decoration/motif), not occasion-specific flavours; their general online menu's flavour range is unrelated to occasion. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, a second Baby Shower source, Newborn Welcome, Naming Ceremony, Housewarming, Graduation Celebration, Retirement Party, Diwali Party) — vendor name/city only, source links not recoverable from PDF text extraction. Widened again 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf — a new Office Party entry from a standalone priced (D-tagged) listing (a Gender Reveal entry was added in that same pass but removed 14 Dec 2026 when the occasion itself was removed app-wide, PC-PNDT Act prenatal-disclosure concern).",
+    "_note": "Cake Artist enrichment. byGuestBand combines two independent vendors (research pass 2026-11-27): FNP (10-12 and 20-24 servings) and YummyCake, Delhi NCR (25-30, 35-40, 45-50 servings) — vendor-specific serving counts, non-overlapping; gaps between stated bands (13-19, 31-34, 41-44 servings, and above 50) intentionally left unfilled. byOccasion added 2026-11-27 from TheBakers, Gurgaon and Delhi — design-only differences (occasion-specific decoration/motif), not occasion-specific flavours; their general online menu's flavour range is unrelated to occasion. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, a second Baby Shower source, Newborn Welcome, Naming Ceremony, Housewarming, Graduation Celebration, Retirement Party, Diwali Party) — vendor name/city only, source links not recoverable from PDF text extraction. Widened again 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf — a new Office Party entry from a standalone priced (D-tagged) listing (a Gender Reveal entry was added in that same pass but removed 14 Dec 2026 when the occasion itself was removed app-wide, PC-PNDT Act prenatal-disclosure concern). Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — 6 new High-confidence entries (Birthday Party, Bachelorette / Bachelor Party, Navratri / Garba Night, Holi Party, Get-Together / House Party, Farewell Party); the PDF's own Kitty Party row was excluded as Partial/generic (designs not distinct to kitty parties).",
     "byOccasion": {
+      "Birthday Party": [
+        "A round vanilla cream cake, 1kg (contains egg), serving roughly 10-12 guests"
+      ],
+      "Bachelorette / Bachelor Party": [
+        "A custom 'goodbye single life' cake with fondant couple figures — colours, toppers and size configurable"
+      ],
+      "Navratri / Garba Night": [
+        "A 2.5kg eggless chocolate cake with two tiers, white ganache, edible dandiya-dancer figures and a rangoli motif"
+      ],
+      "Holi Party": [
+        "A colour-splash cake with multicolour sprayed icing and sugar roses, in 1kg (7-8 servings, eggless) or 1.5kg (10-12 servings) sizes"
+      ],
+      "Get-Together / House Party": [
+        "A sculpted jacuzzi-party cake or a beer-mug designer cake, each 2kg, with 24-hour advance notice for custom orders"
+      ],
+      "Farewell Party": [
+        "A 1kg shirt-and-tie or travel-themed fondant cake, or a 1.5kg motorcycle-theme cake, with 24-hour advance ordering"
+      ],
       "Office Party": [
         "Corporate cakes scale from a branded eggless cupcake for a quick celebration, through a milestone/anniversary cake with company logo and brand colours, up to a bespoke cake with fondant branding and desk-accessory details, priced and scaled by weight"
       ],
@@ -527,8 +623,29 @@
     }
   },
   "_balloonArtistEnrichment": {
-    "_note": "Balloon Artist enrichment. byGuestBand sourced 2026-11-27 from Little Celebrations, Noida — a bespoke full-party package vendor, not a balloon-only decorator; only the balloon-count/backdrop-size portions of their package were extracted, the rest (host, cake, games) is out of scope for this category. byOccasion added 2026-11-27 from CherishX, Delhi NCR — a genuine balloon-installation vendor, occasion-specific physical inclusions (not just a generic 'Balloon Surprise' with selectable colours). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, Baby Shower, Newborn Welcome, Naming Ceremony, Office Party, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction. The source's 8th row (Birthday Party, Zappi, Mumbai) documents a live balloon-twisting performer rather than an installation, which the source itself notes may belong under a different category than this installation-based Balloon Artist content model — deliberately excluded here, flagged for a product decision rather than silently merged either way. Birthday Party added 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf, which resolves that earlier flag: four independent vendors (Cheery Co., BalloonDekor, Born To Banger, PartySquare) all confirm genuine live balloon-twisting for kids' birthdays as this category's own real-world definition ('Balloon Artist means live twisting, not the decorator's balloon installation', per that source) — distinct from, and now added alongside, the installation-based content above for other occasions.",
+    "_note": "Balloon Artist enrichment. byGuestBand sourced 2026-11-27 from Little Celebrations, Noida — a bespoke full-party package vendor, not a balloon-only decorator; only the balloon-count/backdrop-size portions of their package were extracted, the rest (host, cake, games) is out of scope for this category. byOccasion added 2026-11-27 from CherishX, Delhi NCR — a genuine balloon-installation vendor, occasion-specific physical inclusions (not just a generic 'Balloon Surprise' with selectable colours). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (First Birthday, Baby Shower, Newborn Welcome, Naming Ceremony, Office Party, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction. The source's 8th row (Birthday Party, Zappi, Mumbai) documents a live balloon-twisting performer rather than an installation, which the source itself notes may belong under a different category than this installation-based Balloon Artist content model — deliberately excluded here, flagged for a product decision rather than silently merged either way. Birthday Party added 13 Dec 2026 from Tendr_Vendor_Package_Inclusions_by_Occasion_and_Tier.pdf, which resolves that earlier flag: four independent vendors (Cheery Co., BalloonDekor, Born To Banger, PartySquare) all confirm genuine live balloon-twisting for kids' birthdays as this category's own real-world definition ('Balloon Artist means live twisting, not the decorator's balloon installation', per that source) — distinct from, and now added alongside, the installation-based content above for other occasions. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — that source defaults Balloon Artist to a live sculptor/twister and rated its 7 matching rows (Anniversary Celebration, Graduation Celebration, Diwali Party, Kitty Party, Retirement Party, Get-Together / House Party, Farewell Party) only 'Partial', since none describe live twisting. Per this file's own established convention above — Balloon Artist already covers installation work (arches, pillars, backdrops) for every occasion except Birthday Party's live-twisting entry — all 7 are merged here as installation content, consistent with the existing model rather than the source's stricter default.",
     "byOccasion": {
+      "Anniversary Celebration": [
+        "A named anniversary balloon-decor installation — no live sculptor or twisting spec, consistent with this category's installation-based content for non-Birthday-Party occasions"
+      ],
+      "Graduation Celebration": [
+        "200-260 mixed-size balloons with 4-6 chrome clusters, a side garland and a custom graduation panel — an installation, not a live-artist performance"
+      ],
+      "Diwali Party": [
+        "200 arch balloons plus 30 extras, stickers, neon accents, fairy lights and a ring stand — a balloon installation, not twisting"
+      ],
+      "Kitty Party": [
+        "A balloon backdrop for kitty gatherings — installation only, no live sculptor"
+      ],
+      "Retirement Party": [
+        "A balloon arch, frill curtains, a retirement foil banner and 12 paper fans — installation, not performance"
+      ],
+      "Get-Together / House Party": [
+        "A blue/gold/white wall balloon décor installation (cake table, focus light and helium balloons sold separately) — no live artist"
+      ],
+      "Farewell Party": [
+        "80 chrome arch balloons, 20 floor balloons, a farewell banner, a crown, 2 star foils, 4 confetti balloons and a metallic curtain — installation only"
+      ],
       "Birthday Party": [
         "Live balloon-twisting performers (distinct from the decorator's installed balloon work) for kids' birthdays: a twister works the room creating 40-50 animal/flower/hat sculptures, with fuller packages adding activity equipment and a second performer — most are explicitly capped (commonly 20 children, ages 3+, with extra participants needing separate confirmation)"
       ],
@@ -583,8 +700,20 @@
     }
   },
   "_videographerEnrichment": {
-    "_note": "Videographer occasion-specific enrichment (research pass 2026-11-27, MyShoot, Chennai — single-vendor occasion booking pages). The coverage duration and edited-video deliverable are shared across occasions; only the ceremony/ritual coverage itself changes, which is what's captured here. No separate video-only shot list is published (the source describes overall event coverage). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Baby Shower source, First Birthday, Naming Ceremony, Anniversary Celebration, Graduation Celebration, Farewell Party, Retirement Party, Bachelorette/Bachelor Party) — vendor name/city only, source links not recoverable from PDF text extraction. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Videographer occasion-specific enrichment (research pass 2026-11-27, MyShoot, Chennai — single-vendor occasion booking pages). The coverage duration and edited-video deliverable are shared across occasions; only the ceremony/ritual coverage itself changes, which is what's captured here. No separate video-only shot list is published (the source describes overall event coverage). Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Baby Shower source, First Birthday, Naming Ceremony, Anniversary Celebration, Graduation Celebration, Farewell Party, Retirement Party, Bachelorette/Bachelor Party) — vendor name/city only, source links not recoverable from PDF text extraction. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Birthday Party (High), Navratri / Garba Night, Diwali Party and Holi Party entries (all Medium); the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Birthday Party": [
+        "Birthday-specific tiers run roughly a 30-minute full-HD film plus a 5-minute 4K teaser, with a higher tier adding an Instagram reel — bundled with a photo album/raw data, so the video-only price isn't isolated"
+      ],
+      "Navratri / Garba Night": [
+        "A portfolio example shows a completed high-energy Navratri cinematic event reel, though reel count, shoot hours and crew size aren't published"
+      ],
+      "Diwali Party": [
+        "A corporate Diwali highlights film has been delivered as a real example, though this reflects one delivered project rather than a standardized package or coverage duration"
+      ],
+      "Holi Party": [
+        "A Hyderabad vendor case shows Holi event coverage — colour play, music and audience activity across the venue — though film length and camera count aren't promised"
+      ],
       "Baby Shower": [
         "Coverage of elders placing bangles on the mother-to-be, the Seemantham puja steps and the aarthi",
         "A second source corroborates Seemantha coverage, adding haldi-kumkum, filling the lap and blessings to the ritual sequence"
@@ -623,8 +752,14 @@
     "byTag": {}
   },
   "_entertainerEnrichment": {
-    "_note": "Entertainer occasion-specific enrichment (research pass 2026-11-27), two independent sources: Party Point, Delhi NCR (Birthday Party) and Illusionist Rajan's marketplace profile (Office Party cross-check). Same base magic-trick repertoire, but occasion changes format and emphasis — a dedicated birthday-child trick vs. corporate mentalism with a paid logo/product-reveal add-on. byAgeGroup.kids added 2026-11-27, corroborated by 3 independent performers (Rahul Krishnan/Aarav Events, Hyderabad; Magician Zenia; Pradeep Tyson) — all confirm a visual/interactive kids' magic format with balloon twisting, mascot or bubble-making as separate add-ons, versus an adult mind-reading/mentalism format (already reflected in the existing non-kids raw items). Teens and Seniors were researched but returned no distinct confirmed entertainer format (Party Point's kids/teens game-zone package is single-vendor and doesn't show a teen-specific difference) — no entry added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Birthday Party source, First Birthday, Baby Shower, Bachelorette/Bachelor Party, Holi Party, Diwali Party, Kitty Party). A second Office Party source (Rakesh Syam, Bangalore, interactive mentalism with employee participation) corroborates the existing Office Party entry without adding new content, so no duplicate bullet was added. Vendor name/city only, source links not recoverable from PDF text extraction. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Entertainer occasion-specific enrichment (research pass 2026-11-27), two independent sources: Party Point, Delhi NCR (Birthday Party) and Illusionist Rajan's marketplace profile (Office Party cross-check). Same base magic-trick repertoire, but occasion changes format and emphasis — a dedicated birthday-child trick vs. corporate mentalism with a paid logo/product-reveal add-on. byAgeGroup.kids added 2026-11-27, corroborated by 3 independent performers (Rahul Krishnan/Aarav Events, Hyderabad; Magician Zenia; Pradeep Tyson) — all confirm a visual/interactive kids' magic format with balloon twisting, mascot or bubble-making as separate add-ons, versus an adult mind-reading/mentalism format (already reflected in the existing non-kids raw items). Teens and Seniors were researched but returned no distinct confirmed entertainer format (Party Point's kids/teens game-zone package is single-vendor and doesn't show a teen-specific difference) — no entry added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (a second Birthday Party source, First Birthday, Baby Shower, Bachelorette/Bachelor Party, Holi Party, Diwali Party, Kitty Party). A second Office Party source (Rakesh Syam, Bangalore, interactive mentalism with employee participation) corroborates the existing Office Party entry without adding new content, so no duplicate bullet was added. Vendor name/city only, source links not recoverable from PDF text extraction. Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Navratri / Garba Night (Medium) and Get-Together / House Party (High) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Navratri / Garba Night": [
+        "Interactive Dandiya/Garba dance entertainment offered distinctly as facilitated audience participation — timing and troupe size aren't confirmed"
+      ],
+      "Get-Together / House Party": [
+        "A close-up interactive magician circulates among small groups in the living room, terrace or at the dinner table, involving all guests rather than a stage-only format"
+      ],
       "Birthday Party": [
         "45-60 minute interactive magic show with audience participation and a dedicated trick for the birthday child",
         "A second source corroborates a children’s format: a two-hour package of games, ventriloquism, comedy magic and small prizes, with bubble shows and juggling also offered"
@@ -668,8 +803,23 @@
     "byTag": {}
   },
   "_floristEnrichment": {
-    "_note": "Florist occasion-specific enrichment (research pass 2026-11-27, Chintu Party and Events, Bengaluru — single vendor, but three distinct occasion installations with no generic floral baseline listed). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Florist occasion-specific enrichment (research pass 2026-11-27, Chintu Party and Events, Bengaluru — single vendor, but three distinct occasion installations with no generic floral baseline listed). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Birthday Party, Anniversary Celebration (Medium), Graduation Celebration, Diwali Party (High) and Newborn Welcome (Medium) entries; the source explicitly keeps flower gifts distinct from installed floral designs, so gift-only rows are labelled as such below. The PDF's own Partial/Not-found rows (Navratri / Garba Night's temple-only sourcing, Retirement Party and Farewell Party's unverified generic gift pages, Holi Party, Get-Together / House Party) were excluded.",
     "byOccasion": {
+      "Birthday Party": [
+        "A named birthday/anniversary gift bouquet — peach, blush and cream roses with eucalyptus, hand-tied in rustic paper — is a gift arrangement, not venue floristry, so shouldn't be summed with Decorator"
+      ],
+      "Anniversary Celebration": [
+        "A named anniversary floral décor set: 12 rose stems on a stand, a second rose-and-leaf stand, a vase with 5 artificial red stems and a 7x4ft floral background — a mixed décor package with flower quantities specifically listed"
+      ],
+      "Graduation Celebration": [
+        "Graduation rose bouquets in yellow, orange or a rainbow mix, with wrapping, ribbon and a message card, in per-stem and large-bouquet quantity tiers — gift/presentation flowers only, not venue décor"
+      ],
+      "Diwali Party": [
+        "A 6x6ft stand with 10 running and 6 hanging yellow marigold garlands, 20ft of greenery and 6 hanging leaf garlands, plus bells, paper lanterns and lights — flower-led décor, though fresh vs. artificial isn't stated"
+      ],
+      "Newborn Welcome": [
+        "A named baby-homecoming floral installation in a pastel palette, set up on-site at home, hotel or office — stem count and variety aren't stated, and scope is limited to installed floral styling"
+      ],
       "Housewarming": [
         "Fresh flower garlands down both sides of the main door, with a mixed-flower garland above it",
         "Real examples mirror the same entrance-vs-ritual-room tiering, plus a separate temple-style fresh chrysanthemum doorway package with hanging lotus-bud accents and a canopy — none priced as flowers-only, so don't sum with Decorator"
@@ -697,8 +847,14 @@
     "byTag": {}
   },
   "_emceeHostEnrichment": {
-    "_note": "Emcee/Host enrichment (research pass 2026-11-27) — this category had come back empty in every prior round (occasion in the first batch, guest-count in the second, venue in the third) until this dedicated pass. byOccasion: Birthday Party, Baby Shower, Anniversary Celebration and Retirement Party are each corroborated by 2 independent hosts; Office Party, Diwali Party, Holi Party and Navratri/Garba Night are each corroborated by 2 independent hosts with different named segments per festival. Kitty Party and Housewarming are single-vendor (Mithila Events and Saurav Suryansh respectively) but internally clean. Farewell Party is single-vendor (Saurav) and explicitly sourced from a school/college farewell format (outgoing-student speeches, teacher messages) — may read as school-specific rather than a general adult farewell; kept with this caveat rather than dropped, same approach used for the earlier Farewell Party/Photo Booth commonly-chosen evidence. byTag.outdoor corroborated by 2 providers (Jatin, Mithila) — a genuine difference in crew size and games equipment for larger/outdoor/banquet spaces vs. smaller indoor ones; explicitly NOT a mic/PA equipment split (checked — no vendor publishes a venue-based AV equipment difference, only the activity/crew format changes). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used.",
+    "_note": "Emcee/Host enrichment (research pass 2026-11-27) — this category had come back empty in every prior round (occasion in the first batch, guest-count in the second, venue in the third) until this dedicated pass. byOccasion: Birthday Party, Baby Shower, Anniversary Celebration and Retirement Party are each corroborated by 2 independent hosts; Office Party, Diwali Party, Holi Party and Navratri/Garba Night are each corroborated by 2 independent hosts with different named segments per festival. Kitty Party and Housewarming are single-vendor (Mithila Events and Saurav Suryansh respectively) but internally clean. Farewell Party is single-vendor (Saurav) and explicitly sourced from a school/college farewell format (outgoing-student speeches, teacher messages) — may read as school-specific rather than a general adult farewell; kept with this caveat rather than dropped, same approach used for the earlier Farewell Party/Photo Booth commonly-chosen evidence. byTag.outdoor corroborated by 2 providers (Jatin, Mithila) — a genuine difference in crew size and games equipment for larger/outdoor/banquet spaces vs. smaller indoor ones; explicitly NOT a mic/PA equipment split (checked — no vendor publishes a venue-based AV equipment difference, only the activity/crew format changes). Widened 14 Dec 2026 from Tendr_Package_Inclusion_Gap_Followup_2026.pdf — new real occasion-specific findings merged (both high- and medium-confidence, since item-inclusion text carries less risk than a specific customer-facing price); the PDF's own excluded/generic rows (Vqueue bundles, reused catalogues, mismatched category matches) were not used. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Naming Ceremony (High) and First Birthday (Medium) entries; the PDF's own Partial/Not-found rows were excluded.",
     "byOccasion": {
+      "Naming Ceremony": [
+        "A 3-4 hour formal Namkaran/Palna hosting format with family introductions, ritual crowd coordination and light filler activities"
+      ],
+      "First Birthday": [
+        "An emcee-led games segment is identified as an activity for the other children at the party, rather than a fixed package quantity or an individual vendor guarantee"
+      ],
       "Birthday Party": [
         "Kids' games (treasure hunt, freeze dance, age-grouped relays) with cake-cutting and return-gift cues built into the script"
       ],
@@ -746,8 +902,14 @@
     }
   },
   "_photoBoothEnrichment": {
-    "_note": "Photo Booth occasion-specific enrichment (research pass 2026-11-27), two independent sources corroborating the same Office Party pattern: Rockstar Events, Hyderabad and Magik Moments (India-wide). Their general prop menus (glasses, hats, masks, message boards) are selectable configurations, not occasion-specific; only the Office Party corporate-branding option is a genuine stated content difference. Birthday Party and Baby Shower listings named no occasion-specific items, so no enrichment added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (7 further occasions: Birthday Party, Baby Shower, Anniversary Celebration, Graduation Celebration, a second Office Party source, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction.",
+    "_note": "Photo Booth occasion-specific enrichment (research pass 2026-11-27), two independent sources corroborating the same Office Party pattern: Rockstar Events, Hyderabad and Magik Moments (India-wide). Their general prop menus (glasses, hats, masks, message boards) are selectable configurations, not occasion-specific; only the Office Party corporate-branding option is a genuine stated content difference. Birthday Party and Baby Shower listings named no occasion-specific items, so no enrichment added for those. Occasion coverage widened 11 Dec 2026 from Tendr_Vendor_Packages_by_Occasion.pdf (7 further occasions: Birthday Party, Baby Shower, Anniversary Celebration, Graduation Celebration, a second Office Party source, Bachelorette/Bachelor Party, Holi Party) — vendor name/city only, source links not recoverable from PDF text extraction. Widened again 14 Dec 2026 from Tendr_Occasion_Category_Package_Gap_Research_2026.pdf — new Diwali Party and Farewell Party entries (both High); the PDF's own Partial/Not-found rows (retail prop sets that don't prove a staffed, operated booth) were excluded.",
     "byOccasion": {
+      "Diwali Party": [
+        "A Diwali-specific photo booth rental with AI effects and festive frames; a day rental includes 500 prints — a separate vendor has also documented a 2024 corporate Diwali Magic Mirror booth"
+      ],
+      "Farewell Party": [
+        "A farewell/campus AI selfie booth with 200+ AI transformations, instant prints and WhatsApp delivery, with campus setup and an agreed print quantity — not a retirement-specific package"
+      ],
       "Office Party": [
         "Company-logo backdrop wall with branded props, prints and digital overlays for a corporate crowd",
         "AI-generated portrait booth with a branded wrap and print frame, offering multiple portrait looks and an attendant — seen at a company family day"
