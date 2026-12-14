@@ -101,7 +101,8 @@
   },
   "_meta": {
     "generatedAt": "2026-11-26",
-    "sourceRowCount": 238
+    "sourceRowCount": 238,
+    "pricingGapMergeNote": "14 Dec 2026: merged Tendr_Occasion_Specific_Vendor_Pricing_2026.pdf (113 observations, 44 high-confidence occasion+category pairs, 41 medium-only). Per the source's own calibration guidance ('Medium-only rows can guide follow-up quotes, not automatic customer-facing estimates'), only the 44 high-confidence pairs were written into customer-facing entries below; the 41 medium-only pairs were deliberately left out since calibratedPrice() has no runtime confidence filter. Of the 44, 37 already had an existing real-data entry (left untouched — already consistent, not double-counted) and 7 were new: Anniversary Celebration/Caterer, Baby Shower/Photo Booth, Diwali Party/Decorator, Farewell Party/Decorator, Housewarming/Cake Artist, Office Party/Decorator, Office Party/Cake Artist. Excluded per the source's own safeguard table: Vqueue retirement bundles, Birthday Bazaar corporate mixed tiers, Welcome Caterers' reused rate card, generic equipment rentals, and mismatched Hello Kitty/birth-photography listings."
   },
   "Anniversary Celebration": {
     "Balloon Artist": {
@@ -116,6 +117,13 @@
       "standard": "₹2.5K–3K",
       "premium": "₹4K+",
       "n": 2,
+      "basis": "real-data"
+    },
+    "Caterer": {
+      "essential": "₹6K",
+      "standard": "₹10K",
+      "premium": "₹16K+",
+      "n": 1,
       "basis": "real-data"
     },
     "Decorator": {
@@ -222,6 +230,13 @@
       "essential": "₹9.5K–16K",
       "standard": "₹18K–24K",
       "premium": "₹37K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Photo Booth": {
+      "essential": "₹14K",
+      "standard": "₹17K–20K",
+      "premium": "₹22K+",
       "n": 1,
       "basis": "real-data"
     }
@@ -385,6 +400,13 @@
       "n": 1,
       "basis": "real-data"
     },
+    "Decorator": {
+      "essential": "₹3.3K–4.5K",
+      "standard": "₹4.5K–6K",
+      "premium": "₹7K+",
+      "n": 1,
+      "basis": "real-data"
+    },
     "Florist": {
       "essential": "₹5.5K–7.5K",
       "standard": "₹7.5K–23K",
@@ -406,6 +428,13 @@
       "standard": "₹1.7K–2.5K",
       "premium": "₹3.5K+",
       "n": 1,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹2K",
+      "standard": "₹2.5K–3K",
+      "premium": "₹4K+",
+      "n": 2,
       "basis": "real-data"
     },
     "DJ": {
@@ -671,6 +700,13 @@
       "premium": "₹13K+",
       "n": 2,
       "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.2K",
+      "standard": "₹2K–2.4K",
+      "premium": "₹3.5K+",
+      "n": 2,
+      "basis": "real-data"
     }
   },
   "Kitty Party": {
@@ -862,6 +898,20 @@
       "standard": "₹27K–27K",
       "premium": "₹325K+",
       "n": 3,
+      "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹8K",
+      "standard": "₹10K–13K",
+      "premium": "₹16K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.9K–2K",
+      "standard": "₹2.5K–3K",
+      "premium": "₹4K+",
+      "n": 1,
       "basis": "real-data"
     }
   },
