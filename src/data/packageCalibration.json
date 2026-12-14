@@ -428,6 +428,20 @@
       "premium": "₹65K+",
       "n": 1,
       "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹2K",
+      "standard": "₹3.5K",
+      "premium": "₹9K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.5K",
+      "standard": "₹3.6K",
+      "premium": "₹5K+",
+      "n": 1,
+      "basis": "real-data"
     }
   },
   "Farewell Party": {
@@ -574,6 +588,13 @@
       "premium": "₹4.5K+",
       "n": 1,
       "basis": "real-data"
+    },
+    "Decorator": {
+      "essential": "₹2.5K",
+      "standard": "₹3K",
+      "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
     }
   },
   "Graduation Celebration": {
@@ -676,6 +697,13 @@
       "premium": "₹4.5K+",
       "n": 1,
       "basis": "real-data"
+    },
+    "Sound System": {
+      "essential": "₹1K",
+      "standard": "₹2.5K",
+      "premium": "₹5K+",
+      "n": 1,
+      "basis": "real-data"
     }
   },
   "Housewarming": {
@@ -712,6 +740,13 @@
       "standard": "₹2K–2.4K",
       "premium": "₹3.5K+",
       "n": 2,
+      "basis": "real-data"
+    },
+    "Lighting Setup": {
+      "essential": "₹12K",
+      "standard": "₹15K",
+      "premium": "₹25K+",
+      "n": 1,
       "basis": "real-data"
     }
   },
@@ -822,6 +857,13 @@
       "essential": "₹1.1K–1.9K",
       "standard": "₹2K–3K",
       "premium": "₹4.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹749",
+      "standard": "₹1.4K",
+      "premium": "₹1.8K+",
       "n": 1,
       "basis": "real-data"
     }
