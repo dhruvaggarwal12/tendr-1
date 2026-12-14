@@ -102,7 +102,8 @@
   "_meta": {
     "generatedAt": "2026-11-26",
     "sourceRowCount": 238,
-    "pricingGapMergeNote": "14 Dec 2026: merged Tendr_Occasion_Specific_Vendor_Pricing_2026.pdf (113 observations, 44 high-confidence occasion+category pairs, 41 medium-only). Per the source's own calibration guidance ('Medium-only rows can guide follow-up quotes, not automatic customer-facing estimates'), only the 44 high-confidence pairs were written into customer-facing entries below; the 41 medium-only pairs were deliberately left out since calibratedPrice() has no runtime confidence filter. Of the 44, 37 already had an existing real-data entry (left untouched — already consistent, not double-counted) and 7 were new: Anniversary Celebration/Caterer, Baby Shower/Photo Booth, Diwali Party/Decorator, Farewell Party/Decorator, Housewarming/Cake Artist, Office Party/Decorator, Office Party/Cake Artist. Excluded per the source's own safeguard table: Vqueue retirement bundles, Birthday Bazaar corporate mixed tiers, Welcome Caterers' reused rate card, generic equipment rentals, and mismatched Hello Kitty/birth-photography listings."
+    "pricingGapMergeNote": "14 Dec 2026: merged Tendr_Occasion_Specific_Vendor_Pricing_2026.pdf (113 observations, 44 high-confidence occasion+category pairs, 41 medium-only). Per the source's own calibration guidance ('Medium-only rows can guide follow-up quotes, not automatic customer-facing estimates'), only the 44 high-confidence pairs were written into customer-facing entries below; the 41 medium-only pairs were deliberately left out since calibratedPrice() has no runtime confidence filter. Of the 44, 37 already had an existing real-data entry (left untouched — already consistent, not double-counted) and 7 were new: Anniversary Celebration/Caterer, Baby Shower/Photo Booth, Diwali Party/Decorator, Farewell Party/Decorator, Housewarming/Cake Artist, Office Party/Decorator, Office Party/Cake Artist. Excluded per the source's own safeguard table: Vqueue retirement bundles, Birthday Bazaar corporate mixed tiers, Welcome Caterers' reused rate card, generic equipment rentals, and mismatched Hello Kitty/birth-photography listings.",
+    "pricingGapFollowupNote": "14 Dec 2026: merged Tendr_Occasion_Pricing_Gap_Followup_2026.pdf (40 observations, 13 high-confidence pairs per the source's own stale baseline, 22 medium-only). Cross-checked against this live file (not the source's own baseline) and found only 9 of the 13 were genuinely new combos: Bachelorette/Bachelor Party/Entertainer, Diwali Party/Photo Booth, Graduation Celebration/Caterer, Holi Party/DJ, Holi Party/Cake Artist, Kitty Party/Decorator, Naming Ceremony/Cake Artist, Navratri/Garba Night/DJ, Newborn Welcome/Videographer. The other 4 (Diwali Party/Florist, Farewell Party/Photographer, Get-Together/House Party/Photographer, Retirement Party/Photographer) already had real-data entries; left untouched except incrementing n where the new observation plausibly fit the existing band (Farewell/Photographer, Get-Together/Photographer). Two additional corroborating High-confidence observations on already-covered pairs (Anniversary Celebration/Photographer, First Birthday/Photographer) were likewise only used to increment n where consistent (Anniversary/Photographer); First Birthday/Photographer and Retirement Party/Photographer were left fully untouched due to a tier-magnitude mismatch between the new vendor and the existing band. All 22 medium-only pairs and the source's own 'Excluded findings' table were deliberately not merged. Separately, 3 entries were reverted to generic fallback (deleted from this file) per explicit user approval, because the source reopened them as backed only by inseparable bundles/generic matches/an unverified supplier with no valid high-confidence replacement: Diwali Party/Lighting Setup, Get-Together/House Party/Caterer, Navratri/Garba Night/Live Band. Net effect verified by direct recount of this file (not the prior session's recalled figure): 115/238 -> 121/238."
   },
   "Anniversary Celebration": {
     "Balloon Artist": {
@@ -158,7 +159,7 @@
       "essential": "₹3.5K–5K",
       "standard": "₹5K–16K",
       "premium": "₹21K+",
-      "n": 2,
+      "n": 3,
       "basis": "real-data"
     },
     "Sound System": {
@@ -290,6 +291,13 @@
       "premium": "₹16K+",
       "n": 2,
       "basis": "real-data"
+    },
+    "Entertainer": {
+      "essential": "₹7K",
+      "standard": "₹20K",
+      "premium": "₹40K+",
+      "n": 1,
+      "basis": "real-data"
     }
   },
   "Birthday Party": {
@@ -414,10 +422,10 @@
       "n": 2,
       "basis": "real-data"
     },
-    "Lighting Setup": {
-      "essential": "₹1.1K–1.9K",
-      "standard": "₹2K–3K",
-      "premium": "₹4.5K+",
+    "Photo Booth": {
+      "essential": "₹40K",
+      "standard": "₹48K–58K",
+      "premium": "₹65K+",
       "n": 1,
       "basis": "real-data"
     }
@@ -455,7 +463,7 @@
       "essential": "₹4.5K–7.5K",
       "standard": "₹8.5K–12K",
       "premium": "₹18K+",
-      "n": 1,
+      "n": 2,
       "basis": "real-data"
     },
     "Videographer": {
@@ -550,7 +558,7 @@
       "essential": "₹7K–10K",
       "standard": "₹10K–16K",
       "premium": "₹21K+",
-      "n": 2,
+      "n": 3,
       "basis": "real-data"
     },
     "Sound System": {
@@ -558,13 +566,6 @@
       "standard": "₹1.3K–1.7K",
       "premium": "₹3.2K+",
       "n": 6,
-      "basis": "real-data"
-    },
-    "Caterer": {
-      "essential": "₹21K–21K",
-      "standard": "₹21K–21K",
-      "premium": "₹29K+",
-      "n": 3,
       "basis": "real-data"
     },
     "Lighting Setup": {
@@ -576,6 +577,13 @@
     }
   },
   "Graduation Celebration": {
+    "Caterer": {
+      "essential": "₹6.5K–9K",
+      "standard": "₹13K–20K",
+      "premium": "₹26K+",
+      "n": 1,
+      "basis": "real-data"
+    },
     "Cake Artist": {
       "essential": "₹700–1.2K",
       "standard": "₹1.4K–1.8K",
@@ -624,6 +632,20 @@
       "essential": "₹1K–1.7K",
       "standard": "₹2K–2.5K",
       "premium": "₹4K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "DJ": {
+      "essential": "₹28K–35K",
+      "standard": "₹42K–55K",
+      "premium": "₹80K+",
+      "n": 2,
+      "basis": "real-data"
+    },
+    "Cake Artist": {
+      "essential": "₹1.8K–2K",
+      "standard": "₹3.2K–4K",
+      "premium": "₹6K+",
       "n": 1,
       "basis": "real-data"
     },
@@ -694,6 +716,13 @@
     }
   },
   "Kitty Party": {
+    "Decorator": {
+      "essential": "₹5K",
+      "standard": "₹7.5K–9K",
+      "premium": "₹13K+",
+      "n": 1,
+      "basis": "real-data"
+    },
     "Cake Artist": {
       "essential": "₹400–700",
       "standard": "₹800–1K",
@@ -724,6 +753,13 @@
     }
   },
   "Naming Ceremony": {
+    "Cake Artist": {
+      "essential": "₹3K–3.5K",
+      "standard": "₹5.5K–6.5K",
+      "premium": "₹10.8K+",
+      "n": 1,
+      "basis": "real-data"
+    },
     "Balloon Artist": {
       "essential": "₹3K–5K",
       "standard": "₹6K–8K",
@@ -768,6 +804,13 @@
     }
   },
   "Navratri / Garba Night": {
+    "DJ": {
+      "essential": "₹18K–22K",
+      "standard": "₹27K–35K",
+      "premium": "₹55K+",
+      "n": 1,
+      "basis": "real-data"
+    },
     "Florist": {
       "essential": "₹16K–23K",
       "standard": "₹23K–65K",
@@ -780,13 +823,6 @@
       "standard": "₹2K–3K",
       "premium": "₹4.5K+",
       "n": 1,
-      "basis": "real-data"
-    },
-    "Live Band": {
-      "essential": "₹50K–60K",
-      "standard": "₹60K–70K",
-      "premium": "₹70K+",
-      "n": 2,
       "basis": "real-data"
     }
   },
@@ -809,6 +845,13 @@
       "essential": "₹1.6K–2.5K",
       "standard": "₹3K–4K",
       "premium": "₹6.5K+",
+      "n": 1,
+      "basis": "real-data"
+    },
+    "Videographer": {
+      "essential": "₹2K",
+      "standard": "₹5K",
+      "premium": "₹9K+",
       "n": 1,
       "basis": "real-data"
     }
