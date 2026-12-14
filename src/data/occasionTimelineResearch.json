@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "note": "Real published event-day schedules and venue booking-window evidence from Tendr_Event_Day_Timeline_Research.pdf, captured 13 Dec 2026. Reference data only — buildItinerary() in OccasionDetail.jsx does not currently generate slots from a total-duration/phase-split model, so this is not wired into per-slot timing except for Anniversary Celebration's guest-count effect (see ANNIVERSARY_GUEST_COUNT_DELTAS in OccasionDetail.jsx), which is the one occasion with real paired guest-count-linked duration evidence. The research's own headline finding: guest count alone is not a reliable duration predictor — venue slots often stay constant even when attendance doubles — so no other occasion should get a guest-count-driven time adjustment from this source. The research's original Gender Reveal entry (no credible Indian-market timeline data, plus a flag that sections 5-6 of the PC-PNDT Act prohibit prenatal sex disclosure) was removed 14 Dec 2026 when the occasion itself was removed app-wide.",
-    "source": "Tendr_Event_Day_Timeline_Research.pdf",
-    "dateCaptured": "2026-12-13"
+    "note": "Real published event-day schedules and venue booking-window evidence from Tendr_Event_Day_Timeline_Research.pdf, captured 13 Dec 2026, extended 14 Dec 2026 with Tendr_Indian_Event_Timeline_Research_2026.pdf covering the 11 occasions below that previously had no timeline research (Bachelorette / Bachelor Party, Diwali Party, Farewell Party, Get-Together / House Party, Graduation Celebration, Holi Party, Kitty Party, Naming Ceremony, Navratri / Garba Night, Newborn Welcome, Retirement Party). All 17 live occasions now have at least some real timeline reference data. Reference data only — buildItinerary() in OccasionDetail.jsx does not currently generate slots from a total-duration/phase-split model, so this is not wired into per-slot timing except for Anniversary Celebration's guest-count effect (see ANNIVERSARY_GUEST_COUNT_DELTAS in OccasionDetail.jsx), which remains the ONLY occasion with a real, paired, same-venue guest-count-linked duration comparison across both research passes. The 14 Dec pass explicitly re-tested guest-count and venue-type effects for every one of its 11 occasions and found no usable same-provider size-duration mapping and no causal venue coefficient in any of them (format differences confound every venue contrast) — so, per the same standing rule, none of these 11 occasions gets any guest-count- or venue-driven time adjustment in code. For Graduation Celebration, Naming Ceremony, Newborn Welcome and Retirement Party the source found no credible private-party whole-event default at all ('Not established'); defaultDurationMinutes is null for these and the range/notes fields carry only the adjacent, non-transferable evidence the source did find (e.g. formal convocation or institutional programmes, which it explicitly warns not to use as a private-celebration template). The research's original Gender Reveal entry (no credible Indian-market timeline data, plus a flag that sections 5-6 of the PC-PNDT Act prohibit prenatal sex disclosure) was removed 14 Dec 2026 when the occasion itself was removed app-wide.",
+    "source": "Tendr_Event_Day_Timeline_Research.pdf; Tendr_Indian_Event_Timeline_Research_2026.pdf",
+    "dateCaptured": "2026-12-14"
   },
   "Birthday Party": {
     "defaultDurationMinutes": 180,
@@ -64,5 +64,111 @@
     "confidence": "medium-high",
     "phaseAllocationMinutes": { "arrival": 30, "main": 45, "highlight": 15, "food": 60, "close": 30 },
     "source": "Celebrations Party Planner (Gurgaon schedule), Planit Mumbai, Mytribe Bengaluru"
+  },
+  "Bachelorette / Bachelor Party": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 180,
+    "maxDurationMinutes": 180,
+    "startWindow": "Theatre slots 9 AM-10 PM; villa/overnight format starts around 11 AM and is not continuous",
+    "confidence": "medium-default / high-slot",
+    "note": "180-minute private-theatre slot is a stable advertised default across 2-40 guest capacity tiers (high evidence for slot stability, not for actual guest behavior). Overnight villa format is a separate, non-comparable package (one example only, low confidence) and is not folded into this duration.",
+    "source": "BSL Theaters Lucknow (bachelorette packages + booking calendar); I Love Villa Mumbai itinerary; Page One Memories Delhi NCR games packages — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Diwali Party": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 120,
+    "maxDurationMinutes": 240,
+    "startWindow": "3-4 PM office; 6 PM hotel/evening format",
+    "confidence": "medium",
+    "phaseAllocationMinutes": { "arrival": 35, "main": 100, "food": 30, "close": 15 },
+    "note": "Default is the office-template candidate (medium confidence); private/home Diwali parties have no published default. The same planner's hotel-evening template runs 240 min (+60 vs office), but attendance and entertainment/dinner scope also change between the two, so this is a format contrast, not a venue effect.",
+    "source": "EventsCookie office + hotel Diwali programmes; GoVenue office Diwali programme; Tracevenue 50/100/200-employee guide; SOSParty corporate examples — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Farewell Party": {
+    "defaultDurationMinutes": 240,
+    "minDurationMinutes": 210,
+    "maxDurationMinutes": 480,
+    "startWindow": "School 11 AM; college 2 PM; colleague/farmhouse 6 PM",
+    "confidence": "medium",
+    "note": "240 min is the colleague/farmhouse default candidate from the same planner's guest-count table (colleagues, 15-80 guests -> 240 min); school (60-250 guests -> 360 min) and college (40-200 guests -> 480 min) formats run considerably longer and are reflected in minDurationMinutes/maxDurationMinutes rather than averaged in, since the source treats them as distinct formats, not points on one guest-count curve. A separate farmhouse worked example (10:30 AM arrival through 5 PM departure) totals 390 min with its own phase breakdown (arrival/speech 120, games/lunch/titles 165, DJ/photos/departure 105) — kept as a worked example, not merged into the 240 default, since it is the same planner but a different booking than the one the 240 figure is drawn from.",
+    "source": "Effortless Events Delhi NCR farmhouse farewell; ICFAI University Jaipur 2025 programme (institutional, not private) — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Get-Together / House Party": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 180,
+    "maxDurationMinutes": 240,
+    "startWindow": "Theatre scheduled slots 9 AM-10 PM; true home-party start time not established",
+    "confidence": "medium",
+    "note": "180 min is a private-theatre slot held stable from 2 to 40 guests (high evidence for slot stability only). Actual home/apartment, restaurant and rooftop get-together durations are not established by any source found — this default should be read as a theatre-venue proxy, not a measured home-party length.",
+    "source": "BSL Theaters Lucknow get-together package + booking calendar; iCISA private-event permission policy; House of Celebs general theatre; Effortless Events day-use vs overnight farmhouse — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Graduation Celebration": {
+    "defaultDurationMinutes": null,
+    "minDurationMinutes": null,
+    "maxDurationMinutes": null,
+    "startWindow": "Not established for a private celebration; adjacent banquet-hire slots open at 9 AM or 6 PM",
+    "confidence": "not-established",
+    "note": "No credible private-party whole-event default or range exists in this research. The only adjacent evidence is banquet-hall hire windows (~360 min) and two formal institutional convocation schedules (IIIT Delhi ~115 min incl. arrival; IIT Jodhpur 165-170 min per session) — the source explicitly warns not to use formal convocation programming as a private-celebration template, so these are kept as reference only and are not used to populate a default/range.",
+    "source": "Swaad Mahal Cafe banquet enquiry; IIIT Delhi 2026 convocation schedule; IIT Jodhpur 2026 convocation — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Holi Party": {
+    "defaultDurationMinutes": 360,
+    "minDurationMinutes": 360,
+    "maxDurationMinutes": 420,
+    "startWindow": "9-10 AM public resort/outdoor events; private home start not established",
+    "confidence": "medium",
+    "note": "Default and range apply to public outdoor/resort Holi events only. A separate corporate office-activity format (SOSParty) runs just 90-180 min for 30-300 participants with no per-size mapping — kept out of the main range since it measures an activity module, not a whole celebration. One source (Regenta) has an internal 480-vs-540-minute discrepancy between its badge and clock-time figures and is excluded from the range as unresolved.",
+    "source": "Kanchan Kesari Jaipur Holi event; BookMyShow Rangotsav Gurgaon 2026; BookMyShow Rang Barse Regenta; SOSParty office Holi module — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Kitty Party": {
+    "defaultDurationMinutes": 180,
+    "minDurationMinutes": 120,
+    "maxDurationMinutes": 360,
+    "startWindow": "Late morning / early afternoon; 12 PM farmhouse example",
+    "confidence": "medium",
+    "note": "Source gives a 150-180 min 'structured social' candidate; 180 (the upper bound, matching the advertised 180-min private-theatre/banquet slot) is used as the default rather than a fabricated averaged midpoint. Restaurant/banquet-hall kitty parties run 120-180 min; farmhouse-hosted ones run considerably longer (300-360 min per a full worked example) — same planner, different venue, but content also differs, so this is a format contrast, not a proven venue effect. A specialty sky-dining format has a separate 60-min dining-only slot, excluded as a different product.",
+    "source": "Just Goofing Gurugram sample itinerary; BSL Lucknow kitty parties; Effortless Events Delhi NCR farmhouse kitty; Crown Banquet Noida; SkyDining Lucknow package — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Naming Ceremony": {
+    "defaultDurationMinutes": null,
+    "minDurationMinutes": null,
+    "maxDurationMinutes": null,
+    "startWindow": "Ritual timing depends on muhurat; no reliable clock default",
+    "confidence": "not-established",
+    "note": "Whole-party duration is not established by any source. The only usable evidence is photography-coverage length, which one Mumbai photographer scales with venue/guest count (see photographyCoverageMinutesByScale) — kept separate from the party's default duration, since coverage time is not the same as total event runtime and the source itself does not equate the two.",
+    "photographyCoverageMinutesByScale": [
+      { "scope": "home, immediate family", "minutes": [120, 180] },
+      { "scope": "venue, 50-120 guests", "minutes": [180, 240] },
+      { "scope": "120+ guests or multiple rituals", "minutes": [240, 360] }
+    ],
+    "source": "Stuti Mandir at-home Namakaranam; FrameFusion Bengaluru naming ceremony photos; Tell-a-Tale Mumbai photography duration; MyShoot Chennai coverage — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Navratri / Garba Night": {
+    "defaultDurationMinutes": 240,
+    "minDurationMinutes": 240,
+    "maxDurationMinutes": 410,
+    "startWindow": "6-7:30 PM public events; 6:30 PM corporate",
+    "confidence": "medium",
+    "note": "240 min is the public Garba-night default (matches both a Gurgaon and a Lucknow venue's advertised slot). Some multi-ritual public nights (aarti, drama, Garba, Dandiya, Sanedo, prizes) run to 320-410 min when every ritual segment is included — kept as the range ceiling. A separate, much shorter corporate/office Garba template (see corporateOfficeTemplateMinutes, 180 min total) is kept as its own format below rather than blended into the public default, since office events are explicitly a distinct, lower-scope format in the source.",
+    "corporateOfficeTemplateMinutes": { "total": 180, "arrival": 15, "welcome": 15, "opening": 15, "garba": 45, "break": 15, "mainSession": 45, "finale": 20, "photos": 10 },
+    "source": "Gujarati Samaj Gurgaon festival programme; BookMyShow Lucknow Dandiya night; Raas Rang Indore; Rangtaali Hyderabad schedule; GoVenue corporate Garba guide — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Newborn Welcome": {
+    "defaultDurationMinutes": null,
+    "minDurationMinutes": null,
+    "maxDurationMinutes": null,
+    "startWindow": "Not established; depends on actual baby/family home-arrival time",
+    "confidence": "not-established",
+    "note": "No credible whole-event default or range exists. The only timed evidence is for narrow sub-services: welcome-home filming packages (60 or 180 min depending on reel deliverables, not guest count) and decor/installation prep before the baby even arrives (120-180 min prep, 90 min install) — none of this is party runtime and none of it is merged into a duration default.",
+    "source": "reelrr Indore baby welcome filming; mytribe/Born To Party welcome-home setups; Giftlaya welcome-home baby décor — Tendr_Indian_Event_Timeline_Research_2026.pdf"
+  },
+  "Retirement Party": {
+    "defaultDurationMinutes": null,
+    "minDurationMinutes": null,
+    "maxDurationMinutes": null,
+    "startWindow": "Formal programmes start 11 AM or 2 PM; one social example starts 7 PM",
+    "confidence": "not-established",
+    "note": "No universal default exists; the source gives only a low-confidence format split: formal/institutional programmes run roughly 60-120 min to their last documented segment (one college programme's known segments total ~75-95 min, with felicitation/video left untimed), while a general guide suggests 180-240 min for family/social formats, based on guidance rather than a paired comparison. A Bengaluru 'adult milestones' template (45 arrival, 30 highlight, 30 speeches, 45 dinner, 30 music/games, ending at a 10 PM sound cutoff the source notes is not the actual event end) is multi-milestone, not retirement-specific, and is kept as adjacent reference only.",
+    "source": "MGGA College Mahe 2025 retirement programme; HV Desai College Pune 2022 programmes; Inviteeq retirement formats; mytribe Bengaluru adult milestones — Tendr_Indian_Event_Timeline_Research_2026.pdf"
   }
 }
