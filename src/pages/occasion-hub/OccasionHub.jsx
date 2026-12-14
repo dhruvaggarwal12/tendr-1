@@ -80,7 +80,6 @@ const TOOL_ICONS = {
   reportcard:     occic(<><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></>),
   potluck:        occic(<><path d="M3 11l19-9-9 19-2-8-8-2z"/></>),
   babynamevote:   occic(<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></>),
-  genderpoll:     occic(<><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></>),
   advicecards:    occic(<><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></>),
   luckydraw:      occic(<><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></>),
   kittyfund:      occic(<><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></>),
@@ -235,7 +234,7 @@ const LIVE_GAME_IDS = new Set([
   "finishlyrics","guesssong3sec","telephonedrawing",
   "dontlaugh","nameplaceanimal","fastestfinger",
   // Voting / party interactive tools
-  "babynamevote","genderpoll","luckydraw",
+  "babynamevote","luckydraw",
   // Solo → multiplayer upgraded
   "spin","charades","bingo","birthdayquiz","rapidfire",
   // New live games
@@ -2956,100 +2955,6 @@ function BabyNameVote({ onClose, accent }) {
             Switch Voter
           </button>
         </div>
-      )}
-    </LightFormModal>
-  );
-}
-
-// Baby Shower: Gender Prediction Poll
-function GenderPoll({ onClose, accent }) {
-  const [votes, setVotes] = useState({ boy: 0, girl: 0 });
-  const [voters, setVoters] = useState({ boy: [], girl: [] }); // voter initials
-  const [myVote, setMyVote] = useState(null);
-  const [voterName, setVoterName] = useState("");
-  const [phase, setPhase] = useState("name"); // "name" | "vote" | "reveal"
-  const [locked, setLocked] = useState(false);
-
-  const total = votes.boy + votes.girl;
-  const boyPct = total ? Math.round((votes.boy / total) * 100) : 50;
-  const girlPct = 100 - boyPct;
-  const winner = total > 0 ? (votes.boy > votes.girl ? "boy" : votes.girl > votes.boy ? "girl" : "tie") : null;
-
-  const cast = (v) => {
-    if (myVote || locked) return;
-    setMyVote(v);
-    setVotes(s => ({ ...s, [v]: s[v] + 1 }));
-    const initials = voterName.trim() ? voterName.trim().slice(0, 2).toUpperCase() : "?";
-    setVoters(vt => ({ ...vt, [v]: [...vt[v], initials] }));
-  };
-
-  if (phase === "name") return (
-    <LightFormModal onClose={onClose} accent={accent} emoji="🍼" title="Gender Prediction" system="choice">
-      <p style={{ fontSize: 13, color: "rgba(28,9,0,0.50)", marginBottom: 14, textAlign: "center" }}>Pass the phone — each person enters their name and votes</p>
-      <input value={voterName} onChange={e => setVoterName(e.target.value)} onKeyDown={e => e.key === "Enter" && voterName.trim() && setPhase("vote")} placeholder="Your name" style={{ ...linp, marginBottom: 12 }} />
-      <button onClick={() => voterName.trim() && setPhase("vote")} style={lBtn(accent)} disabled={!voterName.trim()}>Enter Voting Booth →</button>
-      {total > 0 && <div style={{ textAlign: "center", marginTop: 14, fontSize: 12, color: "rgba(28,9,0,0.40)" }}>{votes.boy + votes.girl} predictions so far · <span style={{ color: accent, cursor: "pointer", fontWeight: 700 }} onClick={() => setPhase("reveal")}>See Results</span></div>}
-    </LightFormModal>
-  );
-
-  if (phase === "reveal") return (
-    <LightFormModal onClose={onClose} accent={accent} emoji="🎉" title="Gender Prediction — Results" system="choice">
-      <div style={{ textAlign: "center", padding: "10px 0" }}>
-        <div style={{ fontSize: 64, marginBottom: 12 }}>{winner === "boy" ? "👦" : winner === "girl" ? "👧" : "🤝"}</div>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(28,9,0,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>The crowd says…</div>
-        <div style={{ fontSize: 28, fontWeight: 900, color: winner === "boy" ? "#2563EB" : winner === "girl" ? "#DB2777" : "#1C1410", marginBottom: 20 }}>{winner === "boy" ? "It's a Boy! 🔵" : winner === "girl" ? "It's a Girl! 🩷" : "Too close to call!"}</div>
-        {/* Final split bar */}
-        <div style={{ display: "flex", borderRadius: 14, overflow: "hidden", height: 48, marginBottom: 12 }}>
-          <div style={{ width: `${boyPct}%`, background: "linear-gradient(135deg,#1D4ED8,#2563EB)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, fontWeight: 800, transition: "width 0.8s cubic-bezier(0.22,1,0.36,1)", gap: 4 }}>{boyPct > 18 ? <><span>👦</span><span>{boyPct}%</span></> : ""}</div>
-          <div style={{ flex: 1, background: "linear-gradient(135deg,#BE185D,#DB2777)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, fontWeight: 800, gap: 4 }}>{girlPct > 18 ? <><span>{girlPct}%</span><span>👧</span></> : ""}</div>
-        </div>
-        <div style={{ fontSize: 12, color: "rgba(28,9,0,0.45)", marginBottom: 20 }}>👦 {votes.boy} · 👧 {votes.girl} · {total} total predictions</div>
-        <button onClick={() => { setPhase("name"); setMyVote(null); setVoterName(""); }} style={{ ...lBtn("rgba(0,0,0,0.07)"), color:"#1C1410" }}>← Vote Again</button>
-      </div>
-    </LightFormModal>
-  );
-
-  // Voting phase — two massive zones
-  return (
-    <LightFormModal onClose={onClose} accent={accent} emoji="🍼" title={`${voterName}'s Prediction`} system="choice">
-      <div style={{ fontSize: 13, color: "rgba(28,9,0,0.45)", textAlign: "center", marginBottom: 12 }}>Place yourself in your team!</div>
-
-      {/* Two giant team zones */}
-      <div style={{ display: "flex", gap: 0, borderRadius: 20, overflow: "hidden", height: 200, marginBottom: 14 }}>
-        {/* TEAM BLUE */}
-        <button onClick={() => cast("boy")} style={{ flex: 1, background: myVote === "boy" ? "linear-gradient(160deg,#1E3A8A,#2563EB)" : myVote === "girl" ? "rgba(30,58,138,0.2)" : "linear-gradient(160deg,rgba(30,58,138,0.6),rgba(37,99,235,0.4))", border: "none", cursor: myVote ? "default" : "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, transition: "all 0.3s", fontFamily: "inherit", position: "relative", overflow: "hidden" }}>
-          <span style={{ fontSize: 48, filter: myVote && myVote !== "boy" ? "grayscale(1)" : "none" }}>👦</span>
-          <span style={{ fontSize: 16, fontWeight: 900, color: "#93C5FD", letterSpacing: "0.06em" }}>TEAM BLUE</span>
-          <span style={{ fontSize: 11, color: "rgba(147,197,253,0.7)", fontWeight: 600 }}>{votes.boy} predictions</span>
-          {/* Avatar tokens for voters */}
-          <div style={{ position: "absolute", bottom: 8, display: "flex", flexWrap: "wrap", gap: 3, justifyContent: "center", padding: "0 8px" }}>
-            {voters.boy.slice(-6).map((v, i) => <div key={i} style={{ width: 22, height: 22, borderRadius: "50%", background: "#1D4ED8", border: "1.5px solid #60A5FA", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 800, color: "#fff" }}>{v}</div>)}
-          </div>
-        </button>
-
-        {/* VS divider */}
-        <div style={{ width: 3, background: "linear-gradient(180deg,#EC4899,#8B5CF6,#3B82F6)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
-          <div style={{ position: "absolute", background: "#1a0a05", borderRadius: "50%", width: 28, height: 28, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 900, color: "#fff", border: "2px solid rgba(255,255,255,0.2)" }}>VS</div>
-        </div>
-
-        {/* TEAM PINK */}
-        <button onClick={() => cast("girl")} style={{ flex: 1, background: myVote === "girl" ? "linear-gradient(160deg,#831843,#DB2777)" : myVote === "boy" ? "rgba(131,24,67,0.2)" : "linear-gradient(160deg,rgba(131,24,67,0.6),rgba(219,39,119,0.4))", border: "none", cursor: myVote ? "default" : "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, transition: "all 0.3s", fontFamily: "inherit", position: "relative", overflow: "hidden" }}>
-          <span style={{ fontSize: 48, filter: myVote && myVote !== "girl" ? "grayscale(1)" : "none" }}>👧</span>
-          <span style={{ fontSize: 16, fontWeight: 900, color: "#F9A8D4", letterSpacing: "0.06em" }}>TEAM PINK</span>
-          <span style={{ fontSize: 11, color: "rgba(249,168,212,0.7)", fontWeight: 600 }}>{votes.girl} predictions</span>
-          <div style={{ position: "absolute", bottom: 8, display: "flex", flexWrap: "wrap", gap: 3, justifyContent: "center", padding: "0 8px" }}>
-            {voters.girl.slice(-6).map((v, i) => <div key={i} style={{ width: 22, height: 22, borderRadius: "50%", background: "#BE185D", border: "1.5px solid #F9A8D4", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 800, color: "#fff" }}>{v}</div>)}
-          </div>
-        </button>
-      </div>
-
-      {myVote ? (
-        <div style={{ display: "flex", gap: 8 }}>
-          <button onClick={() => { setPhase("name"); setMyVote(null); setVoterName(""); }} style={{ flex: 1, padding: "12px", borderRadius: 14, border: "1px solid rgba(0,0,0,0.09)", background: "transparent", color: "rgba(28,9,0,0.45)", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}>Next Person</button>
-          <button onClick={() => setPhase("reveal")} style={{ flex: 1, ...lBtn(accent) }}>See Results 🎉</button>
-        </div>
-      ) : (
-        <div style={{ textAlign: "center", fontSize: 13, color: "rgba(28,9,0,0.45)" }}>Tap your team above to cast your prediction</div>
       )}
     </LightFormModal>
   );
@@ -6345,7 +6250,6 @@ const OCCASIONS = {
       ]},
       { id: "votes", label: "👶 Baby Votes", subtitle: "Fun predictions & guesses", tools: [
         { id: "babynamevote", emoji: "👶", title: "Baby Name Vote", desc: "Suggest & vote on baby names", color: "#38BDF8" },
-        { id: "genderpoll", emoji: "🍼", title: "Gender Prediction", desc: "Girl or Boy? Everyone guesses", color: "#F472B6" },
         { id: "advicecards", emoji: "💌", title: "Advice for Parents", desc: "Wisdom, memories & predictions", color: "#A78BFA" },
       ]},
       { id: "fun", label: "✨ Fun", subtitle: "Make memories", tools: [
@@ -10477,7 +10381,7 @@ function FastestFingerGame({ onClose, accent, room, myName: liveName, players: l
 const PLAY_IDS = new Set([
   "truthordare","neverhavei","wouldyou","hottakes","spin","charades","bingo",
   "birthdayquiz","couplequiz","t2l","rapidfire","mostlikelyto","luckydraw",
-  "moodmeter","genderpoll","babynamevote","theme","blessings","blessingswall",
+  "moodmeter","babynamevote","theme","blessings","blessingswall",
   "lovenotes","wishwall","secretmessage","awardsceremony","emojiDecoder","pictionary",
   "wordchain","dontsayyesno","wronganswers","mafia","spyfall",
   "finishlyrics","guesssong3sec","telephonedrawing",
@@ -10501,7 +10405,7 @@ const PARTICIPANT_PLAN_IDS = new Set([
 
 const GAME_IDS = new Set([
   "truthordare","neverhavei","wouldyou","hottakes","spin","charades","bingo",
-  "birthdayquiz","couplequiz","t2l","rapidfire","mostlikelyto","luckydraw","genderpoll","babynamevote","moodmeter",
+  "birthdayquiz","couplequiz","t2l","rapidfire","mostlikelyto","luckydraw","babynamevote","moodmeter",
   "emojiDecoder","pictionary","wordchain","dontsayyesno","wronganswers","mafia","spyfall",
   "finishlyrics","guesssong3sec","telephonedrawing",
   "dontlaugh","nameplaceanimal","fastestfinger",
@@ -10530,7 +10434,6 @@ const GAME_RELEASE_SCHEDULE = {
   birthdayquiz:     null,
   couplequiz:       null,
   luckydraw:        null,
-  genderpoll:       null,
   babynamevote:     null,
   moodmeter:        null,
   awardsceremony:   null,
@@ -10601,7 +10504,7 @@ const TOOL_STATUS_MAP = {
   hottakes:["GAME","READY"], spin:["SPIN","READY"], charades:["GAME","READY"],
   bingo:["BINGO","READY"], birthdayquiz:["QUIZ","READY"], couplequiz:["QUIZ","READY"],
   t2l:["GAME","READY"], rapidfire:["RAPID","READY"], mostlikelyto:["GAME","READY"],
-  luckydraw:["DRAW","READY"], genderpoll:["POLL","LIVE"], babynamevote:["VOTE","OPEN"],
+  luckydraw:["DRAW","READY"], babynamevote:["VOTE","OPEN"],
   wishwall:["WALL","OPEN"], photowall:["WALL","OPEN"], lovenotes:["NOTES","OPEN"],
   blessingswall:["BLESS","OPEN"], blessings:["BLESS","OPEN"], appreciationwall:["WALL","OPEN"],
   secretmessage:["MSG","OPEN"], reportcard:["RECAP","READY"], playlist:["MUSIC","READY"],
@@ -10821,7 +10724,7 @@ const TOOL_EMOJI = {
   awardsceremony:"🏆", truthordare:"🎯", neverhavei:"🍺", wouldyou:"❓",
   hottakes:"🔥", spin:"🌀", charades:"🎭", bingo:"🎲", birthdayquiz:"🎂",
   couplequiz:"💑", t2l:"👀", rapidfire:"⚡", mostlikelyto:"👆",
-  luckydraw:"🎰", genderpoll:"🍭", babynamevote:"👶", blessings:"✨",
+  luckydraw:"🎰", babynamevote:"👶", blessings:"✨",
   wishwall2:"🌠", secretmsg:"🔏", emojiDecoder:"🧩", pictionary:"🎨",
   wordchain:"🔤", dontsayyesno:"🚫", wronganswers:"🤪",
   mafia:"🔴", spyfall:"🕵️",
@@ -10928,7 +10831,6 @@ const GAME_META = {
   rapidfire:      { emoji:"⚡", tagline:"30 seconds. No thinking. Pure honesty.", desc:"Questions fire fast. Yes or No. Your gut always tells the truth.", time:"5–10 min",  players:"3–20", min:3, tags:["quick","funny","competitive"], popular:false, howItWorks:["Questions appear fast","Answer Yes or No","No time to overthink","Results revealed at end"] },
   mostlikelyto:   { emoji:"👆", tagline:"Call your people out — lovingly", desc:"Everyone votes anonymously. Results reveal live.", time:"10–15 min", players:"4–20", min:4, tags:["funny","competitive"],   popular:true,  howItWorks:["A \"Most likely to...\" question drops","Everyone votes secretly","Live reveal of results","And the winner is... 😂"] },
   luckydraw:      { emoji:"🎰", tagline:"Fair and square, every time", desc:"Add names, reveal a random winner. No arguments.", time:"2–5 min",   players:"2–50", min:2, tags:["quick"],                    popular:false, howItWorks:["Add everyone's name","Hit Draw","Watch the animation","Winner is revealed 🎉"] },
-  genderpoll:     { emoji:"🍭", tagline:"Before the big reveal", desc:"Team Blue vs Team Pink. Build suspense, then reveal.", time:"5–10 min",  players:"4–30", min:4, tags:["quick","competitive"],      popular:false, howItWorks:["Team Blue or Team Pink?","Guests vote live","Watch the bar fill","REVEAL TIME 🎊"] },
   babynamevote:   { emoji:"👶", tagline:"Let the family weigh in — anonymously", desc:"Name options up for a vote. Live, no politics.", time:"5–10 min",  players:"4–20", min:4, tags:["quick"],                    popular:false, howItWorks:["Host adds name options","Everyone votes secretly","Live results appear","Clear winner emerges 🏆"] },
   moodmeter:      { emoji:"😊", tagline:"Read the room without asking", desc:"Guests tap their vibe. You see the live pulse of the party.", time:"ongoing",  players:"2–50", min:2, tags:["quick"],                    popular:false, howItWorks:["Guests tap their current mood","Host sees live breakdown","Adjust the party accordingly","Keep checking in all night"] },
   awardsceremony: { emoji:"🏆", tagline:"Crown the legends of the night", desc:"Everyone nominates, everyone votes. Reveal awards live.", time:"15–25 min", players:"4–30", min:4, tags:["competitive","funny"],  popular:false, howItWorks:["Host creates award categories","Everyone nominates","Secret voting round","Live awards reveal 🏆"] },
@@ -10997,7 +10899,6 @@ const TOOL_INTRO_DATA = {
   couplequiz:      { emoji:"💑", headline:"How well does anyone actually know them?", body:"Questions about their story. Guests answer live. The couple reveals what's actually true.", scene:["Guest guesses →","Couple reveals →","\"Wrong! It's pizza 🍕\""] },
   birthdayquiz:    { emoji:"🎂", headline:"Only real fans get this right", body:"Questions about the birthday person. Prove you actually know them.", scene:["\"Favourite food?\"","Guests guess →","\"Wrong! It's pizza 🍕\""] },
   luckydraw:       { emoji:"🎰", headline:"Fair and square, every time", body:"Add names, spin, reveal a winner. Instant, visual, no arguments about who chose.", scene:["All names in →","Spin the draw 🌀","🎉 Winner revealed!"] },
-  genderpoll:      { emoji:"🍭", headline:"Before the big reveal", body:"Guests vote Team Blue or Team Pink? Build the suspense. Then reveal.", scene:["Team 💙 vs Team 🩷","Live votes fill →","REVEAL 🎊"] },
   babynamevote:    { emoji:"👶", headline:"Let the family weigh in — anonymously", body:"Put name options up for a vote. Anonymous, live, no family politics.", scene:["Options on screen →","Guests vote →","Clear winner emerges 🏆"] },
   reportcard:      { emoji:"📊", headline:"How did the party actually go?", body:"Quick rating from guests. Venue, food, vibe, overall. Real feedback, collected live.", scene:["Guests rate →","Results compile →","Host sees full report 📋"] },
 };
@@ -12258,7 +12159,6 @@ export default function OccasionHub({ occasion }) {
       case "couplequiz":     return <CoupleQuiz onClose={close} accent={accent} {...liveProps} />;
       case "blessingswall":  return <BlessingsWall onClose={close} accent={accent} placeholder="Share your blessings and wishes for the couple…" {...liveProps} />;
       case "babynamevote":   return <BabyNameVote onClose={close} accent={accent} />;
-      case "genderpoll":     return <GenderPoll onClose={close} accent={accent} />;
       case "advicecards":    return <AdviceCards onClose={close} accent={accent} />;
       case "giftregistry":   return <GiftRegistry onClose={close} accent={accent} />;
       case "luckydraw":      return <LuckyDraw onClose={close} accent={accent} />;
