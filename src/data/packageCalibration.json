@@ -531,22 +531,6 @@
       "basis": "real-data"
     }
   },
-  "Gender Reveal": {
-    "Decorator": {
-      "essential": "₹3.7K–4.5K",
-      "standard": "₹5.5K–18K",
-      "premium": "₹22.5K+",
-      "n": 5,
-      "basis": "real-data"
-    },
-    "Cake Artist": {
-      "essential": "₹1.5K–2.3K",
-      "standard": "₹3K–5K",
-      "premium": "₹6.8K+",
-      "n": 7,
-      "basis": "real-data"
-    }
-  },
   "Get-Together / House Party": {
     "DJ": {
       "essential": "₹18K–25K",

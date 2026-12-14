@@ -851,7 +851,6 @@ const router = createBrowserRouter([
   { path: '/anniversary-hub', element: <OccasionHub occasion="anniversary" />, errorElement: <ErrorPage /> },
   { path: '/baby-shower-hub', element: <OccasionHub occasion="baby-shower" />, errorElement: <ErrorPage /> },
   { path: '/newborn-welcome-hub', element: <OccasionHub occasion="newborn-welcome" />, errorElement: <ErrorPage /> },
-  { path: '/gender-reveal-hub', element: <OccasionHub occasion="gender-reveal" />, errorElement: <ErrorPage /> },
   { path: '/housewarming-hub', element: <OccasionHub occasion="housewarming" />, errorElement: <ErrorPage /> },
   { path: '/get-together-hub', element: <OccasionHub occasion="get-together" />, errorElement: <ErrorPage /> },
   { path: '/kitty-party-hub', element: <OccasionHub occasion="kitty-party" />, errorElement: <ErrorPage /> },

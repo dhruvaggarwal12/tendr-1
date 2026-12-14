@@ -42,7 +42,6 @@ const OCCASIONS_LIST = [
   { label: 'Farewell',        photo: '/occasions/get-together-desktop.png' },
   { label: 'Retirement',      photo: '/occasions/housewarming-desktop.png' },
   { label: 'First Birthday',  photo: '/occasions/baby-shower-desktop.png' },
-  { label: 'Gender Reveal',   photo: '/occasions/baby-shower-desktop.png' },
   { label: 'Office Party',    photo: '/occasions/house-party-desktop.png' },
   { label: 'Newborn Welcome', photo: '/occasions/baby-shower-desktop.png' },
   { label: 'Diwali Party',    photo: '/occasions/anniversary-desktop.png' },
@@ -90,7 +89,6 @@ const OCC_COLOR = {
   'Farewell':        '#8080B8',
   'Retirement':      '#9A7A30',
   'First Birthday':  '#E87060',
-  'Gender Reveal':   '#B070B8',
   'Office Party':    '#7098D8',
   'Newborn Welcome': '#7890A8',
   'Diwali Party':    '#D09030',
@@ -114,7 +112,6 @@ const HINGLISH = {
   'Farewell':        'Alvida Party',
   'Retirement':      'Sewa Mukti Party',
   'First Birthday':  'Pehla Janamdin',
-  'Gender Reveal':   'Ladka ya Ladki',
   'Office Party':    'Office Party',
   'Newborn Welcome': 'Naye Mehman',
   'Diwali Party':    'Diwali Mela',
@@ -124,7 +121,7 @@ const HINGLISH = {
 
 const OCC_GROUPS = [
   { label: 'Milestones', items: ['Birthday', 'Anniversary', 'Graduation', 'Retirement', 'Farewell', 'Bachelorette'] },
-  { label: 'Life Events', items: ['Baby Shower', 'Naming Ceremony', 'First Birthday', 'Newborn Welcome', 'Gender Reveal', 'Housewarming'] },
+  { label: 'Life Events', items: ['Baby Shower', 'Naming Ceremony', 'First Birthday', 'Newborn Welcome', 'Housewarming'] },
   { label: 'Social',     items: ['House Party', 'Kitty Party', 'Office Party', 'Get Together'] },
   { label: 'Festivals',  items: ['Diwali Party', 'Holi Party', 'Navratri Garba'] },
 ];
@@ -143,7 +140,6 @@ const OCC_BG = {
   'Farewell':        ['#0C0C1C', '#060614'],
   'Retirement':      ['#1A1000', '#100A00'],
   'First Birthday':  ['#1C0808', '#120404'],
-  'Gender Reveal':   ['#160818', '#0E040E'],
   'Office Party':    ['#080E18', '#040810'],
   'Newborn Welcome': ['#0A1018', '#060C12'],
   'Diwali Party':    ['#1A1000', '#100A00'],

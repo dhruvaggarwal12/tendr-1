@@ -24,7 +24,7 @@ const font = "'Outfit', sans-serif";
 // (each has a real /{occasion}-hub route already).
 const OCCASION_SLUGS = [
   "birthday", "first-birthday", "anniversary", "baby-shower", "newborn-welcome",
-  "gender-reveal", "housewarming", "get-together", "kitty-party", "naming-ceremony",
+  "housewarming", "get-together", "kitty-party", "naming-ceremony",
   "office-party", "graduation", "wedding", "bachelorette", "farewell", "retirement",
   "diwali-party", "holi-party", "navratri-garba",
 ];

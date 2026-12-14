@@ -54,7 +54,7 @@ const DECOR_STYLE_CHIPS = [
 const DECOR_STYLE_RELEVANCE = [
   { keywords: ["wedding", "shaadi", "sangeet", "reception"], ids: ["royal", "elegant", "floral", "vintage"] },
   { keywords: ["anniversary"], ids: ["royal", "elegant", "vintage", "floral"] },
-  { keywords: ["first birthday", "baby shower", "baby", "gender reveal", "naming"], ids: ["pastel", "floral", "boho"] },
+  { keywords: ["first birthday", "baby shower", "baby", "naming"], ids: ["pastel", "floral", "boho"] },
   { keywords: ["birthday", "bday"], ids: ["neon", "pastel", "floral", "boho"] },
   { keywords: ["office", "corporate", "farewell", "retirement"], ids: ["minimal", "elegant", "vintage"] },
   { keywords: ["diwali", "navratri", "holi", "puja", "festival", "housewarming"], ids: ["festive", "royal", "floral"] },

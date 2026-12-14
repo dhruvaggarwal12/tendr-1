@@ -49,7 +49,7 @@ const HUB_ROUTES = {
   "birthday-party":"\/birthday-hub","first-birthday":"\/birthday-hub",
   "anniversary":"\/anniversary-hub","baby-shower":"\/baby-shower-hub",
   "office-party":"\/office-party-hub",
-  "gender-reveal":"\/gender-reveal-hub","newborn-welcome":"\/newborn-welcome-hub",
+  "newborn-welcome":"\/newborn-welcome-hub",
   "housewarming":"\/housewarming-hub","get-together":"\/get-together-hub",
   "naming-ceremony":"\/naming-ceremony-hub",
   "kitty-party":"\/kitty-party-hub","graduation":"\/graduation-hub",
@@ -65,7 +65,7 @@ const OCC_ACCENT = {
   "office-party":"#5878C0","farewell":"#9070D0","retirement":"#C06030",
   "graduation":"#4878B8","navratri-garba":"#F0A020","diwali":"#E8900A",
   "holi":"#D040A0","bachelorette":"#E878B8","wedding":"#C05080",
-  "gender-reveal":"#A060C0","naming-ceremony":"#D08040","newborn-welcome":"#60A090",
+  "naming-ceremony":"#D08040","newborn-welcome":"#60A090",
   "house-party":"#E87840","dussehra":"#D04040",
 };
 
@@ -334,7 +334,7 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
   const isAnniv   = id==="anniversary";
   const isHouse   = id==="housewarming";
   const isBirthday= id==="birthday-party"||id==="first-birthday";
-  const isBabyEvt = ["baby-shower","newborn-welcome","gender-reveal","naming-ceremony"].includes(id);
+  const isBabyEvt = ["baby-shower","newborn-welcome","naming-ceremony"].includes(id);
 
   if(isOffice) {
     add("6:30 PM","Venue Setup & Sound Check","Decorator, AV team and caterer finalize setup — 1 hr before guests","setup");
@@ -372,15 +372,6 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
     add("2:15 PM","🎂 Cake Cutting","Baby shower cake cut — theme moment","highlight");
     if(hasPhotog) add("2:30 PM","Group Photo Session","Full group with mom-to-be, individual portraits");
     add("3:00 PM","Return Gifts & Farewell","Guests receive return gifts and the event wraps up warmly");
-  } else if(isBabyEvt&&id==="gender-reveal") {
-    add("11:00 AM","Setup & Team Prep","Reveal prop prepared, décor finalized — only 1 person knows the secret!","setup");
-    add("11:30 AM","Guests Arrive","Welcome drinks + team pink vs team blue accessories at the door");
-    add("12:00 PM","Ice Breaker Games","Pregnancy trivia, name guessing, team activities — suspense builds","fun");
-    if(hasCaterer) add("12:30 PM","Finger Foods & Snacks Served","Light bites while anticipation builds");
-    add("1:00 PM","🎀 THE BIG REVEAL!","Balloon burst / cake cut / smoke bomb — THE moment everyone's waiting for!","highlight");
-    if(hasPhotog) add("1:10 PM","Reveal Photo Session","Confetti, reactions, family portraits — capture everything in the next 20 minutes");
-    if(hasCaterer) add("1:30 PM","Celebration Lunch","Full meal to celebrate the news");
-    add("2:30 PM","Cake Cutting & Farewell","Gender reveal cake cut, return gifts distributed, event ends");
   } else if(id==="first-birthday") {
     add("10:30 AM","Setup","Decorator and caterer finalize — balloon arch, kids setup all ready","setup");
     add("11:00 AM","Guests Arrive","Welcome drinks for adults, juice for kids — little ones start playing");
@@ -508,7 +499,7 @@ function getSuggestedDecorFocusAreas(occasion, {venueType="", guests=20, matched
   const large=Number(guests)>=100;
   let picks;
   if(id==="birthday-party"||id==="first-birthday") picks=["stage-backdrop","personalised","photo-booth"];
-  else if(["baby-shower","newborn-welcome","gender-reveal","naming-ceremony"].includes(id)) picks=["stage-backdrop","table-seating","personalised"];
+  else if(["baby-shower","newborn-welcome","naming-ceremony"].includes(id)) picks=["stage-backdrop","table-seating","personalised"];
   else if(id==="anniversary") picks=["stage-backdrop","ceiling-draping","table-seating"];
   else if(id==="office-party") picks=["entrance","lighting","stage-backdrop"];
   else if(id==="housewarming"||id==="get-together") picks=["entrance","table-seating","lighting"];
@@ -573,7 +564,7 @@ function getCateringOptions(occasion, {guests=20, venueType="", ageGroups=[], bu
   /* occasion-specific overrides */
   const isOffice    = id==="office-party";
   const isAnniv     = id==="anniversary";
-  const isBabyEvent = id==="baby-shower"||id==="newborn-welcome"||id==="gender-reveal"||id==="naming-ceremony"||id==="first-birthday";
+  const isBabyEvent = id==="baby-shower"||id==="newborn-welcome"||id==="naming-ceremony"||id==="first-birthday";
   const isHouse     = id==="housewarming";
 
   if(isOffice) return [
@@ -652,14 +643,14 @@ function getDecorOptions(occasion, {guests=20, venueType="", theme=null, ageGrou
   const withDecorTouch = (items) => decorTouch ? [...items, decorTouch] : items;
   const outdoor= venue.includes("garden")||venue.includes("outdoor")||venue.includes("farmhouse")||venue.includes("rooftop");
   const hasKids= (ageGroups||[]).includes("Kids")||(ageGroups||[]).includes("Toddlers");
-  const isBaby = ["baby-shower","newborn-welcome","first-birthday","naming-ceremony","gender-reveal"].includes(id);
+  const isBaby = ["baby-shower","newborn-welcome","first-birthday","naming-ceremony"].includes(id);
   const isAnniv= id==="anniversary";
   const isOffice=id==="office-party";
   const isHouse= id==="housewarming";
 
   if(isBaby) return [
     { style:"Soft & Sweet",       tagline:"Pastel setup — gentle, airy, baby-perfect",       tier:"Budget-friendly", icon:"🍼", items:["Pastel balloon clusters at entry","Soft backdrop with baby motifs","Table centrepieces","Cradle / highchair decor"] },
-    { style:"Full Baby Setup",    tagline:"Full venue coverage — most popular for baby events",tier:"Mid-range",      icon:"🎀",popular:true, items:withDecorTouch(["Balloon arch at entry","Themed backdrop + name board","All table décor",id==="gender-reveal"?"Pink & Blue reveal corner":"Dedicated cake/gift table area"]) },
+    { style:"Full Baby Setup",    tagline:"Full venue coverage — most popular for baby events",tier:"Mid-range",      icon:"🎀",popular:true, items:withDecorTouch(["Balloon arch at entry","Themed backdrop + name board","All table décor","Dedicated cake/gift table area"]) },
     { style:"Premium Baby Event", tagline:"Every corner styled, photo-ready throughout",      tier:"Premium",         icon:"✨", items:["Custom floral installation","Balloon ceiling or canopy","Personalised name / age banner","Photo corner with full props","Cake table centrepiece"] },
   ];
   if(isAnniv) return [
@@ -760,7 +751,6 @@ function getEquipment(id, guests) {
     "housewarming":[{cat:"Décor",items:[{name:"Welcome floral arch",qty:"1"},{name:"Indoor fairy lights",qty:"2 sets"},{name:"Potted plants",qty:"3–4"}]},{cat:"Serving",items:[{name:"Serving trays",qty:`${Math.ceil(g/10)}`},{name:"Chafing dishes",qty:"4–5 pcs"}]}],
     "get-together":[{cat:"Entertainment",items:[{name:"Bluetooth speaker",qty:"1–2"},{name:"Board games",qty:"2–3"}]}],
     "naming-ceremony":[{cat:"Ceremony",items:[{name:"Marigold garlands",qty:"4–6"},{name:"Diyas",qty:"10–15"},{name:"Puja thali",qty:"1–2 sets"}]},{cat:"Décor",items:[{name:"Fabric backdrop",qty:"1"},{name:"Fairy lights",qty:"2 sets"}]}],
-    "gender-reveal":[{cat:"Reveal Items",items:[{name:"Gender reveal box",qty:"1"},{name:"Confetti cannons",qty:"4–6"}]}],
     "graduation":[{cat:"Décor",items:[{name:"Graduation balloon arch",qty:"1"},{name:"Memory photo wall",qty:"1"}]}],
     "farewell":[{cat:"Décor",items:[{name:"Memory photo wall",qty:"1"},{name:"Farewell banner",qty:"1"}]},{cat:"Keepsakes",items:[{name:"Memory scrapbook",qty:"1"}]}],
     "retirement":[{cat:"Décor",items:[{name:"Retirement banner",qty:"1"},{name:"Career memory wall",qty:"1"}]}],
@@ -798,7 +788,7 @@ function hexToRgb(hex) {
 // falls back to a generic sparkle + the occasion's own emoji icon.
 function heroFamily(slug) {
   if (["birthday-party","first-birthday"].includes(slug)) return "birthday";
-  if (["baby-shower","newborn-welcome","naming-ceremony","gender-reveal"].includes(slug)) return "baby";
+  if (["baby-shower","newborn-welcome","naming-ceremony"].includes(slug)) return "baby";
   if (["anniversary"].includes(slug)) return "anniversary";
   if (["housewarming","get-together","kitty-party","office-party","bachelorette"].includes(slug)) return "party";
   if (["farewell","retirement","graduation"].includes(slug)) return "milestone";
@@ -2314,7 +2304,7 @@ function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=n
   // hamper winning a baby shower just because nothing else scored higher). Checked against
   // the real backend catalog category, not just this scorer's own keyword text.
   const catText=(g.product?.category||g.desc||"").toLowerCase();
-  const KID_FOCUSED_OCCASIONS=["baby-shower","first-birthday","naming-ceremony","newborn-welcome","gender-reveal"];
+  const KID_FOCUSED_OCCASIONS=["baby-shower","first-birthday","naming-ceremony","newborn-welcome"];
   if(occasionId && KID_FOCUSED_OCCASIONS.includes(occasionId) && catText.includes("corporate")) sc-=6;
   if(occasionId==="office-party" && /baby|newborn|kid|child/i.test(catText)) sc-=4;
 
@@ -4241,7 +4231,7 @@ export default function OccasionDetail(){
               const labels={
                 "birthday-party":"Birthday person's name","first-birthday":"Baby's name",
                 "anniversary":"Couple's names","baby-shower":"Mom-to-be's name",
-                "gender-reveal":"Mom-to-be's name","newborn-welcome":"Baby's name",
+                "newborn-welcome":"Baby's name",
                 "bachelorette":"Bride-to-be's name","wedding":"Couple's names",
                 "graduation":"Graduate's name","farewell":"Person's name",
                 "retirement":"Person's name","naming-ceremony":"Baby's name",
@@ -4770,7 +4760,7 @@ export default function OccasionDetail(){
               const tips=[];
               const occ=occasion.id||"";
               const venue=(venueType||"").toLowerCase();
-              if(occ==="baby-shower"||occ==="gender-reveal"||occ==="newborn-welcome"){
+              if(occ==="baby-shower"||occ==="newborn-welcome"){
                 tips.push({icon:"🎂",text:"Cake Artist matching your décor theme makes the cutting moment iconic."});
                 tips.push({icon:"✍️",text:"Mehendi stall — guests love carrying a beautiful design home."});
               } else if(occ==="birthday-party"||occ==="first-birthday"){
@@ -5641,7 +5631,7 @@ export default function OccasionDetail(){
             {/* Smart entertainment tips */}
             {(()=>{
               const occ=occasion.id||"";
-              const tips=occ==="baby-shower"||occ==="gender-reveal"||occ==="newborn-welcome"?[
+              const tips=occ==="baby-shower"||occ==="newborn-welcome"?[
                 {icon:"🎵",text:"Gentle live music or a playlist curated for mom-to-be creates a warm atmosphere."},
                 {icon:"🎮",text:"Baby-themed quiz or 'Guess the due date' games keep guests engaged."},
                 {icon:"🎨",text:"Onesie painting or craft stall — guests take a personalised memento home."},
@@ -5874,7 +5864,6 @@ export default function OccasionDetail(){
               const occ=occasion.id||"";
               const giftTips={
                 "baby-shower":[{icon:"🧸",text:"Diaper Hamper — always the most appreciated practical gift."},{icon:"💆",text:"Mother Pampering Box — for the mom-to-be, not just the baby."},{icon:"📦",text:"Personalised Memory Box — something they'll cherish for years."}],
-                "gender-reveal":[{icon:"🎀",text:"Gender-reveal themed gifts score extra — pink or blue details matter."},{icon:"💆",text:"Pregnancy spa voucher — the mom-to-be will love you for this."},{icon:"📸",text:"Photo album or milestone frame set for the first year."}],
                 "birthday-party":[{icon:"🎂",text:"Personalised gifts (name-engraved, photo-printed) always land well."},{icon:"💝",text:"Experience gifts (movie tickets, spa, trip) for adults over 30."},{icon:"🎁",text:"Hampers with their favourite snacks/drinks — easy and crowd-pleasing."}],
                 "anniversary":[{icon:"💑",text:"Couple experiences (candlelight dinner, staycation) beat physical gifts."},{icon:"📸",text:"Photo book of the past years — deeply personal and always emotional."},{icon:"🍾",text:"Wine or champagne set with personalised label."}],
                 "office-party":[{icon:"🏆",text:"Personalised awards or mementos for the occasion."},{icon:"🎁",text:"Branded gift hampers — safe, professional, appreciated by all."},{icon:"☕",text:"Desk essentials or premium stationery — practical and well-received."}],
@@ -6470,7 +6459,7 @@ export default function OccasionDetail(){
             // a route for an unmatched value silently falls back to its first category).
             const OCCASION_PERFORMER_CATEGORY={
               "birthday-party":"Musician","first-birthday":"Musician","anniversary":"Singer",
-              "baby-shower":"Musician","newborn-welcome":"Musician","gender-reveal":"Musician",
+              "baby-shower":"Musician","newborn-welcome":"Musician",
               "naming-ceremony":"Musician","housewarming":"Musician","get-together":"Musician",
               "kitty-party":"Singer","office-party":"Anchor","graduation":"Anchor",
               "bachelorette":"Choreographer","farewell":"Anchor","retirement":"Anchor",

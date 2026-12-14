@@ -14,7 +14,6 @@ const HUB_PATH = {
   "anniversary":      "/anniversary-hub",
   "baby-shower":      "/baby-shower-hub",
   "newborn-welcome":  "/newborn-welcome-hub",
-  "gender-reveal":    "/gender-reveal-hub",
   "housewarming":     "/housewarming-hub",
   "get-together":     "/get-together-hub",
   "naming-ceremony":  "/naming-ceremony-hub",

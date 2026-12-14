@@ -357,7 +357,6 @@ const EventPlanning = () => {
         "1st Birthday",
         "Baby Shower",
         "Newborn Welcome",
-        "Gender Reveal",
         "Wedding",
         "Anniversary",
         "Bachelorette",

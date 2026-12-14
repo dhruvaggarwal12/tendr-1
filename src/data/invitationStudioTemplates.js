@@ -40,13 +40,6 @@ export const INVITATION_STUDIO_TEMPLATES = [
   { id: "newborn-dreamy-clouds", occasionId: "newborn-welcome", name: "Dreamy Clouds", tagline: "Soft clouds and stars", kitId: "pastelClouds", paletteId: "sky-cloud", fontPairId: "script-casual", layoutId: "badgeGridRows", accentIcon: "clouds" },
   { id: "newborn-minimal", occasionId: "newborn-welcome", name: "Minimal Newborn Welcome", tagline: "Neutral premium design", kitId: "elegantSerif", paletteId: "cream-gold", fontPairId: "modern-sans", layoutId: "topBarEditorial", accentIcon: "minimalBaby" },
 
-  // ── Gender Reveal ─────────────────────────────────────────────────────
-  { id: "genderreveal-pink-or-blue", occasionId: "gender-reveal", name: "Pink or Blue", tagline: "Classic reveal design", kitId: "pastelClouds", paletteId: "blush-pink-gold", fontPairId: "script-casual", layoutId: "centered-stack", accentIcon: "pinkBlue" },
-  { id: "genderreveal-what-will-baby-be", occasionId: "gender-reveal", name: "What Will Baby Be?", tagline: "Playful typography", kitId: "illustratedPlayful", paletteId: "confetti-coral", fontPairId: "rounded-playful", layoutId: "topBarEditorial", accentIcon: "question" },
-  { id: "genderreveal-big-reveal", occasionId: "gender-reveal", name: "The Big Reveal", tagline: "Bold modern composition", kitId: "modernEditorial", paletteId: "charcoal-editorial", fontPairId: "condensed-bold", layoutId: "splitRibbon", accentIcon: "bigReveal" },
-  { id: "genderreveal-twinkle-star", occasionId: "gender-reveal", name: "Twinkle Little Star", tagline: "Celestial theme", kitId: "celestialStars", paletteId: "sky-cloud", fontPairId: "serif-display", layoutId: "cornerFramed", accentIcon: "twinkle" },
-  { id: "genderreveal-surprise", occasionId: "gender-reveal", name: "Surprise Reveal", tagline: "Confetti and mystery concept", kitId: "celestialStars", paletteId: "midnight-purple", fontPairId: "script-casual", layoutId: "badgeGridRows", accentIcon: "surprise" },
-
   // ── Naming Ceremony ───────────────────────────────────────────────────
   { id: "naming-traditional-blessings", occasionId: "naming-ceremony", name: "Traditional Blessings", tagline: "Traditional Indian motifs", kitId: "traditionalIndian", paletteId: "terracotta-heritage", fontPairId: "display-festive", layoutId: "centered-stack", accentIcon: "diya" },
   { id: "naming-royal-ceremony", occasionId: "naming-ceremony", name: "Royal Naming Ceremony", tagline: "Premium royal design", kitId: "royalFrame", paletteId: "royal-maroon-gold", fontPairId: "serif-display", layoutId: "cornerFramed", accentIcon: "crown" },

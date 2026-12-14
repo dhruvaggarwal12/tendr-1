@@ -13,7 +13,6 @@ export const OCCASION_CARD_PALETTE = {
   "get-together":        { bg1: "#E6D7C8", bg2: "#F0E5D9", footer: "#85664F", motif: "getTogether" },
   "housewarming":        { bg1: "#D9C3A6", bg2: "#E8D7BE", footer: "#75543B", motif: "housewarming" },
   "naming-ceremony":     { bg1: "#E8D8A8", bg2: "#F2E7C2", footer: "#806332", motif: "namingCeremony" },
-  "gender-reveal":       { bg1: "#E6C8D0", bg2: "#F0DAE0", footer: "#93566A", motif: "genderReveal" },
   "newborn-welcome":     { bg1: "#DCE5E5", bg2: "#EAF0F0", footer: "#5B777A", motif: "newbornWelcome" },
   "kitty-party":         { bg1: "#E7D9C8", bg2: "#F1E8DB", footer: "#856448", motif: "kittyParty" },
   "graduation":          { bg1: "#D5E1EB", bg2: "#E6EEF4", footer: "#476785", motif: "graduation" },
@@ -134,17 +133,6 @@ function Motif({ motif, stroke, soft, deep }) {
         <path d="M30 70 Q40 62 50 70 Q60 62 70 70 Q80 62 90 70" fill="none" stroke={stroke} strokeWidth={1.4} opacity={0.5} />
         <Dot x={30} y={44} r={1.6} c={deep} />
         <Dot x={92} y={48} r={1.6} c={deep} />
-      </g>
-    );
-    case "genderReveal": return (
-      <g>
-        <rect x="46" y="52" width="28" height="24" rx="2" fill={soft} stroke={stroke} strokeWidth={sw} />
-        <line x1="60" y1="52" x2="60" y2="76" stroke={stroke} strokeWidth={1.8} />
-        <path d="M46 52 Q60 42 74 52" fill="none" stroke={stroke} strokeWidth={1.8} />
-        <text x="60" y="44" textAnchor="middle" fontSize="16" fontWeight="700" fill={deep} fontFamily="Georgia, serif">?</text>
-        <path d="M22 40 Q28 34 34 40 Q40 46 46 40" fill="none" stroke={stroke} strokeWidth={1.6} opacity={0.55} />
-        <Sparkle x={88} y={64} s={2} c={deep} />
-        <Dot x={84} y={40} r={1.6} c={deep} />
       </g>
     );
     case "newbornWelcome": return (

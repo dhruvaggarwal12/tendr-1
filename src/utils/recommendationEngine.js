@@ -325,27 +325,6 @@ const TEMPLATES = {
     },
   },
 
-  "Gender Reveal": {
-    services: {
-      intimate: ["Decorator", "Photographer"],
-      small:    ["Decorator", "Photographer"],
-      medium:   ["Decorator", "Photographer", "Caterer"],
-      large:    ["Decorator", "Photographer", "Caterer"],
-    },
-    themes: {
-      intimate: ["🎀 Pink or Blue?", "🐝 What Will It Bee?", "⭐ Twinkle Reveal"],
-      small:    ["🎀 Pink vs Blue", "🍰 Cake Cut Reveal", "🎈 Balloon Drop Reveal"],
-      medium:   ["🌈 Grand Reveal Party", "🎊 Colour Pop Celebration", "💫 Celestial Reveal"],
-      large:    ["✨ Grand Gender Reveal", "🎊 Celebration Carnival", "💎 Premium Reveal"],
-    },
-    tips: {
-      intimate: "Gender reveals are all about the big moment — a great photographer is non-negotiable.",
-      small:    "Keep the colour scheme neutral until the reveal — pink and blue accents reveal after.",
-      medium:   "With 50+ guests, catering for a proper celebration makes the reveal more festive.",
-      large:    "Large gender reveal events need a decorated reveal station and professional photographer.",
-    },
-  },
-
   "Kitty Party": {
     services: {
       intimate: ["Caterer", "Decorator"],

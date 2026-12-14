@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "Real published event-day schedules and venue booking-window evidence from Tendr_Event_Day_Timeline_Research.pdf, captured 13 Dec 2026. Reference data only — buildItinerary() in OccasionDetail.jsx does not currently generate slots from a total-duration/phase-split model, so this is not wired into per-slot timing except for Anniversary Celebration's guest-count effect (see ANNIVERSARY_GUEST_COUNT_DELTAS in OccasionDetail.jsx), which is the one occasion with real paired guest-count-linked duration evidence. The research's own headline finding: guest count alone is not a reliable duration predictor — venue slots often stay constant even when attendance doubles — so no other occasion should get a guest-count-driven time adjustment from this source. Gender Reveal has no credible Indian-market timeline data and is separately flagged (not a timeline question) for a legal/compliance review: sections 5-6 of the PC-PNDT Act prohibit prenatal sex disclosure, and the research recommends Tendr not facilitate that.",
+    "note": "Real published event-day schedules and venue booking-window evidence from Tendr_Event_Day_Timeline_Research.pdf, captured 13 Dec 2026. Reference data only — buildItinerary() in OccasionDetail.jsx does not currently generate slots from a total-duration/phase-split model, so this is not wired into per-slot timing except for Anniversary Celebration's guest-count effect (see ANNIVERSARY_GUEST_COUNT_DELTAS in OccasionDetail.jsx), which is the one occasion with real paired guest-count-linked duration evidence. The research's own headline finding: guest count alone is not a reliable duration predictor — venue slots often stay constant even when attendance doubles — so no other occasion should get a guest-count-driven time adjustment from this source. The research's original Gender Reveal entry (no credible Indian-market timeline data, plus a flag that sections 5-6 of the PC-PNDT Act prohibit prenatal sex disclosure) was removed 14 Dec 2026 when the occasion itself was removed app-wide.",
     "source": "Tendr_Event_Day_Timeline_Research.pdf",
     "dateCaptured": "2026-12-13"
   },
@@ -64,11 +64,5 @@
     "confidence": "medium-high",
     "phaseAllocationMinutes": { "arrival": 30, "main": 45, "highlight": 15, "food": 60, "close": 30 },
     "source": "Celebrations Party Planner (Gurgaon schedule), Planit Mumbai, Mytribe Bengaluru"
-  },
-  "Gender Reveal": {
-    "defaultDurationMinutes": null,
-    "confidence": "low",
-    "note": "No credible India-specific standalone timeline or guest-count/venue duration comparison was established — excluded from validated defaults. Separately: the research flags that sections 5-6 of India's PC-PNDT Act prohibit prenatal sex determination and communication of fetal sex, and recommends Tendr not facilitate prenatal sex disclosure — a product/legal question, not a timing one; not addressed by this data file.",
-    "source": "Doodlora Studio (international example, not validated for Indian market), India Code PC-PNDT Act sections 5 and 6"
   }
 }

@@ -6748,58 +6748,6 @@ const OCCASIONS = {
     ],
   },
 
-  "gender-reveal": {
-    name: "Gender Reveal Hub",
-    emoji: "🎀",
-    accent: "#F472B6",
-    bg: "linear-gradient(125deg, #0a001a, #120020, #080010, #0a001a)",
-    eyebrow: "Gender Reveal Toolkit",
-    tagline: "Pink or Blue — the moment everyone is waiting for",
-    themes: ["Pink vs Blue Battle", "What Will It Bee?", "Twinkle Twinkle Reveal", "Balloon Drop", "Cake Cut Reveal", "Sweet or Spicy", "Team Pink Team Blue", "Smoke Bomb Reveal"],
-    sections: [
-      { id: "manage", label: "🎀 Manage", subtitle: "Plan the big reveal", tools: [
-        { id: "invite",      emoji: "📨", title: "Digital Invite & RSVP", desc: "One link · guests RSVP instantly",      color: "#2563EB" },
-        { id: "checklist",   emoji: "📋", title: "Reveal Checklist",       desc: "Everything needed for the moment",      color: "#D97706" },
-        { id: "guestlist",   emoji: "👥", title: "Guest List",             desc: "Track RSVPs · phone · WhatsApp",        color: "#7C3AED" },
-        { id: "menu",        emoji: "🍽️", title: "Menu Planner",           desc: "Pink & blue themed refreshments",       color: "#059669" },
-        { id: "daytimeline", emoji: "🗓️", title: "Day Timeline",           desc: "Schedule the day · reveal moment",      color: "#D97706" },
-        { id: "venue",       emoji: "📍", title: "Venue Notes",            desc: "Address · reveal zone · Maps · share",  color: "#DC2626" },
-        { id: "budget",      emoji: "💰", title: "Budget Planner",         desc: "Set budget · track by category",        color: "#16A34A" },
-        { id: "vendors",     emoji: "🗂️", title: "Vendor Tracker",         desc: "Decorator · photographer · baker",      color: "#F59E0B" },
-        { id: "wabroadcast", emoji: "📣", title: "WA Broadcasts",          desc: "Invite · reminder · reveal announcement",color: "#25D366" },
-      ]},
-      { id: "votes", label: "🗳️ Predict", subtitle: "Pink or Blue guesses", tools: [
-        { id: "genderpoll",  emoji: "🍼", title: "Gender Prediction Poll", desc: "Girl or Boy? Everyone votes",           color: "#F472B6" },
-        { id: "babynamevote",emoji: "👶", title: "Baby Name Vote",         desc: "Suggest & vote on names for each gender",color: "#38BDF8" },
-        { id: "theme",       emoji: "🎨", title: "Theme Picker",           desc: "Vote on the reveal setup theme",         color: "#7C3AED" },
-        { id: "countdown",   emoji: "⏱️", title: "Countdown to Reveal",    desc: "Build the anticipation",                color: "#0891B2" },
-        { id: "photowall",   emoji: "📸", title: "Shared Photo Wall",      desc: "Capture the reveal moment",             color: "#DB2777" },
-      ]},
-      { id: "games", label: "🎮 Games", subtitle: "Fun before the big reveal", tools: [
-        { id: "wouldyou",    emoji: "🤷", title: "Would You Rather",   desc: "Pink or blue themed dilemmas",             color: "#7C3AED" },
-        { id: "t2l",         emoji: "🤥", title: "Two Truths One Lie", desc: "Baby predictions edition",                 color: "#8B5CF6" },
-        { id: "rapidfire",   emoji: "⚡", title: "Rapid Fire",          desc: "Baby predictions · 30 seconds on clock",   color: "#EF4444" },
-        { id: "spin",            emoji: "🍾", title: "Random Picker",         desc: "Who wins the gender guess prize?",             color: "#2563EB" },
-        { id: "predictionlock",  emoji: "🔒", title: "Prediction Lock",       desc: "Everyone locks their guess · reveal after",     color: "#F472B6" },
-        { id: "predmeter",       emoji: "📊", title: "Prediction Meter",      desc: "Live room shows real-time prediction %",        color: "#38BDF8" },
-        { id: "predstreak",      emoji: "🔥", title: "Prediction Streak",     desc: "Correct guesses build a streak",                color: "#EF4444" },
-        { id: "teamchallenge",   emoji: "⚔️", title: "Team Challenge",        desc: "Team A vs Team B · games build the final score", color: "#8B5CF6" },
-        { id: "revealvault",      emoji: "🗝️", title: "The Reveal Vault",      desc: "Complete 3 challenges to unlock the reveal",      color: "#FBBF24" },
-        { id: "guessbabyph",      emoji: "📸", title: "Guess the Baby Photo",   desc: "Whose baby photo matches the bump? You decide",   color: "#34D399" },
-        { id: "babysongsong",     emoji: "🎵", title: "Baby Song Battle",       desc: "Guess songs with 'baby' in the title · fastest wins", color: "#F59E0B" },
-        { id: "babypictionary",   emoji: "🎨", title: "Baby Pictionary",        desc: "Draw baby-related words · no letters allowed",    color: "#A78BFA" },
-        { id: "dontsayyesno",     emoji: "🚫", title: "Don't Say Yes/No",       desc: "Answer baby questions without saying yes or no",  color: "#F472B6" },
-        { id: "wronganswers",     emoji: "🤪", title: "Wrong Answers Only",     desc: "Give the worst baby-related answer · crowd votes", color: "#10B981" },
-        { id: "emojiDecoder",     emoji: "🧩", title: "Baby Emoji Decoder",     desc: "Decode emoji combos — baby items, nursery rhymes", color: "#38BDF8" },
-        { id: "wordchain",        emoji: "🔗", title: "Baby Word Chain",        desc: "Chain words — each starts with the last letter",  color: "#8B5CF6" },
-        { id: "partychampionship",emoji: "🏆", title: "Reveal Championship",    desc: "Multi-game tournament · the big winner crowned",  color: "#FBBF24" },
-      ]},
-      { id: "other", label: "🏆 After", subtitle: "After the big moment", tools: [
-        { id: "reportcard", emoji: "🏆", title: "Reveal Report Card", desc: "Rate the gender reveal party", color: "#FBBF24" },
-      ]},
-    ],
-  },
-
   graduation: {
     name: "Graduation Hub",
     emoji: "🎓",
@@ -7751,20 +7699,6 @@ const EMOJI_ROUNDS_BY_OCCASION = {
     { emojis:"👯🕺💃", answer:"YMCA",                    category:"Song" },
     { emojis:"🎭🎪🎠", answer:"The Grand Budapest Hotel", category:"Movie" },
     { emojis:"🌴🎶🔥", answer:"Lean On",                 category:"Song" },
-  ],
-  "gender-reveal": [
-    { emojis:"💙🩷🎊", answer:"Kya Hua Tera Vaada",       category:"Bollywood" },
-    { emojis:"🎀🩷👸", answer:"Pretty in Pink",           category:"Movie" },
-    { emojis:"💙🌊🎵", answer:"Blue - Eiffel 65",         category:"Song" },
-    { emojis:"🌸🌺💕", answer:"Pink",                     category:"Song" },
-    { emojis:"🐣🌈💕", answer:"Baby - Justin Bieber",     category:"Song" },
-    { emojis:"🩺👶💉", answer:"Grey's Anatomy",          category:"TV Show" },
-    { emojis:"🍭🎀🏷️", answer:"Candy Shop",              category:"Song" },
-    { emojis:"💙🌊🔵", answer:"Boys Don't Cry",          category:"Song" },
-    { emojis:"👶🎉🎊", answer:"Beautiful Boy",            category:"Song" },
-    { emojis:"🌸💕🤰", answer:"You Are the Sunshine",    category:"Song" },
-    { emojis:"🦋🩷✨", answer:"Butterfly Kisses",         category:"Song" },
-    { emojis:"👑💙🩷", answer:"Royals - Lorde",           category:"Song" },
   ],
   bachelorette: [
     { emojis:"👰💄💎", answer:"Bride Wars",               category:"Movie" },
@@ -10688,7 +10622,6 @@ function getOccHubIcon(occasion, color, size = 38) {
     "kitty-party": <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>,
     "first-birthday": <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 1.5 1 1.5 1"/><path d="M2 21h20"/><circle cx="12" cy="6" r="2"/></svg>,
     "newborn-welcome": <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>,
-    "gender-reveal": <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>,
     graduation: <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
     retirement: <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>,
     "diwali-party": <svg width={size} height={size} viewBox="0 0 24 24" {...sw}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v4l3 3"/></svg>,
@@ -11072,7 +11005,7 @@ const TOOL_INTRO_DATA = {
 // ── occasion → plan slug ──────────────────────────────────────────────────
 const SLUG_FOR_OCC = {
   birthday:"birthday-party", "first-birthday":"first-birthday", anniversary:"anniversary",
-  "baby-shower":"baby-shower", "newborn-welcome":"newborn-welcome", "gender-reveal":"gender-reveal",
+  "baby-shower":"baby-shower", "newborn-welcome":"newborn-welcome",
   housewarming:"housewarming", "get-together":"get-together", "naming-ceremony":"naming-ceremony",
   "kitty-party":"kitty-party", "office-party":"office-party", graduation:"graduation",
   wedding:"wedding", bachelorette:"bachelorette", farewell:"farewell", retirement:"retirement",
@@ -12375,7 +12308,6 @@ export default function OccasionHub({ occasion }) {
     "newborn-welcome": { bg:"#F8F4F0", dark:false, accent:"#7890A8", iconBg:"#D8E8F0", hostGrad:"linear-gradient(135deg,#8898B8,#607890)", confetti:["#C8D8EC","#D8ECC8","#ECD8C8","#F0ECC8","#D0C8EC"] },
     "naming-ceremony": { bg:"#F8F4EE", dark:false, accent:"#7A9058", iconBg:"#E4EED4", hostGrad:"linear-gradient(135deg,#8AA068,#608040)", confetti:["#C8D8A8","#ECD8B8","#B8D0C8","#F0D898","#D8C8B8"] },
     "birthday-party":  { bg:"#FDF4EC", dark:false, accent:"#E07A30", iconBg:"#FDE8D4", hostGrad:"linear-gradient(135deg,#F08A40,#C86820)", confetti:["#F4C870","#F4A060","#A0C8F4","#F4A0C0","#A8F4A8"] },
-    "gender-reveal":   { bg:"#FDF4FD", dark:false, accent:"#B070B8", iconBg:"#F0D8F4", hostGrad:"linear-gradient(135deg,#C080C8,#9050A0)", confetti:["#F4B8E0","#B8C8F4","#F4E0B8","#D8B8F4","#B8F0D8"] },
     "housewarming":    { bg:"#FAF0E4", dark:false, accent:"#C07040", iconBg:"#F5E4D0", hostGrad:"linear-gradient(135deg,#D08050,#A05830)", confetti:["#F0C890","#C8D8A8","#F0E0A8","#D0C0B0","#E8D0B0"] },
     "anniversary":     { bg:"#FAF4EE", dark:false, accent:"#8B3A5A", iconBg:"#F5D8E4", hostGrad:"linear-gradient(135deg,#9B4A6A,#6B2040)", confetti:["#F4C8D8","#F0E0B8","#E8C8D8","#F8E8B8","#D8C8E8"] },
     "first-birthday":  { bg:"#FDF4EE", dark:false, accent:"#E87060", iconBg:"#FAE0D8", hostGrad:"linear-gradient(135deg,#F08070,#C85848)", confetti:["#F4B8A8","#A8D8F4","#A8F4C0","#F4D880","#F4A8C8"] },
@@ -12452,7 +12384,7 @@ export default function OccasionHub({ occasion }) {
       { id:"corporate",   label:"Corporate",      icon:(c)=><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> },
       { id:"more",        label:"And More",       icon:(c)=><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> },
     ];
-    const EG_OCC_CAT = { "birthday-party":"birthday", "first-birthday":"birthday", "anniversary":"anniversary", "baby-shower":"baby", "newborn-welcome":"baby", "gender-reveal":"baby", "naming-ceremony":"baby", "get-together":"gettogether", "kitty-party":"gettogether", "house-party":"gettogether", "bachelorette":"gettogether", "housewarming":"gettogether", "diwali-party":"festival", "holi-party":"festival", "navratri-garba":"festival", "dussehra-party":"festival", "wedding":"festival", "office-party":"corporate" };
+    const EG_OCC_CAT = { "birthday-party":"birthday", "first-birthday":"birthday", "anniversary":"anniversary", "baby-shower":"baby", "newborn-welcome":"baby", "naming-ceremony":"baby", "get-together":"gettogether", "kitty-party":"gettogether", "house-party":"gettogether", "bachelorette":"gettogether", "housewarming":"gettogether", "diwali-party":"festival", "holi-party":"festival", "navratri-garba":"festival", "dussehra-party":"festival", "wedding":"festival", "office-party":"corporate" };
     const egActiveCat = EG_OCC_CAT[occasion] || "more";
 
     const EgArrow = ({ c }) => <svg className="eg-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ transition:"transform 0.18s" }}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
@@ -13305,7 +13237,6 @@ export default function OccasionHub({ occasion }) {
           "newborn-welcome": [{e:"👶",x:8,y:12,s:52},{e:"🌟",x:88,y:8,s:44},{e:"💙",x:5,y:55,s:36},{e:"🌙",x:82,y:60,s:30},{e:"⭐",x:45,y:85,s:40},{e:"🍼",x:92,y:40,s:28}],
           "naming-ceremony": [{e:"🪔",x:8,y:12,s:52},{e:"🌺",x:88,y:8,s:44},{e:"🙏",x:5,y:55,s:36},{e:"✨",x:82,y:60,s:30},{e:"🌸",x:45,y:85,s:40},{e:"🪷",x:92,y:40,s:28}],
           "anniversary":     [{e:"💍",x:8,y:12,s:52},{e:"🌹",x:88,y:8,s:44},{e:"💕",x:5,y:55,s:36},{e:"🥂",x:82,y:60,s:30},{e:"❤️",x:45,y:85,s:40},{e:"✨",x:92,y:40,s:28}],
-          "gender-reveal":   [{e:"🎀",x:8,y:12,s:52},{e:"💙",x:88,y:8,s:44},{e:"💗",x:5,y:55,s:36},{e:"🎈",x:82,y:60,s:30},{e:"✨",x:45,y:85,s:40},{e:"🌈",x:92,y:40,s:28}],
           "housewarming":    [{e:"🏡",x:8,y:12,s:52},{e:"🪴",x:88,y:8,s:44},{e:"🔑",x:5,y:55,s:36},{e:"🌻",x:82,y:60,s:30},{e:"🕯️",x:45,y:85,s:40},{e:"🌿",x:92,y:40,s:28}],
           "graduation":      [{e:"🎓",x:8,y:12,s:52},{e:"📜",x:88,y:8,s:44},{e:"⭐",x:5,y:55,s:36},{e:"🏆",x:82,y:60,s:30},{e:"📚",x:45,y:85,s:40},{e:"🌟",x:92,y:40,s:28}],
           "farewell":        [{e:"✈️",x:8,y:12,s:52},{e:"🌟",x:88,y:8,s:44},{e:"💌",x:5,y:55,s:36},{e:"🙏",x:82,y:60,s:30},{e:"🎊",x:45,y:85,s:40},{e:"🌅",x:92,y:40,s:28}],
@@ -13562,20 +13493,6 @@ export default function OccasionHub({ occasion }) {
                 <line x1="102" y1="65" x2="102" y2="75"/>
                 {/* Star/confetti */}
                 <path d="M30 15 L31.5 10 L33 15 L38 16.5 L33 18 L31.5 23 L30 18 L25 16.5 Z" strokeWidth="0.9"/>
-              </svg>
-            </>;
-
-          case "gender-reveal":
-            return <>
-              {/* Balloons + ribbon top-right */}
-              <svg style={{...decorStyle,top:50,right:0,opacity:0.13}} width="130" height="170" viewBox="0 0 130 170" fill="none" stroke={occAccent} strokeWidth="1.2" strokeLinecap="round">
-                <ellipse cx="35" cy="32" r="25" rx="18"/><line x1="35" y1="57" x2="33" y2="120"/>
-                <ellipse cx="75" cy="25" r="22" rx="16"/><line x1="75" y1="47" x2="73" y2="120"/>
-                <ellipse cx="108" cy="38" r="20" rx="15"/><line x1="108" y1="58" x2="106" y2="120"/>
-                <path d="M33 120 Q55 132 73 120 Q88 114 106 120"/>
-                {/* Ribbon */}
-                <path d="M10 145 Q30 135 50 145 Q70 155 90 145 Q110 135 125 145" strokeDasharray="4 3"/>
-                <path d="M55 140 L60 155 L65 140" strokeWidth="1.5"/>
               </svg>
             </>;
 

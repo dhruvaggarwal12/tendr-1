@@ -217,34 +217,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Gender Reveal",
-    "category": "Decorator",
-    "tier": "core",
-    "source": "mytribe / Decorio gender reveal vendor catalog; https://mytribe.in/decorio_delhi/baby-shower-newborn-celebrations/gender-reveal-parties",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Photographer",
-    "tier": "core",
-    "source": "mytribe / Janam Productions vendor portfolio; https://mytribe.in/janam_productions/family-kids-photography/birthday-event-celebrations",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Entertainer",
-    "tier": "optional",
-    "source": "CherishX gender reveal decor product; https://cherishx.com/experience/3603/ahmedabad/its-a-girl-shimmer-decor",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Cake Artist",
-    "tier": "optional",
-    "source": "Delhi Event Company baby shower/gender reveal catalog; https://delhieventcompany.co.in/pages/baby-shower-organizer-delhi.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Graduation Celebration",
     "category": "Cake Artist",
     "tier": "commonly-chosen",
@@ -284,13 +256,6 @@
     "category": "Photographer",
     "tier": "core",
     "source": "Sachin Srivastava Photography; https://sachinsrivastavaphotography.com/services-event.html",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Caterer",
-    "tier": "core",
-    "source": "Eden Caterers; https://edencaterers.co.in/private-party-catering-bangalore/",
     "lastVerified": "2026-11-26"
   },
   {
@@ -375,13 +340,6 @@
     "category": "Balloon Artist",
     "tier": "optional",
     "source": "CherishX; https://cherishx.com/experiences/balloon-room-decorations",
-    "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Balloon Artist",
-    "tier": "optional",
-    "source": "BookMyDeco gallery (Chandigarh Tricity); https://www.bookmydeco.in/pages/gallery.html",
     "lastVerified": "2026-11-26"
   },
   {
@@ -504,13 +462,6 @@
     "lastVerified": "2026-11-26"
   },
   {
-    "occasion": "Gender Reveal",
-    "category": "Photo Booth",
-    "tier": "optional",
-    "source": "Retreat Arcade; https://www.retreatarcade.in/services/photo-booth-rental-services/delhi/flower-wall-photo-booth-rental",
-    "lastVerified": "2026-11-26"
-  },
-  {
     "occasion": "Birthday Party",
     "category": "Sound System",
     "tier": "commonly-chosen",
@@ -565,13 +516,6 @@
     "tier": "optional",
     "source": "Light & Sound Online; https://www.lightandsoundonline.com/lighting-stage-equipment-rent-delhi.html",
     "lastVerified": "2026-11-26"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Videographer",
-    "tier": "optional",
-    "source": "Decorza Events - Gender reveal package - low confidence (Tendr_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
   },
   {
     "occasion": "First Birthday",
@@ -1955,13 +1899,6 @@
     "condition": "small in-office send-off"
   },
   {
-    "occasion": "Gender Reveal",
-    "category": "DJ",
-    "tier": "optional",
-    "source": "Decorza Events - Gender reveal package - low confidence (Tendr_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
     "occasion": "Graduation Celebration",
     "category": "Videographer",
     "tier": "optional",
@@ -2149,41 +2086,6 @@
     "category": "Live Band",
     "tier": "optional",
     "source": "Buddy On Stage • Kids birthday entertainment — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Florist",
-    "tier": "optional",
-    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Live Band",
-    "tier": "optional",
-    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Emcee / Host",
-    "tier": "optional",
-    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Lighting Setup",
-    "tier": "optional",
-    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
-    "lastVerified": "2026-12-13"
-  },
-  {
-    "occasion": "Gender Reveal",
-    "category": "Sound System",
-    "tier": "optional",
-    "source": "Decorza Events • Gender reveal package — situational tier/condition research, low confidence (Tendr_Situational_Vendor_Booking_Tiers_and_Conditions.pdf, captured 13 Dec 2026)",
     "lastVerified": "2026-12-13"
   },
   {
