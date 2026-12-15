@@ -4,6 +4,7 @@ import { FaBars, FaTimes, FaChevronDown, FaWhatsapp, FaSearch, FaInstagram, FaFa
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { logout, restorePersonalAccount } from "../redux/authSlice";
+import { goToListYourService } from "../utils/listYourService";
 import { removeVendorFromCompare, clearVendorCompare } from "../redux/listingFiltersSlice";
 import { setBookingType } from "../redux/eventPlanningSlice";
 import { useChatOverlay } from "../context/ChatContext";
@@ -779,11 +780,13 @@ const Navbar = ({
                                 onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(196,122,46,0.08)")}
                                 onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                               >Professional Dashboard</button>
-                              <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); setShowProfileMenu(false); }}
-                                style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", borderRadius: 8, border: "none", background: "transparent", fontSize: 14, fontWeight: 500, color: "#3B2F2F", cursor: "pointer", fontFamily: font }}
-                                onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(139,69,19,0.07)")}
-                                onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                              >Personal</button>
+                              {hasDualIdentity && (
+                                <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); setShowProfileMenu(false); }}
+                                  style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", borderRadius: 8, border: "none", background: "transparent", fontSize: 14, fontWeight: 500, color: "#3B2F2F", cursor: "pointer", fontFamily: font }}
+                                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(139,69,19,0.07)")}
+                                  onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                                >Personal</button>
+                              )}
                             </>
                           ) : user?.serviceType || user?.role === "vendor" ? (
                             <>
@@ -795,11 +798,13 @@ const Navbar = ({
                                 onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(196,122,46,0.08)")}
                                 onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                               >Professional Dashboard</button>
-                              <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); setShowProfileMenu(false); }}
-                                style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", borderRadius: 8, border: "none", background: "transparent", fontSize: 14, fontWeight: 500, color: "#3B2F2F", cursor: "pointer", fontFamily: font }}
-                                onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(139,69,19,0.07)")}
-                                onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                              >Personal</button>
+                              {hasDualIdentity && (
+                                <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); setShowProfileMenu(false); }}
+                                  style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", borderRadius: 8, border: "none", background: "transparent", fontSize: 14, fontWeight: 500, color: "#3B2F2F", cursor: "pointer", fontFamily: font }}
+                                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(139,69,19,0.07)")}
+                                  onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                                >Personal</button>
+                              )}
                             </>
                           ) : user?.professional?.type ? (
                             <>
@@ -844,10 +849,10 @@ const Navbar = ({
               </div>
             ) : (
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <a href="/vendor/register" style={{ fontSize: 13, fontWeight: 700, color: "#fff", padding: "9px 20px", borderRadius: 100, textDecoration: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", boxShadow: "0 3px 12px rgba(196,122,46,0.28)", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font, display: "flex", alignItems: "center", gap: 6 }}
+                <button type="button" onClick={() => goToListYourService(navigate, { user, token })} style={{ fontSize: 13, fontWeight: 700, color: "#fff", padding: "9px 20px", borderRadius: 100, border: "none", cursor: "pointer", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", boxShadow: "0 3px 12px rgba(196,122,46,0.28)", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font, display: "flex", alignItems: "center", gap: 6 }}
                   onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 4px 16px rgba(196,122,46,0.42)"; e.currentTarget.style.opacity = "0.92"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 3px 12px rgba(196,122,46,0.28)"; e.currentTarget.style.opacity = "1"; }}
-                >List Your Service <span style={{ fontSize: 14 }}>→</span></a>
+                >List Your Service <span style={{ fontSize: 14 }}>→</span></button>
                 <a href="/login" data-tour="signin-btn" style={{ fontSize: 13, fontWeight: 600, color: "#3B2F2F", padding: "8px 18px", borderRadius: 100, textDecoration: "none", border: "1.5px solid rgba(44,26,14,0.22)", background: "transparent", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(44,26,14,0.05)"; e.currentTarget.style.borderColor = "rgba(44,26,14,0.38)"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(44,26,14,0.22)"; }}

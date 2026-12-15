@@ -335,6 +335,15 @@ const Auth = () => {
   // (see src/pages/customer/ProfessionalAccount.jsx) rather than asking for business/
   // category details here.
   const [professionalType, setProfessionalType] = useState(null); // null | "vendor" | "coordinator"
+  // "List Your Service" entry points (Navbar/MobileBottomNav/HamburgerNav) already
+  // declare the intent to become a vendor before the user ever sees this page — they
+  // pass it via navigation state so this chooser doesn't ask again. See
+  // src/utils/listYourService.js.
+  const presetIntent = location.state?.intent === "vendor" || location.state?.intent === "coordinator"
+    ? location.state.intent : null;
+  useEffect(() => {
+    if (presetIntent) setProfessionalType(presetIntent);
+  }, [presetIntent]);
   const [loginType, setLoginType] = useState("customer"); // "customer" | "vendor" | "coordinator"
   const [passwordError, setPasswordError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -406,7 +415,9 @@ const Auth = () => {
       if (data.consumer?.isAdmin) { navigate("/AdminDashboard"); return; }
       if (accountType === "company") { navigate("/dashboard"); return; }
       if (professionalType === "vendor" || professionalType === "coordinator") {
-        navigate("/account/professional");
+        // Came from a "List Your Service"-style entry that already declared intent —
+        // skip ProfessionalAccount's "Get Started" click, land straight in the form.
+        navigate(presetIntent ? "/account/professional?autoStart=1" : "/account/professional");
         return;
       }
       syncCartToBackend(data.token);
@@ -690,34 +701,42 @@ const Auth = () => {
             <form onSubmit={handleSignupSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 
               <div>
-                <label style={labelStyle}>I'm signing up to...</label>
-                <div style={{ display: "flex", gap: 6 }}>
-                  {[
-                    { type: null,            label: "Plan an event" },
-                    { type: "vendor",        label: "Register as vendor" },
-                    { type: "coordinator",   label: "Event coordinator" },
-                  ].map(({ type, label }) => (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => setProfessionalType(type)}
-                      disabled={isBusy}
-                      style={{
-                        flex: 1, padding: "9px 4px", borderRadius: 10, cursor: "pointer", fontFamily: font,
-                        fontSize: 12, fontWeight: 700, transition: "all 0.15s",
-                        border: professionalType === type ? "2px solid #C47A2E" : "1.5px solid rgba(139,69,19,0.18)",
-                        background: professionalType === type ? "rgba(196,122,46,0.07)" : "#fff",
-                        color: professionalType === type ? "#C47A2E" : "#9B7450",
-                      }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                {professionalType && (
-                  <p style={{ fontSize: 11.5, color: "#9B7450", margin: "7px 0 0", fontFamily: font, lineHeight: 1.5 }}>
-                    You'll get a normal Tendr account now — finish your {professionalType === "vendor" ? "vendor" : "coordinator"} registration anytime from your profile.
-                  </p>
+                {presetIntent ? (
+                  <div style={{ background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 10, padding: "9px 12px", fontSize: 12.5, color: "#7A5535", fontFamily: font, lineHeight: 1.5 }}>
+                    Signing up to {presetIntent === "coordinator" ? "register as an event coordinator" : "list your service as a vendor"} on Tendr.
+                  </div>
+                ) : (
+                  <>
+                    <label style={labelStyle}>I'm signing up to...</label>
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {[
+                        { type: null,            label: "Plan an event" },
+                        { type: "vendor",        label: "Register as vendor" },
+                        { type: "coordinator",   label: "Event coordinator" },
+                      ].map(({ type, label }) => (
+                        <button
+                          key={label}
+                          type="button"
+                          onClick={() => setProfessionalType(type)}
+                          disabled={isBusy}
+                          style={{
+                            flex: 1, padding: "9px 4px", borderRadius: 10, cursor: "pointer", fontFamily: font,
+                            fontSize: 12, fontWeight: 700, transition: "all 0.15s",
+                            border: professionalType === type ? "2px solid #C47A2E" : "1.5px solid rgba(139,69,19,0.18)",
+                            background: professionalType === type ? "rgba(196,122,46,0.07)" : "#fff",
+                            color: professionalType === type ? "#C47A2E" : "#9B7450",
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {professionalType && (
+                      <p style={{ fontSize: 11.5, color: "#9B7450", margin: "7px 0 0", fontFamily: font, lineHeight: 1.5 }}>
+                        You'll get a normal Tendr account now — finish your {professionalType === "vendor" ? "vendor" : "coordinator"} registration anytime from your profile.
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
 

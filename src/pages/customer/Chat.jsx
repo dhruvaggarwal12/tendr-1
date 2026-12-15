@@ -7,6 +7,16 @@ import { useSelector, useDispatch } from "react-redux";
 import { io } from "socket.io-client";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+// Read-only quote/invoice card for a marketplace chat — mirrors the
+// view-only rendering guest/DirectChat.jsx already has for vendor-direct
+// chats. No "Mark as Paid" action here on purpose: payment status on a
+// Tendr booking is tracked by the vendor/admin side, not the customer.
+const DOC_MARKER = "__TENDR_DOC__:";
+function parseDocMessage(content) {
+  if (typeof content !== "string" || !content.startsWith(DOC_MARKER)) return null;
+  try { return JSON.parse(content.slice(DOC_MARKER.length)); } catch { return null; }
+}
 import {
   setFinalisedVendor,
   addVendorToCompare,
@@ -800,6 +810,23 @@ const Chat = () => {
                     // System finalised message → green
                     if (msg.text?.startsWith("[FINALISED]")) {
                       return <p style={{ margin: 0, color: "#15803d", fontWeight: 600, fontSize: 12 }}>{msg.text.replace("[FINALISED] ", "")}</p>;
+                    }
+                    // Quote/invoice sent into this chat
+                    const doc = parseDocMessage(msg.text);
+                    if (doc) {
+                      return (
+                        <div style={{ background: "rgba(196,122,46,0.08)", border: "1.5px solid rgba(196,122,46,0.3)", borderRadius: 12, padding: "12px 14px", minWidth: 180 }}>
+                          <div style={{ fontSize: 10.5, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
+                            📄 {doc.kind?.charAt(0).toUpperCase() + doc.kind?.slice(1)}
+                          </div>
+                          <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 8 }}>{doc.label}</div>
+                          {doc.dataUri && (
+                            <a href={doc.dataUri} download={`${doc.kind}.pdf`} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8, background: "#C47A2E", color: "#fff", fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>
+                              View / Download PDF
+                            </a>
+                          )}
+                        </div>
+                      );
                     }
                     return <p style={{ margin: 0, whiteSpace: "pre-line" }}>{msg.text}</p>;
                   })()}

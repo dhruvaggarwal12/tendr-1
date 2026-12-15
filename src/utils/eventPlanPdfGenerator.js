@@ -192,6 +192,7 @@ export async function generateEventPlanPDF(planData) {
         const subLine = [r.sub, r.price].filter(Boolean).join(" · ");
         if (subLine) y = paragraph(doc, subLine, y, pageTitle, { size: 9, color: MUTED, lineHeight: 4.2 });
         if (r.meta) y = paragraph(doc, r.meta, y, pageTitle, { size: 9, color: MUTED, lineHeight: 4.2 });
+        if (r.description) y = paragraph(doc, r.description, y, pageTitle, { size: 9, color: INK });
 
         if (r.locationGroups?.length) {
           r.locationGroups.forEach((grp) => {

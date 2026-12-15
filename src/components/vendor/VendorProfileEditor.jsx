@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import useVendorPortfolioPhotos from "../../hooks/useVendorPortfolioPhotos";
 import {
   GIG_PRO_TYPES, GIG_GENRE_OPTIONS, GIG_LANG_OPTIONS,
   GIG_STYLE_OPTIONS, CONTENT_RATING_OPTIONS, performanceLabel, performanceFieldHints,
@@ -29,6 +30,10 @@ const ALL_VENDOR_TYPES = [
 export default function VendorProfileEditor({ section, showToast }) {
   const { user, token } = useSelector((s) => s.auth);
   const vendorId   = user?._id || user?.id;
+  const {
+    portfolioPhotos, photoCategories, photoUploading, photoFileRef,
+    uploadPortfolioPhotos, removePhoto, savePhotoCategory,
+  } = useVendorPortfolioPhotos({ vendorId, token, enabled: section === "portfolio", showToast });
   const [loading, setLoading]   = useState(true);
   const [saving, setSaving]     = useState(false);
   const [profile, setProfile]   = useState(null);
@@ -1350,6 +1355,72 @@ export default function VendorProfileEditor({ section, showToast }) {
               {saving ? "Saving…" : "Save Packages"}
             </button>
           </div>
+        </div>
+      )}
+
+      {/* ── Portfolio Tab ── */}
+      {section === "portfolio" && (
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <datalist id="photo-category-suggestions">
+            <option value="Wedding" /><option value="Corporate" /><option value="Birthday" /><option value="Behind the Scenes" />
+          </datalist>
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-xl font-bold text-gray-800">Portfolio Photos</h2>
+            <input ref={photoFileRef} type="file" accept="image/*" multiple className="hidden"
+              onChange={e => { uploadPortfolioPhotos(e.target.files); e.target.value = ""; }} />
+            <button type="button" onClick={() => photoFileRef.current?.click()}
+              disabled={photoUploading || (portfolioPhotos || []).length >= 10}
+              className="px-4 py-2 rounded-xl text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+              style={{ background: (photoUploading || (portfolioPhotos || []).length >= 10) ? undefined : "linear-gradient(135deg,#C47A2E,#CCAB4A)" }}>
+              {photoUploading ? "Uploading…" : (portfolioPhotos || []).length >= 10 ? "Max 10" : "+ Upload Photos"}
+            </button>
+          </div>
+          <p className="text-sm text-gray-500 mb-6">Customers see these on your public profile — upload up to 10.</p>
+
+          {(portfolioPhotos || []).length === 0 ? (
+            <div className="text-center py-10 text-gray-400">
+              <div className="text-4xl mb-2">📸</div>
+              <div className="text-sm font-semibold mb-1 text-gray-600">No photos yet</div>
+              <div className="text-xs mb-4">Upload up to 10 photos — customers see these on your public profile</div>
+              <button type="button" onClick={() => photoFileRef.current?.click()} disabled={photoUploading}
+                className="px-6 py-2.5 rounded-xl text-white font-bold text-sm disabled:opacity-60"
+                style={{ background: "linear-gradient(135deg,#C47A2E,#CCAB4A)" }}>
+                + Upload First Photo
+              </button>
+            </div>
+          ) : (
+            <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(120px,1fr))" }}>
+              {(portfolioPhotos || []).map((p, i) => {
+                const url = p.url || p;
+                return (
+                  <div key={p.public_id || url || i}>
+                    <div className="relative rounded-xl overflow-hidden border border-gray-200" style={{ aspectRatio: "1" }}>
+                      {i === 0 && (
+                        <span className="absolute top-1.5 left-1.5 text-[10px] font-bold text-white px-1.5 py-0.5 rounded z-10" style={{ background: "#C47A2E" }}>Cover</span>
+                      )}
+                      <img src={url} alt="" className="w-full h-full object-cover" />
+                      <button type="button" onClick={() => removePhoto(p, i)}
+                        className="absolute top-1 right-1 w-6 h-6 rounded-full text-white flex items-center justify-center text-sm z-20"
+                        style={{ background: "rgba(0,0,0,0.55)" }}>×</button>
+                    </div>
+                    <input list="photo-category-suggestions" defaultValue={photoCategories[url] || ""}
+                      placeholder="Category (e.g. Wedding)"
+                      onBlur={e => { if (e.target.value.trim() !== (photoCategories[url] || "")) savePhotoCategory(url, e.target.value.trim()); }}
+                      className="mt-1.5 w-full px-2 py-1 border border-gray-200 rounded-lg text-xs" />
+                  </div>
+                );
+              })}
+              {(portfolioPhotos || []).length < 10 && (
+                <button type="button" onClick={() => photoFileRef.current?.click()} disabled={photoUploading}
+                  className="rounded-xl border-2 border-dashed border-gray-300 text-gray-400 flex flex-col items-center justify-center gap-1"
+                  style={{ aspectRatio: "1" }}>
+                  <span className="text-xl">+</span>
+                  <span className="text-xs font-semibold">Add Photo</span>
+                </button>
+              )}
+            </div>
+          )}
+          <div className="mt-4 text-xs text-gray-500">{(portfolioPhotos || []).length}/10 photos uploaded. First photo is your cover image. Give each one a category so customers can filter your gallery.</div>
         </div>
       )}
 

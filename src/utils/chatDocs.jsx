@@ -28,13 +28,13 @@ const GOLD = "#C47A2E";
 const INK  = "#2C1A0E";
 const font = "'Outfit',sans-serif";
 
-async function fetchForGig(baseUrl, token, kind, slot) {
+async function fetchForGig(baseUrl, token, kind, slot, apiPrefix) {
   const params = new URLSearchParams();
   if (slot.gigType) params.set("gigType", slot.gigType);
   if (slot.gigId) params.set("gigId", slot.gigId);
   if (slot.conversationId) params.set("conversationId", slot.conversationId);
   try {
-    const r = await fetch(`${baseUrl}/vendors/me/${kind}s/for-gig?${params}`, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(`${baseUrl}${apiPrefix}/${kind}s/for-gig?${params}`, { headers: { Authorization: `Bearer ${token}` } });
     if (!r.ok) return null;
     const d = await r.json();
     return d[kind] || null;
@@ -101,6 +101,10 @@ export function DocBubble({ doc, token, baseUrl, onPaidChange }) {
 export function DocComposer({
   vendorName, serviceType, defaultClientName, defaultClientPhone, defaultEventType,
   token, baseUrl, gigType, gigId, conversationId, initialKind = "quote", onSend, onClose,
+  // Lets admin reuse this exact composer against /admin/vendors/:vendorId/...
+  // (sending a quote/invoice on an artist's behalf) instead of the vendor's
+  // own /vendors/me/... — same slot logic, same persisted record either way.
+  apiPrefix = "/vendors/me",
 }) {
   const [kind, setKind] = useState(initialKind);
   const [themeId, setThemeId] = useState("classic");
@@ -143,7 +147,7 @@ export function DocComposer({
     if (kind === "contract") { setExistingDoc(null); return; }
     let cancelled = false;
     setLoadingExisting(true);
-    fetchForGig(baseUrl, token, kind, slot).then((doc) => {
+    fetchForGig(baseUrl, token, kind, slot, apiPrefix).then((doc) => {
       if (cancelled) return;
       setExistingDoc(doc);
       const isDraft = kind === "quote" ? doc?.status === "Draft" : (doc && !doc.sent);
@@ -168,7 +172,7 @@ export function DocComposer({
     if (kind === "contract" || !touched || !hasContent() || draftSavedOnCloseRef.current) return;
     draftSavedOnCloseRef.current = true;
     try {
-      await fetch(`${baseUrl}/vendors/me/${kind}s/for-gig`, {
+      await fetch(`${baseUrl}${apiPrefix}/${kind}s/for-gig`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify(
@@ -190,7 +194,7 @@ export function DocComposer({
       if (kind === "quote") {
         html = buildQuoteHTML({ clientName, clientPhone, eventType, items, discount }, vendorName, serviceType, theme);
         label = `Quote — ₹${total.toLocaleString("en-IN")}`;
-        const r = await fetch(`${baseUrl}/vendors/me/quotes/for-gig`, {
+        const r = await fetch(`${baseUrl}${apiPrefix}/quotes/for-gig`, {
           method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ ...slot, clientName, clientPhone, eventType, items, discount, notes: "", sent: true }),
         });
@@ -198,7 +202,7 @@ export function DocComposer({
       } else if (kind === "invoice") {
         html = buildStandaloneInvoiceHTML({ clientName, clientPhone, eventType, items, discount: "" }, vendorName, theme);
         label = `Invoice — ₹${total.toLocaleString("en-IN")}`;
-        const r = await fetch(`${baseUrl}/vendors/me/invoices/for-gig`, {
+        const r = await fetch(`${baseUrl}${apiPrefix}/invoices/for-gig`, {
           method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ ...slot, clientName, clientPhone, items, total, sent: true }),
         });

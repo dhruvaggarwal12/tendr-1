@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { Capacitor } from '@capacitor/core';
 import { logout } from '../../redux/authSlice';
 import VendorAvailabilityCalendar from '../../components/VendorAvailabilityCalendar';
 import PageTour from '../../components/PageTour';
@@ -9,6 +8,9 @@ import logo from '../../assets/logos/tendr-logo-secondary.png';
 import { DOC_THEMES, generateQuote, generateStandaloneInvoicePDF, generateContractPDF } from '../../utils/vendorDocs';
 import { TendrBookingsTab, DirectMessagesTab } from '../../components/vendor/ChatLists';
 import VendorProfileEditor from '../../components/vendor/VendorProfileEditor';
+import useVendorPlanUpgrade from '../../hooks/useVendorPlanUpgrade';
+import useVendorPortfolioPhotos from '../../hooks/useVendorPortfolioPhotos';
+import { trialDaysLeft, paidDaysLeft } from '../../utils/vendorAccess';
 const FlyerBuilderLazy    = lazy(() => import('./FlyerBuilder'));
 const LinktreeBuilderLazy = lazy(() => import('./LinktreeBuilder'));
 
@@ -24,24 +26,6 @@ const cream = '#FFFCF5';
 const parseJwt = (t) => { try { return JSON.parse(atob(t.split('.')[1])); } catch { return {}; } };
 
 const authHeaders = (token) => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${token}` });
-
-// Shown instead of a tab's real content when the vendor is on the Free plan.
-function LockedFeaturePanel({ label, onUpgrade, upgrading, upgradeError }) {
-  return (
-    <div style={{ background:'#fff', borderRadius:18, padding:'32px 24px', border:'1.5px solid rgba(196,122,46,0.18)', textAlign:'center', maxWidth:440, margin:'40px auto' }}>
-      <div style={{ width:48, height:48, borderRadius:14, background:'rgba(196,122,46,0.08)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 14px' }}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
-      <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:6 }}>{label} is a Paid plan feature</div>
-      <div style={{ fontSize:13, color:'#9B7450', lineHeight:1.55, marginBottom:18 }}>Manage all your gigs in one place — including outside bookings at 0% commission. Upgrade to Tendr Business Dashboard to unlock {label.toLowerCase()} and everything else that comes with it.</div>
-      {upgradeError && <div style={{ fontSize:11.5, color:'#DC2626', background:'rgba(220,38,38,0.06)', border:'1px solid rgba(220,38,38,0.15)', borderRadius:8, padding:'8px 10px', marginBottom:12 }}>{upgradeError}</div>}
-      <button onClick={onUpgrade} disabled={upgrading}
-        style={{ padding:'12px 28px', borderRadius:11, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:800, cursor:upgrading?'wait':'pointer', boxShadow:'0 3px 14px rgba(196,122,46,0.3)', opacity:upgrading?0.75:1 }}>
-        {upgrading ? 'Opening checkout…' : 'Upgrade — ₹399/mo'}
-      </button>
-    </div>
-  );
-}
 
 // ── Color helpers ──────────────────────────────────────────────────────────────
 const STATUS_COLOR = {
@@ -1508,11 +1492,17 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
 // ── View the quote/invoice already sent for a gig — read-only from here;
 // revising it (which replaces it everywhere) only happens from inside the
 // chat, same rule the plan settled on.
-function ViewDocModal({ kind, doc, job, onClose, onOpenChat }) {
+function ViewDocModal({ kind, doc, job, vendorName, serviceType, onClose, onOpenChat }) {
   const items = doc.items || [];
   const total = kind === 'quote'
     ? items.reduce((s, it) => s + (Number(it.qty) || 1) * (Number(it.rate) || 0), 0) - (Number(doc.discount) || 0)
     : Number(doc.total || 0);
+  // Rebuilds the same PDF from the saved record (no stored file — the
+  // composer never persisted one) and downloads it straight away.
+  const download = () => {
+    if (kind === 'quote') generateQuote(doc, vendorName || '', job.serviceType || serviceType || '');
+    else generateStandaloneInvoicePDF(doc, vendorName || '');
+  };
   return (
     <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
       <div style={{ width:'100%', maxWidth:440, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, maxHeight:'88vh', display:'flex', flexDirection:'column' }} onClick={e => e.stopPropagation()}>
@@ -1542,12 +1532,18 @@ function ViewDocModal({ kind, doc, job, onClose, onOpenChat }) {
             <span>Total</span><span>₹{total.toLocaleString('en-IN')}</span>
           </div>
         </div>
-        <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', gap:10, flexShrink:0 }}>
-          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
-          <button onClick={() => { onOpenChat(job); onClose(); }} disabled={!job.conversationId}
-            style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default' }}>
-            💬 Open Chat to Revise
+        <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', flexDirection:'column', gap:10, flexShrink:0 }}>
+          <button onClick={download}
+            style={{ padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.28)', background:'rgba(196,122,46,0.07)', color:'#7A4F1E', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
+            ⬇ Download PDF
           </button>
+          <div style={{ display:'flex', gap:10 }}>
+            <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
+            <button onClick={() => { onOpenChat(job); onClose(); }} disabled={!job.conversationId}
+              style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default' }}>
+              💬 Open Chat to Revise
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1703,6 +1699,7 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
 // actions, since there's no real record behind it yet to act on — just enough
 // to see who's asking and when, with the real date the pre-chat form captured.
 function EnquiryCard({ e, font: fnt }) {
+  const isPriced = e.amount != null;
   return (
     <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1.5px dashed rgba(196,122,46,0.25)' }}>
       <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
@@ -1712,7 +1709,11 @@ function EnquiryCard({ e, font: fnt }) {
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
             <span style={{ fontWeight:700, color:ink, fontSize:14 }}>{e.customerName || e.clientName}</span>
-            <span style={{ fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(124,58,237,0.1)', color:'#7C3AED' }}>Enquiry — no price agreed yet</span>
+            {isPriced ? (
+              <span style={{ fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(196,122,46,0.12)', color:'#C47A2E' }}>₹{Number(e.amount).toLocaleString('en-IN')} agreed</span>
+            ) : (
+              <span style={{ fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(124,58,237,0.1)', color:'#7C3AED' }}>Enquiry — no price agreed yet</span>
+            )}
           </div>
           <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
             {e.eventType && <span>{e.eventType}</span>}
@@ -1731,7 +1732,7 @@ function EnquiryCard({ e, font: fnt }) {
 // actions — only what's actually meaningful for the row's current state is
 // shown (a still-pending Request has nothing to invoice or mark paid yet).
 const PAY_TAG_COLOR = { Unpaid: { bg:'rgba(220,38,38,0.08)', color:'#DC2626' }, Partial: { bg:'rgba(124,58,237,0.1)', color:'#7C3AED' }, Paid: { bg:'rgba(22,163,74,0.1)', color:'#16A34A' } };
-function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, onRemindPayment, onMarkPaymentStatus, onConfirm }) {
+function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendInvoice, onSendInvoiceWhatsApp, onRemindPayment, onMarkPaymentStatus, onConfirm, onEditAmount }) {
   const isTendr = j._source === 'Tendr Explore';
   // A pending request from the Tendr marketplace (not yet a paid Booking)
   // needs an explicit confirm — same "blocks the calendar" contract as
@@ -1739,25 +1740,127 @@ function GigActionBar({ j, font: fnt, onOpenChat, onSendQuote, onSendInvoice, on
   const needsConfirm = isTendr && j._type === 'request' && j.status === 'Pending';
   // A pending Request or a mere enquiry (either source) has no price/payment
   // yet — nothing to invoice, remind on, or mark paid until something's agreed.
-  const isCommitted = j._type !== 'enquiry' && (!isTendr || j._type === 'booking');
+  // A Tendr enquiry is the exception: admin can finalize a price right on that
+  // same card (no separate booking record), so once it has one, treat it as
+  // committed too — same payment tag the artist already sees read-only below.
+  const isCommitted = j._type !== 'enquiry'
+    ? (!isTendr || j._type === 'booking')
+    : (isTendr && j.amount != null);
+  // Customer self-checked-out against a fixed package price (Book Now →
+  // Packages on the profile page) with no chat/negotiation at all — no quote
+  // applies, and the invoice goes out over WhatsApp instead of the composer.
+  const isPackageCheckout = j.checkoutFlow === 'package';
+  // Artist/performer vendors never act on their own Tendr-marketplace rows —
+  // admin handles chat, quote/invoice and payment there (see the admin Artists
+  // sub-tab); the artist only sees the status tags. Outside-order rows are
+  // unaffected — those stay fully in the artist's own hands.
+  const artistReadOnlyTendr = isArtist && isTendr;
   const payStatus = j.paymentStatus || 'Pending';
   const payTag = PAY_TAG_COLOR[payStatus] || PAY_TAG_COLOR.Unpaid;
   const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
   return (
     <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
-      {needsConfirm && (
+      {needsConfirm && (artistReadOnlyTendr ? (
+        <span style={{ fontSize:11.5, fontWeight:700, padding:'5px 11px', borderRadius:8, background:'rgba(212,169,64,0.14)', color:'#B07E1A' }}>⏳ Awaiting confirmation</span>
+      ) : (
         <button style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D' }} onClick={() => onConfirm(j)}>✅ Confirm</button>
+      ))}
+      {!artistReadOnlyTendr && (
+        <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default' }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}>💬 Open Chat</button>
       )}
-      <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default' }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}>💬 Open Chat</button>
-      <button style={btn} onClick={() => onSendQuote(j)}>📋 Send Quote</button>
-      {isCommitted && <button style={btn} onClick={() => onSendInvoice(j)}>🧾 Send Invoice</button>}
-      {isCommitted && <button style={btn} onClick={() => onRemindPayment(j)}>🔔 Remind Payment</button>}
-      {isCommitted && (
+      {!artistReadOnlyTendr && !isPackageCheckout && <button style={btn} onClick={() => onSendQuote(j)}>📋 Send Quote</button>}
+      {!artistReadOnlyTendr && isCommitted && (isPackageCheckout
+        ? <button style={btn} onClick={() => onSendInvoiceWhatsApp(j)}>🟢 Send Invoice (WhatsApp)</button>
+        : <button style={btn} onClick={() => onSendInvoice(j)}>🧾 Send Invoice</button>
+      )}
+      {!artistReadOnlyTendr && isCommitted && <button style={btn} onClick={() => onRemindPayment(j)}>🔔 Remind Payment</button>}
+      {isCommitted && (artistReadOnlyTendr ? (
+        <span style={{ padding:'5px 9px', borderRadius:8, background:payTag.bg, color:payTag.color, fontFamily:fnt, fontSize:11.5, fontWeight:700 }}>{payStatus === 'Pending' ? 'Unpaid' : payStatus}</span>
+      ) : (
         <select value={payStatus === 'Pending' ? 'Unpaid' : payStatus} onChange={(e) => onMarkPaymentStatus(j, e.target.value)}
           style={{ padding:'5px 9px', borderRadius:8, border:'none', background:payTag.bg, color:payTag.color, fontFamily:fnt, fontSize:11.5, fontWeight:700, cursor:'pointer', outline:'none' }}>
           {['Unpaid','Partial','Paid'].map(s => <option key={s} value={s}>{s}</option>)}
         </select>
+      ))}
+      {isCommitted && j.amount != null && (
+        <span style={{ fontSize:11.5, color:'#9B7450', fontWeight:700, alignSelf:'center' }}>₹{(j.paidAmount||0).toLocaleString('en-IN')} / ₹{(j.amount||0).toLocaleString('en-IN')}</span>
       )}
+      {/* Outside-sourced rows only — the artist sets their own total price here;
+          Tendr rows are priced by admin (chat + booking card), never here. */}
+      {!isTendr && j._type !== 'enquiry' && (
+        <button style={btn} onClick={() => onEditAmount(j)}>✏️ Edit Price</button>
+      )}
+    </div>
+  );
+}
+
+// ── Amount-entry modal for Mark Paid/Unpaid/Partial — lets the vendor type
+// the real amount received (not just a canned full/zero) before it's saved,
+// so the actual number — not just the status tag — shows up on the Jobs row.
+function PayAmountModal({ job, status, onClose, onSave }) {
+  const [amount, setAmount] = useState(() => {
+    if (status === 'Unpaid') return '0';
+    if (status === 'Paid') return String(job.amount || 0);
+    return String(job.paidAmount || '');
+  });
+  const [saving, setSaving] = useState(false);
+  const total = job.amount || 0;
+  const label = job.customerName || job.clientName || 'the client';
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    await onSave(job, status, Number(amount) || 0);
+    setSaving(false);
+  };
+  return (
+    <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
+      <div style={{ width:'100%', maxWidth:380, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, padding:'20px 22px' }} onClick={e => e.stopPropagation()}>
+        <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>Mark as {status}</div>
+        <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:16 }}>How much has {label} actually paid? {total ? `(Total: ₹${total.toLocaleString('en-IN')})` : ''}</div>
+        <label style={{ display:'block', fontSize:11.5, fontWeight:700, color:'#6B3A1F', marginBottom:5 }}>Amount paid (₹)</label>
+        <input type="number" value={amount} onChange={e => setAmount(e.target.value)} autoFocus
+          style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:14, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:18 }} />
+        <div style={{ display:'flex', gap:10 }}>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={save} disabled={saving}
+            style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving?'default':'pointer', opacity:saving?0.7:1 }}>
+            {saving ? 'Saving…' : 'Save'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Amount-entry modal for "Edit Price" on an Outside-sourced row — sets the
+// total agreed price directly on the booking card (Tendr rows are priced by
+// admin elsewhere, so this never applies to them).
+function AmountEditModal({ job, onClose, onSave }) {
+  const [amount, setAmount] = useState(() => String(job.amount || ''));
+  const [saving, setSaving] = useState(false);
+  const label = job.clientName || job.customerName || 'the client';
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    await onSave(job, Number(amount) || 0);
+    setSaving(false);
+  };
+  return (
+    <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
+      <div style={{ width:'100%', maxWidth:380, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, padding:'20px 22px' }} onClick={e => e.stopPropagation()}>
+        <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>Edit total price</div>
+        <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:16 }}>What's the total agreed price with {label}?</div>
+        <label style={{ display:'block', fontSize:11.5, fontWeight:700, color:'#6B3A1F', marginBottom:5 }}>Total price (₹)</label>
+        <input type="number" value={amount} onChange={e => setAmount(e.target.value)} autoFocus
+          style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:14, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:18 }} />
+        <div style={{ display:'flex', gap:10 }}>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={save} disabled={saving}
+            style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving?'default':'pointer', opacity:saving?0.7:1 }}>
+            {saving ? 'Saving…' : 'Save'}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -2289,66 +2392,14 @@ const [tab, setTab] = useState('home');
 
   // ── Dashboard-feature plan (free|paid, set at registration / upgradeable here) ──
   // Distinct from the vendor's search-visibility subscriptionTier — see Vendor.js comment.
-  const isPro = user?.plan === 'paid';
-  const PLAN_GATED_TABS = ['money', 'tools', 'inventory', 'insights', 'market'];
-  const tabLocked = PLAN_GATED_TABS.includes(tab) && !isPro;
-  const [upgrading, setUpgrading] = useState(false);
-  const [upgradeError, setUpgradeError] = useState('');
-  const handleUpgradePlan = async () => {
-    setUpgradeError('');
-    // Apple disallows a paid-upgrade checkout inside the app binary itself
-    // (Guideline 3.1.1) unless it goes through StoreKit/IAP — send the vendor to
-    // this same page in Safari instead of opening Razorpay in the wrapped webview.
-    if (Capacitor.getPlatform() === 'ios') {
-      window.open(window.location.href, '_blank', 'noopener');
-      return;
-    }
-    setUpgrading(true);
-    try {
-      const orderRes = await fetch(`${BASE_URL}/vendor-plan/create-order`, {
-        method: 'POST', headers: authHeaders(token),
-      });
-      const orderData = await orderRes.json();
-      if (!orderRes.ok) throw new Error(orderData.error || 'Could not start checkout');
-
-      const options = {
-        key: orderData.razorpayKey,
-        amount: orderData.amount * 100,
-        currency: 'INR',
-        name: 'Tendr',
-        description: 'Tendr Business Dashboard — Paid Plan',
-        order_id: orderData.orderId,
-        handler: async (response) => {
-          try {
-            const verifyRes = await fetch(`${BASE_URL}/vendor-plan/verify`, {
-              method: 'POST', headers: authHeaders(token),
-              body: JSON.stringify({
-                razorpayOrderId: response.razorpay_order_id,
-                razorpayPaymentId: response.razorpay_payment_id,
-                razorpaySignature: response.razorpay_signature,
-              }),
-            });
-            const verifyData = await verifyRes.json();
-            if (!verifyRes.ok || verifyData.plan !== 'paid') throw new Error(verifyData.error || 'Payment could not be verified');
-            const updatedUser = { ...user, plan: 'paid' };
-            localStorage.setItem('tendr_user', JSON.stringify(updatedUser));
-            dispatch({ type: 'auth/login/fulfilled', payload: { consumer: updatedUser, token } });
-          } catch (e) {
-            setUpgradeError(e.message || 'Payment verification failed — contact support if you were charged.');
-          } finally {
-            setUpgrading(false);
-          }
-        },
-        modal: { ondismiss: () => setUpgrading(false) },
-        theme: { color: '#C47A2E' },
-      };
-      const rzp = new window.Razorpay(options);
-      rzp.open();
-    } catch (e) {
-      setUpgradeError(e.message || 'Something went wrong. Please try again.');
-      setUpgrading(false);
-    }
-  };
+  // Reaching this component at all (past DashboardGate) already means full access —
+  // either an active paid window (₹399 buys 30 days, NOT permanent — isPro goes
+  // false again the moment planPaidUntil lapses, same as before any payment) or
+  // an active trial — so nothing here is tab-gated.
+  const isPro = user?.plan === 'paid' && !!user?.planPaidUntil && new Date(user.planPaidUntil) > new Date();
+  const onActiveTrial = !isPro && trialDaysLeft(user) > 0;
+  const onActivePaidWindow = isPro && paidDaysLeft(user) > 0;
+  const { handleUpgradePlan, upgrading, upgradeError } = useVendorPlanUpgrade();
 
   // Language
   const [lang, setLang] = useState(() => { try { return localStorage.getItem('tendr_dash_lang') || 'en'; } catch { return 'en'; } });
@@ -2401,31 +2452,6 @@ const [tab, setTab] = useState('home');
   const [mediaModal, setMediaModal] = useState(false);
   const [mediaForm, setMediaForm]   = useState({ title:'', url:'', category:'' });
   const [mediaLoading, setMediaLoading] = useState(false);
-  const [photoCount, setPhotoCount] = useState(null); // null = not loaded yet
-  const [photoUploading, setPhotoUploading] = useState(false);
-  const photoFileRef = useRef(null);
-
-  const uploadPortfolioPhotos = async (files) => {
-    if (!files?.length || photoUploading) return;
-    setPhotoUploading(true);
-    const fd = new FormData();
-    Array.from(files).forEach(f => fd.append('photos', f));
-    try {
-      const r = await fetch(`${BASE}/vendors/${vendorId}/portfolio-photos`, {
-        method: 'POST', credentials: 'include',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        body: fd,
-      });
-      const data = await r.json();
-      if (!r.ok) throw new Error(data.error || 'Upload failed');
-      setPhotoCount((data.portfolioPhotos||[]).length);
-      setPortfolioPhotos(data.portfolioPhotos || []);
-      showToast(`${files.length} photo${files.length > 1 ? 's' : ''} uploaded!`);
-    } catch (e) {
-      showToast(e.message || 'Upload failed', false);
-    }
-    setPhotoUploading(false);
-  };
 
   const addMediaLink = async () => {
     if (!mediaForm.url.trim() || mediaLoading) return;
@@ -2633,6 +2659,20 @@ const [tab, setTab] = useState('home');
     else setDocModal({ kind, job: j });
   };
 
+  // Package-checkout orders have no chat/negotiation to send an invoice into —
+  // reuses the same PDF-generate-then-WhatsApp-nudge fallback already built
+  // for "Send in Chat"/"Share" elsewhere (generateStandaloneInvoicePDF with
+  // share:true downloads the PDF and opens WhatsApp to the client's number).
+  const sendPackageInvoiceWhatsApp = (j) => {
+    generateStandaloneInvoicePDF({
+      clientName: j.clientName,
+      clientPhone: j.clientPhone,
+      eventType: j.eventType,
+      eventDate: j.eventDate,
+      items: [{ desc: j.packageName || 'Package', qty: 1, rate: j.amount }],
+    }, vendorName || '', serviceType || '', { share: true });
+  };
+
   const openGigPaymentReminder = (j) => {
     const isTendr = j._source === 'Tendr Explore';
     const order = isTendr ? { clientName: j.customerName, clientPhone: j.customerPhone, eventType: j.eventType || j.serviceType } : j;
@@ -2640,17 +2680,14 @@ const [tab, setTab] = useState('home');
     setPayReqModal({ order, pendingAmt });
   };
 
+  // Opens the amount-entry modal instead of patching immediately — the
+  // vendor always types/confirms the real amount received before it saves.
+  const [payAmountModal, setPayAmountModal] = useState(null); // null | { job, status }
+  const openPayAmountModal = (j, status) => setPayAmountModal({ job: j, status });
+
   // One tag, settable from the Jobs row, the Quotes & Invoices tab, or an
   // in-chat invoice card — same underlying Booking/OutsideOrder record.
-  const markGigPaymentStatus = async (j, status) => {
-    let paidAmount;
-    if (status === 'Unpaid') paidAmount = 0;
-    else if (status === 'Paid') paidAmount = j.amount || 0;
-    else {
-      const amtStr = window.prompt(`How much has ${j.clientName || j.customerName || 'the client'} paid so far? (Total: ₹${(j.amount || 0).toLocaleString('en-IN')})`, String(j.paidAmount || ''));
-      if (amtStr === null) return;
-      paidAmount = Number(amtStr) || 0;
-    }
+  const markGigPaymentStatus = async (j, status, paidAmount) => {
     try {
       if (j._source === 'Tendr Explore') {
         const r = await fetch(`${BASE}/vendors/bookings/${j._id}/payment-status`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ paymentStatus: status, paidAmount }) });
@@ -2664,6 +2701,18 @@ const [tab, setTab] = useState('home');
         else showToast(d.error || 'Failed to update', false);
       }
     } catch { showToast('Failed to update payment status', false); }
+  };
+
+  // Outside-sourced rows only — the artist corrects/sets their own total price
+  // directly on the booking card (Tendr rows are priced by admin elsewhere).
+  const [amountEditModal, setAmountEditModal] = useState(null); // null | { job }
+  const saveOutsideOrderAmount = async (job, amount) => {
+    try {
+      const r = await fetch(`${BASE}/vendors/outside-orders/${job._id}`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ amount }) });
+      const d = await r.json();
+      if (r.ok) { setOutside(os => os.map(o => o._id === job._id ? d.order : o)); showToast('Price updated'); setAmountEditModal(null); }
+      else showToast(d.error || 'Failed to update price', false);
+    } catch { showToast('Failed to update price', false); }
   };
 
   // Confirms a pending Tendr-marketplace request — same calendar contract as
@@ -2728,44 +2777,20 @@ const [tab, setTab] = useState('home');
       .finally(() => setSavingQuickPrice(false));
   };
 
-  // Portfolio photos for gig-profile media gallery
-  const [portfolioPhotos, setPortfolioPhotos] = useState([]);
-  const [photosLoaded, setPhotosLoaded] = useState(false);
-  // Photo URL -> category label the vendor picked (e.g. "Wedding"), shown as
-  // filter pills on the public profile's Portfolio tab.
-  const [photoCategories, setPhotoCategories] = useState({});
-  const savePhotoCategory = (url, category) => {
-    const next = { ...photoCategories, [url]: category };
-    setPhotoCategories(next);
-    fetch(`${BASE}/vendors/${vendorId}/gigpro`, { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify({ photoCategories: next }) }).catch(() => {});
-  };
-
   // Milestone tracking (localStorage)
   const MILESTONE_KEY = `tendr_milestone_${vendorId||'v'}`;
   const [lastMilestone, setLastMilestone] = useState(() => { try { return Number(localStorage.getItem(MILESTONE_KEY)||0); } catch { return 0; } });
   const dismissMilestone = (m) => { setLastMilestone(m); try { localStorage.setItem(MILESTONE_KEY, String(m)); } catch {} };
 
-  // 7-day free trial timer — starts on first sign-in, per vendor
-  const TRIAL_KEY = `tendr_trial_${vendorId||'v'}`;
-  const [trialStart] = useState(() => {
-    try {
-      const stored = localStorage.getItem(TRIAL_KEY);
-      if (stored) return Number(stored);
-      const now = Date.now();
-      localStorage.setItem(TRIAL_KEY, String(now));
-      return now;
-    } catch { return Date.now(); }
-  });
-  const trialMsElapsed = Date.now() - trialStart;
-  const trialDaysLeft = Math.max(0, 7 - Math.floor(trialMsElapsed / 86400000));
-  const trialHoursLeft = Math.max(0, Math.ceil((7 * 86400000 - trialMsElapsed) / 3600000));
-  const trialExpired = trialDaysLeft <= 0 && trialMsElapsed >= 7 * 86400000;
-  const trialUrgent = !trialExpired && trialDaysLeft <= 1;
-
   const showToast = (msg, ok = true) => {
     setToast({ msg, ok });
     setTimeout(() => setToast(null), 3500);
   };
+
+  const {
+    portfolioPhotos, photoCategories, photoUploading, photoCount, setPhotoCount,
+    photoFileRef, uploadPortfolioPhotos, removePhoto, savePhotoCategory,
+  } = useVendorPortfolioPhotos({ vendorId, token, enabled: tab === 'portfolio', showToast });
 
   // Click-outside for profile menu + notification bell
   useEffect(() => {
@@ -2783,16 +2808,6 @@ const [tab, setTab] = useState('home');
     const found = Object.entries(groupMap).find(([,keys]) => keys.includes(tab));
     if (found) setOpenGroup(found[0]);
   }, [tab]); // eslint-disable-line
-
-  // Load portfolio photos when the Portfolio tab opened
-  useEffect(() => {
-    if (tab !== 'portfolio' || photosLoaded || !vendorId) return;
-    fetch(`${BASE}/vendors/${vendorId}/portfolio-photos`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) { setPortfolioPhotos(d.photos || []); setPhotoCategories(d.photoCategories || {}); } })
-      .catch(() => {})
-      .finally(() => setPhotosLoaded(true));
-  }, [tab, vendorId, photosLoaded]); // eslint-disable-line
 
   // Load general reminders
   useEffect(() => {
@@ -2928,10 +2943,11 @@ const [tab, setTab] = useState('home');
   const allJobs = [
     ...bookings.map(b => ({ ...b, _source: 'Tendr Explore', _sortDate: b.eventDate || b.createdAt })),
     ...outsideOrders.map(o => ({ ...o, _source: o.source === 'Tendr Profile' ? 'Profile Share' : 'Manual', _sortDate: o.eventDate || o.createdAt })),
-    // Enquiries — no price agreed yet, so no `amount`/payment fields; kept
-    // out of Money/Clients, just shown on the right Jobs tab with whatever
-    // real event date the pre-chat form captured.
-    ...enquiries.tendr.map(e => ({ ...e, _source: 'Tendr Explore', _type: 'enquiry', status: 'Enquiry', amount: null, _sortDate: e.eventDate || e.createdAt })),
+    // Enquiries — a Tendr one may already carry a price/payment status (admin
+    // finalized it right on this same card, no separate booking record exists),
+    // so pass those through as-is instead of hardcoding null; an Outside
+    // enquiry never gets priced this way, so it stays null for that one.
+    ...enquiries.tendr.map(e => ({ ...e, _source: 'Tendr Explore', _type: 'enquiry', status: 'Enquiry', amount: e.amount ?? null, _sortDate: e.eventDate || e.createdAt })),
     ...enquiries.outside.map(e => ({ ...e, _source: 'Profile Share', _type: 'enquiry', status: 'Enquiry', amount: null, _sortDate: e.eventDate || e.createdAt })),
   ].sort((a, b) => new Date(b._sortDate || 0) - new Date(a._sortDate || 0));
   // Work's three order tabs each scope to one source, then apply the same
@@ -2999,7 +3015,7 @@ const [tab, setTab] = useState('home');
         if (v.mediaLinks) setMediaLinks(v.mediaLinks);
       })
       .catch(() => {});
-  }, [tab, vendorId, token, photoCount]);
+  }, [tab, vendorId, token, photoCount]); // eslint-disable-line
 
   // Today + upcoming week
   const todayStr   = new Date().toISOString().split('T')[0];
@@ -3418,7 +3434,7 @@ const [tab, setTab] = useState('home');
             )}
             {tab==='work' && ['outside','manual'].includes(workSubTab) && <button onClick={() => setModal('add')}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ {terms==='Shows'?t('addShow'):t('addGig')}</button>}
             {tab==='docs'   && <button onClick={() => { setEditQuote(null); setQuoteModal(true); }}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('newQuote')}</button>}
-            {tab==='inventory' && !tabLocked && <button onClick={() => setInvModal(true)}  style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('addItem')}</button>}
+            {tab==='inventory' && <button onClick={() => setInvModal(true)}  style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('addItem')}</button>}
             {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
               style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>}
             {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); }}
@@ -3496,25 +3512,6 @@ const [tab, setTab] = useState('home');
             </div>
           </div>
         </div>
-
-        {/* Trial countdown banner */}
-        {!trialExpired && (
-          <div style={{ background: trialUrgent ? 'rgba(220,38,38,0.08)' : 'rgba(196,122,46,0.07)', borderBottom: `1px solid ${trialUrgent ? 'rgba(220,38,38,0.2)' : 'rgba(196,122,46,0.15)'}`, padding:'8px 18px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexShrink:0 }}>
-            <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-              <span style={{ fontSize:16 }}>{trialUrgent ? '⚠️' : '⏳'}</span>
-              <div>
-                <span style={{ fontSize:12.5, fontWeight:700, color: trialUrgent ? '#DC2626' : ink }}>
-                  {trialDaysLeft > 0 ? `${trialDaysLeft} day${trialDaysLeft !== 1 ? 's' : ''} left in your free trial` : `${trialHoursLeft} hour${trialHoursLeft !== 1 ? 's' : ''} left in your free trial`}
-                </span>
-                <span style={{ fontSize:11.5, color:'#9B7450', marginLeft:8, display: isMobile ? 'none' : 'inline' }}>Upgrade to keep full access to your dashboard</span>
-              </div>
-            </div>
-            <a href="https://wa.me/919211668427?text=I%20want%20to%20upgrade%20my%20Tendr%20vendor%20plan" target="_blank" rel="noopener noreferrer"
-              style={{ padding:'6px 14px', borderRadius:8, background: trialUrgent ? '#DC2626' : `linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap', flexShrink:0, fontFamily:font }}>
-              Upgrade Now
-            </a>
-          </div>
-        )}
 
         {/* Page body */}
         <div style={{ flex:1, padding:isMobile?'16px 14px 88px':'24px 28px 48px' }}>
@@ -3970,13 +3967,15 @@ const [tab, setTab] = useState('home');
                                 <OutsideOrderCard order={j} onEdit={setModal} onDelete={deleteOrder} onStatus={setOrderStatus} onRequestPayment={setPayReqModal} vendorName={vendorName} profileUrl={`${window.location.origin}/vendor/${vendorId}`} token={token} serviceType={serviceType} />
                               </div>
                             )}
-                            <GigActionBar j={j} font={font}
+                            <GigActionBar j={j} font={font} isArtist={isArtist}
                               onOpenChat={(job) => openGigChat(job)}
                               onSendQuote={(job) => sendGigDoc(job, 'quote')}
                               onSendInvoice={(job) => sendGigDoc(job, 'invoice')}
+                              onSendInvoiceWhatsApp={sendPackageInvoiceWhatsApp}
                               onRemindPayment={openGigPaymentReminder}
-                              onMarkPaymentStatus={markGigPaymentStatus}
+                              onMarkPaymentStatus={openPayAmountModal}
                               onConfirm={confirmTendrJob}
+                              onEditAmount={(job) => setAmountEditModal({ job })}
                             />
                           </div>
                         ))}
@@ -4121,14 +4120,6 @@ const [tab, setTab] = useState('home');
             </div>
           )}
 
-          {/* Free-plan lock — shown in place of any gated tab's real content */}
-          {tabLocked && (
-            <LockedFeaturePanel
-              label={{money:'Money & P&L tracking',tools:'Quotes, invoices & contracts',clients:'Client CRM',inventory:isArtist?'Equipment tracker':'Inventory tracker',insights:'Analytics & Insights',market:'Grow (Flyer Builder & promoted placement)'}[tab] || 'This'}
-              onUpgrade={handleUpgradePlan} upgrading={upgrading} upgradeError={upgradeError}
-            />
-          )}
-
           {/* ── CHAT ── */}
           {tab === 'chat' && (
             <div>
@@ -4148,7 +4139,7 @@ const [tab, setTab] = useState('home');
           )}
 
           {/* ── EARNINGS / P&L ── */}
-          {tab === 'money' && !tabLocked && (() => {
+          {tab === 'money' && (() => {
             const earnNow = new Date();
             const plMonths = Array.from({ length: 6 }, (_, i) => {
               const d = new Date(earnNow.getFullYear(), earnNow.getMonth() - (5 - i), 1);
@@ -4175,7 +4166,7 @@ const [tab, setTab] = useState('home');
               const m = plMonths.find(m => m.month === d.getMonth() && m.year === d.getFullYear());
               if (!m) return;
               m.revenue += Number(b.amount)||0;
-              if (['Completed','Confirmed'].includes(b.status)) m.collected += Number(b.amount)||0;
+              m.collected += Number(b.paidAmount)||0;
               m.count++;
             });
             const totalExpensesAll = outsideOrders.reduce((s,o) => s + (o.expenses||[]).reduce((ss,e) => ss+(Number(e.amount)||0), 0), 0);
@@ -4341,7 +4332,7 @@ const [tab, setTab] = useState('home');
           })()}
 
           {/* ── STATS (inside Money tab) ── */}
-          {tab === 'money' && !tabLocked && moneySubTab === 'stats' && (() => {
+          {tab === 'money' && moneySubTab === 'stats' && (() => {
             const totalGigs      = allGigs.length;
             const completedGigs  = allGigs.filter(g => g.status === 'Completed').length;
             const tendrCount     = bookings.length;
@@ -4501,7 +4492,7 @@ const [tab, setTab] = useState('home');
           })()}
 
           {/* ── INVENTORY / EQUIPMENT ── */}
-          {tab === 'inventory' && !tabLocked && (() => {
+          {tab === 'inventory' && (() => {
             const grouped = INV_CATS.reduce((acc,cat) => { acc[cat]=inventory.filter(i=>i.category===cat); return acc; }, {});
             const uncategorized = inventory.filter(i => !i.category||!INV_CATS.includes(i.category));
             const needsService = inventory.filter(i => i.condition === 'Needs Service');
@@ -4698,15 +4689,7 @@ const [tab, setTab] = useState('home');
                           <div style={{ position:'relative', aspectRatio:'1', borderRadius:12, overflow:'hidden', border:'1.5px solid rgba(196,122,46,0.13)' }}>
                             {i === 0 && <span style={{ position:'absolute', top:6, left:6, fontSize:10, fontWeight:700, background:gold, color:'#fff', padding:'2px 7px', borderRadius:6, zIndex:1 }}>Cover</span>}
                             <img src={url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
-                            <button onClick={async () => {
-                              try {
-                                const pubId = p.public_id || p;
-                                await fetch(`${BASE}/vendors/${vendorId}/portfolio-photos/${encodeURIComponent(pubId)}`, { method:'DELETE', headers:authHeaders(token) });
-                                setPortfolioPhotos(ps => ps.filter((_,idx) => idx !== i));
-                                setPhotoCount(c => Math.max(0,(c||1)-1));
-                                showToast('Photo removed');
-                              } catch { showToast('Failed to remove', false); }
-                            }} style={{ position:'absolute', top:4, right:4, width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(0,0,0,0.55)', color:'#fff', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', zIndex:2 }}>×</button>
+                            <button onClick={() => removePhoto(p, i)} style={{ position:'absolute', top:4, right:4, width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(0,0,0,0.55)', color:'#fff', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', zIndex:2 }}>×</button>
                           </div>
                           <input list="photo-category-suggestions" defaultValue={photoCategories[url] || ''}
                             placeholder="Category (e.g. Wedding)"
@@ -4975,7 +4958,7 @@ const [tab, setTab] = useState('home');
           )}
 
           {/* ── BUSINESS TOOLS ── */}
-          {tab === 'tools' && !tabLocked && (() => {
+          {tab === 'tools' && (() => {
             const toolInp = { width:'100%', padding:'8px 11px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#FFFCF5', boxSizing:'border-box' };
             const toolLbl = (t) => <label style={{ display:'block', fontSize:11, fontWeight:700, color:'#6B3A1F', marginBottom:3 }}>{t}</label>;
             const TOOL_PILLS = [
@@ -5436,11 +5419,13 @@ const [tab, setTab] = useState('home');
                     {!isPro && (
                       <button onClick={handleUpgradePlan} disabled={upgrading}
                         style={{ marginTop:2, width:'100%', padding:'12px', borderRadius:11, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:800, cursor:upgrading?'wait':'pointer', boxShadow:'0 3px 14px rgba(196,122,46,0.3)', opacity:upgrading?0.75:1 }}>
-                        {upgrading ? 'Opening checkout…' : 'Run your event business on Tendr — ₹399/mo'}
+                        {upgrading ? 'Opening checkout…' : (user?.planPaidUntil ? 'Renew for 30 more days — ₹399' : 'Run your event business on Tendr — ₹399/mo')}
                       </button>
                     )}
-                    {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'#9B7450', marginTop:6 }}>Cancel anytime · No hidden fees · Instant activation</div>}
-                    {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>All Pro features active ✓</div>}
+                    {/* No auto-renewal — each ₹399 payment is a one-time charge that buys
+                        30 days, not a subscription, so there's nothing to "cancel". */}
+                    {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'#9B7450', marginTop:6 }}>No auto-renewal · No hidden fees · Instant activation · Renew anytime it runs out</div>}
+                    {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>{paidDaysLeft(user)} day{paidDaysLeft(user) === 1 ? '' : 's'} left this month ✓</div>}
                   </div>
                 );
               })()}
@@ -5604,7 +5589,7 @@ const [tab, setTab] = useState('home');
           )}
 
           {/* ── GROW (Flyer Builder + Link Hub) ── */}
-          {tab === 'market' && !tabLocked && (
+          {tab === 'market' && (
             <div style={{ display:'flex', flexDirection:'column', gap:24 }}>
               {/* Flyer Builder */}
               <div>
@@ -5628,7 +5613,7 @@ const [tab, setTab] = useState('home');
           )}
 
           {/* ── INSIGHTS ── */}
-          {tab === 'insights' && !tabLocked && (() => {
+          {tab === 'insights' && (() => {
             const totalGigs = outsideOrders.length + bookings.length;
             const confirmedGigs = outsideOrders.filter(o => ['Confirmed','Completed'].includes(o.status)).length + bookings.filter(b => ['Confirmed','Completed'].includes(b.status)).length;
             const convRate = totalGigs > 0 ? Math.round((confirmedGigs / totalGigs) * 100) : 0;
@@ -5979,6 +5964,33 @@ const [tab, setTab] = useState('home');
       {/* First-time dashboard tour */}
       <PageTour pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} />
 
+      {/* Active-trial reminder — full access today is via the one-time trial, not
+          a paid window; gone entirely once isPro (an active 30-day paid window). */}
+      {onActiveTrial && (
+        <div style={{ position:'fixed', top:0, left:0, right:0, zIndex:500, background:'#2C1A0E', color:'#FFFCF5', padding:'9px 16px', display:'flex', alignItems:'center', justifyContent:'center', gap:12, flexWrap:'wrap', fontFamily:font, fontSize:12.5, fontWeight:600 }}>
+          <span>{trialDaysLeft(user)} day{trialDaysLeft(user) === 1 ? '' : 's'} left in your free trial</span>
+          <button onClick={handleUpgradePlan} disabled={upgrading}
+            style={{ padding:'5px 14px', borderRadius:100, border:'1.5px solid rgba(255,255,255,0.4)', background:'transparent', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, cursor:upgrading?'wait':'pointer' }}>
+            {upgrading ? 'Opening checkout…' : 'Pay ₹399 to keep it after your trial — 30 more days'}
+          </button>
+          {upgradeError && <span style={{ color:'#FCA5A5', fontSize:11.5 }}>{upgradeError}</span>}
+        </div>
+      )}
+
+      {/* Active-paid-window reminder — ₹399 buys 30 days, not a permanent unlock;
+          this counts down the same way the trial banner above does, and lets the
+          vendor renew for another 30 days anytime before (or after) it runs out. */}
+      {onActivePaidWindow && (
+        <div style={{ position:'fixed', top:0, left:0, right:0, zIndex:500, background:'#2C1A0E', color:'#FFFCF5', padding:'9px 16px', display:'flex', alignItems:'center', justifyContent:'center', gap:12, flexWrap:'wrap', fontFamily:font, fontSize:12.5, fontWeight:600 }}>
+          <span>{paidDaysLeft(user)} day{paidDaysLeft(user) === 1 ? '' : 's'} left this month — renew to keep it unlocked</span>
+          <button onClick={handleUpgradePlan} disabled={upgrading}
+            style={{ padding:'5px 14px', borderRadius:100, border:'1.5px solid rgba(255,255,255,0.4)', background:'transparent', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, cursor:upgrading?'wait':'pointer' }}>
+            {upgrading ? 'Opening checkout…' : 'Renew for 30 more days — ₹399'}
+          </button>
+          {upgradeError && <span style={{ color:'#FCA5A5', fontSize:11.5 }}>{upgradeError}</span>}
+        </div>
+      )}
+
       {/* Toast */}
       {toast && <div style={{ position:'fixed', top:16, right:16, zIndex:9999, padding:'12px 20px', borderRadius:12, background:toast.ok?'#166534':'#991B1B', color:'#fff', fontSize:14, fontWeight:600, boxShadow:'0 4px 20px rgba(0,0,0,0.2)' }}>{toast.ok?'✓':'✕'} {toast.msg}</div>}
 
@@ -6179,8 +6191,26 @@ const [tab, setTab] = useState('home');
           kind={viewDocModal.kind}
           doc={viewDocModal.doc}
           job={viewDocModal.job}
+          vendorName={vendorName}
+          serviceType={serviceType}
           onOpenChat={(job) => openGigChat(job, viewDocModal.kind)}
           onClose={() => setViewDocModal(null)}
+        />
+      )}
+
+      {payAmountModal && (
+        <PayAmountModal
+          job={payAmountModal.job}
+          status={payAmountModal.status}
+          onClose={() => setPayAmountModal(null)}
+          onSave={async (job, status, amount) => { await markGigPaymentStatus(job, status, amount); setPayAmountModal(null); }}
+        />
+      )}
+      {amountEditModal && (
+        <AmountEditModal
+          job={amountEditModal.job}
+          onClose={() => setAmountEditModal(null)}
+          onSave={saveOutsideOrderAmount}
         />
       )}
 
@@ -6237,25 +6267,6 @@ const [tab, setTab] = useState('home');
         </div>
       )}
 
-      {/* ── Trial Expired: Uncancellable Upgrade Popup ── */}
-      {trialExpired && (
-        <div style={{ position:'fixed', inset:0, zIndex:9999, background:'rgba(10,5,0,0.82)', backdropFilter:'blur(6px)', WebkitBackdropFilter:'blur(6px)', display:'flex', alignItems:'center', justifyContent:'center', padding:'20px' }}>
-          <div style={{ background:'#fff', borderRadius:24, padding: isMobile ? '32px 24px 28px' : '40px 44px 36px', maxWidth:440, width:'100%', boxShadow:'0 24px 80px rgba(0,0,0,0.5)', textAlign:'center', fontFamily:font }}>
-            <div style={{ width:72, height:72, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${goldLt})`, display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px', fontSize:32, boxShadow:`0 8px 28px rgba(196,122,46,0.35)` }}>⭐</div>
-            <h2 style={{ fontSize: isMobile ? 22 : 26, fontWeight:800, color:ink, margin:'0 0 10px', lineHeight:1.2 }}>Your free trial has ended</h2>
-            <p style={{ fontSize:14, color:'#9B7450', margin:'0 0 24px', lineHeight:1.65 }}>
-              Upgrade your plan to continue using the Tendr vendor dashboard — manage bookings, track earnings, and grow your business.
-            </p>
-            <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
-              <a href="https://wa.me/919211668427?text=I%20want%20to%20upgrade%20my%20Tendr%20vendor%20plan" target="_blank" rel="noopener noreferrer"
-                style={{ display:'block', padding:'16px 28px', borderRadius:14, background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:16, fontWeight:800, textDecoration:'none', boxShadow:`0 6px 24px rgba(196,122,46,0.4)`, letterSpacing:'0.01em' }}>
-                Pay Now &amp; Upgrade ↗
-              </a>
-              <p style={{ fontSize:11, color:'rgba(155,116,80,0.7)', margin:0 }}>Talk to us on WhatsApp — we'll set you up instantly</p>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -16,6 +16,8 @@ import HamburgerNav from "../../components/HamburgerNav";
 import JourneyProgress from "../../components/JourneyProgress";
 import BasicSpeedDial from "../../components/BasicSpeedDial";
 import PerformerSuggestions from "../../components/PerformerSuggestions";
+import QRCode from "qrcode";
+import { GIG_PRO_TYPES } from "../../constants/performerCategories";
 
 const PRICE_RANGES = {
   Caterer:      [50000,  300000],
@@ -376,6 +378,11 @@ const BookingReviewPage = () => {
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [tcAgreed, setTcAgreed]     = useState(false);
   const [showTcModal, setShowTcModal] = useState(false);
+  // Artist/performer bookings pay via an in-app UPI QR shown on this page,
+  // instead of the WhatsApp hand-off every other vendor category uses.
+  // null = closed, { amount, vendorName, upiId, dataUri } = ready, { error, vendorName } = no UPI on file.
+  const [payQrModal, setPayQrModal] = useState(null);
+  const [payQrLoading, setPayQrLoading] = useState(false);
 
   // Referral code state — persisted to sessionStorage so navigating away and back doesn't lose it
   const [referralInput, setReferralInput] = useState(() => sessionStorage.getItem("wr_referralInput") || "");
@@ -542,7 +549,10 @@ const BookingReviewPage = () => {
           const key = vid ? vid.toString() : (c.serviceType ? `__svc__${c.serviceType}` : null);
           if (!key) return;
           if (c.vendorPrice?.amount > 0) {
-            pm[key] = { amount: c.vendorPrice.amount, vendorName: c.vendorPrice.vendorName || "Tendr Team", service: c.vendorPrice.service || c.serviceType, confirmed: true };
+            pm[key] = {
+              amount: c.vendorPrice.amount, vendorName: c.vendorPrice.vendorName || "Tendr Team", service: c.vendorPrice.service || c.serviceType, confirmed: true,
+              vendorUpiId: c.vendorId?.upiId || "", vendorServiceType: c.vendorId?.serviceType || "",
+            };
           }
           if (c.bookingSummary) sm[key] = c.bookingSummary;
           // Try pinned from list response first
@@ -615,7 +625,10 @@ const BookingReviewPage = () => {
           const vid = c.vendorId?._id || c.vendorId;
           const key = vid ? vid.toString() : (c.serviceType ? `__svc__${c.serviceType}` : null);
           if (!key) return;
-          if (c.vendorPrice?.amount > 0) pm[key] = { amount: c.vendorPrice.amount, vendorName: c.vendorPrice.vendorName || "Tendr Team", service: c.vendorPrice.service || c.serviceType, confirmed: true };
+          if (c.vendorPrice?.amount > 0) pm[key] = {
+            amount: c.vendorPrice.amount, vendorName: c.vendorPrice.vendorName || "Tendr Team", service: c.vendorPrice.service || c.serviceType, confirmed: true,
+            vendorUpiId: c.vendorId?.upiId || "", vendorServiceType: c.vendorId?.serviceType || "",
+          };
           if (c.bookingSummary) sm[key] = c.bookingSummary;
           // Always reset pinned — use empty array if list says no pins
           pinned[key] = (c.pinnedMessages || []).map(m => typeof m === "string" ? m : m.content || m.text || "").filter(Boolean);
@@ -653,6 +666,11 @@ const BookingReviewPage = () => {
     vendor?._id ? vendor._id.toString() : (vendor?.serviceType ? `__svc__${vendor.serviceType}` : null);
   const getPrice = (vendor) => priceMap[priceKey(vendor)]?.amount ?? null;
   const isConfirmed = (vendor) => !!priceMap[priceKey(vendor)]?.confirmed;
+  // Artist/performer bookings pay via an in-app UPI QR instead of the WhatsApp
+  // hand-off every other vendor category uses — see the Pay button handler below.
+  const isArtistVendor = (vendor) =>
+    GIG_PRO_TYPES.includes(vendor?.serviceType) || GIG_PRO_TYPES.includes(priceMap[priceKey(vendor)]?.vendorServiceType);
+  const getVendorUpiId = (vendor) => priceMap[priceKey(vendor)]?.vendorUpiId || "";
 
   const prices = vendorEntries.reduce((acc, [key, v]) => {
     acc[key] = getPrice(v);
@@ -678,6 +696,12 @@ const BookingReviewPage = () => {
   // Pure My Order checkout: nothing from the traditional vendor/Fun-Activities booking flow
   // is in play, so Proceed should go straight to real payment instead of the WhatsApp hand-off.
   const isPureMyOrderCheckout = myOrderFinalizedTotal > 0 && confirmedTotal === 0 && faTotal === 0 && !isSmartPlan;
+  // Artist/performer checkout: every finalised vendor here is an artist/performer
+  // category with a confirmed price — pay via an in-app UPI QR instead of the
+  // WhatsApp hand-off (that hand-off still applies to every other vendor category,
+  // and to a mixed cart that includes a non-artist vendor).
+  const isArtistCheckout = !isSmartPlan && !isPureMyOrderCheckout && vendorEntries.length > 0
+    && vendorEntries.every(([, v]) => isArtistVendor(v) && isConfirmed(v));
 
   // Platform fee: ₹200 flat for Smart Plan; tiered for regular bookings
   const topRatedCount = vendorEntries.filter(([, v]) => v?.isTopRated).length;
@@ -1586,7 +1610,7 @@ const BookingReviewPage = () => {
                   onClick={() => setShowConfirmPopup(true)}
                   style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", background: !tcAgreed ? "#e5e7eb" : "linear-gradient(135deg, #C9873A, #CCAB4A)", color: !tcAgreed ? "#9ca3af" : "#fff", fontSize: 16, fontWeight: 700, fontFamily: "'Outfit', sans-serif", cursor: !tcAgreed ? "not-allowed" : "pointer", boxShadow: !tcAgreed ? "none" : "0 4px 14px rgba(201,135,58,0.35)", transition: "all 0.2s" }}
                 >
-                  Proceed to WhatsApp →
+                  {isArtistCheckout ? "Proceed to Pay →" : "Proceed to WhatsApp →"}
                 </button>
               )}
               {!tcAgreed && !anyPriceUnset && (
@@ -1683,7 +1707,7 @@ const BookingReviewPage = () => {
           ) : (
             <button disabled={saving || !tcAgreed} onClick={() => setShowConfirmPopup(true)}
               style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: !tcAgreed ? "#e5e7eb" : "linear-gradient(135deg,#C9873A,#CCAB4A)", color: !tcAgreed ? "#9ca3af" : "#fff", fontSize: 15, fontWeight: 700, cursor: !tcAgreed || saving ? "not-allowed" : "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: !tcAgreed ? "none" : "0 3px 14px rgba(201,135,58,0.35)", transition: "all 0.2s", touchAction: "manipulation" }}>
-              Proceed to WhatsApp →
+              {isArtistCheckout ? "Proceed to Pay →" : "Proceed to WhatsApp →"}
             </button>
           )}
         </div>
@@ -1702,10 +1726,12 @@ const BookingReviewPage = () => {
             <p style={{ fontSize: 13, color: "#7A5A3A", lineHeight: 1.65, margin: "0 0 22px" }}>
               {isPureMyOrderCheckout
                 ? "You'll be taken to secure payment to complete this booking."
+                : isArtistCheckout
+                ? "A UPI payment QR will open — scan it with any UPI app to pay."
                 : "We'll open WhatsApp with your full booking details. The Tendr team will coordinate everything from there."}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-              <button disabled={saving} onClick={() => {
+              <button disabled={saving || payQrLoading} onClick={async () => {
                 const vendorFaTotal = confirmedTotal + faTotal + myOrderFinalizedTotal;
                 const discTotal = appliedCode ? applyDiscount(vendorFaTotal).finalTotal : vendorFaTotal;
                 const finalAmount = discTotal + Math.round(discTotal * 0.18) + effectivePlatformFee;
@@ -1721,6 +1747,31 @@ const BookingReviewPage = () => {
                       totalAmount: finalAmount,
                     },
                   });
+                  return;
+                }
+
+                // Artist/performer checkout — show a UPI payment QR on this page instead
+                // of handing off to WhatsApp. Payment is confirmed manually afterwards
+                // (admin/artist marks Paid on the booking card), same as every other
+                // vendor category's eventual payment — this just skips the WhatsApp step.
+                if (isArtistCheckout) {
+                  const [, artistVendor] = vendorEntries[0];
+                  const upiId = getVendorUpiId(artistVendor);
+                  setShowConfirmPopup(false);
+                  if (!upiId) {
+                    setPayQrModal({ error: true, vendorName: artistVendor?.name || "the artist" });
+                    return;
+                  }
+                  setPayQrLoading(true);
+                  try {
+                    const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(artistVendor?.name || "Tendr")}&am=${confirmedTotal}&cu=INR&tn=${encodeURIComponent("Tendr booking")}`;
+                    const dataUri = await QRCode.toDataURL(upiLink, { width: 240, margin: 1, color: { dark: "#2C1A0E", light: "#FFFCF5" } });
+                    setPayQrModal({ amount: confirmedTotal, vendorName: artistVendor?.name || "Tendr", upiId, dataUri });
+                  } catch {
+                    setPayQrModal({ error: true, vendorName: artistVendor?.name || "the artist" });
+                  } finally {
+                    setPayQrLoading(false);
+                  }
                   return;
                 }
 
@@ -1795,7 +1846,7 @@ const BookingReviewPage = () => {
                 navigate("/dashboard", { replace: true });
               }}
                 style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C9873A,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(201,135,58,0.35)", touchAction: "manipulation" }}>
-                {saving ? "Saving…" : isPureMyOrderCheckout ? "Proceed to Payment →" : "Confirm & Send to Tendr →"}
+                {saving ? "Saving…" : payQrLoading ? "Preparing QR…" : isPureMyOrderCheckout ? "Proceed to Payment →" : isArtistCheckout ? "Proceed to Pay →" : "Confirm & Send to Tendr →"}
               </button>
               <button onClick={() => { setShowConfirmPopup(false); navigate("/listings"); }}
                 style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(201,135,58,0.3)", background: "#fff", color: "#C9873A", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
@@ -1806,6 +1857,40 @@ const BookingReviewPage = () => {
                 Return to Home
               </button>
             </div>
+          </div>
+        </>
+      )}
+
+      {/* Artist/performer UPI payment QR — shown instead of the WhatsApp hand-off */}
+      {payQrModal && (
+        <>
+          <div onClick={() => setPayQrModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(10,4,0,0.6)", zIndex: 10100, backdropFilter: "blur(6px)" }} />
+          <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 10101, background: "#FFFCF5", borderRadius: 22, padding: "28px 24px", width: "90%", maxWidth: 380, boxShadow: "0 24px 64px rgba(28,10,4,0.3)", fontFamily: "'Outfit', sans-serif", textAlign: "center" }}>
+            {payQrModal.error ? (
+              <>
+                <h2 style={{ fontSize: 18, fontWeight: 800, color: "#1C0A04", margin: "0 0 10px" }}>Payment details aren't ready yet</h2>
+                <p style={{ fontSize: 13, color: "#7A5A3A", lineHeight: 1.6, margin: "0 0 20px" }}>
+                  {payQrModal.vendorName} hasn't added UPI payment details yet. Please contact Tendr support and we'll sort out payment directly.
+                </p>
+                <a href={`https://wa.me/919211668427?text=${encodeURIComponent(`Hi, I'd like to pay for my booking with ${payQrModal.vendorName} but no payment QR is available yet.`)}`} target="_blank" rel="noreferrer"
+                  style={{ display: "block", width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C9873A,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none", boxSizing: "border-box", marginBottom: 9 }}>
+                  Contact Tendr on WhatsApp →
+                </a>
+              </>
+            ) : (
+              <>
+                <h2 style={{ fontSize: 18, fontWeight: 800, color: "#1C0A04", margin: "0 0 4px" }}>Scan to pay</h2>
+                <p style={{ fontSize: 13, color: "#7A5A3A", margin: "0 0 16px" }}>₹{Number(payQrModal.amount).toLocaleString("en-IN")} to {payQrModal.vendorName}</p>
+                <img src={payQrModal.dataUri} alt="UPI payment QR" style={{ width: 220, height: 220, borderRadius: 10, border: "1px solid rgba(201,135,58,0.25)", margin: "0 auto 16px", display: "block" }} />
+                <p style={{ fontSize: 11.5, color: "#9B7450", lineHeight: 1.6, margin: "0 0 18px" }}>
+                  Scan with any UPI app to pay. Payment is confirmed manually once received — no need to upload a screenshot.
+                </p>
+              </>
+            )}
+            <button onClick={() => setPayQrModal(null)}
+              style={{ width: "100%", padding: "11px", borderRadius: 12, border: "1.5px solid rgba(201,135,58,0.3)", background: "#fff", color: "#C9873A", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+              Done
+            </button>
           </div>
         </>
       )}

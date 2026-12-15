@@ -140,7 +140,7 @@ function BgDecor({ serviceType = "" }) {
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────────
-export default function GigProProfileView({ vendor, reviews = [], onBook, onChat, isDirectLink = false }) {
+export default function GigProProfileView({ vendor, reviews = [], onBook, onChat, onSelectPackage, isDirectLink = false }) {
   const [tab, setTab] = useState("Portfolio");
   const [catFilter, setCatFilter] = useState("All");
   const [reviewIdx, setReviewIdx] = useState(0);
@@ -1010,7 +1010,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                       ))}
                     </div>
                   )}
-                  <button onClick={onBook} style={{ padding:"10px 22px", borderRadius:100, background: featured ? `linear-gradient(135deg,${GOLD},#9A7010)` : "transparent", border: featured ? "none" : `1px solid ${CGOLD_D}`, color: featured ? "#1A1000" : CMUTED, fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:font }}>
+                  <button onClick={() => onSelectPackage(pkg, i)} style={{ padding:"10px 22px", borderRadius:100, background: featured ? `linear-gradient(135deg,${GOLD},#9A7010)` : "transparent", border: featured ? "none" : `1px solid ${CGOLD_D}`, color: featured ? "#1A1000" : CMUTED, fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:font }}>
                     {featured ? "Book this package" : "Enquire"}
                   </button>
                 </div>

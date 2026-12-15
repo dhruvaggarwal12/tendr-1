@@ -56,7 +56,11 @@ import {
   UserPlus,
   Star,
   FileText,
+  Wallet,
+  Bell,
 } from "lucide-react";
+import { DOC_MARKER, DocComposer } from "../../utils/chatDocs";
+import ArtistsBookingsPanel from "./ArtistsBookingsPanel";
 import useConversations from "../../hooks/useConversations";
 import { getConversationMessages } from "../../apis/conversationsApi";
 
@@ -285,6 +289,11 @@ async function extractPdfPages(file) {
   return blobs;
 }
 
+// Must match backend constants/index.js's GIG_PRO_TYPES exactly — these are
+// the vendor categories admin now chats with directly on the artist's behalf
+// (see the Chat tab's Artist/Performer filter and the Bookings tab's Artists sub-tab).
+const GIG_PRO_TYPES = ["DJ", "Anchor", "Emcee/Host", "Band", "Choreographer", "Singer", "Musician", "Performer", "Stand-up Comedian", "Magician"];
+
 const sidebar_arr = [
   { label: "Dashboard",        icon: <LayoutDashboard size={22} />,   key: "Dashboard" },
   { label: "Chat Requests",    icon: <span style={{ fontSize: 18 }}>📨</span>, key: "ChatRequests" },
@@ -293,6 +302,8 @@ const sidebar_arr = [
   { label: "Vendors",          icon: <BriefcaseBusiness size={22} />, key: "Vendors" },
   { label: "Users",            icon: <UserRound size={22} />,         key: "Users" },
   { label: "Payments",         icon: <BadgeIndianRupee size={22} />,  key: "Payments" },
+  { label: "Payouts",          icon: <Wallet size={22} />,            key: "Payouts" },
+  { label: "Notifications",    icon: <Bell size={22} />,              key: "Notifications" },
   { label: "Chat",             icon: <MessageCircle size={22} />,     key: "Chat" },
   { label: "Chat-Support",     icon: <MessagesSquare size={22} />,    key: "ChatSupport" },
   { label: "Gift Hampers",     icon: <span style={{ fontSize: 18 }}>🎁</span>, key: "GiftHampers" },
@@ -1035,6 +1046,7 @@ const AdminDashboard = () => {
     return s || "dashboard";
   });
   const [selectedChat, setSelectedChat] = useState(null);
+  const [artistDocComposer, setArtistDocComposer] = useState(null); // null | { kind: 'quote'|'invoice' }
   const selectedChatRef = useRef(null);
   const [currentConversation, setCurrentConversation] = useState([]);
   const [adminMsgInput, setAdminMsgInput] = useState("");
@@ -1155,6 +1167,15 @@ const AdminDashboard = () => {
   const [paymentsList, setPaymentsList] = useState([]);
   const [paymentStats, setPaymentStats] = useState(null);
   const [loadingPayments, setLoadingPayments] = useState(false);
+  // Payouts tab (commission/payout ledger)
+  const [commissionsList, setCommissionsList] = useState([]);
+  const [commissionStats, setCommissionStats] = useState(null);
+  const [loadingCommissions, setLoadingCommissions] = useState(false);
+  const [payoutNoteDraft, setPayoutNoteDraft] = useState({});
+  // Notifications tab (admin activity feed)
+  const [adminNotifList, setAdminNotifList] = useState([]);
+  const [adminNotifUnreadCount, setAdminNotifUnreadCount] = useState(0);
+  const [loadingAdminNotifs, setLoadingAdminNotifs] = useState(false);
   // Top vendors (real)
   const [topVendorsReal, setTopVendorsReal] = useState([]);
   const [importResult, setImportResult] = useState(null);
@@ -1381,6 +1402,17 @@ const AdminDashboard = () => {
       .catch(() => {});
   }, [token]);
 
+  // Fetch unread admin-notification count eagerly so the sidebar badge shows
+  // without needing the Notifications tab opened first
+  useEffect(() => {
+    if (!token || !isAdminToken) return;
+    adminFetch(`${BASE_URL}/admin/notifications`)
+      .then(r => r.json())
+      .then(d => setAdminNotifUnreadCount(d.unreadCount || 0))
+      .catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
   // Fetch real stats from backend
   useEffect(() => {
     if (!token || !isAdminToken) return;
@@ -1456,6 +1488,67 @@ const AdminDashboard = () => {
       .finally(() => setLoadingPayments(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeDropdown, token]);
+
+  // Fetch the commission/payout ledger when the Payouts tab is active
+  useEffect(() => {
+    if (activeDropdown !== 'payouts' || !token || !isAdminToken) return;
+    setLoadingCommissions(true);
+    adminFetch(`${BASE_URL}/admin/commissions`)
+      .then((r) => r.json())
+      .then((data) => { setCommissionsList(data.bookings || []); setCommissionStats(data.stats || null); })
+      .catch((e) => { if (e?.message !== '401') console.error('commissions fetch:', e); })
+      .finally(() => setLoadingCommissions(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeDropdown, token]);
+
+  // Fetch the admin activity feed when the Notifications tab is active
+  useEffect(() => {
+    if (activeDropdown !== 'notifications' || !token || !isAdminToken) return;
+    setLoadingAdminNotifs(true);
+    adminFetch(`${BASE_URL}/admin/notifications`)
+      .then((r) => r.json())
+      .then((data) => { setAdminNotifList(data.notifications || []); setAdminNotifUnreadCount(data.unreadCount || 0); })
+      .catch((e) => { if (e?.message !== '401') console.error('admin notifications fetch:', e); })
+      .finally(() => setLoadingAdminNotifs(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeDropdown, token]);
+
+  const markPayoutDone = async (bookingId) => {
+    try {
+      const note = payoutNoteDraft[bookingId] || '';
+      const res = await adminFetch(`${BASE_URL}/admin/commissions/${bookingId}/payout`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setCommissionsList((list) => list.map((b) => (b._id === bookingId ? { ...b, payoutStatus: 'Paid Out', payoutAt: data.booking.payoutAt, payoutNote: data.booking.payoutNote } : b)));
+      }
+    } catch (e) {
+      if (e?.message !== '401') console.error('mark payout failed:', e);
+    }
+  };
+
+  const markAdminNotifRead = async (id) => {
+    try {
+      await adminFetch(`${BASE_URL}/admin/notifications/${id}/read`, { method: 'PATCH' });
+      setAdminNotifList((list) => list.map((n) => (n._id === id ? { ...n, read: true } : n)));
+      setAdminNotifUnreadCount((c) => Math.max(0, c - 1));
+    } catch (e) {
+      if (e?.message !== '401') console.error('mark notif read failed:', e);
+    }
+  };
+
+  const markAllAdminNotifsRead = async () => {
+    try {
+      await adminFetch(`${BASE_URL}/admin/notifications/read-all`, { method: 'PATCH' });
+      setAdminNotifList((list) => list.map((n) => ({ ...n, read: true })));
+      setAdminNotifUnreadCount(0);
+    } catch (e) {
+      if (e?.message !== '401') console.error('mark all notifs read failed:', e);
+    }
+  };
 
   // Fetch users when Users tab is active
   useEffect(() => {
@@ -1840,6 +1933,35 @@ const AdminDashboard = () => {
     setSummaryDraft(text);
   };
 
+  // Artist/performer Tendr-marketplace chats — "Finalize Price". Saves the
+  // agreed price (same /pricing endpoint + conversation.vendorPrice shape
+  // every other vendor category already uses, so it shows on the customer's
+  // dashboard/Review & Pay automatically) and creates a real, trackable
+  // booking record (POST /admin/artist-bookings/finalize-price). The
+  // customer then goes through the normal Finalise Vendor → Review & Pay
+  // flow already built for every vendor category — no QR is sent in chat;
+  // the payment QR is shown on the Review & Pay page itself once they pay.
+  const [finalizingArtistPrice, setFinalizingArtistPrice] = useState(false);
+  const finalizeArtistPrice = async () => {
+    const amt = Number(pricingAmount);
+    if (!selectedChat?._id || !(amt > 0) || finalizingArtistPrice) return;
+    setFinalizingArtistPrice(true);
+    try {
+      const res = await fetch(`${BASE_URL}/admin/artist-bookings/finalize-price`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        credentials: 'include',
+        body: JSON.stringify({ conversationId: selectedChat._id, amount: amt }),
+      });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error || 'Could not finalize price'); return; }
+    } catch {
+      alert('Could not finalize price');
+    } finally {
+      setFinalizingArtistPrice(false);
+    }
+  };
+
   const summaryWhatsAppUrl = () => {
     const phone = (selectedChat?.customerId?.phoneNumber || '').replace(/[^0-9]/g, '');
     if (!phone) return null;
@@ -1937,11 +2059,21 @@ const AdminDashboard = () => {
                             : "bg-white text-[#CCAB4A] hover:bg-[#CCAB4A] hover:text-white"
                         }`}
                       >
-                        <span className="pb-[2px] text-base hidden lg:block">
+                        <span className="pb-[2px] text-base hidden lg:block relative">
                           {item.label}
+                          {item.key === "Notifications" && adminNotifUnreadCount > 0 && (
+                            <span style={{ position: "absolute", top: -6, right: -16, background: "#E24C4C", color: "#fff", borderRadius: 999, fontSize: 10, fontWeight: 700, minWidth: 16, height: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 4px" }}>
+                              {adminNotifUnreadCount > 99 ? "99+" : adminNotifUnreadCount}
+                            </span>
+                          )}
                         </span>
-                        <span className="pb-[2px] text-base block lg:hidden">
+                        <span className="pb-[2px] text-base block lg:hidden relative">
                           {item.icon}
+                          {item.key === "Notifications" && adminNotifUnreadCount > 0 && (
+                            <span style={{ position: "absolute", top: -6, right: -6, background: "#E24C4C", color: "#fff", borderRadius: 999, fontSize: 9, fontWeight: 700, minWidth: 14, height: 14, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 3px" }}>
+                              {adminNotifUnreadCount > 99 ? "99+" : adminNotifUnreadCount}
+                            </span>
+                          )}
                         </span>
                         <span
                           className={`arrowButton w-[30px] h-[30px] rounded-[13px] flex items-center justify-center transition duration-500 ${
@@ -2243,7 +2375,17 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {activeDropdown === "bookings" && (() => {
+        {activeDropdown === "bookings" && bookingsView === "artists" && (
+          <ArtistsBookingsPanel
+            BASE_URL={BASE_URL} adminFetch={adminFetch} token={token} bookingsView={bookingsView} setBookingsView={setBookingsView}
+            onOpenChat={(conversationId) => { setChatServiceFilter("artist"); setactiveDropdown("chat"); setPendingConciergeId(conversationId); }}
+            onSendMessage={(conversationId, content) => {
+              if (!adminSocketRef.current) return;
+              adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
+            }}
+          />
+        )}
+        {activeDropdown === "bookings" && bookingsView !== "artists" && (() => {
           // Four tabs, computed live from exactly two facts per booking — has payment been
           // marked done (status), and has the event date passed — so a booking moves on its
           // own the instant either changes, never a stored/manual state:
@@ -2370,7 +2512,7 @@ const AdminDashboard = () => {
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <div style={{ display: "flex", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", overflow: "hidden" }}>
-                  {[["byBooking", "By Booking"], ["allTabs", "All Tabs"]].map(([val, label]) => (
+                  {[["byBooking", "By Booking"], ["allTabs", "All Tabs"], ["artists", "Artists"]].map(([val, label]) => (
                     <button key={val} onClick={() => setBookingsView(val)}
                       style={{ padding: "7px 14px", border: "none", cursor: "pointer", fontSize: 12.5, fontWeight: 700, fontFamily: "'Outfit', sans-serif",
                         background: bookingsView === val ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#fff",
@@ -3243,6 +3385,184 @@ const AdminDashboard = () => {
                   </div>
                 )}
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── Payouts Tab (commission ledger) ── */}
+        {activeDropdown === "payouts" && (
+          <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-4 overflow-y-auto">
+            <div className="heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl my-4 text-[#d08f4e]">
+              Payouts
+            </div>
+            <p className="text-sm text-gray-500 -mt-2 mb-4">
+              Tendr takes a flat {commissionsList[0]?.commissionRate ? Math.round(commissionsList[0].commissionRate * 100) : 10}% commission on every Tendr-marketplace booking.
+              This is a ledger only — transfer the vendor's share yourself, then mark it paid out below.
+            </p>
+
+            <div className="py-2">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                {[
+                  { label: "Total Commission Earned", value: commissionStats?.totalCommission != null ? `₹${Number(commissionStats.totalCommission).toLocaleString("en-IN")}` : "—", icon: <BadgeIndianRupee size={28} className="text-[#d08f4e]" /> },
+                  { label: "Pending Payout",           value: commissionStats?.pendingPayout   != null ? `₹${Number(commissionStats.pendingPayout).toLocaleString("en-IN")}`   : "—", icon: <Wallet size={28} className="text-[#d08f4e]" /> },
+                  { label: "Paid Out So Far",          value: commissionStats?.paidOutTotal    != null ? `₹${Number(commissionStats.paidOutTotal).toLocaleString("en-IN")}`    : "—", icon: <IndianRupee size={28} className="text-[#d08f4e]" /> },
+                ].map(({ label, value, icon }) => (
+                  <div key={label} className="bg-white border-2 border-[#CCAB4A] rounded-[16px] p-5 flex flex-col gap-3 hover:shadow-md transition-shadow overflow-hidden">
+                    {icon}
+                    <div className="text-gray-500 text-sm font-semibold">{label}</div>
+                    <div className="font-bold text-[#CCAB4A] leading-tight" style={{ fontSize: 'clamp(1.1rem, 3vw, 1.6rem)', wordBreak: 'break-word' }}>{value}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-white border-2 border-[#CCAB4A] rounded-[16px] overflow-hidden">
+                <div className="px-6 py-4 border-b border-[#F1E1A8] flex justify-between items-center">
+                  <h3 className="font-semibold text-lg text-black">Bookings &amp; Payouts</h3>
+                  <span className="text-sm text-gray-500">{commissionsList.length} total</span>
+                </div>
+                {loadingCommissions ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: "12px 0" }}>
+                    {[0,1,2,3].map(i => (
+                      <div key={i} style={{ background: "#fff", borderRadius: 12, border: "1.5px solid rgba(204,171,74,0.2)", padding: "14px 20px", display: "flex", gap: 16, alignItems: "center" }}>
+                        <div style={{ flex: 2, height: 13, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
+                        <div style={{ flex: 1, height: 13, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
+                        <div style={{ width: 60, height: 20, borderRadius: 100, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
+                      </div>
+                    ))}
+                  </div>
+                ) : commissionsList.length === 0 ? (
+                  <div className="py-12 text-center">
+                    <div style={{ fontSize: 40, marginBottom: 12 }}>💸</div>
+                    <p className="text-gray-500">No Tendr-marketplace bookings yet.</p>
+                    <p className="text-gray-400 text-sm mt-1">Commission and payout figures will appear here once a booking is confirmed.</p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="bg-[#FFF8EE]">
+                        <tr>
+                          {["Vendor", "Customer", "Total", "Commission", "Payout Owed", "Status", "Action"].map(h => (
+                            <th key={h} className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wide">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100">
+                        {commissionsList.map((b) => (
+                          <tr key={b._id} className="hover:bg-[#FFFBEF] transition">
+                            <td className="px-4 py-3">
+                              <div className="font-semibold text-gray-900">{b.vendorName}</div>
+                              <div className="text-xs text-gray-400">{b.serviceType}</div>
+                            </td>
+                            <td className="px-4 py-3 text-gray-600">{b.customerName}</td>
+                            <td className="px-4 py-3 text-gray-700">₹{Number(b.totalAmount || 0).toLocaleString("en-IN")}</td>
+                            <td className="px-4 py-3 font-bold text-[#C47A2E]">₹{Number(b.commissionAmount || 0).toLocaleString("en-IN")}</td>
+                            <td className="px-4 py-3 text-gray-700">₹{Number(b.payoutAmount || 0).toLocaleString("en-IN")}</td>
+                            <td className="px-4 py-3">
+                              <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: b.payoutStatus === 'Paid Out' ? "#f0fdf4" : "#fff7ed", color: b.payoutStatus === 'Paid Out' ? "#15803d" : "#C47A2E", border: `1px solid ${b.payoutStatus === 'Paid Out' ? "#bbf7d0" : "#fde68a"}` }}>
+                                {b.payoutStatus}
+                              </span>
+                              {b.payoutStatus === 'Paid Out' && b.payoutNote && (
+                                <div className="text-xs text-gray-400 mt-1">{b.payoutNote}</div>
+                              )}
+                            </td>
+                            <td className="px-4 py-3">
+                              {b.payoutStatus === 'Pending' ? (
+                                <div className="flex flex-col gap-1.5" style={{ minWidth: 150 }}>
+                                  <input
+                                    type="text"
+                                    placeholder="Note (e.g. UTR ref)"
+                                    value={payoutNoteDraft[b._id] || ''}
+                                    onChange={(e) => setPayoutNoteDraft((d) => ({ ...d, [b._id]: e.target.value }))}
+                                    className="text-xs border border-[#E8D9A8] rounded-lg px-2 py-1"
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => markPayoutDone(b._id)}
+                                    className="text-xs font-bold text-white rounded-lg px-3 py-1.5"
+                                    style={{ background: "#CCAB4A" }}
+                                  >
+                                    Mark Paid Out
+                                  </button>
+                                </div>
+                              ) : (
+                                <span className="text-xs text-gray-400">
+                                  {b.payoutAt ? new Date(b.payoutAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── Notifications Tab (admin activity feed) ── */}
+        {activeDropdown === "notifications" && (
+          <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-4 overflow-y-auto">
+            <div className="heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl my-4 text-[#d08f4e] flex items-center justify-between">
+              <span>Notifications</span>
+              {adminNotifUnreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={markAllAdminNotifsRead}
+                  className="text-sm font-semibold rounded-lg px-3 py-1.5"
+                  style={{ background: "#CCAB4A", color: "#fff" }}
+                >
+                  Mark all read
+                </button>
+              )}
+            </div>
+            <p className="text-sm text-gray-500 -mt-2 mb-4">Every new Tendr booking and payment capture, as it happens.</p>
+
+            <div className="bg-white border-2 border-[#CCAB4A] rounded-[16px] overflow-hidden">
+              {loadingAdminNotifs ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: "12px 0" }}>
+                  {[0,1,2].map(i => (
+                    <div key={i} style={{ background: "#fff", borderRadius: 12, border: "1.5px solid rgba(204,171,74,0.2)", padding: "14px 20px" }}>
+                      <div style={{ height: 13, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
+                    </div>
+                  ))}
+                </div>
+              ) : adminNotifList.length === 0 ? (
+                <div className="py-12 text-center">
+                  <div style={{ fontSize: 40, marginBottom: 12 }}>🔔</div>
+                  <p className="text-gray-500">No activity yet.</p>
+                  <p className="text-gray-400 text-sm mt-1">New bookings and payments will show up here as they happen.</p>
+                </div>
+              ) : (
+                <div className="divide-y divide-gray-100">
+                  {adminNotifList.map((n) => (
+                    <div key={n._id} className="px-6 py-4 flex items-start justify-between gap-4" style={{ background: n.read ? "transparent" : "#FFFBEF" }}>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 8px", borderRadius: 100, background: n.type === 'booking' ? "#eef2ff" : "#f0fdf4", color: n.type === 'booking' ? "#4338ca" : "#15803d" }}>
+                            {n.type === 'booking' ? 'Booking' : 'Payment'}
+                          </span>
+                          <span className="font-semibold text-gray-900">{n.title}</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">{n.message}</p>
+                        <p className="text-xs text-gray-400 mt-1">
+                          {n.createdAt ? new Date(n.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""}
+                        </p>
+                      </div>
+                      {!n.read && (
+                        <button
+                          type="button"
+                          onClick={() => markAdminNotifRead(n._id)}
+                          className="text-xs font-semibold text-[#C47A2E] whitespace-nowrap"
+                        >
+                          Mark read
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -4417,6 +4737,7 @@ const AdminDashboard = () => {
                 { key: "Gift Hampers",    label: "🎁 Gift Hampers" },
                 { key: "Occasions",       label: "🎉 Occasions" },
                 { key: "vendor",          label: "🏪 Vendors" },
+                { key: "artist",          label: "🎤 Artist/Performer" },
               ];
               return (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
@@ -4425,7 +4746,9 @@ const AdminDashboard = () => {
                       ? recentChats.length
                       : t.key === "vendor"
                         ? recentChats.filter(c => c.vendorId && c.chatType === "vendor").length
-                        : recentChats.filter(c => c.serviceType === t.key).length;
+                        : t.key === "artist"
+                          ? recentChats.filter(c => c.vendorId && GIG_PRO_TYPES.includes(c.vendorId?.serviceType)).length
+                          : recentChats.filter(c => c.serviceType === t.key).length;
                     return (
                       <button
                         key={t.key}
@@ -4447,7 +4770,9 @@ const AdminDashboard = () => {
                   ? recentChats
                   : chatServiceFilter === "vendor"
                     ? recentChats.filter(c => c.vendorId && c.chatType === "vendor")
-                    : recentChats.filter(c => c.serviceType === chatServiceFilter)
+                    : chatServiceFilter === "artist"
+                      ? recentChats.filter(c => c.vendorId && GIG_PRO_TYPES.includes(c.vendorId?.serviceType))
+                      : recentChats.filter(c => c.serviceType === chatServiceFilter)
                 ).map((c, idx) => (
                   <div
                     key={idx}
@@ -4888,6 +5213,25 @@ const AdminDashboard = () => {
                       ))}
                     </div>
 
+                    {/* Quote / Invoice — artist/performer marketplace chats only. Admin
+                        sends this on the artist's behalf; they never see this chat, but
+                        the document itself lands in their own dashboard normally. */}
+                    {selectedChat?.vendorId && GIG_PRO_TYPES.includes(selectedChat.vendorId?.serviceType) && (
+                      <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Quote / Invoice (on artist's behalf)</div>
+                        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                          <button onClick={() => setArtistDocComposer({ kind: "quote" })}
+                            style={{ display: "block", width: "100%", textAlign: "center", padding: "9px 10px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+                            📄 Send Quote
+                          </button>
+                          <button onClick={() => setArtistDocComposer({ kind: "invoice" })}
+                            style={{ display: "block", width: "100%", textAlign: "center", padding: "9px 10px", borderRadius: 9, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+                            📄 Send Invoice
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Package cards — send to customer */}
                     {(() => {
                       const svcType = selectedChat?.serviceType
@@ -5191,6 +5535,21 @@ const AdminDashboard = () => {
                             ₹{Number(pricingAmount).toLocaleString("en-IN")} — will appear on Review & Pay
                           </div>
                         )}
+                        {/* Artist/performer chats — finalize into a real, trackable booking
+                            record so it shows on the booking card. Scoped to GIG_PRO_TYPES
+                            only; the customer still goes through the normal Finalise Vendor
+                            → Review & Pay flow to actually pay. */}
+                        {selectedChat?.vendorId && GIG_PRO_TYPES.includes(selectedChat.vendorId?.serviceType) && (
+                          <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px dashed rgba(196,122,46,0.2)" }}>
+                            <button
+                              disabled={!(Number(pricingAmount) > 0) || finalizingArtistPrice}
+                              onClick={finalizeArtistPrice}
+                              style={{ width: "100%", padding: "8px", borderRadius: 9, border: "none", background: !(Number(pricingAmount) > 0) ? "rgba(196,122,46,0.25)" : "linear-gradient(135deg,#15803d,#16a34a)", color: "#fff", fontSize: 12.5, fontWeight: 700, cursor: !(Number(pricingAmount) > 0) || finalizingArtistPrice ? "default" : "pointer", fontFamily: "'Outfit', sans-serif" }}
+                            >
+                              {finalizingArtistPrice ? "Finalizing…" : "💰 Finalize Price"}
+                            </button>
+                          </div>
+                        )}
                       </div>
                       )}
 
@@ -5240,6 +5599,33 @@ const AdminDashboard = () => {
                 )}
               </div>
             </div>
+
+          {artistDocComposer && selectedChat && (
+            <DocComposer
+              vendorName={selectedChat.vendorId?.name || ""}
+              serviceType={selectedChat.vendorId?.serviceType || ""}
+              defaultClientName={selectedChat.customerName || selectedChat.customerId?.name || ""}
+              defaultClientPhone={selectedChat.customerId?.phoneNumber || ""}
+              defaultEventType={selectedChat.eventDetails?.eventType || ""}
+              initialKind={artistDocComposer.kind}
+              token={token}
+              baseUrl={BASE_URL}
+              apiPrefix={`/admin/vendors/${selectedChat.vendorId?._id || selectedChat.vendorId}`}
+              gigType=""
+              gigId=""
+              conversationId={selectedChat._id}
+              onSend={(doc) => {
+                const content = `${DOC_MARKER}${JSON.stringify(doc)}`;
+                const m = { conversationId: selectedChat._id, sender: 'customer-care', content };
+                if (adminSocketRef.current) adminSocketRef.current.emit('send_message', m);
+                setCurrentConversation((prev) => [
+                  ...(prev || []).filter((msg) => !(msg.content?.startsWith(DOC_MARKER) && JSON.parse(msg.content.slice(DOC_MARKER.length))?.kind === doc.kind)),
+                  { ...m, createdAt: new Date().toISOString() },
+                ]);
+              }}
+              onClose={() => setArtistDocComposer(null)}
+            />
+          )}
           </div>
         )}
 

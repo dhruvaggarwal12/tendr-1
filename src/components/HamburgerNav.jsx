@@ -4,6 +4,7 @@ import { DISCOUNT_PERCENT } from "../utils/referral";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout, restorePersonalAccount } from "../redux/authSlice";
+import { goToListYourService } from "../utils/listYourService";
 import { removeVendorFromCompare, clearVendorCompare, clearFinalisedVendor, setFilters } from "../redux/listingFiltersSlice";
 import { useChatOverlay } from "../context/ChatContext";
 import { useBookVendors } from "../context/BookVendorsContext";
@@ -274,7 +275,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
     { label: "Vendors", items: [
       { label: "Book Vendors",       href: "/booking", activePaths: ["/booking", "/plan-event", "/listings", "/search", "/baat-karo"], onClickOverride: () => { close(); openBookVendors(); } },
       { label: "Plan an Occasion",   href: "/", onClickOverride: () => { close(); navigate("/?openOccasionFlow=1"); } },
-      { label: "Register as Vendor", href: "/vendor/register" },
+      { label: "Register as Vendor", href: "/vendor/register", onClickOverride: () => goToListYourService(navigate, { user, token }) },
     ]},
     { label: "Our Products", items: [
       { label: "Gift Hampers",          href: "/gifting" },

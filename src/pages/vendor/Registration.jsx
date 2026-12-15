@@ -89,6 +89,13 @@ const ARTIST_GENRES = {
 const DURATION_OPTIONS = ["30–45 min", "1 hour", "2 hours", "3 hours", "Full event (4+ hrs)", "Flexible"];
 const PRICE_RANGE_OPTIONS = ["Under ₹5,000", "₹5,000–10,000", "₹10,000–25,000", "₹25,000–50,000", "₹50,000+", "Negotiable"];
 
+// These categories' dashboard isn't built yet (see DashboardGate.jsx's
+// DISABLED_SERVICE_TYPES — "Videographer" is in that list too but isn't a
+// reachable serviceType value from this form, only set manually by admin) —
+// asking them to pick a dashboard plan would be meaningless, so the Plan step
+// is skipped entirely for them.
+const PLAN_LESS_CATEGORIES = ["Decorator", "Caterer", "Photographer", "DJ Setup"];
+
 const VENDOR_SERVICE_TYPES = [
   { value: "Decorator",      label: "Decorator / Event Stylist",   sub: "Floral, balloon, LED, draping" },
   { value: "Caterer",        label: "Caterer / Food Service",      sub: "Buffet, live counters, delivery" },
@@ -247,10 +254,10 @@ function Shell({ children, step, steps, narrow = true, maxWidth, sideTitle, side
               <div style={{ borderRadius: 12, border: `1.5px solid ${gold}`, padding: "14px 16px", background: "rgba(196,122,46,0.07)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 5 }}>
                   <div style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold }}>Dashboard</div>
-                  <div style={{ fontSize: 9.5, fontWeight: 800, color: "#1C0E04", background: gold, padding: "2px 8px", borderRadius: 100 }}>7 days free</div>
+                  <div style={{ fontSize: 9.5, fontWeight: 800, color: "#1C0E04", background: gold, padding: "2px 8px", borderRadius: 100 }}>14-day trial</div>
                 </div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#F5ECD8" }}>₹399 <span style={{ fontSize: 11, fontWeight: 400, color: "rgba(245,236,216,0.45)" }}>+ GST / month</span></div>
-                <div style={{ fontSize: 10.5, color: "rgba(245,236,216,0.38)", marginBottom: 10 }}>after free trial · no card needed</div>
+                <div style={{ fontSize: 10.5, color: "rgba(245,236,216,0.38)", marginBottom: 10 }}>starts automatically once approved · no charge now</div>
                 {PAID_FEATS.slice(0, showAllPaidFeats ? PAID_FEATS.length : 5).map(f => (
                   <div key={f} style={{ fontSize: 11.5, color: "rgba(245,236,216,0.48)", display: "flex", gap: 7, alignItems: "flex-start", marginBottom: 5 }}>
                     <span style={{ color: gold, flexShrink: 0, lineHeight: 1.5 }}>✓</span>{f}
@@ -907,7 +914,7 @@ export default function VendorRegistration() {
   const [categoryAnswers, setCatAns]  = useState({});
 
   // Legacy (keeps old coordinator + artist-via-step-1 paths working)
-  const [step, setStep]         = useState(flow === "artist" ? "a_type" : flow === "vendor" ? "plan" : 1);
+  const [step, setStep]         = useState(flow === "artist" ? "a_type" : flow === "vendor" ? "v_category" : 1);
   const [category, setCategory] = useState(flow === "artist" ? "artist" : flow === "vendor" ? "vendor" : "");
   const [artForm, setArtForm]   = useState("");
   const [form, setForm]         = useState({ name: "", phoneNumber: "", whatsappNumber: "", email: "", address: "", serviceType: "" });
@@ -1107,7 +1114,7 @@ export default function VendorRegistration() {
             style={{ padding: "22px 20px", borderRadius: 16, border: `1.5px solid ${gold}`, background: "rgba(196,122,46,0.03)", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)", position: "relative" }}
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 6px 24px rgba(196,122,46,0.18)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 1px 4px rgba(28,14,4,0.04)"; }}>
-            <div style={{ position: "absolute", top: -1, right: 16, background: gold, color: "#fff", fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: "0 0 8px 8px", textTransform: "uppercase", letterSpacing: "0.06em" }}>7-day free trial</div>
+            <div style={{ position: "absolute", top: -1, right: 16, background: gold, color: "#fff", fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: "0 0 8px 8px", textTransform: "uppercase", letterSpacing: "0.06em" }}>14-day free trial</div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
               <div>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold, marginBottom: 4 }}>Listing + Dashboard</div>
@@ -1143,7 +1150,7 @@ export default function VendorRegistration() {
         <div style={{ marginBottom: 24 }}>
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold, marginBottom: 6 }}>Dashboard Plan — ₹399/month</p>
           <h1 style={{ fontSize: "clamp(1.4rem,3vw,1.8rem)", fontWeight: 800, color: ink, margin: "0 0 6px" }}>Everything you need to grow</h1>
-          <p style={{ fontSize: 13.5, color: muted, margin: 0 }}>7 days free. No card needed. Cancel anytime.</p>
+          <p style={{ fontSize: 13.5, color: muted, margin: 0 }}>Starts your 14-day free trial automatically once approved — no charge now.</p>
         </div>
         <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 22 }}>
           {featureSections.map((s, idx) => {
@@ -2006,7 +2013,7 @@ export default function VendorRegistration() {
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {OPTIONS.map(c => (
             <button key={c.key} type="button"
-              onClick={() => { setCategory(c.key); if (c.key === "artist") setStep("a_type"); else if (c.key === "coordinator") {} else setStep("plan"); }}
+              onClick={() => { setCategory(c.key); if (c.key === "artist") setStep("a_type"); else if (c.key === "coordinator") {} else setStep("v_category"); }}
               style={{ padding: "18px", borderRadius: 14, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)", display: "flex", alignItems: "center", gap: 16 }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = gold; e.currentTarget.style.boxShadow = "0 6px 24px rgba(196,122,46,0.14)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(28,14,4,0.1)"; e.currentTarget.style.boxShadow = "0 1px 4px rgba(28,14,4,0.04)"; e.currentTarget.style.transform = ""; }}
@@ -2027,12 +2034,49 @@ export default function VendorRegistration() {
     );
   }
 
+  // Step v_category — Pick specific service category. Comes before Plan (not
+  // inside v_form, where it used to live) specifically so the plan-less
+  // categories (see PLAN_LESS_CATEGORIES) can skip straight to v_form without
+  // ever showing the Plan step — that decision has to happen before Plan is
+  // reached, which means the category pick has to happen before it too.
+  if (step === "v_category") {
+    return (
+      <Shell step={flow === "vendor" ? 1 : 2} steps={["Category", "Plan", "Details"]} sideTiers>
+        {flow !== "vendor" && (
+          <button type="button" onClick={() => setStep(1)} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: muted, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, marginBottom: 24, padding: 0 }}>
+            ← Back
+          </button>
+        )}
+        <div style={{ marginBottom: 28 }}>
+          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold, marginBottom: 8 }}>What do you offer?</p>
+          <h1 style={{ fontSize: "clamp(1.5rem,3.5vw,2rem)", fontWeight: 800, color: ink, margin: "0 0 8px", lineHeight: 1.2 }}>Pick your service category</h1>
+          <p style={{ fontSize: 14, color: muted, margin: 0 }}>This decides what we ask you next.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 8 }}>
+          {VENDOR_SERVICE_TYPES.map(t => (
+            <button key={t.value} type="button"
+              onClick={() => {
+                setServiceType(t.value); setCatAns({});
+                setStep(PLAN_LESS_CATEGORIES.includes(t.value) ? "v_form" : "plan");
+              }}
+              style={{ padding: "14px", borderRadius: 12, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.15s" }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = gold; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(28,14,4,0.1)"; }}>
+              <div style={{ fontWeight: 700, color: ink, marginBottom: 2, fontSize: 13 }}>{t.label}</div>
+              <div style={{ fontSize: 10.5, color: muted, lineHeight: 1.4 }}>{t.sub}</div>
+            </button>
+          ))}
+        </div>
+      </Shell>
+    );
+  }
+
   // Step plan — Choose Free or Paid
   if (step === "plan") {
     return (
       <Shell step={flow === "vendor" ? 1 : 2} steps={["Plan", "Details", "Submit"]} sideTiers>
         {flow !== "vendor" && (
-          <button type="button" onClick={() => setStep(1)} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: muted, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, marginBottom: 24, padding: 0 }}>
+          <button type="button" onClick={() => setStep("v_category")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: muted, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, marginBottom: 24, padding: 0 }}>
             ← Back
           </button>
         )}
@@ -2060,7 +2104,7 @@ export default function VendorRegistration() {
             style={{ padding: "22px 20px", borderRadius: 16, border: `1.5px solid ${gold}`, background: "rgba(196,122,46,0.03)", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)", position: "relative" }}
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 6px 24px rgba(196,122,46,0.18)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 1px 4px rgba(28,14,4,0.04)"; }}>
-            <div style={{ position: "absolute", top: -1, right: 16, background: gold, color: "#fff", fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: "0 0 8px 8px", textTransform: "uppercase", letterSpacing: "0.06em" }}>7-day free trial</div>
+            <div style={{ position: "absolute", top: -1, right: 16, background: gold, color: "#fff", fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: "0 0 8px 8px", textTransform: "uppercase", letterSpacing: "0.06em" }}>14-day free trial</div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
               <div>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold, marginBottom: 4 }}>Listing + Dashboard</div>
@@ -2096,7 +2140,7 @@ export default function VendorRegistration() {
         <div style={{ marginBottom: 24 }}>
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gold, marginBottom: 6 }}>Dashboard Plan — ₹399/month</p>
           <h1 style={{ fontSize: "clamp(1.4rem,3vw,1.8rem)", fontWeight: 800, color: ink, margin: "0 0 6px" }}>Everything you need to grow</h1>
-          <p style={{ fontSize: 13.5, color: muted, margin: 0 }}>7 days free. No card needed. Cancel anytime.</p>
+          <p style={{ fontSize: 13.5, color: muted, margin: 0 }}>Starts your 14-day free trial automatically once approved — no charge now.</p>
         </div>
         <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 22 }}>
           {featureSections.map((s, idx) => {
@@ -2187,7 +2231,7 @@ export default function VendorRegistration() {
 
     return (
       <Shell step={3} steps={["Plan", "Details", "Submit"]}>
-        <button type="button" onClick={() => setStep(plan === "paid" ? "v_features" : "plan")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: muted, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, marginBottom: 20, padding: 0 }}>
+        <button type="button" onClick={() => setStep(PLAN_LESS_CATEGORIES.includes(serviceType) ? "v_category" : plan === "paid" ? "v_features" : "plan")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: muted, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, marginBottom: 20, padding: 0 }}>
           ← Back
         </button>
 
@@ -2206,17 +2250,11 @@ export default function VendorRegistration() {
 
             <div>
               <Label required>Service Category</Label>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 8, marginTop: 4 }}>
-                {VENDOR_SERVICE_TYPES.map(t => {
-                  const on = serviceType === t.value;
-                  return (
-                    <button key={t.value} type="button" onClick={() => { setServiceType(t.value); setCatAns({}); if (errors.serviceType) setErrors(p => ({...p, serviceType: ""})); }}
-                      style={{ padding: "10px 12px", borderRadius: 10, border: `1.5px solid ${on ? gold : "rgba(28,14,4,0.12)"}`, background: on ? "rgba(196,122,46,0.07)" : "#F9F6F1", color: on ? ink : muted, fontSize: 12, fontWeight: on ? 700 : 600, cursor: "pointer", fontFamily: font, textAlign: "left", transition: "all 0.15s" }}>
-                      <div style={{ fontWeight: 700, marginBottom: 2 }}>{t.label}</div>
-                      <div style={{ fontSize: 10.5, color: muted, lineHeight: 1.4 }}>{t.sub}</div>
-                    </button>
-                  );
-                })}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "10px 12px", borderRadius: 10, border: `1.5px solid ${gold}`, background: "rgba(196,122,46,0.07)", marginTop: 4 }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: ink }}>{VENDOR_SERVICE_TYPES.find(t => t.value === serviceType)?.label || serviceType}</span>
+                <button type="button" onClick={() => setStep("v_category")} style={{ background: "none", border: "none", color: gold, fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, textDecoration: "underline", flexShrink: 0 }}>
+                  Change
+                </button>
               </div>
               <FieldError msg={errors.serviceType} />
             </div>
@@ -2266,14 +2304,17 @@ export default function VendorRegistration() {
               <p style={{ fontSize: 11.5, color: muted, margin: "-10px 0 0" }}>You'll use this to sign in to your vendor dashboard once approved.</p>
             </>)}
 
-            {/* Plan summary */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", borderRadius: 10, background: plan === "paid" ? "rgba(196,122,46,0.06)" : "#F9F6F1", border: plan === "paid" ? `1px solid rgba(196,122,46,0.28)` : "1px solid rgba(28,14,4,0.09)" }}>
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: ink }}>{plan === "paid" ? "Dashboard Plan — ₹399/month" : "Free listing"}</div>
-                <div style={{ fontSize: 11, color: muted }}>{plan === "paid" ? "7-day free trial · upgrade after" : "₹0 forever · 15% on Tendr bookings only"}</div>
+            {/* Plan summary — not shown for the plan-less categories, since they
+                never saw the Plan step and have no dashboard plan to change. */}
+            {!PLAN_LESS_CATEGORIES.includes(serviceType) && (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", borderRadius: 10, background: plan === "paid" ? "rgba(196,122,46,0.06)" : "#F9F6F1", border: plan === "paid" ? `1px solid rgba(196,122,46,0.28)` : "1px solid rgba(28,14,4,0.09)" }}>
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: ink }}>{plan === "paid" ? "Dashboard Plan — ₹399/month" : "Free listing"}</div>
+                  <div style={{ fontSize: 11, color: muted }}>{plan === "paid" ? "14-day free trial starts once approved" : "₹0 forever · 15% on Tendr bookings only"}</div>
+                </div>
+                <button type="button" onClick={() => setStep("plan")} style={{ fontSize: 12, fontWeight: 600, color: gold, background: "none", border: "none", cursor: "pointer", fontFamily: font }}>Change</button>
               </div>
-              <button type="button" onClick={() => setStep("plan")} style={{ fontSize: 12, fontWeight: 600, color: gold, background: "none", border: "none", cursor: "pointer", fontFamily: font }}>Change</button>
-            </div>
+            )}
 
             <button type="submit" disabled={loading}
               style={{ marginTop: 4, padding: "14px", borderRadius: 12, background: loading ? "#D4A060" : `linear-gradient(135deg,${gold},#CCAB4A)`, color: "#fff", border: "none", fontSize: 15, fontWeight: 800, cursor: loading ? "default" : "pointer", fontFamily: font }}>

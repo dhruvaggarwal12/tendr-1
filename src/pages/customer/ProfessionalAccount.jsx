@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { activateProfessionalAccount } from "../../redux/authSlice";
 
@@ -36,6 +36,12 @@ const DASHBOARD_PREVIEW = {
 export default function ProfessionalAccount() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
+  // Set by "List Your Service" entry points (see src/utils/listYourService.js) —
+  // intent is already unambiguous there, so skip the "Get Started" click below
+  // and jump straight into the registration form the moment we know there's
+  // nothing already pending/approved to route to instead.
+  const autoStart = searchParams.get("autoStart") === "1";
   const [personalToken] = useState(() => localStorage.getItem("tendr_personal_token"));
   const [loading, setLoading] = useState(true);
   const [pro, setPro] = useState(null);
@@ -74,10 +80,23 @@ export default function ProfessionalAccount() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pro?.status]);
 
+  // Nothing started yet, but we got here with autoStart — skip the "Get
+  // Started" card and go straight into the registration form.
+  const notRegisteredYet = !loading && pro && pro.status !== "approved" && pro.status !== "pending";
+  useEffect(() => {
+    if (autoStart && notRegisteredYet) {
+      navigate(
+        pro?.type === "coordinator" ? "/coordinator/register?mode=professional" : "/vendor/register?mode=professional",
+        { replace: true }
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, notRegisteredYet]);
+
   const wrap = { minHeight: "100vh", background: "#FAF6F0", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: font };
   const card = { width: "100%", maxWidth: 440, background: cream, borderRadius: 20, padding: "32px 28px", border: "1px solid rgba(196,122,46,0.14)", boxShadow: "0 8px 32px rgba(44,26,14,0.08)", textAlign: "center" };
 
-  if (loading || pro?.status === "approved") {
+  if (loading || pro?.status === "approved" || (autoStart && notRegisteredYet)) {
     return (
       <div style={wrap}>
         <div style={card}>

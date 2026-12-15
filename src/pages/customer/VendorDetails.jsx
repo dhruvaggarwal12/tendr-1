@@ -4,6 +4,8 @@ import { addToShortlist, isInShortlist } from "../../components/ShortlistFloat";
 import { markVendorChatStarted, hasVendorChatStarted } from "../../utils/progressSync";
 import SEO, { vendorPageTitle, vendorPageDescription } from "../../components/SEO";
 import GigProProfileView from "../../components/GigProProfileView";
+import GigPackageCheckout from "../../components/GigPackageCheckout";
+import GigChatDetailsForm from "../../components/GigChatDetailsForm";
 import VendorAvailabilityPrompt from "../../components/VendorAvailabilityPrompt";
 
 import ListingsNav from "../../components/ListingsNav";
@@ -56,6 +58,8 @@ const VendorDetailsPage = () => {
   // render, and this component has early returns (loading/!vendor) further
   // down.
   const [availabilityPrompt, setAvailabilityPrompt] = useState(null); // null | { eventDetails }
+  // Book Now → package-checkout flow (GigPro profiles only) — null | 'choice' | { pkg }
+  const [bookFlow, setBookFlow] = useState(null);
   // Holds whatever action (chat, book, etc.) was interrupted by a login requirement, so it
   // resumes automatically the moment `token` becomes truthy — instead of just dropping the
   // visitor on their profile page after they sign in.
@@ -94,6 +98,30 @@ const VendorDetailsPage = () => {
     dispatch(setBookingType("you-do-it"));
     setEnquiryOpen(false);
     startVendorChat({ eventType: enquiryForm.eventType, date: enquiryForm.eventDate, additionalInfo: enquiryForm.message });
+  };
+
+  // Same idea as handleEnquirySubmit above, for GigPro (artist/performer)
+  // vendors — collects phone + venue address too (new Request model fields),
+  // since the generic enquiryForm modal never renders in the isGigPro branch.
+  const handleGigChatDetailsSubmit = (form) => {
+    setGigChatFormSubmitting(true);
+    dispatch(setMultipleFormData({
+      eventType: form.eventType,
+      date: form.eventDate,
+      additionalInfo: form.message,
+      token,
+    }));
+    dispatch(setBookingType("you-do-it"));
+    setGigChatFormOpen(false);
+    setGigChatFormSubmitting(false);
+    startVendorChat({
+      eventType: form.eventType,
+      date: form.eventDate,
+      additionalInfo: form.message,
+      guests: form.guestCount,
+      phone: form.phone,
+      venueAddress: form.address,
+    });
   };
 
   const navigate = useNavigate();
@@ -151,6 +179,11 @@ const VendorDetailsPage = () => {
   const [enquiryLoading, setEnquiryLoading] = useState(false);
   const [enquiryDone, setEnquiryDone] = useState(false);
   const [enquiryError, setEnquiryError] = useState('');
+  // GigPro (artist/performer) cold-visit pre-chat details — the generic
+  // enquiryForm modal above never renders inside the isGigPro branch, so
+  // GigPro vendors get their own shared form (GigChatDetailsForm) instead.
+  const [gigChatFormOpen, setGigChatFormOpen] = useState(false);
+  const [gigChatFormSubmitting, setGigChatFormSubmitting] = useState(false);
 
   // Selected Vendors modal state
   const [isSelectedModalOpen, setIsSelectedModalOpen] = useState(false);
@@ -437,7 +470,10 @@ const VendorDetailsPage = () => {
     if (hasEventContext) { dispatch(setBookingType("you-do-it")); startVendorChat(); return; }
     // Cold profile visit (reached straight from Browse Vendors, no event context yet) —
     // ask a few quick details first instead of starting an empty-context chat or
-    // navigating away to a separate /chat/direct page.
+    // navigating away to a separate /chat/direct page. GigPro (artist/performer)
+    // vendors get their own form (see GigChatDetailsForm below) since the generic
+    // enquiryForm modal never renders inside the isGigPro branch.
+    if (isGigPro) { setGigChatFormOpen(true); return; }
     setEnquiryOpen(true);
     setEnquiryDone(false);
     setEnquiryError('');
@@ -456,7 +492,8 @@ const VendorDetailsPage = () => {
           vendor={vendor}
           reviews={gigProReviews}
           isDirectLink={isDirectLink}
-          onBook={openGigHeroChat}
+          onBook={() => setBookFlow("choice")}
+          onSelectPackage={(pkg, idx) => setBookFlow({ pkg: { ...pkg, _index: idx } })}
           onChat={openGigHeroChat}
         />
         <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
@@ -466,6 +503,22 @@ const VendorDetailsPage = () => {
           onAnswer={handleAvailabilityAnswer}
           onClose={() => setAvailabilityPrompt(null)}
         />
+        {bookFlow && (
+          <GigPackageCheckout
+            vendor={vendor}
+            mode={bookFlow === "choice" ? "choice" : "package"}
+            pkg={bookFlow?.pkg}
+            onClose={() => setBookFlow(null)}
+            onStartChat={() => { setBookFlow(null); openGigHeroChat(); }}
+          />
+        )}
+        {gigChatFormOpen && (
+          <GigChatDetailsForm
+            submitting={gigChatFormSubmitting}
+            onClose={() => setGigChatFormOpen(false)}
+            onSubmit={handleGigChatDetailsSubmit}
+          />
+        )}
       </>
     );
   }

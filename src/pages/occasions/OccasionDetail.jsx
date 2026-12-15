@@ -2057,6 +2057,32 @@ function buildPreparationJourney(occasion, {timeline=null, vendors=[], date="", 
 // credits services that are genuinely selected (never implies an unselected one is
 // booked). No numbers, no completeness scoring, no budget commentary — that's what
 // the rest of the plan is for; this page is just the picture of the day.
+// Plain-English paragraph describing how the decor will look, built from
+// whatever the customer has chosen so far (custom items > theme > focus
+// areas > occasion default theme > generic fallback). Single source of
+// truth shared by the reveal page (buildEventSummary), the Build step's
+// Decorator builder, the final "Your Plan" screen (buildPlanGroups) and the
+// downloaded PDF — so the same selections never produce different wording.
+function buildDecorParagraph(occasion, {decorFocusAreas=[], customDecor={}, theme=null, celebrantName=""}={}) {
+  const who=celebrantName?`${celebrantName}'s`:"your";
+  const items=Object.values(customDecor||{}).flat().filter(Boolean);
+  const areaNames=decorFocusAreas.map(id=>DECOR_FOCUS_AREAS[id]?.name).filter(Boolean);
+  const defaultTheme=(occasion.decorThemes||[])[0]||null;
+  if(items.length){
+    return `Your decorator will bring together ${items.slice(0,5).join(", ").toLowerCase()}${items.length>5?", and more":""} for a cohesive, festive look built around what you picked.`;
+  }
+  if(theme){
+    return `We're leaning toward a ${theme.name} look for ${who} ${occasion.name.toLowerCase()}.${theme.desc?` ${theme.desc}`:""}${theme.tags?.length?` Expect ${theme.tags.slice(0,3).join(", ").toLowerCase()} tones carried through the backdrop, table styling and little details around the space.`:""}`;
+  }
+  if(areaNames.length){
+    return `We'll style ${areaNames.join(" and ").toLowerCase()} specifically for ${who} ${occasion.name.toLowerCase()} — a palette, props and lighting chosen to fit the occasion, so the space feels intentional the moment guests walk in.`;
+  }
+  if(defaultTheme){
+    return `Our suggested starting point is a ${defaultTheme.name} look. ${defaultTheme.desc} You can change this to any other theme before you finalise your plan.`;
+  }
+  return `Expect a warm, festive setup — balloons, a themed backdrop, table styling and thoughtful little touches carried through the space, tailored once you pick a theme or specific decor items.`;
+}
+
 function buildEventSummary(occasion, {celebrantName="", guests=20, date="", city="", venueType="", theme=null, vendors=[], decorFocusAreas=[], customDecor={}, selectedActivities=[], customActivities=[], gifts=[]}={}) {
   const who=celebrantName?`${celebrantName}'s`:"your";
   const guestStr=guests===1?"1 guest":`${guests} guests`;
@@ -2080,20 +2106,16 @@ function buildEventSummary(occasion, {celebrantName="", guests=20, date="", city
     const defaultTheme=(occasion.decorThemes||[])[0]||null;
     if(items.length){
       decorSentence=`a beautiful setup with ${items.slice(0,2).join(" and ").toLowerCase()}`;
-      decorDetail=`Your decorator will bring together ${items.slice(0,5).join(", ").toLowerCase()}${items.length>5?", and more":""} for a cohesive, festive look built around what you picked.`;
     } else if(theme){
       decorSentence=`a ${theme.name} look${theme.desc?` — ${theme.desc.charAt(0).toLowerCase()}${theme.desc.slice(1).replace(/\.$/,"")}`:""}`;
-      decorDetail=`We're leaning toward a ${theme.name} look for ${who} ${occasion.name.toLowerCase()}.${theme.desc?` ${theme.desc}`:""}${theme.tags?.length?` Expect ${theme.tags.slice(0,3).join(", ").toLowerCase()} tones carried through the backdrop, table styling and little details around the space.`:""}`;
     } else if(areaNames.length){
       decorSentence=`${areaNames[0].toLowerCase()} styled just for the day`;
-      decorDetail=`We'll style ${areaNames.join(" and ").toLowerCase()} specifically for ${who} ${occasion.name.toLowerCase()} — a palette, props and lighting chosen to fit the occasion, so the space feels intentional the moment guests walk in.`;
     } else if(defaultTheme){
       decorSentence=`a ${defaultTheme.name} look — ${defaultTheme.desc.charAt(0).toLowerCase()}${defaultTheme.desc.slice(1).replace(/\.$/,"")}`;
-      decorDetail=`Our suggested starting point is a ${defaultTheme.name} look. ${defaultTheme.desc} You can change this to any other theme before you finalise your plan.`;
     } else {
       decorSentence=`pretty decorations and a warm, festive setup`;
-      decorDetail=`Expect a warm, festive setup — balloons, a themed backdrop, table styling and thoughtful little touches carried through the space, tailored once you pick a theme or specific decor items.`;
     }
+    decorDetail=buildDecorParagraph(occasion,{decorFocusAreas,customDecor,theme,celebrantName});
   }
 
   // What they'll actually see — only from what's genuinely selected so far.
@@ -2488,7 +2510,8 @@ function buildPlanGroups(occasion, {catVendors=[], vendorPackages={}, guests=20,
       :null;
     const meta=v==="Caterer"?`Serves ${guests} guests`:null;
     const status=!hasPkg?"Quote required":"Selected";
-    return{key:`v-${v}`,icon:"🛠️",title:v,sub:pkgLabel,status,price:pkgPrice,meta,items:locationGroups?null:(pkg?.items||null),locationGroups,note:pkg?.note||null};
+    const description=v==="Decorator"?buildDecorParagraph(occasion,{decorFocusAreas,customDecor,theme}):null;
+    return{key:`v-${v}`,icon:"🛠️",title:v,sub:pkgLabel,status,price:pkgPrice,meta,description,items:locationGroups?null:(pkg?.items||null),locationGroups,note:pkg?.note||null};
   });
   if(theme) serviceRows.push({key:"theme",icon:"🎨",title:theme.name,sub:"Decor style",status:"Selected",price:null});
 
@@ -3419,6 +3442,7 @@ export default function OccasionDetail(){
                     </div>
                     <button onClick={r.onEdit} style={{fontSize:11,fontWeight:700,color:gold,background:"none",border:"none",cursor:"pointer",padding:0,flexShrink:0,fontFamily:font}}>Edit</button>
                   </div>
+                  {r.description&&<div style={{margin:"8px 0 0 47px",fontSize:13,color:ink,lineHeight:1.6}}>{r.description}</div>}
                   {(()=>{
                     const hasItems=(r.locationGroups?.length>0)||(r.items?.length>0);
                     const rowOpen=!!openItemRows[r.key];
@@ -5337,6 +5361,12 @@ export default function OccasionDetail(){
                             );
                           })()}
 
+                          {decorFocusAreas.length>0&&(
+                            <div style={{marginBottom:16,padding:"12px 13px",borderRadius:11,background:"rgba(196,122,46,0.05)",border:"1px solid rgba(196,122,46,0.15)"}}>
+                              <div style={{fontSize:13,color:ink,lineHeight:1.6}}>{buildDecorParagraph(occasion,{decorFocusAreas,customDecor,theme,celebrantName})}</div>
+                            </div>
+                          )}
+
                           <div style={{fontSize:9,fontWeight:800,color:"rgba(196,122,46,0.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginBottom:8}}>Choose your decor style</div>
                           <div style={{display:"flex",flexDirection:"column",gap:8}}>
                             {dOpts.map((opt,oi)=>{
@@ -5344,8 +5374,7 @@ export default function OccasionDetail(){
                               const displayItems=buildDecorDisplayItems(opt,decorFocusAreas,occasion?.id);
                               const itemsToShow=(sel&&editedPackageItems!==null)?editedPackageItems:displayItems;
                               const isExpanded=expandedStyleIdx===oi||(sel&&editedPackageItems!==null);
-                              const visibleItems=isExpanded?itemsToShow:itemsToShow.slice(0,3);
-                              const hiddenCount=itemsToShow.length-visibleItems.length;
+                              const visibleItems=isExpanded?itemsToShow:[];
                               return(
                                 <button key={oi} onClick={()=>{setVendorPackages(vp=>({...vp,Decorator:oi}));setShowDecorBuilder(false);}}
                                   style={{textAlign:"left",padding:"13px 14px",borderRadius:12,border:`1.5px solid ${sel?gold:opt.popular?"rgba(34,197,94,0.3)":"rgba(196,122,46,0.14)"}`,background:sel?`rgba(${goldRgb},0.07)`:"#FAFAF8",cursor:"pointer",fontFamily:font,transition:"all 0.18s",display:"flex",flexDirection:"column",gap:7}}>
@@ -5364,10 +5393,10 @@ export default function OccasionDetail(){
                                       </div>
                                     ))}
                                   </div>
-                                  {(hiddenCount>0||isExpanded&&itemsToShow.length>3)&&!(sel&&editedPackageItems!==null)&&(
+                                  {itemsToShow.length>0&&!(sel&&editedPackageItems!==null)&&(
                                     <button onClick={e=>{e.stopPropagation();setExpandedStyleIdx(isExpanded?null:oi);}}
                                       style={{alignSelf:"flex-start",fontSize:11.5,fontWeight:700,color:sel?gold:"#9B7450",background:"none",border:"none",padding:0,cursor:"pointer",fontFamily:font,textDecoration:"underline",textUnderlineOffset:2}}>
-                                      {isExpanded?"Show less":`+${hiddenCount} more — tap to see all`}
+                                      {isExpanded?"Hide items":"See items"}
                                     </button>
                                   )}
 

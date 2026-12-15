@@ -604,8 +604,8 @@ export default function PeopleHubTab({
       {section !== "chats" && (
         <div style={{ display: "flex", gap: 8, marginBottom: 24, borderBottom: "2px solid rgba(196,122,46,0.1)", paddingBottom: 14, flexWrap: "wrap" }}>
           {[
-            ["vendors",      "🏪 Vendors",      section === "active" ? activeVendors.length : pendingBusiness],
-            ["performers",   "🎤 Performers",   section === "active" ? performers.length    : pendingArtists],
+            ["vendors",      section === "active" ? "🏪 Vendors"    : "🏪 Vendor Applications", section === "active" ? activeVendors.length : pendingBusiness],
+            ["performers",   section === "active" ? "🎤 Performers" : "🎤 Artist Applications", section === "active" ? performers.length    : pendingArtists],
             ["coordinators", "🎯 Coordinators", section === "active" ? approvedCoords.length : pendingOrRejectedCoords.length],
           ].map(([val, label, count]) => (
             <button

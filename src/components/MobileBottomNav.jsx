@@ -9,6 +9,7 @@ import { usePriceEstimator } from "../context/PriceEstimatorContext";
 import { setBookingType } from "../redux/eventPlanningSlice";
 import { clearVendorCompare } from "../redux/listingFiltersSlice";
 import { logout, restorePersonalAccount } from "../redux/authSlice";
+import { goToListYourService } from "../utils/listYourService";
 
 const font = "'Outfit', sans-serif";
 
@@ -385,7 +386,7 @@ function BottomNavInner() {
 
             {/* Register as Vendor */}
             <button
-              onClick={() => { navigate("/vendor/register"); setBrowseOpen(false); }}
+              onClick={() => { goToListYourService(navigate, { user, token }); setBrowseOpen(false); }}
               style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.06)", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)" }}
               onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.12)"}
               onTouchEnd={e => e.currentTarget.style.background = "rgba(196,122,46,0.06)"}
