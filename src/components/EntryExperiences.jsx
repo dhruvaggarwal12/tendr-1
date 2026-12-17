@@ -12,7 +12,11 @@ const BUDGET_RANK = { budget: 1, mid: 2, premium: 3 };
 
 // Score → filter → sort, mirroring OccasionDetail.jsx's getActivitySuggestions shape —
 // occasion + age-group + guest-count + venue + budget fit, most relevant first, no cap.
-export function getEntryExperienceSuggestions(occasion, { ageGroups = [], guests = 20, venueType = "", budget = 0 } = {}) {
+// scoreBoost, when passed, is (id, score) => a real-pick/keep-history-nudged score
+// (OccasionDetail.jsx's applyPlanInsightsBoost) — applied after the positive-score
+// filter below, so it only ever re-orders ideas that already made the cut, never
+// pulls in one this formula ruled out.
+export function getEntryExperienceSuggestions(occasion, { ageGroups = [], guests = 20, venueType = "", budget = 0, scoreBoost = null } = {}) {
   const occId = occasion?.id || "";
   const venue = (venueType || "").toLowerCase();
   const b = Number(budget) || 0;
@@ -40,6 +44,7 @@ export function getEntryExperienceSuggestions(occasion, { ageGroups = [], guests
     return { ...e, score };
   })
     .filter((e) => e.score > 0)
+    .map((e) => (scoreBoost ? { ...e, score: scoreBoost(e.id, e.score) } : e))
     .sort((a, b2) => b2.score - a.score);
 }
 
@@ -221,10 +226,10 @@ function DetailDrawer({ idea, selected, vendors, onToggleVendor, onToggleSelect,
   );
 }
 
-export default function EntryExperiences({ occasion, ageGroups, guests, venueType, budget, vendors, onToggleVendor, selectedIds, onToggleSelect, occAccent }) {
+export default function EntryExperiences({ occasion, ageGroups, guests, venueType, budget, vendors, onToggleVendor, selectedIds, onToggleSelect, occAccent, scoreBoost }) {
   const [openIdea, setOpenIdea] = useState(null);
 
-  const ideas = getEntryExperienceSuggestions(occasion, { ageGroups, guests, venueType, budget });
+  const ideas = getEntryExperienceSuggestions(occasion, { ageGroups, guests, venueType, budget, scoreBoost });
 
   return (
     <div>

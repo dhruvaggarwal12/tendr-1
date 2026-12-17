@@ -1757,6 +1757,7 @@ const AdminDashboard = () => {
 
   // Sync pinned messages + pricing from selectedChat when chat changes
   useEffect(() => {
+    setArtistPriceFinalized(null);
     if (!selectedChat?._id) { setPinnedMsgs([]); setPricingAmount(""); setPricingVendorName(""); setCategoryBudgetsState({}); setMenuPickerOpen(false); return; }
     const existing = (selectedChat.pinnedMessages || []).map(m => ({
       content: m.content,
@@ -1942,10 +1943,12 @@ const AdminDashboard = () => {
   // flow already built for every vendor category — no QR is sent in chat;
   // the payment QR is shown on the Review & Pay page itself once they pay.
   const [finalizingArtistPrice, setFinalizingArtistPrice] = useState(false);
+  const [artistPriceFinalized, setArtistPriceFinalized] = useState(null); // { amount } | null
   const finalizeArtistPrice = async () => {
     const amt = Number(pricingAmount);
     if (!selectedChat?._id || !(amt > 0) || finalizingArtistPrice) return;
     setFinalizingArtistPrice(true);
+    setArtistPriceFinalized(null);
     try {
       const res = await fetch(`${BASE_URL}/admin/artist-bookings/finalize-price`, {
         method: 'POST',
@@ -1955,6 +1958,7 @@ const AdminDashboard = () => {
       });
       const data = await res.json();
       if (!res.ok) { alert(data.error || 'Could not finalize price'); return; }
+      setArtistPriceFinalized({ amount: amt });
     } catch {
       alert('Could not finalize price');
     } finally {
@@ -5548,6 +5552,12 @@ const AdminDashboard = () => {
                             >
                               {finalizingArtistPrice ? "Finalizing…" : "💰 Finalize Price"}
                             </button>
+                            {artistPriceFinalized && (
+                              <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 700, color: "#15803d" }}>
+                                <span>✅</span>
+                                <span>Finalized — ₹{Number(artistPriceFinalized.amount).toLocaleString("en-IN")}. Posted to chat.</span>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>

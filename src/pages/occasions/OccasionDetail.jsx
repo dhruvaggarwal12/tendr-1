@@ -21,6 +21,8 @@ import { priceRangeOf, approxCost } from "../../utils/occasionPricingLookup";
 import { recommendPackageTier, rankRecommendedCategories, getCategoryDataConfidence, getEvidenceBackedCategories } from "../../utils/occasionRecommendationEngine";
 import packageCalibration from "../../data/packageCalibration.json";
 import packageContentCalibration from "../../data/packageContentCalibration.json";
+import decorFocusAreaCalibration from "../../data/decorFocusAreaCalibration.json";
+import activityOccasionCalibration from "../../data/activityOccasionCalibration.json";
 import occasionTimelineResearch from "../../data/occasionTimelineResearch.json";
 import HamburgerNav from "../../components/HamburgerNav";
 import SEO from "../../components/SEO";
@@ -202,7 +204,7 @@ function formatActivityPrice(a){
    showing all 8 activities everywhere. Occasion types with no equivalent in this app's
    occasion list (e.g. "Weddings", "Sangeet", "Mehendi functions", "College fests" — see
    src/data/occasions.js) are left out rather than force-mapped to an unrelated occasion. */
-const ACTIVITY_OCCASION_MAP = {
+const ACTIVITY_OCCASION_MAP_BASE = {
   "game-coordinator": ["birthday-party","first-birthday","office-party","get-together"],
   "magic-show":       ["birthday-party","first-birthday","office-party","anniversary"],
   "live-teddy":       ["birthday-party","first-birthday","baby-shower","get-together"],
@@ -212,6 +214,18 @@ const ACTIVITY_OCCASION_MAP = {
   "bouncy-castle":    ["birthday-party","first-birthday","get-together"],
   "tattoo-artist":    ["birthday-party","office-party","diwali-party","holi-party"],
 };
+// Real Delhi NCR vendor/event evidence (Tendr_Fun_Activities_Occasion_Fit_Delhi_NCR.pdf,
+// merged 2026-12-18) — additive on top of the hand-picked map above, never a replacement,
+// same pattern as decorFocusAreaCalibration/packageContentCalibration: an occasion already
+// hand-picked for an activity stays even if this research pass didn't re-confirm it, and
+// every High/Medium-confirmed pair not already hand-picked gets added, with zero code
+// changes needed when a future research pass extends activityOccasionCalibration.json.
+const ACTIVITY_OCCASION_MAP = Object.fromEntries(
+  Object.entries(ACTIVITY_OCCASION_MAP_BASE).map(([activityId, base]) => {
+    const researched = Object.keys(activityOccasionCalibration[activityId] || {});
+    return [activityId, [...new Set([...base, ...researched])]];
+  })
+);
 
 const ALL_ACTIVITIES = {
   games: FUN_ACTIVITIES.map(a=>({
@@ -300,6 +314,32 @@ const ANNIVERSARY_GUEST_COUNT_DELTAS = [
 // point past what Tendr_Event_Day_Timeline_Research.pdf actually measured. No other
 // occasion gets a guest-count time adjustment — the same research found guest count
 // alone is not a reliable duration predictor everywhere else.
+// Real event-day duration research (occasionTimelineResearch.json, 3 commissioned
+// passes — see the file's own _meta note) gives a researched min–max total length
+// per occasion. The hand-written slot templates above were each timed independently
+// and can run noticeably longer or shorter than real events of that kind actually
+// do — this nudges the gaps between slots (anchored on the first slot, which is
+// already aligned to the customer's real start time) just enough to bring the whole
+// evening's total length back inside that real range, without touching which moments
+// happen, their order, or their wording. Deliberately a RANGE check, not a single
+// target: a template already inside the researched min–max is left exactly as
+// written, since the research itself says that length is normal. Skipped entirely
+// for an occasion with no researched range yet (e.g. Graduation Celebration).
+function applyResearchedDuration(slotsIn, occasionName) {
+  if (!slotsIn.length) return slotsIn;
+  const research = occasionTimelineResearch[occasionName];
+  const min = research?.minDurationMinutes, max = research?.maxDurationMinutes;
+  if (min == null || max == null) return slotsIn;
+  const firstMin = parseClockTime(slotsIn[0].time);
+  const lastMin = parseClockTime(slotsIn[slotsIn.length - 1].time);
+  if (firstMin == null || lastMin == null || lastMin <= firstMin) return slotsIn;
+  const templateSpan = lastMin - firstMin;
+  const target = templateSpan < min ? min : templateSpan > max ? max : null;
+  if (target == null) return slotsIn;
+  const scale = target / templateSpan;
+  return slotsIn.map((s, i) => i === 0 ? s : { ...s, time: formatClockTime(firstMin + Math.round((parseClockTime(s.time) - firstMin) * scale)) });
+}
+
 function applyAnniversaryGuestCountDeltas(slotsIn, occasionName, guests) {
   if (occasionName !== "Anniversary Celebration" || !slotsIn.length) return slotsIn;
   const bands = occasionTimelineResearch["Anniversary Celebration"]?.guestCountEvidence?.guestBands;
@@ -429,8 +469,13 @@ function buildItinerary(occasion, {guests=20, vendors=[], selectedActivities=[],
   // occasionTimelineResearch.json's guestCountEvidence) — only that occasion gets a
   // guest-count time adjustment, scaled from the real 50-vs-100-guest data points and
   // weighted toward dinner, where almost all of the real extra time was observed.
+  // Bring the whole template's total length back inside the real researched range
+  // first (applyResearchedDuration), THEN layer Anniversary's own more precise
+  // guest-count evidence on top of that corrected baseline — so the two never
+  // fight each other, and Anniversary still gets its sharper adjustment last.
+  const lengthCorrected = applyResearchedDuration(shifted, occasion?.name);
   const g = Number(guests) || 0;
-  const paced = applyAnniversaryGuestCountDeltas(shifted, occasion?.name, g);
+  const paced = applyAnniversaryGuestCountDeltas(lengthCorrected, occasion?.name, g);
 
   // Outdoor venues lose natural light at dusk, so it's worth flagging on the very
   // first moment guests see the space — same OUTDOOR_VENUE_TYPES set the
@@ -684,10 +729,27 @@ function getDecorOptions(occasion, {guests=20, venueType="", theme=null, ageGrou
 // defaults/suggestions for occasions where they don't fit.
 const MILESTONE_CODED_DECOR_ITEMS = ["Character cutouts", "Milestone-number display", "Age / milestone numbers"];
 const MILESTONE_FIT_OCCASIONS = ["birthday-party", "first-birthday", "anniversary", "graduation"];
-function getDecorAreaItems(areaId, occasionId) {
+// boostFn, when passed, is (areaId, itemText) => a real-customer-data-informed
+// weight (see applyPlanInsightsBoost) — used to float items that real customers
+// actually keep to the top of their own research/generic tier, without ever
+// letting real data move an item OUT of its tier (research still always leads
+// generic absent strong evidence otherwise). Omitted entirely for callers that
+// don't have `planInsights` in scope (e.g. the PDF generator path) — behavior
+// there is byte-for-byte what it was before this existed.
+function getDecorAreaItems(areaId, occasionId, boostFn=null) {
   const items = DECOR_FOCUS_AREAS[areaId]?.items || [];
-  if (MILESTONE_FIT_OCCASIONS.includes(occasionId)) return items;
-  return items.filter(item => !MILESTONE_CODED_DECOR_ITEMS.includes(item));
+  const base = MILESTONE_FIT_OCCASIONS.includes(occasionId) ? items : items.filter(item => !MILESTONE_CODED_DECOR_ITEMS.includes(item));
+  // Real Delhi NCR vendor evidence (Tendr_Decor_Focus_Area_Research_Delhi_NCR.pdf,
+  // merged 2026-12-17) — additive on top of the generic list above, never a
+  // replacement, same pattern as packageContentCalibration's byOccasion enrichment.
+  const researched = occasionId && decorFocusAreaCalibration[occasionId]?.[areaId]?.items;
+  const merged = (researched && researched.length) ? [...new Set([...researched, ...base])] : base;
+  if (!boostFn) return merged;
+  const researchedSet = new Set(researched || []);
+  return merged
+    .map((item, origIdx) => ({ item, origIdx, tier: researchedSet.has(item) ? 1 : 0, boost: boostFn(areaId, item) }))
+    .sort((a, b) => (b.tier - a.tier) || (b.boost - a.boost) || (a.origIdx - b.origIdx))
+    .map(o => o.item);
 }
 
 // Turns a decor option's item list into one plain-English paragraph, personalised
@@ -695,9 +757,9 @@ function getDecorAreaItems(areaId, occasionId) {
 // Combines the occasion-style package's base items with the full item list of
 // every focus area the customer picked, so "What's included" genuinely reflects
 // what they selected (not just a generic occasion template).
-function buildDecorDisplayItems(opt, decorFocusAreas=[], occasionId=null) {
+function buildDecorDisplayItems(opt, decorFocusAreas=[], occasionId=null, boostFn=null) {
   const base = opt.items || [];
-  const fromAreas = decorFocusAreas.flatMap(id => getDecorAreaItems(id, occasionId));
+  const fromAreas = decorFocusAreas.flatMap(id => getDecorAreaItems(id, occasionId, boostFn));
   return [...new Set([...base, ...fromAreas])];
 }
 
@@ -2959,6 +3021,15 @@ export default function OccasionDetail(){
   const [decorFocusAreas,setDecorFocusAreas]=useState([]); // string[] — selected DECOR_FOCUS_AREAS ids
   const [expandedStyleIdx,setExpandedStyleIdx]=useState(null); // oi of the decor-style card whose full item list is expanded
 
+  /* package item editing — generic "all other vendors" card (Photographer, DJ, etc.),
+     the ones with no bespoke builder like Decorator/Caterer have. Presence of a key
+     (even an empty array) means "customer edited this", vs. absent meaning "still the
+     package default" — same convention customDecor would need if it ever went empty. */
+  const [customPackageItems,setCustomPackageItems]=useState({}); // {vendorType:[items]}
+  const [editingPkgItemsFor,setEditingPkgItemsFor]=useState(null); // vendorType currently being edited, or null
+  const [pkgItemsDraft,setPkgItemsDraft]=useState(null); // null | string[] — live draft while editingPkgItemsFor is set
+  const [pkgItemOtherInput,setPkgItemOtherInput]=useState("");
+
   /* suggested quick-picks */
   const [suggestedFood,setSuggestedFood]=useState([]); // string[]
 
@@ -3569,6 +3640,17 @@ export default function OccasionDetail(){
     const giftQty=overrides.giftQuantities??giftQuantities;
     const actList=overrides.selectedActivities??selectedActivities;
     const entryList=overrides.selectedEntryExperiences??selectedEntryExperiences;
+    const decorAreaList=overrides.decorFocusAreas??decorFocusAreas;
+    const decorItemsMap=overrides.customDecor??customDecor;
+    // Caterer's own "Fix your menu yourself" builder is a real edit/keep signal too
+    // (same shape as the generic package-item editor above) — folded into the same
+    // customPackageItems map under the 'Caterer' key so it reaches the same learning
+    // pipeline, without needing a separate backend field. Only when it's actually been
+    // used — an untouched Caterer selection has no edit to learn from.
+    const caterDishes=Object.values(customCatering.dishes||{}).flat();
+    const pkgItemsMap=caterDishes.length
+      ? {...(overrides.customPackageItems??customPackageItems),Caterer:caterDishes}
+      : (overrides.customPackageItems??customPackageItems);
     const patchWizardSelections=(planId)=>{
       fetch(`${BASE_URL}/event-plans/${planId}/wizard-selections`,{
         method:'PATCH',
@@ -3580,6 +3662,9 @@ export default function OccasionDetail(){
           selectedActivities: actList,
           customActivities,
           selectedEntryExperiences: entryList,
+          decorFocusAreas: decorAreaList,
+          customDecor: decorItemsMap,
+          customPackageItems: pkgItemsMap,
         }),
       }).catch(()=>{});
     };
@@ -3646,6 +3731,8 @@ export default function OccasionDetail(){
           ...snapshot.activities.map(name=>({pickType:'activity',name,kept:selectedActivities.includes(name)})),
           ...snapshot.entryExperiences.map(name=>({pickType:'entryExperience',name,kept:selectedEntryExperiences.includes(name)})),
           ...snapshot.gifts.map(name=>({pickType:'gift',name,kept:gifts.includes(name)})),
+          ...(snapshot.decorFocusAreas||[]).map(name=>({pickType:'decorFocusArea',name,kept:decorFocusAreas.includes(name)})),
+          ...Object.entries(snapshot.customDecor||{}).flatMap(([areaId,items])=>items.map(item=>({pickType:'decorItem',name:`${areaId}::${item}`,kept:(customDecor[areaId]||[]).includes(item)}))),
         ];
         fetch(`${BASE_URL}/quick-plan/session/${sessionId}/kept`,{
           method:'PATCH',
@@ -3736,10 +3823,13 @@ export default function OccasionDetail(){
   const fieldCard={background:"#fff",borderRadius:12,padding:"22px 22px",border:`1px solid rgba(196,122,46,0.18)`,marginBottom:14,transition:"border-color 0.2s"};
 
   /* fully personalized gift sort — real gift-hamper catalog, scored the same way
-     the old occasion-themed inspiration cards were (theme + age groups + budget) */
+     the old occasion-themed inspiration cards were (theme + age groups + budget),
+     then nudged by real pick/keep history — this is the single list both the
+     manual Gifts step and "Get My Full Plan Ready" read, so both benefit. */
   const sortedGifts=ghProducts.map(p=>{
     const base={name:p.name, desc:p.category||"", price:`₹${Number(p.pricePerUnit||0).toLocaleString("en-IN")}`, image:p.images?.[0]||null, product:p};
-    return {...base,...scoreGift(base,{theme,ageGroups,budget,guests,occasionId:occasion.id})};
+    const scored={...base,...scoreGift(base,{theme,ageGroups,budget,guests,occasionId:occasion.id})};
+    return {...scored,score:applyPlanInsightsBoost('gift',scored.name,scored.score)};
   }).sort((a,b)=>b.score-a.score);
 
   // "Get My Full Plan Ready" — auto-fills Services/Entry Experience/Entertainment/Gifts
@@ -3772,11 +3862,23 @@ export default function OccasionDetail(){
     // logic shown elsewhere as "✦ suggested", instead of a hardcoded pair — so
     // the plan summary shows a real "location → items" breakdown that actually
     // fits the venue (e.g. no "stage-backdrop" default at a small home venue).
+    let quickDecorAreas=[];
+    let quickDecorItemsByArea={};
     if(svc.includes("Decorator")){
-      const quickDecorAreas=getSuggestedDecorFocusAreas(occasion,{venueType,guests}).slice(0,2).filter(id=>DECOR_FOCUS_AREAS[id]);
+      const suggestedAreas=getSuggestedDecorFocusAreas(occasion,{venueType,guests});
+      // Same candidate pool and count as before (top 2 suggested areas) — real
+      // pick history only re-orders within that pool, same cap as everywhere
+      // else applyPlanInsightsBoost is read.
+      quickDecorAreas=suggestedAreas
+        .map((id,origIdx)=>({id,origIdx,score:applyPlanInsightsBoost('decorFocusArea',id,1)}))
+        .sort((a,b)=>b.score-a.score||a.origIdx-b.origIdx)
+        .map(o=>o.id)
+        .slice(0,2)
+        .filter(id=>DECOR_FOCUS_AREAS[id]);
       if(quickDecorAreas.length){
+        quickDecorItemsByArea=Object.fromEntries(quickDecorAreas.map(id=>[id,getDecorAreaItems(id, occasion?.id,(areaId,item)=>applyPlanInsightsBoost('decorItem',`${areaId}::${item}`,1))]));
         setDecorFocusAreas(quickDecorAreas);
-        setCustomDecor(Object.fromEntries(quickDecorAreas.map(id=>[id,getDecorAreaItems(id, occasion?.id)])));
+        setCustomDecor(quickDecorItemsByArea);
       }
     }
 
@@ -3799,9 +3901,9 @@ export default function OccasionDetail(){
       setSelectedActivities(topActivities);
     }
 
-    const boostedGifts=sortedGifts
-      .map(g=>({...g,score:applyPlanInsightsBoost('gift',g.name,g.score)}))
-      .sort((a,b)=>b.score-a.score);
+    // sortedGifts above is already boosted with real pick/keep history — no need
+    // to re-apply it here.
+    const boostedGifts=sortedGifts;
     const curatedGifts=boostedGifts.filter(g=>g.score>=4);
     const topGiftPicks=(curatedGifts.length?curatedGifts:boostedGifts).slice(0,2);
     const topGifts=topGiftPicks.map(g=>g.name);
@@ -3817,11 +3919,13 @@ export default function OccasionDetail(){
     // feature is meant to improve. Fired from ensureEventPlanCreated's onCreated so
     // the session is linked to a real planId even on this run's very first save,
     // instead of racing the async POST /event-plans above.
-    quickPlanSnapshotRef.current={activities:topActivities,entryExperiences:entryList,gifts:topGifts};
+    quickPlanSnapshotRef.current={activities:topActivities,entryExperiences:entryList,gifts:topGifts,decorFocusAreas:quickDecorAreas,customDecor:quickDecorItemsByArea};
     const picks=[
       ...topActivities.map(name=>({pickType:'activity',name,score:actSugg.find(a=>a.id===name)?.score||0})),
       ...entryList.map(name=>({pickType:'entryExperience',name,score:entrySugg.find(e=>e.id===name)?.score||0})),
       ...topGifts.map(name=>({pickType:'gift',name,score:boostedGifts.find(g=>g.name===name)?.score||0})),
+      ...quickDecorAreas.map(name=>({pickType:'decorFocusArea',name,score:1})),
+      ...Object.entries(quickDecorItemsByArea).flatMap(([areaId,items])=>items.map(item=>({pickType:'decorItem',name:`${areaId}::${item}`,score:1}))),
     ];
     const logQuickPlanSession=(planId)=>{
       fetch(`${BASE_URL}/quick-plan/session`,{
@@ -3841,6 +3945,8 @@ export default function OccasionDetail(){
       giftQuantities:topGiftQuantities,
       selectedActivities:topActivities,
       selectedEntryExperiences:entryList,
+      decorFocusAreas:quickDecorAreas,
+      customDecor:quickDecorItemsByArea,
     },logQuickPlanSession);
 
     setQuickPlanBuilding(true);
@@ -5327,7 +5433,13 @@ export default function OccasionDetail(){
                           {/* Which places need decor? — 8 focus areas, suggested ones shown first */}
                           {(()=>{
                             const suggested=getSuggestedDecorFocusAreas(occasion,{venueType,guests,matchedAreas:venueAnalysis?Object.keys(matchDecorFromAnalysis(venueAnalysis)):[]});
-                            const orderedAreaIds=[...DECOR_FOCUS_AREA_IDS].sort((a,b)=>(suggested.includes(b)?1:0)-(suggested.includes(a)?1:0));
+                            // Base tier (suggested vs not) always wins the ordering, same as before —
+                            // real pick/keep history (applyPlanInsightsBoost) only nudges within that,
+                            // same ±30%-of-baseline cap used everywhere else this signal is read.
+                            const orderedAreaIds=[...DECOR_FOCUS_AREA_IDS]
+                              .map(id=>({id,score:applyPlanInsightsBoost('decorFocusArea',id,suggested.includes(id)?2:1)}))
+                              .sort((a,b)=>b.score-a.score)
+                              .map(o=>o.id);
                             const toggleArea=id=>setDecorFocusAreas(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
                             return(
                               <div style={{marginBottom:16}}>
@@ -5371,7 +5483,7 @@ export default function OccasionDetail(){
                           <div style={{display:"flex",flexDirection:"column",gap:8}}>
                             {dOpts.map((opt,oi)=>{
                               const sel=chosen===oi;
-                              const displayItems=buildDecorDisplayItems(opt,decorFocusAreas,occasion?.id);
+                              const displayItems=buildDecorDisplayItems(opt,decorFocusAreas,occasion?.id,(areaId,item)=>applyPlanInsightsBoost('decorItem',`${areaId}::${item}`,1));
                               const itemsToShow=(sel&&editedPackageItems!==null)?editedPackageItems:displayItems;
                               const isExpanded=expandedStyleIdx===oi||(sel&&editedPackageItems!==null);
                               const visibleItems=isExpanded?itemsToShow:[];
@@ -5581,6 +5693,15 @@ export default function OccasionDetail(){
                               const fitLabel={fits:"Fits your budget",stretch:"Might stretch it",over:"Over budget"}[budgetFit];
                               const fitStyle={fits:{color:"#16a34a",bg:"rgba(34,197,94,0.1)"},stretch:{color:"#B45309",bg:"rgba(180,83,9,0.1)"},over:{color:"#dc2626",bg:"rgba(220,38,38,0.1)"}}[budgetFit];
                               const paragraph=buildGenericPackageParagraph(v,pkg,{occasionName:occasion.name,guests,venueType});
+                              // Presence of the key (even []), not its length, marks "customer edited this" —
+                              // same convention as customDecor would need if it ever went fully empty.
+                              const hasCustomItems=Object.prototype.hasOwnProperty.call(customPackageItems,v);
+                              const defaultItems=[...pkg.items]
+                                .map((item,origIdx)=>({item,origIdx,boost:applyPlanInsightsBoost('packageItem',`${v}::${item}`,1)}))
+                                .sort((a,b)=>b.boost-a.boost||a.origIdx-b.origIdx)
+                                .map(o=>o.item);
+                              const itemsToShow=hasCustomItems?customPackageItems[v]:defaultItems;
+                              const isEditingThis=editingPkgItemsFor===v;
                               return(
                                 <button key={pkg.label} onClick={()=>setVendorPackages(vp=>({...vp,[v]:pi}))}
                                   style={{textAlign:"left",padding:"13px 14px",borderRadius:12,border:`1.5px solid ${sel?gold:budgetFit==="fits"?"rgba(34,197,94,0.35)":"rgba(196,122,46,0.14)"}`,background:sel?`rgba(${goldRgb},0.07)`:"#FAFAF8",cursor:"pointer",fontFamily:font,transition:"all 0.18s",display:"flex",flexDirection:"column",gap:7}}>
@@ -5591,20 +5712,60 @@ export default function OccasionDetail(){
                                     {sel&&<span style={{fontSize:9,fontWeight:800,color:gold,background:"rgba(196,122,46,0.12)",borderRadius:100,padding:"2px 7px",flexShrink:0}}>✓ Selected</span>}
                                   </div>
                                   <div style={{fontSize:13.5,color:sel?"#4A2810":muted,lineHeight:1.65}}>{paragraph}</div>
-                                  {sel&&(
+                                  {sel&&!isEditingThis&&(
                                     <div style={{marginTop:2,paddingTop:10,borderTop:"1px solid rgba(196,122,46,0.14)",display:"flex",flexDirection:"column",gap:5}}>
                                       <div style={{fontSize:10.5,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:3}}>What's included</div>
-                                      {pkg.items.map((it,ii)=>(
+                                      {itemsToShow.map((it,ii)=>(
                                         <div key={ii} style={{fontSize:13,color:ink,lineHeight:1.55,display:"flex",alignItems:"flex-start",gap:6}}>
                                           <span style={{flexShrink:0,color:gold}}>·</span><span>{it}</span>
                                         </div>
                                       ))}
+                                      <button onClick={e=>{e.stopPropagation();setEditingPkgItemsFor(v);setPkgItemsDraft([...itemsToShow]);setPkgItemOtherInput("");}}
+                                        style={{marginTop:4,alignSelf:"flex-start",fontSize:11,fontWeight:700,color:gold,background:"rgba(196,122,46,0.08)",border:`1px solid rgba(196,122,46,0.2)`,borderRadius:8,padding:"5px 11px",cursor:"pointer",fontFamily:font,textAlign:"center"}}>
+                                        ✏️ Edit items
+                                      </button>
+                                    </div>
+                                  )}
+                                  {sel&&isEditingThis&&(
+                                    <div style={{marginTop:2,paddingTop:10,borderTop:"1px solid rgba(196,122,46,0.14)"}}>
+                                      <div style={{fontSize:10.5,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.1em"}}>Editing items below ↓</div>
                                     </div>
                                   )}
                                 </button>
                               );
                             })}
                           </div>
+                          {/* Package item editing — remove existing, add your own, commit with Done.
+                              Lives outside the tier-selection buttons above (same reason Decorator's
+                              own builder panel does) so clicks here never also re-select the tier. */}
+                          {editingPkgItemsFor===v&&pkgItemsDraft!==null&&(
+                            <div style={{marginTop:10,padding:"12px 13px",borderRadius:12,border:`1.5px solid ${gold}`,background:"rgba(196,122,46,0.04)",display:"flex",flexDirection:"column",gap:8}}>
+                              <div style={{fontSize:11,fontWeight:800,color:gold,textTransform:"uppercase",letterSpacing:"0.1em"}}>What's included</div>
+                              <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+                                {pkgItemsDraft.map((item,idx)=>(
+                                  <div key={idx} style={{display:"flex",alignItems:"center",gap:4,padding:"5px 10px",borderRadius:100,background:"rgba(196,122,46,0.1)",border:`1.5px solid ${gold}`,fontSize:12,fontWeight:600,color:gold,fontFamily:font}}>
+                                    <span>{item}</span>
+                                    <button onClick={()=>setPkgItemsDraft(prev=>prev.filter((_,i)=>i!==idx))}
+                                      style={{display:"flex",alignItems:"center",justifyContent:"center",width:14,height:14,borderRadius:"50%",background:"rgba(196,122,46,0.2)",border:"none",color:gold,fontSize:9,fontWeight:900,cursor:"pointer",padding:0,lineHeight:1}}>✕</button>
+                                  </div>
+                                ))}
+                                {pkgItemsDraft.length===0&&<div style={{fontSize:12,color:muted,padding:"4px 0"}}>No items — add one below</div>}
+                              </div>
+                              <div style={{display:"flex",gap:6,alignItems:"center"}}>
+                                <input type="text" value={pkgItemOtherInput}
+                                  onChange={e=>setPkgItemOtherInput(e.target.value)}
+                                  onKeyDown={e=>{if(e.key==="Enter"&&pkgItemOtherInput.trim()){setPkgItemsDraft(prev=>[...prev,pkgItemOtherInput.trim()]);setPkgItemOtherInput("");}}}
+                                  placeholder="Add an item…"
+                                  style={{flex:1,padding:"7px 11px",borderRadius:100,border:"1.5px dashed rgba(196,122,46,0.3)",background:"#fff",fontSize:12,fontFamily:font,outline:"none",color:ink,minHeight:32}}/>
+                                {pkgItemOtherInput.trim()&&<button onClick={()=>{setPkgItemsDraft(prev=>[...prev,pkgItemOtherInput.trim()]);setPkgItemOtherInput("");}}
+                                  style={{padding:"7px 14px",borderRadius:100,background:gold,color:"#fff",fontFamily:font,fontWeight:700,fontSize:12,border:"none",cursor:"pointer"}}>+</button>}
+                              </div>
+                              <button onClick={()=>{setCustomPackageItems(prev=>({...prev,[v]:pkgItemsDraft}));setEditingPkgItemsFor(null);setPkgItemsDraft(null);}}
+                                style={{alignSelf:"flex-start",fontSize:11,fontWeight:700,color:"#16a34a",background:"rgba(34,197,94,0.1)",border:"1px solid rgba(34,197,94,0.3)",borderRadius:8,padding:"5px 13px",cursor:"pointer",fontFamily:font}}>
+                                ✓ Done
+                              </button>
+                            </div>
+                          )}
                           {typeof chosen==="number"&&renderCrossSell(v)}
                         </div>
                       )}
@@ -5647,6 +5808,7 @@ export default function OccasionDetail(){
               selectedIds={selectedEntryExperiences}
               onToggleSelect={toggleEntryExperience}
               occAccent={occAccent}
+              scoreBoost={(id,score)=>applyPlanInsightsBoost('entryExperience',id,score)}
             />
           </div>
         )}
@@ -5697,6 +5859,13 @@ export default function OccasionDetail(){
             })()}
             {(()=>{
               const actSuggestions=getActivitySuggestions(occasion,{ageGroups,theme});
+              // Nudge the manual browse order with real pick/keep history too —
+              // previously only "Get My Full Plan Ready"'s auto-pick saw this signal.
+              Object.keys(actSuggestions).forEach(key=>{
+                actSuggestions[key]=actSuggestions[key]
+                  .map(a=>({...a,score:applyPlanInsightsBoost('activity',a.id,a.score)}))
+                  .sort((a,b)=>b.score-a.score);
+              });
               const totalSelected=selectedActivities.length+customActivities.length;
               return(
                 <div>
@@ -6388,7 +6557,7 @@ export default function OccasionDetail(){
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
                       <span style={{fontSize:12,fontWeight:600,color:ink}}>{c.label}</span>
                       <div style={{display:"flex",alignItems:"center",gap:6}}>
-                        {budget&&Number(budget)>0&&<span style={{fontSize:11,color:muted}}>~₹{Math.round(Number(budget)*c.pct/100).toLocaleString("en-IN")}</span>}
+                        {budget&&Number(budget)>0&&<span style={{fontSize:11,color:muted}}>~₹{Number(c.amt).toLocaleString("en-IN")}</span>}
                         <span style={{fontSize:12,fontWeight:700,color:gold}}>{c.pct}%</span>
                       </div>
                     </div>

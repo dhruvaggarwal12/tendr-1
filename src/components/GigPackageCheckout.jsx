@@ -21,9 +21,9 @@ const labelStyle = { display: "block", fontSize: 11.5, fontWeight: 700, color: "
 // chat system) or pick a fixed package and check out with no chat at all —
 // collects event details + phone, creates a chat-less OutsideOrder on the
 // backend, and shows the auto-generated invoice immediately.
-export default function GigPackageCheckout({ vendor, mode, pkg, onClose, onStartChat }) {
-  const [step, setStep] = useState(mode === "package" ? "form" : "choice");
-  const [selectedPkg, setSelectedPkg] = useState(pkg || null);
+export default function GigPackageCheckout({ vendor, onClose, onStartChat }) {
+  const [step, setStep] = useState("choice");
+  const [selectedPkg, setSelectedPkg] = useState(null);
   const [form, setForm] = useState({ name: "", phone: "", eventType: "", eventDate: "", guestCount: "", location: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -141,7 +141,7 @@ export default function GigPackageCheckout({ vendor, mode, pkg, onClose, onStart
             {error && <div style={{ color: "#DC2626", fontSize: 12.5, margin: "10px 0 0" }}>{error}</div>}
 
             <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
-              <button onClick={() => (mode === "package" ? onClose() : setStep("choice"))} style={{ flex: 1, padding: "12px", borderRadius: 100, border: `1.5px solid ${BORDER}`, background: "transparent", color: MUTED, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Back</button>
+              <button onClick={() => setStep("choice")} style={{ flex: 1, padding: "12px", borderRadius: 100, border: `1.5px solid ${BORDER}`, background: "transparent", color: MUTED, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Back</button>
               <button onClick={submit} disabled={loading} style={{ flex: 2, padding: "12px", borderRadius: 100, border: "none", background: `linear-gradient(135deg,${GOLD},#9A7010)`, color: "#1A1000", fontWeight: 700, cursor: loading ? "default" : "pointer", opacity: loading ? 0.7 : 1, fontFamily: font }}>
                 {loading ? "Processing…" : "Checkout"}
               </button>

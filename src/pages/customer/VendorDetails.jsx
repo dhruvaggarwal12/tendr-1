@@ -58,8 +58,8 @@ const VendorDetailsPage = () => {
   // render, and this component has early returns (loading/!vendor) further
   // down.
   const [availabilityPrompt, setAvailabilityPrompt] = useState(null); // null | { eventDetails }
-  // Book Now → package-checkout flow (GigPro profiles only) — null | 'choice' | { pkg }
-  const [bookFlow, setBookFlow] = useState(null);
+  // Book Now → package-checkout flow (GigPro profiles only)
+  const [bookFlow, setBookFlow] = useState(false);
   // Holds whatever action (chat, book, etc.) was interrupted by a login requirement, so it
   // resumes automatically the moment `token` becomes truthy — instead of just dropping the
   // visitor on their profile page after they sign in.
@@ -492,8 +492,7 @@ const VendorDetailsPage = () => {
           vendor={vendor}
           reviews={gigProReviews}
           isDirectLink={isDirectLink}
-          onBook={() => setBookFlow("choice")}
-          onSelectPackage={(pkg, idx) => setBookFlow({ pkg: { ...pkg, _index: idx } })}
+          onBook={() => setBookFlow(true)}
           onChat={openGigHeroChat}
         />
         <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
@@ -506,10 +505,8 @@ const VendorDetailsPage = () => {
         {bookFlow && (
           <GigPackageCheckout
             vendor={vendor}
-            mode={bookFlow === "choice" ? "choice" : "package"}
-            pkg={bookFlow?.pkg}
-            onClose={() => setBookFlow(null)}
-            onStartChat={() => { setBookFlow(null); openGigHeroChat(); }}
+            onClose={() => setBookFlow(false)}
+            onStartChat={() => { setBookFlow(false); openGigHeroChat(); }}
           />
         )}
         {gigChatFormOpen && (

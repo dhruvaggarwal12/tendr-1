@@ -82,7 +82,7 @@ export default function ProfessionalAccount() {
 
   // Nothing started yet, but we got here with autoStart — skip the "Get
   // Started" card and go straight into the registration form.
-  const notRegisteredYet = !loading && pro && pro.status !== "approved" && pro.status !== "pending";
+  const notRegisteredYet = !loading && (!pro || (pro.status !== "approved" && pro.status !== "pending"));
   useEffect(() => {
     if (autoStart && notRegisteredYet) {
       navigate(

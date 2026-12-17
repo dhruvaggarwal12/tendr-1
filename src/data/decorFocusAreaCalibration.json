@@ -1,0 +1,149 @@
+{
+  "_meta": {
+    "generatedAt": "2026-12-17",
+    "note": "Real Delhi NCR vendor evidence for Decorator focus-area items, merged from Tendr_Decor_Focus_Area_Research_Delhi_NCR.pdf (17-occasion x 8-focus-area evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence rows are merged here (94 of 98 retained rows — the PDF's own 4 'Engagement' rows were dropped since Tendr has no 'engagement' occasion; it has 'graduation' instead, which this research round never covered). Keyed by occasion id (not display name) to match getDecorAreaItems(areaId, occasionId)'s existing signature. This is an ADDITIVE layer on top of decorFocusAreas.js's generic items, never a replacement — an occasion/area combo with no entry here keeps showing today's unchanged generic list. tierNote is set only where the source names a real vendor's own tier structure (never a synthesized Essential/Standard/Premium ladder across different vendors). Partial/Low/Not-found rows and all of Graduation are intentionally excluded from merge and tracked below as a checklist for the next research round.",
+    "researchGaps": [
+      "Graduation Celebration — zero decor focus-area research exists for this occasion; needs its own research round",
+      "Baby Shower: Entrance, Photo Booth",
+      "Housewarming: Ceiling & Draping, Table & Seating, Photo Booth, Lighting",
+      "Office Party: Ceiling & Draping",
+      "Diwali Party: Table & Seating",
+      "Navratri/Garba Night: Entrance, Table & Seating, Photo Booth",
+      "Holi Party: Table & Seating, Lighting",
+      "Kitty Party: Entrance, Ceiling & Draping, Hall & Space, Table & Seating, Personalised Props, Lighting",
+      "Retirement Party: Ceiling & Draping, Hall & Space, Table & Seating, Photo Booth",
+      "Naming Ceremony: Hall & Space, Photo Booth",
+      "Newborn Welcome: Table & Seating",
+      "First Birthday: Ceiling & Draping",
+      "Get-Together/House Party: Entrance, Table & Seating, Photo Booth",
+      "Bachelorette/Bachelor Party: Entrance",
+      "Anniversary Celebration: Entrance, Ceiling & Draping, Hall & Space"
+    ]
+  },
+  "birthday-party": {
+    "entrance": { "confidence": "High", "items": ["Party entrance arch or themed gateway", "Personalised greeting sign"], "tierNote": "Born To Party (mapped Standard/Mega/Premium): unlisted entry / designed entry + board / enhanced entry + board. SpecialYou Standard: small entry accent.", "sources": ["S01", "S02"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Balloon focal wall (Essential)", "Decorated feature wall with age foils (Standard)", "Theme-specific panels and character pieces (Premium)"], "tierNote": "SpecialYou E/S/P as listed. Born To Party expands 2 to 3 to 4 backdrop frames across its packs.", "sources": ["S02", "S01"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Canopy and overhead lighting (Grand/Stage tier)", "Ceiling balloons (customisation add-on)"], "tierNote": null, "sources": ["S02"] },
+    "hall-space": { "confidence": "Medium", "items": ["Theme balloons and decorative cutouts"], "tierNote": "Born To Party mapped E/S/P: 500/1,000/2,000 balloons; 4/6/10 cutouts.", "sources": ["S01"] },
+    "table-seating": { "confidence": "High", "items": ["Fabric-covered cake table (Essential)", "Cylindrical display table with table accents (Standard)", "Multiple cylinder tables with table accents (Premium)", "Guest chair covers with bows (separate add-on)"], "tierNote": "Born To Party (mapped Standard/Mega/Premium) as listed.", "sources": ["S01", "S03"] },
+    "photo-booth": { "confidence": "High", "items": ["Themed picture-taking area/booth", "Photo display (Premium)"], "tierNote": null, "sources": ["S03", "S01", "S02"] },
+    "personalised": { "confidence": "High", "items": ["Birthday wording (Essential)", "Age foils (Standard)", "Theme props (Premium)", "Luminous name lettering and photo collage (Premium add-on)"], "tierNote": "SpecialYou E/S/P as listed.", "sources": ["S02", "S01"] },
+    "lighting": { "confidence": "High", "items": ["Fairy-light accents", "LED fixtures (2/4/8 by tier)", "Birthday neon and lit number (Standard/Premium)"], "tierNote": "Born To Party mapped E/S/P LED fixture counts as listed.", "sources": ["S02", "S01"] }
+  },
+  "baby-shower": {
+    "stage-backdrop": { "confidence": "High", "items": ["Pastel balloon garland or flower-accented feature wall", "Shower message signage"], "tierNote": "Family tiers: Basic balloon backdrop / Premium designed backdrop / Luxury full stage.", "sources": ["S05", "S04"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Ceiling balloon treatment (~50 balloons)"], "tierNote": null, "sources": ["S06"] },
+    "hall-space": { "confidence": "Medium", "items": ["Wall balloon bunches and baby-themed foil elements"], "tierNote": null, "sources": ["S06"] },
+    "table-seating": { "confidence": "High", "items": ["Decorated chair for the expectant mother", "Cake-table surface treatment", "Lounge seating (Luxury package)"], "tierNote": null, "sources": ["S05", "S04"] },
+    "personalised": { "confidence": "High", "items": ["Shower wording", "Baby bottle, footprint, cradle and star foil shapes", "Game accessories", "Signage and props (Premium)"], "tierNote": null, "sources": ["S05", "S06"] },
+    "lighting": { "confidence": "Medium", "items": ["Feature accent lamp/light", "Decorative illumination (Premium/Luxury)"], "tierNote": null, "sources": ["S06", "S04"] }
+  },
+  "housewarming": {
+    "entrance": { "confidence": "High", "items": ["Fresh flower door dressing", "Marigold strings", "Toran and rangoli"], "tierNote": null, "sources": ["S07", "S08"] },
+    "stage-backdrop": { "confidence": "Medium", "items": ["Flower-strand backdrop with suspended floral accents"], "tierNote": null, "sources": ["S07"] },
+    "hall-space": { "confidence": "Medium", "items": ["Rangoli and flower arrangements at the home welcome zone"], "tierNote": null, "sources": ["S07", "S08"] },
+    "personalised": { "confidence": "Medium", "items": ["Traditional toran, rangoli and decorative props"], "tierNote": null, "sources": ["S07"] }
+  },
+  "office-party": {
+    "entrance": { "confidence": "High", "items": ["Branded arrival zone", "Entry arch", "Red carpet (gala format)", "Company display boards"], "tierNote": null, "sources": ["S11", "S12"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Company-branded stage wall", "Large backdrop with corporate neon (gala)", "Smaller backdrop (team lunches)"], "tierNote": null, "sources": ["S11", "S12"] },
+    "hall-space": { "confidence": "Medium", "items": ["Theme styling and cake corner (team celebrations)", "Company identity boards (launches)"], "tierNote": null, "sources": ["S11"] },
+    "table-seating": { "confidence": "Medium", "items": ["Awards display table and seat styling (annual day)", "Table dressing (team lunch)"], "tierNote": null, "sources": ["S11"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Photo wall (year-end party)"], "tierNote": null, "sources": ["S11"] },
+    "personalised": { "confidence": "High", "items": ["Company logo stage branding", "Branded display panels", "Custom neon (gala)"], "tierNote": null, "sources": ["S11", "S12"] },
+    "lighting": { "confidence": "Medium", "items": ["Marquee illumination (corporate gala)"], "tierNote": null, "sources": ["S12"] }
+  },
+  "diwali-party": {
+    "entrance": { "confidence": "High", "items": ["Marigolds and greenery strands", "Floral door dressing", "Rangoli"], "tierNote": null, "sources": ["S14", "S15"] },
+    "stage-backdrop": { "confidence": "Medium", "items": ["Festival focal wall with floral vessels", "Decorative pearl strings and candle-style LEDs", "Society mela stage backdrop"], "tierNote": null, "sources": ["S14", "S16"] },
+    "ceiling-draping": { "confidence": "High", "items": ["Suspended garlands, colourful tassels and crochet ornaments", "Kandil lanterns"], "tierNote": null, "sources": ["S15", "S14"] },
+    "hall-space": { "confidence": "High", "items": ["Garlands on walls", "Puja-zone treatment", "Rangoli", "Floral-dressed workstations (office)"], "tierNote": null, "sources": ["S14", "S15"] },
+    "photo-booth": { "confidence": "High", "items": ["Festival-themed photo wall", "Traditional-artwork photo backdrop with florals, banana planters or brass-pot accents"], "tierNote": null, "sources": ["S17", "S18", "S15"] },
+    "personalised": { "confidence": "High", "items": ["Diyas, rangoli, marigold strings, lanterns and festival ornaments"], "tierNote": null, "sources": ["S14", "S15"] },
+    "lighting": { "confidence": "High", "items": ["Diya arrangements", "LED accents and warm string lights", "Balcony lighting (home format)"], "tierNote": null, "sources": ["S14", "S15"] }
+  },
+  "navratri-garba": {
+    "stage-backdrop": { "confidence": "High", "items": ["Performance stage with brightly coloured fabric wall", "String-light accents"], "tierNote": null, "sources": ["S19", "S20"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Radiating coloured fabric strips with interwoven light strings (canopy)", "Weather-resistant gazebos"], "tierNote": null, "sources": ["S20"] },
+    "hall-space": { "confidence": "Medium", "items": ["Dance-area lighting", "Traditional flower, lantern and mirror-work decoration"], "tierNote": null, "sources": ["S19"] },
+    "personalised": { "confidence": "Medium", "items": ["Marigold accents, lanterns and mirror-work"], "tierNote": null, "sources": ["S19"] },
+    "lighting": { "confidence": "High", "items": ["String illumination along canopy fabric and performance wall"], "tierNote": null, "sources": ["S19", "S20"] }
+  },
+  "holi-party": {
+    "entrance": { "confidence": "Medium", "items": ["Festive gate made from colourful fabrics and embroidered umbrella pieces"], "tierNote": null, "sources": ["S21"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Holi printed wall/banner", "Vivid artificial flowers", "Triangular streamers", "Customised printed panel (add-on)"], "tierNote": null, "sources": ["S22", "S23"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Vibrantly coloured roof draping"], "tierNote": null, "sources": ["S21"] },
+    "hall-space": { "confidence": "Medium", "items": ["Wall paper fans, bright fabrics and flower accents"], "tierNote": null, "sources": ["S21"] },
+    "photo-booth": { "confidence": "High", "items": ["Colourful photo arch", "Printed Holi frame", "Fan backdrop and umbrella details"], "tierNote": null, "sources": ["S21", "S22"] },
+    "personalised": { "confidence": "High", "items": ["Holi-themed cutouts and signage", "Embroidered umbrellas and marigold accents", "Optional personalised banner text"], "tierNote": null, "sources": ["S22", "S21"] }
+  },
+  "farewell": {
+    "entrance": { "confidence": "Medium", "items": ["Carpeted arrival with gold posts and velvet ropes", "Named welcome sign", "Organic balloon arrival tunnel (higher tier)"], "tierNote": "Lux Events Executive (P) vs Grand-above-P tier as listed.", "sources": ["S24"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Circular balloon frame with memory-photo display", "Podium styling", "Large custom colleague-collage print", "Farewell-letter focal backdrop"], "tierNote": "Lux Events S/P/Grand tiers as listed.", "sources": ["S24", "S25"] },
+    "ceiling-draping": { "confidence": "High", "items": ["Metallic overhead balloons with curled ribbon", "Ceiling/floor balloons", "Suspended metallic stars"], "tierNote": "Lux Events E/S tiers as listed.", "sources": ["S24", "S25"] },
+    "hall-space": { "confidence": "Medium", "items": ["Decorated workstation/cabin", "Cafeteria memory wall", "Full cafeteria, banquet or lounge styling (top tier)"], "tierNote": "Lux Events E/S/Grand tiers as listed.", "sources": ["S24"] },
+    "table-seating": { "confidence": "High", "items": ["Garland on the cake table", "Centrepieces", "Flower arrangements in gold-coloured vases"], "tierNote": "Lux Events P/Grand tiers as listed.", "sources": ["S24", "S25"] },
+    "photo-booth": { "confidence": "High", "items": ["Selfie station with handheld accessories", "Dedicated backdrop and picture props"], "tierNote": null, "sources": ["S24", "S25"] },
+    "personalised": { "confidence": "High", "items": ["Goodbye foil wording and colleague message card", "Printed team photos and farewell banners", "Custom name board"], "tierNote": "Lux Events E/S/P tiers as listed.", "sources": ["S24", "S25"] },
+    "lighting": { "confidence": "High", "items": ["Lit memory wall", "Send-off neon", "RGB uplighters and illuminated walkway", "Strings of lights"], "tierNote": "Lux Events S/P/Grand tiers as listed.", "sources": ["S24", "S25"] }
+  },
+  "kitty-party": {
+    "stage-backdrop": { "confidence": "Medium", "items": ["Colour/festival-themed balloon focal backdrop"], "tierNote": null, "sources": ["S27"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Photo-corner zone"], "tierNote": null, "sources": ["S27", "S26"] }
+  },
+  "retirement": {
+    "entrance": { "confidence": "Medium", "items": ["Black-and-gold balloon gateway", "Welcome sign", "Patterned carpet approach"], "tierNote": null, "sources": ["S28"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Retirement message or custom photo-and-name backdrop", "Black, metallic gold or silver balloon accents"], "tierNote": null, "sources": ["S28", "S29", "S30"] },
+    "personalised": { "confidence": "High", "items": ["Custom retiree name and portrait", "Service-year marquee digits"], "tierNote": null, "sources": ["S28", "S29"] },
+    "lighting": { "confidence": "Medium", "items": ["Illuminated service-year number on the stage"], "tierNote": null, "sources": ["S28"] }
+  },
+  "naming-ceremony": {
+    "entrance": { "confidence": "Medium", "items": ["Main-gate balloon arch (optional)", "Personal welcome sign"], "tierNote": null, "sources": ["S31"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Flower-and-balloon focal wall", "Pastel/gold arch", "Name-unveiling board"], "tierNote": null, "sources": ["S31", "S04"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Ceiling balloons (optional add-on, not base)"], "tierNote": null, "sources": ["S31"] },
+    "table-seating": { "confidence": "High", "items": ["Low ceremonial seats with cushions and fabric accents", "Decorated cake/prasad table", "Cradle decor (optional)"], "tierNote": null, "sources": ["S31", "S04"] },
+    "personalised": { "confidence": "High", "items": ["Covered name-reveal sign", "Baby-name cutout (optional)", "Floral cradle dressing (optional)"], "tierNote": null, "sources": ["S31", "S04"] },
+    "lighting": { "confidence": "Medium", "items": ["Fairy-light upgrade (optional add-on)"], "tierNote": null, "sources": ["S31"] }
+  },
+  "newborn-welcome": {
+    "entrance": { "confidence": "High", "items": ["Doorway balloon arch", "Rose-petal path", "Welcome board with newborn's name", "Doorway draping"], "tierNote": null, "sources": ["S32", "S04", "S33"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Living-room feature wall with welcome wording and star foils", "Personalised baby name"], "tierNote": null, "sources": ["S32", "S33"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["50-70 overhead balloons (home room package)"], "tierNote": null, "sources": ["S33"] },
+    "hall-space": { "confidence": "High", "items": ["Bedroom/living-room wall foils and bunting", "Floral path into the home", "Accent walls"], "tierNote": null, "sources": ["S32", "S33"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Dedicated photo corner"], "tierNote": null, "sources": ["S04"] },
+    "personalised": { "confidence": "High", "items": ["Newborn's name and welcome text", "Star shapes or gender-announcement foils"], "tierNote": null, "sources": ["S32", "S04"] },
+    "lighting": { "confidence": "Medium", "items": ["Fairy-light accents on the welcome wall"], "tierNote": null, "sources": ["S32"] }
+  },
+  "first-birthday": {
+    "entrance": { "confidence": "Medium", "items": ["Welcome sign (Grand package)", "Optional easel sign"], "tierNote": null, "sources": ["S34", "S35"] },
+    "stage-backdrop": { "confidence": "High", "items": ["Themed stage or focal wall with balloon columns and garland", "Giant number '1'", "Custom printed theme wall"], "tierNote": null, "sources": ["S34", "S36"] },
+    "hall-space": { "confidence": "Medium", "items": ["Balloon clusters on the floor", "Large teddy pieces around the feature wall"], "tierNote": null, "sources": ["S36"] },
+    "table-seating": { "confidence": "Medium", "items": ["Decorated cake table"], "tierNote": null, "sources": ["S34", "S35"] },
+    "photo-booth": { "confidence": "High", "items": ["First-birthday photo zone with printed theme wall and balloon composition", "Sequin photo corner with illuminated '1'"], "tierNote": null, "sources": ["S36", "S37"] },
+    "personalised": { "confidence": "High", "items": ["Large age-one figure", "Name-board customisation", "Themed character/animal accents"], "tierNote": null, "sources": ["S34", "S36", "S37"] },
+    "lighting": { "confidence": "Medium", "items": ["Lit numeral '1'", "Fairy lights and name marquee (optional)"], "tierNote": null, "sources": ["S37", "S35"] }
+  },
+  "get-together": {
+    "stage-backdrop": { "confidence": "Medium", "items": ["Floral/balloon focal wall"], "tierNote": null, "sources": ["S10"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Card-themed hanging arrangement with lanterns and string lights (optional)"], "tierNote": null, "sources": ["S38"] },
+    "hall-space": { "confidence": "Medium", "items": ["Balloons and themed touches / modern styling"], "tierNote": null, "sources": ["S39"] },
+    "personalised": { "confidence": "Medium", "items": ["Oversized card shapes (poker-night/game-themed option)"], "tierNote": null, "sources": ["S38"] },
+    "lighting": { "confidence": "High", "items": ["Fairy-light ambiance", "Lit overhead card/lantern arrangement (optional)"], "tierNote": null, "sources": ["S39", "S38"] }
+  },
+  "bachelorette": {
+    "stage-backdrop": { "confidence": "High", "items": ["Bride-to-be foil wording", "Balloon arch/focal wall", "Cake/photo area", "Frame and bride neon (Premium home)"], "tierNote": null, "sources": ["S40", "S41", "S42"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Overhead balloons and ribbon accents", "Paper lanterns"], "tierNote": null, "sources": ["S43"] },
+    "hall-space": { "confidence": "High", "items": ["Loose floor balloons and artificial vines/flower accents", "Grouped balloons with decorative foliage and vases (rooftop)"], "tierNote": null, "sources": ["S41", "S42"] },
+    "table-seating": { "confidence": "High", "items": ["Wooden tables, mattresses and cushions", "Cake surface (party tier)"], "tierNote": null, "sources": ["S41", "S42", "S40"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Bride photo corner with veil/sash theme"], "tierNote": null, "sources": ["S40"] },
+    "personalised": { "confidence": "High", "items": ["Bride-to-be foil/neon wording and heart shapes", "Groom-to-be wording (rooftop)"], "tierNote": null, "sources": ["S43", "S41", "S42", "S40"] },
+    "lighting": { "confidence": "High", "items": ["Multiple fairy-light strings"], "tierNote": null, "sources": ["S41", "S42", "S40"] }
+  },
+  "anniversary": {
+    "stage-backdrop": { "confidence": "High", "items": ["Balloon and anniversary-tag focal wall (Essential)", "Balloon arch with neon or circular ring (Standard)", "White fabric curtain with light strings (Premium)", "Names/years focal wall"], "tierNote": "Dark Sutra mapped E/S/P named packages as listed.", "sources": ["S44", "S45"] },
+    "table-seating": { "confidence": "High", "items": ["Decorated cake display"], "tierNote": null, "sources": ["S44", "S45"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Photo corner (younger anniversaries)", "Family photo wall (golden jubilees)"], "tierNote": null, "sources": ["S45"] },
+    "personalised": { "confidence": "High", "items": ["Year tags, age-of-marriage number balloons or LED digits", "Personalised names and heart shapes"], "tierNote": null, "sources": ["S44", "S45"] },
+    "lighting": { "confidence": "High", "items": ["Neon (mid tier)", "Fairy-lit fabric and LED year figure (Premium)", "Milestone marquee numbers"], "tierNote": "Dark Sutra mid/Premium tiers as listed.", "sources": ["S44", "S45"] }
+  }
+}
