@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "generatedAt": "2026-12-18",
+    "note": "Real Delhi NCR vendor/event evidence for Grand Entrance (Entry Experience) occasion fit, merged from Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 10-concept evidence audit, 170 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (32 of 170 pairs). Keyed by entry-experience id (matching ENTRY_EXPERIENCES' ids in entryExperiences.js) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of each entry's hand-picked suitableOccasions array, never a replacement — an occasion already hand-picked for a concept stays even if this research pass didn't re-confirm it, and every High/Medium-confirmed pair not already hand-picked gets added.",
+    "zeroConfirmedConcepts": ["family-photo-reveal", "corporate-team-entrance"],
+    "zeroConfirmedConceptsNote": "Family Photo Reveal and Corporate Team Entrance had zero High/Medium-confirmed occasion pairings anywhere in this research pass. Treat as a research gap, not proof these concepts don't fit any occasion.",
+    "zeroConfirmedOccasions": ["graduation", "farewell", "retirement", "bachelorette", "holi-party", "kitty-party"],
+    "zeroConfirmedOccasionsNote": "Graduation Celebration, Farewell Party, Retirement Party, Bachelorette/Bachelor Party, Holi Party and Kitty Party had no High/Medium evidence for any of the 10 entry concepts in this research pass."
+  },
+  "ride-on-car": {
+    "birthday-party": { "confidence": "High", "sources": ["S01", "S02"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["S01", "S02"] },
+    "newborn-welcome": { "confidence": "Medium", "sources": ["S01"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["S01"] }
+  },
+  "balloon-tunnel": {
+    "birthday-party": { "confidence": "High", "sources": ["S03", "S04", "S05"] },
+    "first-birthday": { "confidence": "High", "sources": ["S14", "S07"] },
+    "newborn-welcome": { "confidence": "Medium", "sources": ["S24"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["S07"] }
+  },
+  "red-carpet-spotlight": {
+    "birthday-party": { "confidence": "High", "sources": ["S06", "S07"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["S07"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["S07"] }
+  },
+  "floral-walkway": {
+    "birthday-party": { "confidence": "Medium", "sources": ["S08"] },
+    "newborn-welcome": { "confidence": "High", "sources": ["S20", "S08", "S26"] },
+    "anniversary": { "confidence": "Medium", "sources": ["S35"] },
+    "housewarming": { "confidence": "High", "sources": ["S40", "S41"] },
+    "diwali-party": { "confidence": "Medium", "sources": ["S64"] }
+  },
+  "name-message-reveal": {
+    "birthday-party": { "confidence": "Medium", "sources": ["S09"] },
+    "naming-ceremony": { "confidence": "High", "sources": ["S27", "S21"] },
+    "anniversary": { "confidence": "Medium", "sources": ["S09"] }
+  },
+  "memory-tunnel": {
+    "birthday-party": { "confidence": "Medium", "sources": ["S07"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["S07"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["S07"] }
+  },
+  "mascot-welcome": {
+    "birthday-party": { "confidence": "High", "sources": ["S10", "S11", "S12"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["S12"] },
+    "newborn-welcome": { "confidence": "Medium", "sources": ["S28"] },
+    "anniversary": { "confidence": "Medium", "sources": ["S28"] },
+    "office-party": { "confidence": "Medium", "sources": ["S43"] },
+    "get-together": { "confidence": "Medium", "sources": ["S59"] },
+    "navratri-garba": { "confidence": "Medium", "sources": ["S77"] }
+  },
+  "traditional-welcome": {
+    "baby-shower": { "confidence": "Medium", "sources": ["S23"] },
+    "housewarming": { "confidence": "Medium", "sources": ["S13"] },
+    "office-party": { "confidence": "Medium", "sources": ["S13"] }
+  }
+}

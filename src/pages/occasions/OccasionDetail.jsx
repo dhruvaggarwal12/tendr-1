@@ -516,24 +516,55 @@ function migrateDecorAreaKeys(customDecorObj){
 }
 
 /* Venue type → decor focus areas that don't realistically fit there, trimmed from
-   auto-suggestions/defaults only (never from the manual area picker). "hall-space"
-   ("columns", "corner installations", "coordinated venue styling") assumes an
-   actual hall, so it's excluded everywhere except Community Centre. A small
-   Home/Apartment venue being auto-suggested a full "stage-backdrop" setup was the
-   actual bug reported this session, so that's dropped there too. Restaurants are
-   usually pre-decorated and don't allow ceiling installs, so "ceiling-draping" is
-   dropped there as well. */
+   auto-suggestions/defaults only (never from the manual area picker).
+   Corrected per real Delhi NCR vendor evidence (Tendr_Decor_Venue_Feasibility_
+   and_Occasion_Defaults_Delhi_NCR.pdf, merged 2026-12-18): "hall-space" ("Space
+   Accents" — freestanding pillars, pedestals, corner installations) and a
+   compact/portable "stage-backdrop" are both High/Medium-confirmed at every one
+   of the six venue types — neither assumes an actual hall or elevated stage, so
+   neither is excluded anywhere any more. The one pairing the research could NOT
+   confirm (Partial, 2/4) is Restaurant x fabric ceiling draping — vendors
+   document it for corporate cafeterias/lounges, not restaurant dining rooms, so
+   that one exclusion stays until a venue/decorator confirms it. */
 const VENUE_UNSUITABLE_DECOR_AREAS = {
-  "Home / Apartment":  ["stage-backdrop", "hall-space"],
-  "Garden / Lawn":      ["hall-space"],
-  "Restaurant":         ["ceiling-draping", "hall-space"],
-  "Rooftop / Terrace":  ["hall-space"],
+  "Home / Apartment":  [],
+  "Garden / Lawn":      [],
+  "Restaurant":         ["ceiling-draping"],
+  "Rooftop / Terrace":  [],
   "Community Centre":   [],
-  "Outdoor / Open Air": ["hall-space"],
+  "Outdoor / Open Air": [],
 };
 // Fallback order used to backfill a pick dropped for venue fit, roughly most- to
 // least- universally appropriate across venues.
 const DECOR_AREA_FALLBACK_ORDER = ["table-seating","personalised","entrance","lighting","photo-booth","stage-backdrop","ceiling-draping","hall-space"];
+
+/* Per-occasion decor-area defaults, replacing the old guessed if/else chain with
+   real Delhi NCR vendor package evidence (Tendr_Decor_Venue_Feasibility_and_
+   Occasion_Defaults_Delhi_NCR.pdf, merged 2026-12-18) — repeated/explicit
+   package inclusions used as a relevance proxy, not measured booking
+   popularity, per the research's own caveat. Graduation has only 2 High/
+   Medium-confirmed areas; its third slot is an unconfirmed filler, not
+   research-backed, flagged here rather than silently presented as equally
+   solid. */
+const OCCASION_DECOR_DEFAULTS = {
+  "birthday-party":   ["stage-backdrop","personalised","table-seating"],
+  "first-birthday":   ["stage-backdrop","personalised","table-seating"],
+  "baby-shower":      ["stage-backdrop","personalised","table-seating"],
+  "newborn-welcome":  ["entrance","stage-backdrop","personalised"],
+  "naming-ceremony":  ["stage-backdrop","personalised","table-seating"],
+  "anniversary":      ["stage-backdrop","table-seating","lighting"],
+  "housewarming":     ["entrance","hall-space","stage-backdrop"],
+  "graduation":       ["stage-backdrop","personalised","entrance"], // entrance: unconfirmed filler
+  "farewell":         ["stage-backdrop","personalised","photo-booth"],
+  "retirement":       ["stage-backdrop","personalised","entrance"],
+  "office-party":     ["stage-backdrop","personalised","entrance"],
+  "get-together":     ["personalised","lighting","table-seating"],
+  "bachelorette":     ["stage-backdrop","personalised","lighting"],
+  "diwali-party":     ["lighting","entrance","photo-booth"],
+  "holi-party":       ["entrance","photo-booth","personalised"],
+  "navratri-garba":   ["stage-backdrop","lighting","entrance"],
+  "kitty-party":      ["table-seating","personalised","photo-booth"],
+};
 
 /* ── Suggest 3 of the 8 focus areas based on occasion/venue/guest count,
    optionally biased by areas matched from an analysed venue photo ── */
@@ -542,13 +573,7 @@ function getSuggestedDecorFocusAreas(occasion, {venueType="", guests=20, matched
   const venue=venueType.toLowerCase();
   const outdoor=venue.includes("garden")||venue.includes("outdoor")||venue.includes("farmhouse")||venue.includes("rooftop")||venue.includes("terrace");
   const large=Number(guests)>=100;
-  let picks;
-  if(id==="birthday-party"||id==="first-birthday") picks=["stage-backdrop","personalised","photo-booth"];
-  else if(["baby-shower","newborn-welcome","naming-ceremony"].includes(id)) picks=["stage-backdrop","table-seating","personalised"];
-  else if(id==="anniversary") picks=["stage-backdrop","ceiling-draping","table-seating"];
-  else if(id==="office-party") picks=["entrance","lighting","stage-backdrop"];
-  else if(id==="housewarming"||id==="get-together") picks=["entrance","table-seating","lighting"];
-  else picks=["stage-backdrop","entrance","lighting"];
+  let picks=OCCASION_DECOR_DEFAULTS[id]||["stage-backdrop","entrance","lighting"];
   if(outdoor&&!picks.includes("lighting")) picks=[picks[0],picks[1],"lighting"];
   if(large&&!picks.includes("hall-space")) picks=[picks[0],picks[1],"hall-space"];
 
@@ -2387,17 +2412,29 @@ function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=n
   // and still be the wrong kind of gift for the occasion (a "Corporate Gifts"-category
   // hamper winning a baby shower just because nothing else scored higher). Checked against
   // the real backend catalog category, not just this scorer's own keyword text.
+  // Narrowed per real Delhi NCR vendor evidence (Tendr_Gift_Hamper_Occasion_Fit_Delhi_NCR.pdf,
+  // merged 2026-12-18): a blanket "corporate"-category penalty was rejected — vendors
+  // routinely file legitimate maternity/paternity/baby-shower hampers under their own
+  // "corporate gifting" catalogue page (e.g. Wrapping Happiness, Ferocrafte), so that alone
+  // isn't evidence of a mismatch. Only suppress when the category text itself reads as an
+  // adult office stationery/branding item, not a baby-relevant one.
   const catText=(g.product?.category||g.desc||"").toLowerCase();
   const KID_FOCUSED_OCCASIONS=["baby-shower","first-birthday","naming-ceremony","newborn-welcome"];
-  if(occasionId && KID_FOCUSED_OCCASIONS.includes(occasionId) && catText.includes("corporate")) sc-=6;
+  const OFFICE_STATIONERY_PATTERN=/diary|planner|pen set|desk organi[sz]er|branding|stationery/i;
+  if(occasionId && KID_FOCUSED_OCCASIONS.includes(occasionId) && OFFICE_STATIONERY_PATTERN.test(catText)) sc-=6;
   if(occasionId==="office-party" && /baby|newborn|kid|child/i.test(catText)) sc-=4;
 
-  // Budget fit — assume ~12% of total budget goes to gifts
+  // Budget fit — real Delhi NCR vendor planning guides (same research pass) found this
+  // varies by occasion: Birthday 10-35% (two guides disagree; midpoint of the narrower,
+  // more specific 10-15% range used), First Birthday 10-15%, Baby Shower 5-10%, Anniversary
+  // 5-10% (combined with keepsakes). A flat 12% guess fit none of these exactly. Every other
+  // occasion keeps the original flat 12% guess — no research exists for it yet.
   if(budget&&Number(budget)>0) {
     const nums=(g.price||"").replace(/[₹+, ]/g,"").replace(/K/g,"000").match(/\d+/g)?.map(Number)||[];
     if(nums.length) {
       const low=nums[0], high=nums[nums.length-1]||low, mid=(low+high)/2;
-      const giftAlloc=Number(budget)*0.12;
+      const GIFT_BUDGET_SHARE_BY_OCCASION={"birthday-party":0.125,"first-birthday":0.125,"baby-shower":0.075,"anniversary":0.075};
+      const giftAlloc=Number(budget)*(GIFT_BUDGET_SHARE_BY_OCCASION[occasionId]??0.12);
       if(mid<=giftAlloc){sc+=3;if(!reason)reason="Fits your gift budget";}
       else if(mid>giftAlloc*4){sc-=2;}
     }

@@ -4,7 +4,9 @@
 // here as a flat, occasion-tagged catalogue — same shape convention as ALL_ACTIVITIES
 // in OccasionDetail.jsx.
 
-export const ENTRY_EXPERIENCES = [
+import entryExperienceOccasionCalibration from "./entryExperienceOccasionCalibration.json";
+
+const ENTRY_EXPERIENCES_BASE = [
   {
     id: "ride-on-car",
     title: "Mini Ride-On Car Entrance",
@@ -245,6 +247,19 @@ export const ENTRY_EXPERIENCES = [
     availabilityStatus: "available",
   },
 ];
+
+// Real Delhi NCR vendor/event evidence (Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf,
+// merged 2026-12-18) — additive on top of each entry's hand-picked suitableOccasions
+// above, never a replacement: an occasion already hand-picked stays even if this
+// research pass didn't re-confirm it, and every High/Medium-confirmed pair not already
+// hand-picked gets added, with zero code changes needed if a future pass extends
+// entryExperienceOccasionCalibration.json.
+export const ENTRY_EXPERIENCES = ENTRY_EXPERIENCES_BASE.map((e) => {
+  const researched = Object.keys(entryExperienceOccasionCalibration[e.id] || {});
+  return researched.length
+    ? { ...e, suitableOccasions: [...new Set([...e.suitableOccasions, ...researched])] }
+    : e;
+});
 
 export function getEntryExperienceById(id) {
   return ENTRY_EXPERIENCES.find((e) => e.id === id) || null;
