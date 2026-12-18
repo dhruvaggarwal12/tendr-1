@@ -1575,28 +1575,52 @@ function BillSplitter({ onClose }) {
   );
 }
 
-function ThemePicker({ onClose }) {
+function ThemePicker({ onClose, room, myName, isHost, gameState, sendAction }) {
+  // Local (no party room) fallback — single device, votes only live in this browser's storage.
   const SK = 'tendr-hp-theme-votes';
-  const [votes, setVotes] = useState(() => { try { return JSON.parse(localStorage.getItem(SK)||'{}'); } catch { return {}; } });
-  const [myVote, setMyVote] = useState(() => { try { return localStorage.getItem('tendr-hp-theme-myvote')||null; } catch { return null; } });
+  const [localVotes, setLocalVotes] = useState(() => { try { return JSON.parse(localStorage.getItem(SK)||'{}'); } catch { return {}; } });
+  const [localMyVote, setLocalMyVote] = useState(() => { try { return localStorage.getItem('tendr-hp-theme-myvote')||null; } catch { return null; } });
   const [winner, setWinner] = useState(null);
 
+  // In a room: votes live in room.gameState (synced via party:action -> applyAction's
+  // 'theme-picker' case in party.socket.js), one vote per player, so every guest's phone
+  // shows the same live tally instead of each phone keeping its own separate count.
+  const live = room && room.currentGame === 'theme-picker';
+  const liveVotesByTheme = {};
+  if (live) Object.values(gameState?.votes || {}).forEach(t => { liveVotesByTheme[t] = (liveVotesByTheme[t] || 0) + 1; });
+  const votes = live ? liveVotesByTheme : localVotes;
+  const myVote = live ? gameState?.votes?.[myName] : localMyVote;
+
   const castVote = (name) => {
-    const newVotes = { ...votes };
-    if (myVote) newVotes[myVote] = Math.max(0, (newVotes[myVote] || 0) - 1);
+    if (live) { sendAction?.('vote', { theme: name }); return; }
+    const newVotes = { ...localVotes };
+    if (localMyVote) newVotes[localMyVote] = Math.max(0, (newVotes[localMyVote] || 0) - 1);
     newVotes[name] = (newVotes[name] || 0) + 1;
-    setMyVote(name);
-    setVotes(newVotes);
+    setLocalMyVote(name);
+    setLocalVotes(newVotes);
     try { localStorage.setItem(SK, JSON.stringify(newVotes)); localStorage.setItem('tendr-hp-theme-myvote', name); } catch {}
   };
 
   const resetVotes = () => {
-    setVotes({}); setMyVote(null); setWinner(null);
+    if (live) { sendAction?.('reset', {}); setWinner(null); return; }
+    setLocalVotes({}); setLocalMyVote(null); setWinner(null);
     try { localStorage.removeItem(SK); localStorage.removeItem('tendr-hp-theme-myvote'); } catch {}
   };
   const totalVotes = Object.values(votes).reduce((a, b) => a + b, 0);
   const maxVotes = Math.max(...Object.values(votes), 1);
   const leadTheme = totalVotes > 0 ? Object.entries(votes).sort(([,a],[,b]) => b-a)[0]?.[0] : null;
+
+  // Room exists but hasn't switched onto the Theme Picker yet — only the host opening it
+  // triggers that switch (see openTool/SYNCED_GAME_ID), so a guest just watches for it.
+  if (room && !live) {
+    return (
+      <Modal onClose={onClose} emoji="🎨" title="Theme Picker">
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", textAlign: "center", padding: "24px 0" }}>
+          {isHost ? "Starting…" : "Ask your host to start Theme Picker from their screen."}
+        </p>
+      </Modal>
+    );
+  }
 
   if (winner) {
     const t = THEME_DATA.find(x => x.name === winner) || THEME_DATA[0];
@@ -1620,7 +1644,7 @@ function ThemePicker({ onClose }) {
 
   return (
     <Modal onClose={onClose} emoji="🎨" title="Theme Picker" wide>
-      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 16 }}>Pass the phone — vote for tonight's vibe!</p>
+      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 16 }}>{live ? "Everyone votes from their own phone — tonight's vibe, live." : "Pass the phone — vote for tonight's vibe!"}</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
         {THEME_DATA.map(t => {
           const v = votes[t.name] || 0;
@@ -1658,7 +1682,7 @@ function ThemePicker({ onClose }) {
             🏆 Reveal Winner: {leadTheme}
           </button>
         )}
-        {totalVotes > 0 && (
+        {totalVotes > 0 && (!live || isHost) && (
           <button onClick={resetVotes} style={{ padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.06)", color: "#FCA5A5", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>↺ Reset</button>
         )}
       </div>
@@ -1750,14 +1774,22 @@ function Countdown({ onClose }) {
   );
 }
 
-function PlaylistBuilder({ onClose }) {
+function PlaylistBuilder({ onClose, room, isHost, gameState, sendAction }) {
+  // Local (no party room) fallback — single device, songs only live in this browser's storage.
   const SK = 'tendr-hp-playlist';
-  const [songs, setSongs] = useState(() => { try { return JSON.parse(localStorage.getItem(SK)||'[]'); } catch { return []; } });
+  const [localSongs, setLocalSongs] = useState(() => { try { return JSON.parse(localStorage.getItem(SK)||'[]'); } catch { return []; } });
   const [newSong, setNewSong] = useState('');
   const [newArtist, setNewArtist] = useState('');
   const [addedBy, setAddedBy] = useState(() => { try { return localStorage.getItem('tendr-hp-playlist-name')||''; } catch { return ''; } });
   const [nowPlaying, setNowPlaying] = useState(null);
   const [reelAngle, setReelAngle] = useState(0);
+
+  // In a room: the queue lives in room.gameState.songs (synced via party:action -> applyAction's
+  // 'playlist' case in party.socket.js), so every guest's phone sees the same shared queue instead
+  // of each phone keeping its own separate list.
+  const live = room && room.currentGame === 'playlist';
+  const songs = live ? (gameState?.songs || []) : localSongs;
+  const addedByOf = (s) => live ? s.by : s.addedBy;
 
   useEffect(() => {
     if (!nowPlaying) return;
@@ -1765,22 +1797,44 @@ function PlaylistBuilder({ onClose }) {
     return () => clearInterval(id);
   }, [nowPlaying]);
 
-  const persist = (list) => { setSongs(list); try { localStorage.setItem(SK, JSON.stringify(list)); } catch {} };
+  const persistLocal = (list) => { setLocalSongs(list); try { localStorage.setItem(SK, JSON.stringify(list)); } catch {} };
   const saveName = (n) => { setAddedBy(n); try { localStorage.setItem('tendr-hp-playlist-name', n); } catch {} };
 
   const add = () => {
     if (!newSong.trim()) return;
-    persist([...songs, { id: Date.now(), song: newSong.trim(), artist: newArtist.trim(), addedBy: addedBy.trim(), votes: 0 }].sort((a, b) => b.votes - a.votes));
+    if (live) {
+      sendAction?.('add', { song: newSong.trim(), artist: newArtist.trim() });
+    } else {
+      persistLocal([...localSongs, { id: Date.now(), song: newSong.trim(), artist: newArtist.trim(), addedBy: addedBy.trim(), votes: 0 }].sort((a, b) => b.votes - a.votes));
+    }
     setNewSong(''); setNewArtist('');
   };
-  const upvote = (id) => persist(songs.map(x => x.id === id ? { ...x, votes: x.votes + 1 } : x).sort((a, b) => b.votes - a.votes));
-  const remove = (id) => { persist(songs.filter(x => x.id !== id)); if (nowPlaying === id) setNowPlaying(null); };
+  const upvote = (id) => {
+    if (live) { sendAction?.('vote', { id }); return; }
+    persistLocal(localSongs.map(x => x.id === id ? { ...x, votes: x.votes + 1 } : x).sort((a, b) => b.votes - a.votes));
+  };
+  const remove = (id) => {
+    if (live) { sendAction?.('remove', { id }); if (nowPlaying === id) setNowPlaying(null); return; }
+    persistLocal(localSongs.filter(x => x.id !== id)); if (nowPlaying === id) setNowPlaying(null);
+  };
   const displaySong = songs.find(s => s.id === nowPlaying) || songs[0];
 
   const shareWA = () => {
     const text = `🎵 Party Playlist\n\n${songs.map((s, i) => `${i+1}. ${s.song}${s.artist?` — ${s.artist}`:''}${s.votes>0?` (${s.votes} ↑)`:''}`).join('\n')}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
+
+  // Room exists but hasn't switched onto the Playlist Builder yet — only the host opening it
+  // triggers that switch (see openTool/SYNCED_GAME_ID), so a guest just watches for it.
+  if (room && !live) {
+    return (
+      <Modal onClose={onClose} emoji="🎵" title="Playlist Builder">
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", textAlign: "center", padding: "24px 0" }}>
+          {isHost ? "Starting…" : "Ask your host to start Playlist Builder from their screen."}
+        </p>
+      </Modal>
+    );
+  }
 
   return (
     <Modal onClose={onClose} emoji="🎵" title="Playlist Builder" wide>
@@ -1790,7 +1844,7 @@ function PlaylistBuilder({ onClose }) {
           <div style={{ fontSize: 9, fontWeight: 800, color: "rgba(255,255,255,0.7)", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 2 }}>NOW PLAYING</div>
           <div style={{ fontSize: 15, fontWeight: 900, color: "#fff", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displaySong?.song || "Add your first song!"}</div>
           {displaySong?.artist && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", marginTop: 2 }}>{displaySong.artist}</div>}
-          {displaySong?.addedBy && <div style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", marginTop: 1 }}>Added by {displaySong.addedBy}</div>}
+          {displaySong && addedByOf(displaySong) && <div style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", marginTop: 1 }}>Added by {addedByOf(displaySong)}</div>}
         </div>
         <div style={{ display: "flex", justifyContent: "space-around" }}>
           {[0, 1].map(i => (
@@ -1807,7 +1861,7 @@ function PlaylistBuilder({ onClose }) {
       </div>
 
       {/* Add form */}
-      <input value={addedBy} onChange={e => saveName(e.target.value)} placeholder="Your name (remembered next time)" style={{ ...inp, marginBottom: 8 }} />
+      {!live && <input value={addedBy} onChange={e => saveName(e.target.value)} placeholder="Your name (remembered next time)" style={{ ...inp, marginBottom: 8 }} />}
       <input value={newSong} onChange={e => setNewSong(e.target.value)} placeholder="Song name *" style={{ ...inp, marginBottom: 8 }} />
       <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
         <input value={newArtist} onChange={e => setNewArtist(e.target.value)} onKeyDown={e => e.key === "Enter" && add()} placeholder="Artist (optional)" style={{ ...inp, flex: 1 }} />
@@ -1823,7 +1877,7 @@ function PlaylistBuilder({ onClose }) {
             <div style={{ fontSize: 13, color: "#fff", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.song}</div>
             <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", display: "flex", gap: 6, flexWrap: "wrap" }}>
               {s.artist && <span>{s.artist}</span>}
-              {s.addedBy && <span style={{ color: "rgba(196,122,46,0.6)" }}>by {s.addedBy}</span>}
+              {addedByOf(s) && <span style={{ color: "rgba(196,122,46,0.6)" }}>by {addedByOf(s)}</span>}
             </div>
           </div>
           <button onClick={() => upvote(s.id)} style={{ background: "rgba(196,122,46,0.15)", border: "none", borderRadius: 8, padding: "4px 9px", color: "#FBBF24", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font }}>↑ {s.votes}</button>
@@ -1834,7 +1888,7 @@ function PlaylistBuilder({ onClose }) {
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
           <button onClick={() => copyLink(songs.map((s, i) => `${i+1}. ${s.song}${s.artist?` — ${s.artist}`:''}`).join('\n'))} style={{ ...btn("rgba(255,255,255,0.07)"), flex: 1 }}>📋 Copy</button>
           <button onClick={shareWA} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1px solid rgba(37,211,102,0.35)", background: "rgba(37,211,102,0.1)", color: "#25D366", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>📲 WhatsApp</button>
-          <button onClick={() => persist([])} style={{ padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.06)", color: "#FCA5A5", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>🗑️</button>
+          {!live && <button onClick={() => persistLocal([])} style={{ padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.06)", color: "#FCA5A5", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>🗑️</button>}
         </div>
       )}
     </Modal>
@@ -2888,11 +2942,11 @@ const TOOLS = [
   { id: "vendors",     section: "manage", emoji: "🗂️", title: "Vendor Tracker",  desc: "Caterer · DJ · deposit · balance due",        color: "#F59E0B" },
   { id: "wabroadcast", section: "manage", emoji: "📣", title: "WA Broadcasts",   desc: "Save the date · reminder · thank you",        color: "#25D366" },
   // Fun
-  { id: "theme", section: "fun", emoji: "🎨", title: "Theme Picker", desc: "Vote as a group on party theme", color: "#C47A2E" },
+  { id: "theme", section: "fun", emoji: "🎨", title: "Theme Picker", desc: "Vote as a group on party theme", color: "#C47A2E", live: true },
   { id: "photowall",      section: "fun", emoji: "📸", title: "Photo Wall",      desc: "Shared album · everyone uploads",                  color: "#DB2777" },
   { id: "photochallenge", section: "fun", emoji: "📷", title: "Photo Challenge", desc: "Timed scavenger hunt · race to snap photos",        color: "#7C3AED" },
   { id: "countdown", section: "fun", emoji: "⏱️", title: "Countdown Timer", desc: "Visual countdown to party time", color: "#0891B2" },
-  { id: "playlist", section: "fun", emoji: "🎵", title: "Playlist Builder", desc: "Everyone adds 2 songs", color: "#059669" },
+  { id: "playlist", section: "fun", emoji: "🎵", title: "Playlist Builder", desc: "Everyone adds 2 songs", color: "#059669", live: true },
   { id: "wishwall", section: "fun", emoji: "⭐", title: "Wish Wall", desc: "Everyone adds wishes · react together", color: "#F59E0B", live: true },
   { id: "moodmeter", section: "fun", emoji: "💫", title: "Mood Meter", desc: "Check the room's collective vibe", color: "#EC4899", live: true },
   { id: "secretmsg", section: "fun", emoji: "🤫", title: "Secret Messages", desc: "Anonymous notes for anyone in the room", color: "#1A7A8A", live: true },
@@ -5639,6 +5693,11 @@ export default function HousePartyHub() {
     truthordare: 'truth-dare', neverhavei: 'never-have-i', wouldyou: 'would-you', hottakes: 'hot-takes', mostlikelyto: 'most-likely',
     twotruthslie: 'two-truths-lie', hotseat: 'hot-seat', darewheel: 'dare-wheel', wordwolf: 'word-wolf',
     categoryblitz: 'category-blitz', roastbattle: 'roast-battle', bingo: 'bingo', spin: 'spin-bottle', charades: 'charades',
+    // Not "games" for recap purposes (left out of SYNCED_GAME_COMPONENT/logGameResult below), but they
+    // still need the room switched onto their own currentGame so party.socket.js's applyAction routes
+    // vote/add actions into the right gameState keys instead of silently no-opping — same mechanism as
+    // the games above, just without the ReadyGate/recap-logging that a turn-based game gets.
+    theme: 'theme-picker', playlist: 'playlist',
   };
 
   // Record a finished game in the room's history, for the post-event recap. Best-effort — no
@@ -5734,9 +5793,9 @@ export default function HousePartyHub() {
       case "mostlikelyto": return renderLiveGame("mostlikelyto", "🎲", "Most Likely To", () => <MostLikelyTo onClose={close} />);
       case "checklist": return <Checklist onClose={close} />;
       case "bills": return <BillSplitter onClose={close} />;
-      case "theme": return <ThemePicker onClose={close} />;
+      case "theme": return <ThemePicker onClose={close} {...liveProps} />;
       case "countdown": return <Countdown onClose={close} />;
-      case "playlist": return <PlaylistBuilder onClose={close} />;
+      case "playlist": return <PlaylistBuilder onClose={close} {...liveProps} />;
       case "reportcard": return <PartyReportCard onClose={close} />;
       case "venuevote":  return <VenueVote      onClose={close} {...liveProps} />;
       case "groupcheck": return <GroupChecklist onClose={close} {...liveProps} />;
