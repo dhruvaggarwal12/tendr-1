@@ -2351,6 +2351,11 @@ function estimateCategoryCost(category, occasionName, opts, tierIndex) {
    tiers and as more research gets imported, and is byte-for-byte identical to
    the old fixed split before anything's selected/priced — no regression for a
    plan that hasn't gotten that far yet.
+   When no category in a bucket is priced yet, the fallback is real data when
+   it exists: opts.realBudgetShare (from GET /quick-plan/insights — averaged
+   from paid plans for this occasion with an admin-confirmed category
+   breakdown, see markEventPlanPayment.js) overrides that bucket's static
+   priorW guess once enough real samples exist; otherwise priorW is unchanged.
    Entrance experiences, booked fun activities, and gifts are real, already-
    known costs too (see computeEntryExperienceSpend/computeGiftSpend) — folded
    into Entertainment and Miscellaneous respectively so the total this
@@ -2363,7 +2368,7 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
   const mainVendors = vendors.filter(v=>ALL_VENDORS.includes(v));
   const {
     selectedEntryExperiences=[], selectedActivities=[], customActivities=[],
-    gifts=[], giftQuantities={}, ghProducts=[], occasion=null, guests,
+    gifts=[], giftQuantities={}, ghProducts=[], occasion=null, guests, realBudgetShare=null,
   } = opts;
   const BUCKETS=[
     {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
@@ -2389,7 +2394,8 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
       const cost=estimateCategoryCost(c, opts.occasionName, opts, typeof pi==="number"?pi:undefined);
       if(cost!=null){ realCost+=cost; pricedCount++; }
     });
-    const cost=pricedCount>0?realCost:n*b.priorW/100;
+    const fallbackW=realBudgetShare?.[b.label]!=null?realBudgetShare[b.label]*100:b.priorW;
+    const cost=pricedCount>0?realCost:n*fallbackW/100;
     return {label:b.label,color:b.color,cost};
   }).filter(Boolean);
   const giftSpend = gifts.reduce((sum,name)=>{
@@ -2974,6 +2980,11 @@ export default function OccasionDetail(){
   // THIS run auto-picked so the later kept-vs-changed comparison has something to diff
   // against (refs, not state — nothing here needs to trigger a re-render).
   const [planInsights,setPlanInsights]=useState({});
+  // Real per-bucket budget share (e.g. {"Catering":0.29,...}), averaged from paid
+  // plans for this occasion that have an admin-confirmed category breakdown — see
+  // GET /quick-plan/insights on the backend. null until enough real samples exist;
+  // buildBudgetSplit falls back to the static priorW guess until then.
+  const [realBudgetShare,setRealBudgetShare]=useState(null);
   const quickPlanSessionIdRef=useRef(null);
   const quickPlanSnapshotRef=useRef(null); // null | { activities:string[], entryExperiences:string[], gifts:string[] }
 
@@ -3176,7 +3187,11 @@ export default function OccasionDetail(){
     let cancelled=false;
     fetch(`${BASE_URL}/quick-plan/insights?occasion=${encodeURIComponent(occasion.name)}`)
       .then(r=>r.ok?r.json():null)
-      .then(d=>{ if(!cancelled && d?.insights) setPlanInsights(d.insights); })
+      .then(d=>{
+        if(cancelled || !d) return;
+        if(d.insights) setPlanInsights(d.insights);
+        setRealBudgetShare(d.budgetShare||null);
+      })
       .catch(()=>{});
     return ()=>{ cancelled=true; };
   },[occasion?.name]);
@@ -3460,7 +3475,7 @@ export default function OccasionDetail(){
   const timeline=buildTimeline(date,vendors);
   const budgetSplit=buildBudgetSplit(budget, vendors, vendorPackages, {
     guests, venueType, theme, ageGroups, occasionName:occasion.name, occasion,
-    selectedEntryExperiences, selectedActivities, customActivities, gifts, giftQuantities, ghProducts,
+    selectedEntryExperiences, selectedActivities, customActivities, gifts, giftQuantities, ghProducts, realBudgetShare,
   });
 
   /* vendor link URL */
