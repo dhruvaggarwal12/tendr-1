@@ -10,6 +10,7 @@ import { syncProgressOnLogin } from "../../utils/progressSync";
 import { syncCartToBackend } from "../../utils/cartBookingSync";
 import { useGoogleLogin } from "@react-oauth/google";
 import { appleSignIn } from "../../utils/appleAuth";
+import ApplicationStatusScreen from "../../components/ApplicationStatusScreen";
 
 const font = "'Outfit', sans-serif";
 const FD   = "'Cormorant Garamond', Georgia, serif";
@@ -345,6 +346,7 @@ const Auth = () => {
     if (presetIntent) setProfessionalType(presetIntent);
   }, [presetIntent]);
   const [loginType, setLoginType] = useState("customer"); // "customer" | "vendor" | "coordinator"
+  const [appStatus, setAppStatus] = useState(null); // { type, status } | null — set when a vendor/coordinator login hits a not-yet-approved application
   const [passwordError, setPasswordError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [focused, setFocused] = useState("");
@@ -357,7 +359,10 @@ const Auth = () => {
 
   const toggleAuthMode = () => {
     setIsSignup(!isSignup);
-    navigate(isSignup ? "/login" : "/signup");
+    // Keep a "List Your Service"-style preset intent alive across the toggle, so
+    // someone who realizes they already have an account and switches to Login
+    // still gets routed to their application/dashboard status after logging in.
+    navigate(isSignup ? "/login" : "/signup", professionalType ? { state: { intent: professionalType } } : undefined);
     setPasswordError("");
     setShowPassword(false);
     setLocalError("");
@@ -414,7 +419,15 @@ const Auth = () => {
       dispatch({ type: "auth/login/fulfilled", payload: data });
       if (data.consumer?.isAdmin) { navigate("/AdminDashboard"); return; }
       if (accountType === "company") { navigate("/dashboard"); return; }
-      if (professionalType === "vendor" || professionalType === "coordinator") {
+      if (professionalType === "coordinator") {
+        // Land on the home screen first with a centered intro about what a Tendr
+        // Coordinator does — "Apply as Event Coordinator" there is what actually
+        // takes them into the application (/account/professional).
+        window.dispatchEvent(new CustomEvent("tendr:show-coordinator-intro"));
+        navigate("/");
+        return;
+      }
+      if (professionalType === "vendor") {
         // Came from a "List Your Service"-style entry that already declared intent —
         // skip ProfessionalAccount's "Get Started" click, land straight in the form.
         navigate(presetIntent ? "/account/professional?autoStart=1" : "/account/professional");
@@ -464,6 +477,7 @@ const Auth = () => {
         });
         const data = await res.json();
         if (!res.ok) {
+          if (data.status) { setAppStatus({ type: "vendor", status: data.status }); return; }
           const errMsg = data.error || (data.errors?.[0]?.msg) || data.message || "Login failed. Check your credentials.";
           setLocalError(errMsg);
           return;
@@ -482,6 +496,7 @@ const Auth = () => {
         });
         const data = await res.json();
         if (!res.ok) {
+          if (data.status) { setAppStatus({ type: "coordinator", status: data.status }); return; }
           const errMsg = data.error || (data.errors?.[0]?.msg) || data.message || "Login failed. Check your credentials.";
           setLocalError(errMsg);
           return;
@@ -507,7 +522,12 @@ const Auth = () => {
           }
         } catch {}
         const returnTo = location.state?.returnTo;
-        navigate(loggedUser?.isAdmin ? "/AdminDashboard" : (returnTo || "/"));
+        // Came here via a "List Your Service"/"Become a Coordinator" entry while
+        // logged out, then chose to log in instead of sign up — check their
+        // existing application/dashboard status instead of just landing on home.
+        if (loggedUser?.isAdmin) { navigate("/AdminDashboard"); }
+        else if (presetIntent) { navigate("/account/professional?autoStart=1"); }
+        else { navigate(returnTo || "/"); }
         setTimeout(() => window.scrollTo({ top: 0, behavior: "instant" }), 0);
       } else {
         const msg = result.payload || "";
@@ -536,6 +556,16 @@ const Auth = () => {
     return () => clearTimeout(t);
   }, [isBusy]);
 
+  if (appStatus) {
+    return (
+      <ApplicationStatusScreen
+        type={appStatus.type}
+        status={appStatus.status}
+        onBack={() => setAppStatus(null)}
+        onHome={() => navigate("/")}
+      />
+    );
+  }
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", fontFamily: font, position: "relative" }}>

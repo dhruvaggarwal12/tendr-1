@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import logo from '../../assets/logos/tendr-logo-secondary.png';
+import ApplicationStatusScreen from '../../components/ApplicationStatusScreen';
 
 const BASE = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -17,6 +18,7 @@ export default function VendorLogin() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showPw, setShowPw] = useState(false);
+  const [appStatus, setAppStatus] = useState(null);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -33,7 +35,10 @@ export default function VendorLogin() {
         body: JSON.stringify({ phoneNumber: phone, password }),
       });
       const data = await r.json();
-      if (!r.ok) { setError(data.error || 'Login failed'); setLoading(false); return; }
+      if (!r.ok) {
+        if (data.status) { setAppStatus(data.status); setLoading(false); return; }
+        setError(data.error || 'Login failed'); setLoading(false); return;
+      }
 
       const { vendor, token } = data;
 
@@ -60,6 +65,17 @@ export default function VendorLogin() {
       setLoading(false);
     }
   };
+
+  if (appStatus) {
+    return (
+      <ApplicationStatusScreen
+        type="vendor"
+        status={appStatus}
+        onBack={() => setAppStatus(null)}
+        onHome={() => navigate('/')}
+      />
+    );
+  }
 
   return (
     <div style={{ minHeight: '100dvh', background: cream, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: font, padding: 24 }}>

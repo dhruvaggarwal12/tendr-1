@@ -3,6 +3,7 @@ import { lazy, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import DashboardIntroPopup from "./components/DashboardIntroPopup";
+import CoordinatorIntroPopup from "./components/CoordinatorIntroPopup";
 import MobileBottomNav from "./components/MobileBottomNav";
 import UpcomingEventNudge from "./components/UpcomingEventNudge";
 import FirstTimeExperience from "./components/FirstTimeExperience";
@@ -251,6 +252,7 @@ function RootLayout() {
       <AppInit />
       <ScrollRestoration />
       <DashboardIntroPopup />
+      <CoordinatorIntroPopup />
       <MobileBottomNav />
       <PageTransition />
       <UpcomingEventNudge />

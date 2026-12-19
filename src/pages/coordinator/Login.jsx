@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logos/tendr-logo-secondary.png";
+import ApplicationStatusScreen from "../../components/ApplicationStatusScreen";
 
 const BASE = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -16,6 +17,7 @@ export default function CoordinatorLogin() {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [appStatus, setAppStatus] = useState(null);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -31,7 +33,10 @@ export default function CoordinatorLogin() {
         body: JSON.stringify({ phoneNumber: phone, password }),
       });
       const data = await r.json();
-      if (!r.ok) { setError(data.error || "Login failed"); setLoading(false); return; }
+      if (!r.ok) {
+        if (data.status) { setAppStatus(data.status); setLoading(false); return; }
+        setError(data.error || "Login failed"); setLoading(false); return;
+      }
 
       localStorage.setItem("tendr_coordinator_token", data.token);
       localStorage.setItem("tendr_coordinator", JSON.stringify(data.coordinator));
@@ -42,6 +47,17 @@ export default function CoordinatorLogin() {
       setLoading(false);
     }
   };
+
+  if (appStatus) {
+    return (
+      <ApplicationStatusScreen
+        type="coordinator"
+        status={appStatus}
+        onBack={() => setAppStatus(null)}
+        onHome={() => navigate("/")}
+      />
+    );
+  }
 
   const inputStyle = {
     width: "100%", padding: "13px 14px", borderRadius: 10,

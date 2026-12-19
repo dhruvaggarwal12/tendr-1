@@ -4,7 +4,7 @@ import { FaBars, FaTimes, FaChevronDown, FaWhatsapp, FaSearch, FaInstagram, FaFa
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { logout, restorePersonalAccount } from "../redux/authSlice";
-import { goToListYourService } from "../utils/listYourService";
+import { goToListYourService, goToBecomeCoordinator } from "../utils/listYourService";
 import { removeVendorFromCompare, clearVendorCompare } from "../redux/listingFiltersSlice";
 import { setBookingType } from "../redux/eventPlanningSlice";
 import { useChatOverlay } from "../context/ChatContext";
@@ -338,7 +338,7 @@ const Navbar = ({
           } },
         { label: "About Us",            href: "/about-us" },
         { label: "Contact Us",          href: "/contact-us" },
-        { label: "Event Coordinators",  href: "/become-coordinator" },
+        { label: "Event Coordinators",  onClick: () => goToBecomeCoordinator(navigate, { user, token }) },
       ],
     },
   ];

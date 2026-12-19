@@ -914,7 +914,11 @@ export default function VendorRegistration() {
   const [categoryAnswers, setCatAns]  = useState({});
 
   // Legacy (keeps old coordinator + artist-via-step-1 paths working)
-  const [step, setStep]         = useState(flow === "artist" ? "a_type" : flow === "vendor" ? "v_category" : 1);
+  const initialStep = flow === "artist" ? "a_type" : flow === "vendor" ? "v_category" : 1;
+  // Every entry (cold or professional-mode) sees a short "intro" welcome screen
+  // first, regardless of flow — it's just an explainer, so it doesn't touch the
+  // numbered Category/Plan/Details step bar at all.
+  const [step, setStep]         = useState("intro");
   const [category, setCategory] = useState(flow === "artist" ? "artist" : flow === "vendor" ? "vendor" : "");
   const [artForm, setArtForm]   = useState("");
   const [form, setForm]         = useState({ name: "", phoneNumber: "", whatsappNumber: "", email: "", address: "", serviceType: "" });
@@ -1013,6 +1017,38 @@ export default function VendorRegistration() {
         onBack={() => { setCategory(""); setStep(1); }}
         onSuccess={(name) => { setSuccessName(name); setIsCoordinator(true); setSubmitted(true); }}
       />
+    );
+  }
+
+  // Step intro — short welcome/explainer shown before Category, for every entry
+  // (cold or professional-mode), regardless of flow.
+  if (step === "intro") {
+    const POINTS = [
+      "Get discovered by customers actively planning birthdays, weddings and parties near you",
+      "Chat and send quotes directly — no middleman",
+      "List for free — 10% commission only on confirmed Tendr bookings",
+    ];
+    return (
+      <div style={{ minHeight: "100vh", background: "#F9F6F1", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: font }}>
+        <div style={{ maxWidth: 460, width: "100%", background: "#fff", borderRadius: 20, padding: "40px 32px", boxShadow: "0 8px 32px rgba(44,26,14,0.08)", border: "1px solid rgba(196,122,46,0.14)", textAlign: "center" }}>
+          <div style={{ fontSize: 40, marginBottom: 16 }}>🤝</div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: "0 0 10px" }}>Partner with Tendr</h1>
+          <p style={{ fontSize: 14, color: muted, lineHeight: 1.6, margin: "0 0 24px" }}>
+            Whether you run an event business or perform at them, Tendr connects you directly with people planning real events — profile, leads and bookings all in one place.
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, textAlign: "left", marginBottom: 28 }}>
+            {POINTS.map((t) => (
+              <div key={t} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13, color: ink }}>
+                <span style={{ color: gold, fontWeight: 800, flexShrink: 0 }}>✓</span><span>{t}</span>
+              </div>
+            ))}
+          </div>
+          <button type="button" onClick={() => setStep(initialStep)}
+            style={{ width: "100%", padding: 14, borderRadius: 12, border: "none", background: `linear-gradient(135deg,${gold},#CCAB4A)`, color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+            Get Started →
+          </button>
+        </div>
+      </div>
     );
   }
 

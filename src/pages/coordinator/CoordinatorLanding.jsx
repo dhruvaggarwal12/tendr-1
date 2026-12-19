@@ -1,7 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
+import { goToBecomeCoordinator } from "../../utils/listYourService";
 
 const gold = "#C47A2E";
 const goldLight = "#CCAB4A";
@@ -35,6 +37,8 @@ const WHO = [
 
 export default function CoordinatorLanding() {
   const navigate = useNavigate();
+  const { user, token } = useSelector((state) => state.auth);
+  const applyNow = () => goToBecomeCoordinator(navigate, { user, token });
 
   return (
     <div style={{ background: cream, minHeight: "100vh", fontFamily: font }}>
@@ -75,7 +79,7 @@ export default function CoordinatorLanding() {
 
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
             <button
-              onClick={() => navigate("/coordinator/register")}
+              onClick={applyNow}
               style={{
                 background: `linear-gradient(135deg,${gold},${goldLight})`,
                 color: "#fff", border: "none", padding: "15px 36px",
@@ -216,7 +220,7 @@ export default function CoordinatorLanding() {
           Applications are reviewed within 48 hours. Once approved, you can start accepting events immediately.
         </p>
         <button
-          onClick={() => navigate("/coordinator/register")}
+          onClick={applyNow}
           style={{
             background: `linear-gradient(135deg,${gold},${goldLight})`,
             color: "#fff", border: "none", padding: "16px 48px",
