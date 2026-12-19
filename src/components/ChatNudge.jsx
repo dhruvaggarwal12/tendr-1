@@ -78,7 +78,7 @@ export default function ChatNudge() {
         .chat-nudge {
           position: fixed;
           right: 16px;
-          bottom: 76px;
+          bottom: calc(76px + env(safe-area-inset-bottom, 0px));
           z-index: 1300;
           width: 272px;
           font-family: 'Outfit', sans-serif;

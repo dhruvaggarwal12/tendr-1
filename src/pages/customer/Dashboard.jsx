@@ -705,6 +705,12 @@ export default function CustomerDashboard() {
                 <span style={{ fontSize: 12, color: "#9B7450", display: "inline-flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{user.email}</span>
               )}
             </div>
+            {!user?.professional?.type && (
+              <button onClick={() => navigate("/become-coordinator")}
+                style={{ marginTop: 8, padding: 0, border: "none", background: "none", cursor: "pointer", fontFamily: font, fontSize: 12, fontWeight: 700, color: "#C47A2E", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                🎯 Become an Event Coordinator →
+              </button>
+            )}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-end" }}>
             <button data-tour="dash-new-event" onClick={() => openBookVendors()}
