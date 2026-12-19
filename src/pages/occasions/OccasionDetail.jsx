@@ -637,32 +637,33 @@ function getCateringOptions(occasion, {guests=20, venueType="", ageGroups=[], bu
   const isBabyEvent = id==="baby-shower"||id==="newborn-welcome"||id==="naming-ceremony"||id==="first-birthday";
   const isHouse     = id==="housewarming";
 
-  if(isOffice) return [
+  let tiers;
+  if(isOffice) tiers = [
     { style:"Corporate Buffet", tagline:"Professional, clean — works for all teams", tier:"Budget-friendly", icon:"🍽️", dishes:["Sandwiches & wraps station","Salad bar","1 veg + 1 non-veg main","Dal + rice","Dessert corner"] },
     { style:"Buffet + Live Counters", tagline:"Popular for office dos — interactive and fun", tier:"Mid-range", icon:"🧑‍🍳", popular:true, dishes:withTouch(["Waiter-served starters","Live pasta / pizza counter","2 mains","Mocktail bar","Dessert table"]) },
     { style:"Full Service Dinner", tagline:"Awards night or annual party — premium feel", tier:"Premium", icon:"✨", dishes:["Welcome drink + starters","Plated main course","Live dessert station","Custom menu cards","Dedicated service staff"] },
   ];
 
-  if(isAnniv) return [
+  else if(isAnniv) tiers = [
     { style:"Intimate Dinner Setup", tagline:"Romantic plating, courses served at the table", tier:"Budget-friendly", icon:"🍽️", dishes:["Welcome champagne mocktail","Soup + salad","Plated main with 2 sides","Candle-lit dessert presentation"] },
     { style:"Buffet + Live Counter", tagline:"Great for a larger anniversary with family & friends", tier:"Mid-range", icon:"🧑‍🍳", popular:true, dishes:withTouch(["Starter round by waiter","3 mains + live pasta/chaat counter","Salad bar","Dessert table with couple's cake"]) },
     { style:"Full Waiter Service", tagline:"Formal, sophisticated — a true celebration dinner", tier:"Premium", icon:"✨", dishes:["Multi-course plated meal","4+ mains with accompaniments","Custom anniversary cake served","Personalised menu cards"] },
   ];
 
-  if(isBabyEvent) return [
+  else if(isBabyEvent) tiers = [
     { style:"Light Snacks & High Tea", tagline:"Ideal for daytime baby events — easy, elegant", tier:"Budget-friendly", icon:"☕", dishes:["Sandwiches & wraps","Mini pastries & biscuits","Juice / mocktail bar","Fruit platter","Cake station"] },
     { style:"Buffet with Kids Corner", tagline:"Feeds all ages — most popular for baby events", tier:"Mid-range", icon:"🍽️", popular:true, dishes:withTouch(["1 veg + 1 non-veg main","Dal + rice + roti","Kids corner: mini pizza & fries","Dessert table","Juice station (no aerated drinks)"]) },
     { style:"Finger Food & Live Counters", tagline:"Fun and casual — great if guests will be standing", tier:"Mid-range", icon:"🧆", dishes:["Live chaat counter","Mini sandwiches & sliders","Healthy fruit skewers","Cake + dessert table","Mocktails"] },
   ];
 
-  if(isHouse) return [
+  else if(isHouse) tiers = [
     { style:"Traditional Thali", tagline:"Warm, homely, auspicious — perfect for housewarming", tier:"Budget-friendly", icon:"🍛", dishes:["Puja prasad (halwa/puri)","Full North/South Indian thali","Dal + rice + roti","Sweet mithai plate","Aam panna / chaas"] },
     { style:"Buffet with Live Starters", tagline:"Traditional + a touch of fun — crowd pleaser", tier:"Mid-range", icon:"🧑‍🍳", popular:true, dishes:withTouch(["Live chaat / samosa counter","Thali-style mains","Dessert platter","Fresh juices + mocktails"]) },
     { style:"Full Buffet & Service", tagline:"If you want to go all out for the housewarming", tier:"Premium", icon:"✨", dishes:["Welcome sherbet + starters","4 mains + dal + rice + breads","Live dessert counter","Service staff throughout"] },
   ];
 
   /* default (birthday-party, get-together, etc.) */
-  return [
+  else tiers = [
     {
       style: isOutdoor ? "Finger Food & Live Counters" : "Simple Buffet",
       tagline: isOutdoor ? "Great for outdoor, casual events" : "Self-serve, easy for any size",
@@ -688,6 +689,17 @@ function getCateringOptions(occasion, {guests=20, venueType="", ageGroups=[], bu
       dishes:["Welcome drink + amuse-bouche","Plated starters","4+ mains with sides","Curated dessert table","Custom menu cards"],
     },
   ];
+
+  // Real occasion/age-group/guest-count-matched Caterer research (packageContentCalibration
+  // .json's _catererEnrichment, same mechanism getVendorPackages uses for every other
+  // category) — added to the Premium tier only, same "fullest picture" convention.
+  const extraDishes = getEnrichmentExtras("Caterer", {occasionName: occasion?.name, guests, venueType, ageGroups, theme});
+  if (extraDishes.length) {
+    tiers = tiers.map(t => t.tier === "Premium"
+      ? { ...t, dishes: [...new Set([...t.dishes, ...extraDishes])] }
+      : t);
+  }
+  return tiers;
 }
 
 // One decor item per theme mood, layered onto the mid-tier decor option of every
@@ -718,31 +730,44 @@ function getDecorOptions(occasion, {guests=20, venueType="", theme=null, ageGrou
   const isOffice=id==="office-party";
   const isHouse= id==="housewarming";
 
-  if(isBaby) return [
+  let tiers;
+  if(isBaby) tiers = [
     { style:"Soft & Sweet",       tagline:"Pastel setup — gentle, airy, baby-perfect",       tier:"Budget-friendly", icon:"🍼", items:["Pastel balloon clusters at entry","Soft backdrop with baby motifs","Table centrepieces","Cradle / highchair decor"] },
     { style:"Full Baby Setup",    tagline:"Full venue coverage — most popular for baby events",tier:"Mid-range",      icon:"🎀",popular:true, items:withDecorTouch(["Balloon arch at entry","Themed backdrop + name board","All table décor","Dedicated cake/gift table area"]) },
     { style:"Premium Baby Event", tagline:"Every corner styled, photo-ready throughout",      tier:"Premium",         icon:"✨", items:["Custom floral installation","Balloon ceiling or canopy","Personalised name / age banner","Photo corner with full props","Cake table centrepiece"] },
   ];
-  if(isAnniv) return [
+  else if(isAnniv) tiers = [
     { style:"Romantic Essentials",tagline:"Intimate candle-lit setup — couple-focused",       tier:"Budget-friendly", icon:"🕯️",items:["Fairy light backdrop","Rose & candle centrepieces","Couple photo timeline wall","Welcome garland at entry"] },
     { style:"Full Celebration",   tagline:"Guests + couple — full venue dressed beautifully", tier:"Mid-range",       icon:"💍",popular:true,items:withDecorTouch(["Floral arch at entry","Backdrop + couple photos","All table décor (candles + flowers)",outdoor?"String lights overhead":"Balloon ceiling or draping"]) },
     { style:"Grand Anniversary",  tagline:"Golden or silver jubilee — nothing held back",     tier:"Premium",         icon:"👑", items:["Floral wall or floral arch installation","Custom milestone backdrop (25/50 years)","Lighting setup included","Photo corner + memory wall","Floating candles or lantern arrangement"] },
   ];
-  if(isOffice) return [
+  else if(isOffice) tiers = [
     { style:"Corporate Clean",    tagline:"Professional branded setup — minimal & sharp",     tier:"Budget-friendly", icon:"🏢", items:["Company branding backdrop","Branded table signage","Clean floral centrepieces","Award / recognition display area"] },
     { style:"Corporate Festive",  tagline:"Professional + a warm festive feel",               tier:"Mid-range",       icon:"🎊",popular:true,items:withDecorTouch(["Branded backdrop + balloon columns","Themed table décor","Recognition board / award wall","Photo corner with company branding"]) },
     { style:"Premium Office Event",tagline:"Awards night or big team party — full setup",     tier:"Premium",         icon:"✨", items:["Full venue branding","Stage décor for awards ceremony","LED lighting + ambience","Photo wall + step & repeat backdrop","Custom table naming"] },
   ];
-  if(isHouse) return [
+  else if(isHouse) tiers = [
     { style:"Auspicious & Warm",  tagline:"Traditional feel — flowers, diyas, warm tones",   tier:"Budget-friendly", icon:"🪔", items:["Marigold garlands at entry","Diya clusters on tables","Traditional flower centrepieces","Welcome rangoli at door"] },
     { style:"Full House Décor",   tagline:"Entire home / venue dressed — most popular",       tier:"Mid-range",       icon:"🏠",popular:true,items:withDecorTouch(["Flower arch at main entrance","Table centrepieces for all areas","Living room focal point (arch or wall)",outdoor?"String lights in garden":"Fairy light interior setup"]) },
     { style:"Grand Housewarming", tagline:"Statement event — every room styled",              tier:"Premium",         icon:"✨", items:["Full venue transformation","Outdoor lighting setup","Custom welcome board","Flower wall installation","Puja area decorated separately"] },
   ];
-  return [
+  else tiers = [
     { style:"Simple & Sweet",   tagline:"Looks great, stays within budget", tier:"Budget-friendly", icon:"🎈", items:["Balloon clusters at entry","Simple backdrop wall","Table centrepieces",tags.includes("floral")?"Floral accents":"Colour-matched props"] },
     { style:"Full Venue Setup", tagline:"Covers the whole venue — most popular", tier:"Mid-range",    icon:"🎨",popular:true,items:[outdoor?"String lights overhead":"Balloon ceiling","Themed backdrop + arch","All table décor",hasKids?"Character balloons & props":tags.includes("floral")?"Fresh floral centrepieces":"Premium centrepieces"] },
     { style:"Showstopper",      tagline:"Every corner transformed, fully custom", tier:"Premium",     icon:"👑", items:[tags.includes("neon")?"Custom neon sign":tags.includes("floral")?"Floor-to-ceiling floral wall":"Full venue transformation","Themed entry arch","Custom backdrop + photo corner","Lighting setup included"] },
   ];
+
+  // Real occasion/theme-matched Decorator research (packageContentCalibration.json's
+  // _decoratorEnrichment, same mechanism getVendorPackages uses for every other
+  // category) — added to the Premium tier only, same "fullest picture" convention.
+  // Separate from, and additive alongside, buildDecorDisplayItems' own focus-area items.
+  const extraItems = getEnrichmentExtras("Decorator", {occasionName: occasion?.name, guests, venueType, ageGroups, theme});
+  if (extraItems.length) {
+    tiers = tiers.map(t => t.tier === "Premium"
+      ? { ...t, items: [...new Set([...t.items, ...extraItems])] }
+      : t);
+  }
+  return tiers;
 }
 
 // A few DECOR_FOCUS_AREAS items are coded to a birthday/anniversary-style numbered
@@ -1896,6 +1921,79 @@ const CATEGORIES_WITH_SITUATIONAL_ITEMS = new Set([
   "Decorator", "Caterer", "DJ", "Florist", "Entertainer", "Live Band", "Lighting Setup", "Sound System",
 ]);
 
+// Occasion-specific enrichment: real occasion-tailored vendor packages (research
+// passes 2026-11-26/27 — see packageContentCalibration.json's per-category
+// "_xEnrichment" blocks) add a couple of genuinely sourced extra bullets when this
+// occasion, theme, age group or guest count matches one of those real examples — on
+// top of, never instead of, a category's base items. Started with Decorator, now
+// also covers Caterer, DJ and Photographer (the categories with enough real
+// occasion-tagged package evidence to go beyond a flat category-level description).
+// Shared by getVendorPackages (every generic category) and the two bespoke builders,
+// getCateringOptions and getDecorOptions, which have their own tier shapes and so
+// can't just call getVendorPackages directly.
+const ENRICHMENT_KEY_BY_CATEGORY = {
+  "Decorator": "_decoratorEnrichment",
+  "Caterer": "_catererEnrichment",
+  "DJ": "_djEnrichment",
+  "Photographer": "_photographerEnrichment",
+  "Sound System": "_soundSystemEnrichment",
+  "Lighting Setup": "_lightingSetupEnrichment",
+  "Live Band": "_liveBandEnrichment",
+  "Cake Artist": "_cakeArtistEnrichment",
+  "Balloon Artist": "_balloonArtistEnrichment",
+  "Videographer": "_videographerEnrichment",
+  "Entertainer": "_entertainerEnrichment",
+  "Florist": "_floristEnrichment",
+  "Photo Booth": "_photoBoothEnrichment",
+  "Emcee / Host": "_emceeHostEnrichment",
+};
+function getEnrichmentExtras(type, opts={}) {
+  const enrichment = packageContentCalibration[ENRICHMENT_KEY_BY_CATEGORY[type]];
+  const extraItems = [];
+  if (!enrichment) return extraItems;
+
+  const byOccasion = opts.occasionName && enrichment.byOccasion[opts.occasionName];
+  if (byOccasion) extraItems.push(...byOccasion);
+  const tagsStr = (opts.theme?.tags || []).join(" ").toLowerCase();
+  const isOutdoor = (opts.venueType || "").toLowerCase().match(/garden|outdoor|farmhouse|rooftop|terrace/);
+  Object.entries(enrichment.byTag || {}).forEach(([tag, extra]) => {
+    if ((tag === "outdoor" && isOutdoor) || tagsStr.includes(tag)) extraItems.push(...extra);
+  });
+  // Age-group-specific content: real vendor package differences by crowd age
+  // (research pass 2026-11-27) — currently Caterer (kids/teens/seniors menu splits,
+  // corroborated by 2-3 independent caterers each) and Entertainer (kids-format magic
+  // show, corroborated by 3 independent performers). Additive on top of the existing
+  // hasKids-only raw hardcoded split, never a replacement. No "adults" key — the
+  // mechanism only fires on a tag's presence, and the non-kids case is already covered
+  // by the raw items; teens/seniors Entertainer content was researched but came back
+  // with no distinct confirmed format, so no entry was added there.
+  const ag = opts.ageGroups || [];
+  const ageFlags = { kids: ag.includes("Kids") || ag.includes("Toddlers"), teens: ag.includes("Teens"), seniors: ag.includes("Seniors") };
+  Object.entries(enrichment.byAgeGroup || {}).forEach(([key, extra]) => {
+    if (ageFlags[key]) extraItems.push(...extra);
+  });
+  // Guest-count-scaled content: real vendor package families where what's included
+  // genuinely changes with headcount (research pass 2026-11-27), not just price.
+  // Only applied when the customer's actual guest count falls INSIDE a real stated
+  // band — never interpolated/extrapolated between bands, per the source's own
+  // caution. Gated to a specific occasion when the source data was occasion-locked
+  // (e.g. Decorator's Little Celebrations data is Birthday-Party-only); null means
+  // the real package family wasn't occasion-specific. A band can also be gated to
+  // indoor/outdoor (DJ's Book My Balloons line publishes different capacities per
+  // venue for the same tier) — reuses the same outdoor-venue detection as byTag.
+  const gb = enrichment.byGuestBand;
+  if (gb && (gb.occasion == null || gb.occasion === opts.occasionName)) {
+    const guestCount = Number(opts.guests) || 0;
+    const band = gb.bands.find(b =>
+      (b.minGuests == null || guestCount >= b.minGuests) &&
+      (b.maxGuests == null || guestCount <= b.maxGuests) &&
+      (b.venue == null || (b.venue === "outdoor") === !!isOutdoor)
+    );
+    if (band) extraItems.push(...band.items);
+  }
+  return extraItems;
+}
+
 /* ── vendor packages (3 tiers), with Tendr's own learned pricing + inclusion lists
    applied on top of getVendorPackagesRaw's labels/notes. This is the function every
    call site uses. ── */
@@ -1905,72 +2003,7 @@ function getVendorPackages(type, opts={}) {
   const sizeFactor = g > 150 ? 1.6 : g > 50 ? 1.25 : 1;
   const scalePriceStr = (str) => (!str || sizeFactor === 1) ? str :
     str.replace(/(\d+(?:\.\d+)?)K/g, (_m, n) => `${Math.round(parseFloat(n) * sizeFactor)}K`);
-  // Occasion-specific enrichment: real occasion-tailored vendor packages (research
-  // passes 2026-11-26/27 — see packageContentCalibration.json's per-category
-  // "_xEnrichment" blocks) add a couple of genuinely sourced extra bullets when this
-  // occasion or the customer's theme tags match one of those real examples — on top
-  // of, never instead of, the base items above. Started with Decorator, now also
-  // covers Caterer, DJ and Photographer (the categories with enough real
-  // occasion-tagged package evidence to go beyond a flat category-level description).
-  const ENRICHMENT_KEY_BY_CATEGORY = {
-    "Decorator": "_decoratorEnrichment",
-    "Caterer": "_catererEnrichment",
-    "DJ": "_djEnrichment",
-    "Photographer": "_photographerEnrichment",
-    "Sound System": "_soundSystemEnrichment",
-    "Lighting Setup": "_lightingSetupEnrichment",
-    "Live Band": "_liveBandEnrichment",
-    "Cake Artist": "_cakeArtistEnrichment",
-    "Balloon Artist": "_balloonArtistEnrichment",
-    "Videographer": "_videographerEnrichment",
-    "Entertainer": "_entertainerEnrichment",
-    "Florist": "_floristEnrichment",
-    "Photo Booth": "_photoBoothEnrichment",
-    "Emcee / Host": "_emceeHostEnrichment",
-  };
-  const enrichment = packageContentCalibration[ENRICHMENT_KEY_BY_CATEGORY[type]];
-  let extraItems = [];
-  if (enrichment) {
-    const byOccasion = opts.occasionName && enrichment.byOccasion[opts.occasionName];
-    if (byOccasion) extraItems.push(...byOccasion);
-    const tagsStr = (opts.theme?.tags || []).join(" ").toLowerCase();
-    const isOutdoor = (opts.venueType || "").toLowerCase().match(/garden|outdoor|farmhouse|rooftop|terrace/);
-    Object.entries(enrichment.byTag || {}).forEach(([tag, extra]) => {
-      if ((tag === "outdoor" && isOutdoor) || tagsStr.includes(tag)) extraItems.push(...extra);
-    });
-    // Age-group-specific content: real vendor package differences by crowd age
-    // (research pass 2026-11-27) — currently Caterer (kids/teens/seniors menu splits,
-    // corroborated by 2-3 independent caterers each) and Entertainer (kids-format magic
-    // show, corroborated by 3 independent performers). Additive on top of the existing
-    // hasKids-only raw hardcoded split, never a replacement. No "adults" key — the
-    // mechanism only fires on a tag's presence, and the non-kids case is already covered
-    // by the raw items; teens/seniors Entertainer content was researched but came back
-    // with no distinct confirmed format, so no entry was added there.
-    const ag = opts.ageGroups || [];
-    const ageFlags = { kids: ag.includes("Kids") || ag.includes("Toddlers"), teens: ag.includes("Teens"), seniors: ag.includes("Seniors") };
-    Object.entries(enrichment.byAgeGroup || {}).forEach(([key, extra]) => {
-      if (ageFlags[key]) extraItems.push(...extra);
-    });
-    // Guest-count-scaled content: real vendor package families where what's included
-    // genuinely changes with headcount (research pass 2026-11-27), not just price.
-    // Only applied when the customer's actual guest count falls INSIDE a real stated
-    // band — never interpolated/extrapolated between bands, per the source's own
-    // caution. Gated to a specific occasion when the source data was occasion-locked
-    // (e.g. Decorator's Little Celebrations data is Birthday-Party-only); null means
-    // the real package family wasn't occasion-specific. A band can also be gated to
-    // indoor/outdoor (DJ's Book My Balloons line publishes different capacities per
-    // venue for the same tier) — reuses the same outdoor-venue detection as byTag.
-    const gb = enrichment.byGuestBand;
-    if (gb && (gb.occasion == null || gb.occasion === opts.occasionName)) {
-      const guestCount = Number(opts.guests) || 0;
-      const band = gb.bands.find(b =>
-        (b.minGuests == null || guestCount >= b.minGuests) &&
-        (b.maxGuests == null || guestCount <= b.maxGuests) &&
-        (b.venue == null || (b.venue === "outdoor") === !!isOutdoor)
-      );
-      if (band) extraItems.push(...band.items);
-    }
-  }
+  const extraItems = getEnrichmentExtras(type, opts);
 
   return tiers.map((t) => {
     const learnedPrice = calibratedPrice(type, opts.occasionName, t.label);
