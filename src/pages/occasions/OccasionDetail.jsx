@@ -128,6 +128,17 @@ const NOTES_CHIPS = [
 const SERVICE_TYPE_BACKEND_MAP = { "Live Band":"Band", "Emcee / Host":"Emcee/Host", "Cake Artist":"Cake", "DJ":"DJ Setup" };
 const toBackendServiceType = v => SERVICE_TYPE_BACKEND_MAP[v] || v;
 
+// Live overlay for calibratedPrice() below — ALL_VENDORS display type -> real,
+// live category pricing ({avgPrice, sampleSize} from GET /event-plans/category-pricing,
+// the same pool the vendor dashboard's "Market Pricing" insight and the standalone
+// Price Estimator already read from), or undefined until fetched / no real data yet.
+// Lives at module scope (like the static packageCalibration import it overlays)
+// since this is global reference data, not specific to any one customer's plan —
+// read directly by calibratedPrice() instead of threaded through the many nested
+// pure functions (buildPlanText, buildEventSummary, computeSelectedVendorsBudget,
+// etc.) that eventually call it. Populated by an effect further down this file.
+const realCategoryPricingCache = {};
+
 // Presentational copy + images for the Services step's card picker (spec section 4).
 // Purely cosmetic — keyed by the exact ALL_VENDORS strings, never renamed/translated.
 const SERVICE_CARD_INFO = {
@@ -1874,7 +1885,33 @@ function calibratedPrice(type, occasionName, tierLabel) {
   if (!calib) return null;
   if (tierLabel === "Essential") return collapseDegenerateRange(calib.essential);
   if (tierLabel === "Premium") return collapseDegenerateRange(calib.premium);
-  return collapseDegenerateRange(calib.standard);
+  return collapseDegenerateRange(blendStandardWithRealPricing(calib.standard, realCategoryPricingCache[type]));
+}
+
+// Nudges just the Standard tier's static research-based range toward the real, live
+// average this category's vendors actually list/get paid (realCategoryPricingCache,
+// populated from GET /event-plans/category-pricing) — same conservative ±25%-capped,
+// sample-size-weighted blend already used for the overall event budget (see
+// blendWithBenchmark in src/utils/priceEstimator.js). Essential/Premium stay purely
+// research-based: the real data here is category-wide, not split by tier, so there's
+// no honest way to nudge those two without guessing how real prices distribute
+// across tiers. Returns the static string unchanged whenever there's no real data yet.
+function blendStandardWithRealPricing(staticStr, real) {
+  if (!real) return staticStr;
+  const total = priceRangeOf(staticStr, 1);
+  if (!total) return staticStr;
+  const blended = blendWithBenchmark(total, real);
+  return blended.adjusted ? formatPriceRangeK(blended.min, blended.max) : staticStr;
+}
+
+// Formats a raw {min,max} rupee range back into the "₹NK–MK" style every other
+// calibrated price string already uses.
+function formatPriceRangeK(min, max) {
+  const toK = (n) => {
+    const k = n / 1000;
+    return `₹${k >= 10 ? Math.round(k) : Math.round(k * 10) / 10}K`;
+  };
+  return min === max ? toK(min) : `${toK(min)}–${toK(max)}`;
 }
 
 // A researched calibration pair can land with identical low/high bounds when
@@ -2403,6 +2440,16 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
     selectedEntryExperiences=[], selectedActivities=[], customActivities=[],
     gifts=[], giftQuantities={}, ghProducts=[], occasion=null, guests, realBudgetShare=null,
   } = opts;
+  // priorW below (28/32/14/12/8%, +6% folded into Miscellaneous) is still an unsourced
+  // historical guess, confirmed by Tendr_Budget_Split_Calibration_Research.pdf (desk
+  // audit, 20 Dec 2026): 17 occasions checked, 0 scored High/Medium, 14 Partial, 3
+  // Not-found — no public source gives a complete, reconciled six-bucket allocation for
+  // any exact Tendr occasion. Explicit conclusion: "no production weights should be
+  // changed" from this audit. Don't re-import its Partial-confidence per-occasion
+  // percentages (e.g. Birthday 12/35/7/8%) — they're unreconciled single-scenario
+  // observations, not a defensible replacement. The real fix is realBudgetShare below
+  // (live, reconciled data from paid plans), which this audit itself recommends over
+  // any further desk research.
   const BUCKETS=[
     {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
     {label:"Catering",       color:"#D4A848", cats:["Caterer"],                                                         priorW:32},
@@ -2443,7 +2490,7 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
 }
 
 /* ── gift personalization score ── */
-function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=null}) {
+function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=null, realGiftBudgetShare=null}) {
   let sc=0, reason=null;
   const text=[g.name,g.desc||""].join(" ").toLowerCase();
 
@@ -2467,13 +2514,16 @@ function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=n
   // varies by occasion: Birthday 10-35% (two guides disagree; midpoint of the narrower,
   // more specific 10-15% range used), First Birthday 10-15%, Baby Shower 5-10%, Anniversary
   // 5-10% (combined with keepsakes). A flat 12% guess fit none of these exactly. Every other
-  // occasion keeps the original flat 12% guess — no research exists for it yet.
+  // occasion prefers realGiftBudgetShare (GET /quick-plan/insights' giftBudgetShare — the
+  // real average gift-spend share of paid plans for THIS occasion, once 3+ exist) over the
+  // flat 12% guess, since that's real data for this exact occasion rather than a borrowed
+  // research figure from a different one.
   if(budget&&Number(budget)>0) {
     const nums=(g.price||"").replace(/[₹+, ]/g,"").replace(/K/g,"000").match(/\d+/g)?.map(Number)||[];
     if(nums.length) {
       const low=nums[0], high=nums[nums.length-1]||low, mid=(low+high)/2;
       const GIFT_BUDGET_SHARE_BY_OCCASION={"birthday-party":0.125,"first-birthday":0.125,"baby-shower":0.075,"anniversary":0.075};
-      const giftAlloc=Number(budget)*(GIFT_BUDGET_SHARE_BY_OCCASION[occasionId]??0.12);
+      const giftAlloc=Number(budget)*(GIFT_BUDGET_SHARE_BY_OCCASION[occasionId]??realGiftBudgetShare??0.12);
       if(mid<=giftAlloc){sc+=3;if(!reason)reason="Fits your gift budget";}
       else if(mid>giftAlloc*4){sc-=2;}
     }
@@ -3018,6 +3068,12 @@ export default function OccasionDetail(){
   // GET /quick-plan/insights on the backend. null until enough real samples exist;
   // buildBudgetSplit falls back to the static priorW guess until then.
   const [realBudgetShare,setRealBudgetShare]=useState(null);
+  // Real gift-budget-share for this occasion (e.g. 0.11), averaged from paid plans'
+  // own giftSpendEstimate/quotedPrice ratio — see GET /quick-plan/insights's
+  // giftBudgetShare. null until 3+ real samples exist; scoreGift falls back to its
+  // static GIFT_BUDGET_SHARE_BY_OCCASION guess (flat 12% for occasions with no
+  // dedicated research) until then.
+  const [realGiftBudgetShare,setRealGiftBudgetShare]=useState(null);
   const quickPlanSessionIdRef=useRef(null);
   const quickPlanSnapshotRef=useRef(null); // null | { activities:string[], entryExperiences:string[], gifts:string[] }
 
@@ -3035,6 +3091,12 @@ export default function OccasionDetail(){
   // "Most people add these" tier once enough real bookings back it for a matching
   // bucket; never touches getEssentialCategories()/the core tier.
   const [categoryInsights,setCategoryInsights]=useState({});
+
+  // Bumped once the realCategoryPricingCache fetch below resolves, purely to trigger a
+  // re-render so calibratedPrice()'s already-synchronous read of that module-level cache
+  // (see its own comment above) picks up the freshly-fetched real pricing. The cache
+  // itself isn't React state since it's read deep inside plain pure functions, not here.
+  const [,bumpCategoryPricingTick]=useState(0);
 
   // Nudges a fixed-formula score using this occasion's own quick-plan history —
   // conservative on purpose (same shape as the Price Estimator's benchmark
@@ -3224,6 +3286,7 @@ export default function OccasionDetail(){
         if(cancelled || !d) return;
         if(d.insights) setPlanInsights(d.insights);
         setRealBudgetShare(d.budgetShare||null);
+        setRealGiftBudgetShare(d.giftBudgetShare??null);
       })
       .catch(()=>{});
     return ()=>{ cancelled=true; };
@@ -3240,6 +3303,33 @@ export default function OccasionDetail(){
       .catch(()=>{});
     return ()=>{ cancelled=true; };
   },[occasion?.name]);
+
+  // Fetches real, live category pricing (vendor-listed + actually-paid amounts — see
+  // backend's services/pricingIntelligence.js) for every vendor category, once per
+  // city — populates realCategoryPricingCache above, which calibratedPrice() blends
+  // into the Standard tier's static research-based range. Category-wide, not
+  // occasion-specific, so (unlike categoryInsights/realBudgetShare above) this never
+  // needs to re-run when the occasion changes, only when city does.
+  useEffect(()=>{
+    let cancelled=false;
+    Promise.all(ALL_VENDORS.map(type=>{
+      const params=new URLSearchParams({serviceType:toBackendServiceType(type)});
+      if(city) params.set("city",city);
+      return fetch(`${BASE_URL}/event-plans/category-pricing?${params.toString()}`)
+        .then(r=>r.ok?r.json():null)
+        .then(d=>({type,d}))
+        .catch(()=>({type,d:null}));
+    })).then(results=>{
+      if(cancelled) return;
+      results.forEach(({type,d})=>{
+        const real=d?.available?(d.actual||d.listed):null;
+        if(real) realCategoryPricingCache[type]={avgPrice:real.avg,sampleSize:real.count};
+        else delete realCategoryPricingCache[type];
+      });
+      bumpCategoryPricingTick(t=>t+1);
+    });
+    return ()=>{ cancelled=true; };
+  },[city]);
 
   // Real, guest-aware budget for THIS plan — sums the actually-selected vendors'
   // (guest-scaled) packages, then blends toward the real average of what paid
@@ -3736,6 +3826,13 @@ export default function OccasionDetail(){
     const pkgItemsMap=caterDishes.length
       ? {...(overrides.customPackageItems??customPackageItems),Caterer:caterDishes}
       : (overrides.customPackageItems??customPackageItems);
+    // Snapshots this plan's gift spend at save time, resolved from the same gift-hamper
+    // catalog (sortedGifts) the customer was actually shown — nothing on the backend
+    // tracks a real per-item gift price, so this is the only point where that number is
+    // known at all. Lets GET /quick-plan/insights learn a real gift-budget-share per
+    // occasion (see scoreGift's realGiftBudgetShare) instead of relying solely on the
+    // flat 12%-of-budget guess for occasions with no dedicated research.
+    const giftSpendEstimate=computeGiftSpend(giftList,giftQty,sortedGifts,guests);
     const patchWizardSelections=(planId)=>{
       fetch(`${BASE_URL}/event-plans/${planId}/wizard-selections`,{
         method:'PATCH',
@@ -3744,6 +3841,7 @@ export default function OccasionDetail(){
         body:JSON.stringify({
           selectedTheme: theme?.name||'',
           giftSelections: giftList.map(name=>({name,qty:giftQty[name]||1})),
+          giftSpendEstimate,
           selectedActivities: actList,
           customActivities,
           selectedEntryExperiences: entryList,
@@ -3913,7 +4011,7 @@ export default function OccasionDetail(){
      manual Gifts step and "Get My Full Plan Ready" read, so both benefit. */
   const sortedGifts=ghProducts.map(p=>{
     const base={name:p.name, desc:p.category||"", price:`₹${Number(p.pricePerUnit||0).toLocaleString("en-IN")}`, image:p.images?.[0]||null, product:p};
-    const scored={...base,...scoreGift(base,{theme,ageGroups,budget,guests,occasionId:occasion.id})};
+    const scored={...base,...scoreGift(base,{theme,ageGroups,budget,guests,occasionId:occasion.id,realGiftBudgetShare})};
     return {...scored,score:applyPlanInsightsBoost('gift',scored.name,scored.score)};
   }).sort((a,b)=>b.score-a.score);
 
@@ -5248,11 +5346,15 @@ export default function OccasionDetail(){
                         {occAvailPerfs.map(p => (
                           <button key={p.type}
                             onClick={() => { setOccSelectedPerf(p); dispatch(setSelectedPerformer(p)); setShowOccPerfModal(false); }}
-                            style={{ padding: "15px 6px", borderRadius: 14, border: `1.5px solid ${border}`, background: "#FDFAF5", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 7, transition: "all 0.15s" }}
-                            onMouseEnter={e => { e.currentTarget.style.border = `1.5px solid ${gold}`; e.currentTarget.style.background = "rgba(196,122,46,0.06)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                            onMouseLeave={e => { e.currentTarget.style.border = `1.5px solid ${border}`; e.currentTarget.style.background = "#FDFAF5"; e.currentTarget.style.transform = ""; }}>
-                            <span style={{ fontSize: 26 }}>{p.emoji}</span>
-                            <span style={{ fontSize: 11.5, fontWeight: 700, color: ink, textAlign: "center", lineHeight: 1.3 }}>{p.label}</span>
+                            style={{ position: "relative", aspectRatio: "1 / 1.05", borderRadius: 14, border: `1.5px solid ${border}`, overflow: "hidden", cursor: "pointer", padding: 0, transition: "all 0.18s", background: "#1C0A04" }}
+                            onMouseEnter={e => { e.currentTarget.style.border = `1.5px solid ${gold}`; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 20px rgba(196,122,46,0.25)"; }}
+                            onMouseLeave={e => { e.currentTarget.style.border = `1.5px solid ${border}`; e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "none"; }}>
+                            <img src={p.photo} alt={p.label} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(28,10,4,0) 40%,rgba(28,10,4,0.82) 100%)" }} />
+                            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "8px 4px 9px", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+                              <span style={{ fontSize: 18 }}>{p.emoji}</span>
+                              <span style={{ fontSize: 11.5, fontWeight: 700, color: "#fff", textAlign: "center", lineHeight: 1.25 }}>{p.label}</span>
+                            </div>
                           </button>
                         ))}
                       </div>

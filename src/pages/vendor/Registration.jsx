@@ -101,6 +101,14 @@ const VENDOR_SERVICE_TYPES = [
   { value: "Caterer",        label: "Caterer / Food Service",      sub: "Buffet, live counters, delivery" },
   { value: "Photographer",   label: "Photographer / Videographer", sub: "Candid, cinematic, drone" },
   { value: "DJ Setup",       label: "DJ Setup",                    sub: "Sound system, lighting & equipment" },
+];
+
+// Moved out of VENDOR_SERVICE_TYPES — these now live under the Artist/Performer
+// entry point instead of Business/Vendor, but still go through the same
+// v_form/plan pipeline (and the same CATEGORY_QUESTIONS below) since nothing
+// about their actual application form or profile changed, only which top-level
+// card on step 1 reaches them.
+const PERFORMER_SERVICE_CATEGORIES = [
   { value: "Florist",        label: "Florist",                     sub: "Wedding & event florals" },
   { value: "Baker",          label: "Baker / Cake Studio",         sub: "Wedding, birthday, custom cakes" },
   { value: "Makeup Artist",  label: "Makeup Artist / Hair Stylist",sub: "Bridal, party, editorial" },
@@ -119,6 +127,7 @@ const CATEGORY_QUESTIONS = {
     { id: "serviceStyle", label: "Service style",      type: "chips", options: ["Buffet", "Live Counters", "Plated Service", "Home Delivery"] },
     { id: "capacity",     label: "Max guest capacity", type: "radio", options: ["Up to 50", "50–200", "200–500", "500–1000", "1000+"] },
     { id: "foodType",     label: "Food type",          type: "radio", options: ["Pure Veg", "Non-Veg", "Both"] },
+    { id: "teamSize",     label: "Team size",          type: "radio", options: ["Solo", "2–5", "5–10", "10+"] },
   ],
   Photographer: [
     { id: "style",        label: "Photography style",  type: "chips", options: ["Candid", "Traditional", "Cinematic", "Documentary", "Drone/Aerial"] },
@@ -130,19 +139,23 @@ const CATEGORY_QUESTIONS = {
     { id: "genres",      label: "Music genres",  type: "chips", options: ["Bollywood", "EDM", "Hip-Hop", "Commercial", "Retro", "All genres"] },
     { id: "equipment",   label: "Equipment",     type: "radio", options: ["Own setup", "Venue provides", "Both"] },
     { id: "setDuration", label: "Set duration",  type: "radio", options: ["2–4 hrs", "4–6 hrs", "6–8 hrs", "Full day"] },
+    { id: "teamSize",    label: "Team size",     type: "radio", options: ["Solo", "2–5", "5–10", "10+"] },
   ],
   Florist: [
     { id: "specialization", label: "Specialization", type: "chips", options: ["Wedding", "Birthday/Events", "Corporate", "Gifting"] },
     { id: "delivery",       label: "Services",       type: "radio", options: ["Delivery + Setup", "Venue setup only", "Pickup only"] },
+    { id: "teamSize",       label: "Team size",      type: "radio", options: ["Solo", "2–5", "5–10", "10+"] },
   ],
   Baker: [
     { id: "specialization", label: "Specialization",   type: "chips", options: ["Wedding Cakes", "Birthday Cakes", "Cupcakes", "Custom/Fondant", "Dessert Tables"] },
     { id: "leadTime",       label: "Lead time needed", type: "radio", options: ["Same day", "2–3 days", "1 week", "2+ weeks"] },
     { id: "delivery",       label: "Delivery",         type: "radio", options: ["Delivery available", "Pickup only"] },
+    { id: "teamSize",       label: "Team size",        type: "radio", options: ["Solo", "2–5", "5–10", "10+"] },
   ],
   "Makeup Artist": [
     { id: "specialization", label: "Specialization", type: "chips", options: ["Bridal Makeup", "Party Makeup", "Hair Styling", "Mehendi", "Editorial"] },
     { id: "travel",         label: "Travel to client?",type: "radio", options: ["Yes", "Studio only", "Both"] },
+    { id: "teamSize",       label: "Team size",       type: "radio", options: ["Solo", "2–5", "5–10", "10+"] },
   ],
 };
 
@@ -191,8 +204,8 @@ function StepBar({ step, steps = ["Category", "Specialty", "Details"] }) {
 
 // ─── Shell layout ─────────────────────────────────────────────────────────────
 
-const FREE_FEATS = ["Profile & portfolio", "Discovered by clients", "Receive leads", "10% only on Tendr bookings", "Always free to list"];
-const PAID_FEATS = ["Bookings & availability calendar", "Client CRM & reviews", "Quotes, invoices & contracts", "Payments & profit tracking", "Smart reminders & alerts", "Business insights & analytics", "Flyer builder & link hub", "Hindi & English support", "0% commission on outside bookings"];
+const FREE_FEATS = ["Profile & portfolio", "Discovered by clients", "Receive leads", "15% only on Tendr bookings", "Always free to list"];
+const PAID_FEATS = ["10% commission on Tendr bookings", "0% commission on outside bookings", "Bookings & availability calendar", "Client CRM & reviews", "Quotes, invoices & contracts", "Payments & profit tracking", "Smart reminders & alerts", "Business insights & analytics", "Flyer builder & link hub", "Hindi & English support"];
 
 function Shell({ children, step, steps, narrow = true, maxWidth, sideTitle, sideSub, sideTiers, hideTrustStrip }) {
   const [showAllPaidFeats, setShowAllPaidFeats] = useState(false);
@@ -234,7 +247,7 @@ function Shell({ children, step, steps, narrow = true, maxWidth, sideTitle, side
               {sideTitle || "Get discovered by thousands of event planners in Delhi NCR."}
             </h2>
             <p style={{ fontSize: 14, color: "rgba(245,236,216,0.55)", lineHeight: 1.7, margin: "0 0 28px" }}>
-              {sideSub || "Join Tendr's verified network — real clients, real bookings, 10% platform fee."}
+              {sideSub || "Join Tendr's verified network — real clients, real bookings, free to start."}
             </p>
           </div>
 
@@ -1026,7 +1039,7 @@ export default function VendorRegistration() {
     const POINTS = [
       "Get discovered by customers actively planning birthdays, weddings and parties near you",
       "Chat and send quotes directly — no middleman",
-      "List for free — 10% commission only on confirmed Tendr bookings",
+      "List for free — 15% commission only on confirmed Tendr bookings",
     ];
     return (
       <div style={{ minHeight: "100vh", background: "#F9F6F1", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: font }}>
@@ -1034,7 +1047,7 @@ export default function VendorRegistration() {
           <div style={{ fontSize: 40, marginBottom: 16 }}>🤝</div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: "0 0 10px" }}>Partner with Tendr</h1>
           <p style={{ fontSize: 14, color: muted, lineHeight: 1.6, margin: "0 0 24px" }}>
-            Whether you run an event business or perform at them, Tendr connects you directly with people planning real events — profile, leads and bookings all in one place.
+            Start free and get discovered, or step up to the Dashboard plan for bookings, invoicing, payments and insights — your call, whenever you're ready.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, textAlign: "left", marginBottom: 28 }}>
             {POINTS.map((t) => (
@@ -1082,6 +1095,25 @@ export default function VendorRegistration() {
             </button>
           ))}
         </div>
+
+        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: muted, margin: "28px 0 10px" }}>Not a live performer? Other services</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 12 }}>
+          {PERFORMER_SERVICE_CATEGORIES.map(t => (
+            <button key={t.value} type="button"
+              onClick={() => {
+                setServiceType(t.value); setCatAns({});
+                setStep(PLAN_LESS_CATEGORIES.includes(t.value) ? "v_form" : "plan");
+              }}
+              style={{ padding: "16px", borderRadius: 14, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)" }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = gold; e.currentTarget.style.boxShadow = "0 6px 20px rgba(196,122,46,0.14)"; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(28,14,4,0.1)"; e.currentTarget.style.boxShadow = "0 1px 4px rgba(28,14,4,0.04)"; }}
+            >
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: ink, marginBottom: 2 }}>{t.label}</div>
+              <div style={{ fontSize: 11, color: muted, lineHeight: 1.4 }}>{t.sub}</div>
+            </button>
+          ))}
+        </div>
+
         <p style={{ textAlign: "center", fontSize: 13, color: muted, marginTop: 24 }}>
           Already listed? <span onClick={() => navigate("/vendor/login")} style={{ color: gold, fontWeight: 600, cursor: "pointer" }}>Sign in</span>
         </p>
@@ -1143,7 +1175,7 @@ export default function VendorRegistration() {
               </div>
             </div>
             {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
-            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission only on Tendr bookings</div>
+            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>15% commission only on Tendr bookings</div>
           </button>
 
           <button type="button" onClick={() => { setPlan("paid"); setStep("a_features"); }}
@@ -1162,7 +1194,7 @@ export default function VendorRegistration() {
             <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
               {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
             </div>
-            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>0% commission on bookings made outside Tendr</div>
+            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission on Tendr bookings · 0% on bookings made outside Tendr</div>
             <div style={{ marginTop: 10, color: gold, fontSize: 12, fontWeight: 700 }}>See everything you get →</div>
           </button>
         </div>
@@ -2030,7 +2062,7 @@ export default function VendorRegistration() {
   // Step 1 (legacy / direct access) — Pick category
   if (step === 1) {
     const OPTIONS = [
-      { key: "artist",  title: "Individual Artist / Performer", sub: "Singer · Band · Anchor · Choreographer · Musician · Emcee", icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> },
+      { key: "artist",  title: "Individual Artist / Performer", sub: "Singer · Band · Anchor · Florist · Baker · Makeup Artist & more", icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> },
       { key: "vendor",  title: "Business / Vendor", sub: "Decorator · Caterer · Photographer · DJ Setup · Venue · and more", icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> },
       // Professional-mode applicants already picked "Event coordinator" at signup and
       // land on the dedicated /become-coordinator flow instead — this legacy embedded
@@ -2046,24 +2078,40 @@ export default function VendorRegistration() {
           <h1 style={{ fontSize: "clamp(1.6rem,3.5vw,2.2rem)", fontWeight: 800, color: ink, margin: "0 0 8px", lineHeight: 1.2 }}>How do you earn?</h1>
           <p style={{ fontSize: 14, color: muted, margin: 0 }}>Pick the type that best describes what you do.</p>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {OPTIONS.map(c => (
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          {OPTIONS.filter(c => c.key !== "coordinator").map(c => (
             <button key={c.key} type="button"
-              onClick={() => { setCategory(c.key); if (c.key === "artist") setStep("a_type"); else if (c.key === "coordinator") {} else setStep("v_category"); }}
-              style={{ padding: "18px", borderRadius: 14, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)", display: "flex", alignItems: "center", gap: 16 }}
+              onClick={() => { setCategory(c.key); if (c.key === "artist") setStep("a_type"); else setStep("v_category"); }}
+              style={{ padding: "22px 16px", minHeight: "42vh", borderRadius: 18, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, transition: "all 0.18s", boxShadow: "0 1px 4px rgba(28,14,4,0.04)", display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = gold; e.currentTarget.style.boxShadow = "0 6px 24px rgba(196,122,46,0.14)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(28,14,4,0.1)"; e.currentTarget.style.boxShadow = "0 1px 4px rgba(28,14,4,0.04)"; e.currentTarget.style.transform = ""; }}
             >
-              <div style={{ flexShrink: 0, width: 48, height: 48, borderRadius: "50%", background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.16)", display: "flex", alignItems: "center", justifyContent: "center" }}>{c.icon}</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: ink, marginBottom: 4 }}>{c.title}</div>
+              <div style={{ flexShrink: 0, width: 56, height: 56, borderRadius: "50%", background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.16)", display: "flex", alignItems: "center", justifyContent: "center" }}>{c.icon}</div>
+              <div>
+                <div style={{ fontSize: "clamp(15px,2.4vw,18px)", fontWeight: 800, color: ink, marginBottom: 6, lineHeight: 1.25 }}>{c.title}</div>
                 <div style={{ fontSize: 12, color: muted, lineHeight: 1.55 }}>{c.sub}</div>
               </div>
-              <div style={{ fontSize: 18, color: gold, flexShrink: 0 }}>→</div>
+              <div style={{ fontSize: 13, color: gold, fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>Get started →</div>
             </button>
           ))}
         </div>
-        <p style={{ textAlign: "center", fontSize: 13, color: muted, marginTop: 24 }}>
+        {!isProfessionalMode && (
+          <button type="button" onClick={() => setCategory("coordinator")}
+            style={{ width: "100%", marginTop: 12, padding: "14px 16px", borderRadius: 14, border: "1.5px solid rgba(28,14,4,0.1)", background: "#fff", cursor: "pointer", textAlign: "left", fontFamily: font, display: "flex", alignItems: "center", gap: 14 }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = gold; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(28,14,4,0.1)"; }}
+          >
+            <div style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.16)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: ink }}>Event Coordinator</div>
+              <div style={{ fontSize: 11.5, color: muted }}>Manage client chats, leads &amp; events</div>
+            </div>
+            <div style={{ fontSize: 16, color: gold, flexShrink: 0 }}>→</div>
+          </button>
+        )}
+        <p style={{ textAlign: "center", fontSize: 13, color: muted, marginTop: 20 }}>
           Already listed? <span onClick={() => navigate("/vendor/login")} style={{ color: gold, fontWeight: 600, cursor: "pointer" }}>Sign in</span>
         </p>
       </Shell>
@@ -2133,7 +2181,7 @@ export default function VendorRegistration() {
               </div>
             </div>
             {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
-            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission only on Tendr bookings</div>
+            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>15% commission only on Tendr bookings</div>
           </button>
 
           <button type="button" onClick={() => { setPlan("paid"); setStep("v_features"); }}
@@ -2152,7 +2200,7 @@ export default function VendorRegistration() {
             <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
               {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
             </div>
-            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>0% commission on bookings made outside Tendr</div>
+            <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission on Tendr bookings · 0% on bookings made outside Tendr</div>
             <div style={{ marginTop: 10, color: gold, fontSize: 12, fontWeight: 700 }}>See everything you get →</div>
           </button>
         </div>
@@ -2287,12 +2335,30 @@ export default function VendorRegistration() {
             <div>
               <Label required>Service Category</Label>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "10px 12px", borderRadius: 10, border: `1.5px solid ${gold}`, background: "rgba(196,122,46,0.07)", marginTop: 4 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: ink }}>{VENDOR_SERVICE_TYPES.find(t => t.value === serviceType)?.label || serviceType}</span>
-                <button type="button" onClick={() => setStep("v_category")} style={{ background: "none", border: "none", color: gold, fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, textDecoration: "underline", flexShrink: 0 }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: ink }}>{[...VENDOR_SERVICE_TYPES, ...PERFORMER_SERVICE_CATEGORIES].find(t => t.value === serviceType)?.label || serviceType}</span>
+                <button type="button" onClick={() => setStep(PERFORMER_SERVICE_CATEGORIES.some(t => t.value === serviceType) ? "a_type" : "v_category")} style={{ background: "none", border: "none", color: gold, fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, textDecoration: "underline", flexShrink: 0 }}>
                   Change
                 </button>
               </div>
               <FieldError msg={errors.serviceType} />
+            </div>
+
+            {/* Universal profile fields — asked here regardless of category since
+                your profile's About tab (VendorProfileEditor) shows these for every
+                vendor, not just category-specific ones like specializations/team size. */}
+            <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              <div>
+                <Label optional>Years of Experience</Label>
+                <input type="number" min="0" value={categoryAnswers.yearsOfExperience || ""}
+                  onChange={e => setCatAns(p => ({ ...p, yearsOfExperience: e.target.value }))}
+                  placeholder="e.g. 5" style={inputStyle(focused, errors, "yearsOfExperience", gold, ink)} />
+              </div>
+              <div>
+                <Label optional>Instagram / Social Link</Label>
+                <input value={categoryAnswers.instagram || ""}
+                  onChange={e => setCatAns(p => ({ ...p, instagram: e.target.value }))}
+                  placeholder="https://instagram.com/yourpage" style={inputStyle(focused, errors, "instagram", gold, ink)} />
+              </div>
             </div>
 
             {serviceType && (
@@ -2346,7 +2412,7 @@ export default function VendorRegistration() {
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", borderRadius: 10, background: plan === "paid" ? "rgba(196,122,46,0.06)" : "#F9F6F1", border: plan === "paid" ? `1px solid rgba(196,122,46,0.28)` : "1px solid rgba(28,14,4,0.09)" }}>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: ink }}>{plan === "paid" ? "Dashboard Plan — ₹399/month" : "Free listing"}</div>
-                  <div style={{ fontSize: 11, color: muted }}>{plan === "paid" ? "14-day free trial starts once approved" : "₹0 forever · 15% on Tendr bookings only"}</div>
+                  <div style={{ fontSize: 11, color: muted }}>{plan === "paid" ? "14-day free trial starts once approved · 10% on Tendr bookings" : "₹0 forever · 15% on Tendr bookings only"}</div>
                 </div>
                 <button type="button" onClick={() => setStep("plan")} style={{ fontSize: 12, fontWeight: 600, color: gold, background: "none", border: "none", cursor: "pointer", fontFamily: font }}>Change</button>
               </div>

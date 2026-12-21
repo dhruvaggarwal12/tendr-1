@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../../redux/authSlice';
 import VendorAvailabilityCalendar from '../../components/VendorAvailabilityCalendar';
 import PageTour from '../../components/PageTour';
+import DashboardAssistant, { buildVendorFaq, buildVendorQuick } from '../../components/DashboardAssistant';
 import logo from '../../assets/logos/tendr-logo-secondary.png';
 import { DOC_THEMES, generateQuote, generateStandaloneInvoicePDF, generateContractPDF } from '../../utils/vendorDocs';
 import { TendrBookingsTab, DirectMessagesTab } from '../../components/vendor/ChatLists';
@@ -2385,6 +2386,7 @@ export default function VendorDashboard() {
   }, [token, jwt.vendorId]); // eslint-disable-line
 
 const [tab, setTab] = useState('home');
+  const [tourKey, setTourKey] = useState(0);
   const [openGroup, setOpenGroup] = useState('EVENTS');
   const [moreNavOpen, setMoreNavOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -5962,7 +5964,20 @@ const [tab, setTab] = useState('home');
       })()}
 
       {/* First-time dashboard tour */}
-      <PageTour pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} />
+      <PageTour key={tourKey} pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} />
+
+      {/* Dashboard assistant bot — same component as the customer dashboard,
+          with vendor/category-specific FAQ content via typeConfig. */}
+      <DashboardAssistant
+        onTabChange={(key) => setTab(key)}
+        onStartTour={() => { localStorage.removeItem("tendr_tour_vendor-dashboard"); setTourKey(k => k + 1); }}
+        faq={buildVendorFaq(typeConfig)}
+        quickQuestions={buildVendorQuick(typeConfig)}
+        title="Vendor Dashboard Assistant"
+        subtitle="Ask me anything about your dashboard"
+        greeting="Hi! I'm your dashboard guide. Ask me anything about your orders, money, inventory, or how to use any feature here."
+        storageKey="tendr_vendor_dash_assistant_intro_seen"
+      />
 
       {/* Active-trial reminder — full access today is via the one-time trial, not
           a paid window; gone entirely once isPro (an active 30-day paid window). */}

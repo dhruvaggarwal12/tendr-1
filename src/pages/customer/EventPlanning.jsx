@@ -2180,11 +2180,15 @@ const EventPlanning = () => {
                       {availablePerfs.map(p => (
                         <button key={p.type}
                           onClick={() => { dispatch(setSelectedPerformer(p)); setShowPerfModal(false); }}
-                          style={{ padding: "15px 6px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.2)", background: "#FDFAF5", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 7, transition: "all 0.15s" }}
-                          onMouseEnter={e => { e.currentTarget.style.border = "1.5px solid #C47A2E"; e.currentTarget.style.background = "rgba(196,122,46,0.06)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                          onMouseLeave={e => { e.currentTarget.style.border = "1.5px solid rgba(196,122,46,0.2)"; e.currentTarget.style.background = "#FDFAF5"; e.currentTarget.style.transform = ""; }}>
-                          <span style={{ fontSize: 26 }}>{p.emoji}</span>
-                          <span style={{ fontSize: 11.5, fontWeight: 700, color: "#2C1A0E", textAlign: "center", lineHeight: 1.3 }}>{p.label}</span>
+                          style={{ position: "relative", aspectRatio: "1 / 1.05", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.2)", overflow: "hidden", cursor: "pointer", padding: 0, transition: "all 0.18s", background: "#1C0A04" }}
+                          onMouseEnter={e => { e.currentTarget.style.border = "1.5px solid #C47A2E"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 20px rgba(196,122,46,0.25)"; }}
+                          onMouseLeave={e => { e.currentTarget.style.border = "1.5px solid rgba(196,122,46,0.2)"; e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "none"; }}>
+                          <img src={p.photo} alt={p.label} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(28,10,4,0) 40%,rgba(28,10,4,0.82) 100%)" }} />
+                          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "8px 4px 9px", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+                            <span style={{ fontSize: 18 }}>{p.emoji}</span>
+                            <span style={{ fontSize: 11.5, fontWeight: 700, color: "#fff", textAlign: "center", lineHeight: 1.25 }}>{p.label}</span>
+                          </div>
                         </button>
                       ))}
                     </div>

@@ -18,13 +18,15 @@ const bg = '#FDFAF5';
 
 const placeholderImg = 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80';
 
+// Every category now shares the same gold accent as the rest of the site
+// instead of a different color per type — only the label changes.
 const PERFORMER_INFO = {
-  Singer:        { color: '#E85C8A', bg: '#FFF0F5', label: 'Singer' },
-  Band:          { color: '#5B8BE8', bg: '#EFF4FF', label: 'Live Band' },
-  Anchor:        { color: '#E8A030', bg: '#FFF8EF', label: 'Anchor / MC' },
-  Choreographer: { color: '#A050D0', bg: '#F8EFFF', label: 'Choreographer' },
-  Musician:      { color: '#30A090', bg: '#EDFAF8', label: 'Musician' },
-  Emcee:         { color: '#E87040', bg: '#FFF3EF', label: 'Emcee' },
+  Singer:        { color: gold, bg: '#FFFCF5', label: 'Singer' },
+  Band:          { color: gold, bg: '#FFFCF5', label: 'Live Band' },
+  Anchor:        { color: gold, bg: '#FFFCF5', label: 'Anchor / MC' },
+  Choreographer: { color: gold, bg: '#FFFCF5', label: 'Choreographer' },
+  Musician:      { color: gold, bg: '#FFFCF5', label: 'Musician' },
+  Emcee:         { color: gold, bg: '#FFFCF5', label: 'Emcee' },
 };
 
 export default function ArtistListingsPage() {
@@ -263,7 +265,7 @@ export default function ArtistListingsPage() {
                 if (dx > 0 && currentIdx > 0) go('prev');
               }}
               style={{
-                flex: '1 1 0', maxWidth: 560, minWidth: 0,
+                flex: '1 1 0', maxWidth: 680, minWidth: 0,
                 borderRadius: 28,
                 background: '#fff',
                 border: `1.5px solid ${info.color}30`,
@@ -278,7 +280,7 @@ export default function ArtistListingsPage() {
               {/* Photo — the hero; no text overlaid on top of it anymore, so
                   the image itself gets the space and a taller, more
                   portrait-friendly ratio instead of a thin 16:9 strip. */}
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', maxHeight: '28vh', overflow: 'hidden', background: '#1C0A04' }}>
+              <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', maxHeight: '44vh', overflow: 'hidden', background: '#1C0A04' }}>
                 <img
                   src={photo}
                   alt={vendor?.name || activeType.label}
