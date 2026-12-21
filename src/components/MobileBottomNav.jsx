@@ -44,6 +44,7 @@ const NAV_COLORS = {
   Tools: { active: "#C47A2E", bg: "rgba(196,122,46,0.14)", shadow: "rgba(196,122,46,0.5)" },
   Plan:     { active: "#C47A2E", bg: "rgba(196,122,46,0.14)", shadow: "rgba(196,122,46,0.5)" },
   Profile:  { active: "#C47A2E", bg: "rgba(196,122,46,0.14)", shadow: "rgba(196,122,46,0.5)" },
+  Menu:     { active: "#C47A2E", bg: "rgba(196,122,46,0.14)", shadow: "rgba(196,122,46,0.5)" },
   Tips:     { active: "#C47A2E", bg: "rgba(196,122,46,0.14)", shadow: "rgba(196,122,46,0.5)" },
 };
 
@@ -96,6 +97,13 @@ const NAV_ICONS = {
       <circle cx="12" cy="7" r="4"/>
     </svg>
   ),
+  Menu: (on, color) => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="4" y1="6" x2="20" y2="6"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="18" x2="20" y2="18"/>
+    </svg>
+  ),
   Tools: (on, color) => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="3" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/>
@@ -145,6 +153,7 @@ function BottomNavInner() {
   const [planOpen, setPlanOpen] = useState(false);
   const [tipsOpen, setTipsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   // My Event popup state
   const [myEventModal, setMyEventModal] = useState(null); // null | 'mini' | 'full'
@@ -181,6 +190,7 @@ function BottomNavInner() {
     setPlanOpen(false);
     setTipsOpen(false);
     setProfileOpen(false);
+    setMenuOpen(false);
   }, [location.pathname]);
 
   // Listen for drawer open/close events (WS cart, quick view, etc.)
@@ -230,38 +240,44 @@ function BottomNavInner() {
         navigate("/?openOccasionFlow=1");
       }},
     { label: "Tips", paths: ["/guides","/community"], onTap: () => { setBrowseOpen(false); setProductsOpen(false); setPlanOpen(false); setTipsOpen(o => !o); } },
-    { label: "Profile",
+    { label: "Menu",
       paths: ["/dashboard","/AdminDashboard","/vendor/dashboard","/vendor/demo-dashboard","/vendor/service-demo","/vendor/coordinator-dash","/coordinator/dashboard"],
       onTap: () => {
-        // Coordinator: separate localStorage-based auth (not in Redux)
-        if (!token) {
-          try {
-            if (localStorage.getItem("tendr_coordinator_token")) { navigate("/coordinator/dashboard"); return; }
-          } catch {}
-          navigate("/login");
-          return;
-        }
-        if (user?.isAdmin) { navigate("/AdminDashboard"); return; }
-        // Dual-identity account (picked vendor/coordinator at signup, or
-        // currently viewing the professional side) — show Personal/Professional/
-        // Logout instead of jumping straight to one of them.
-        const hasDualIdentity = !!user?.professional?.type || (() => {
-          try { return !!localStorage.getItem("tendr_personal_token"); } catch { return false; }
-        })();
-        if (hasDualIdentity) {
-          setBrowseOpen(false); setProductsOpen(false); setTipsOpen(false);
-          setProfileOpen(o => !o);
-          return;
-        }
-        // Vendor: Redux user has serviceType
-        if (user?.serviceType) {
-          navigate("/vendor/dashboard");
-          return;
-        }
-        navigate("/dashboard");
+        setBrowseOpen(false); setProductsOpen(false); setTipsOpen(false);
+        setMenuOpen(o => !o);
       }
     },
   ];
+
+  // Shared "go to your account" routing — used by the Menu sheet's
+  // Sign In/Sign Up row once the user is actually logged in.
+  const goToAccount = () => {
+    // Coordinator: separate localStorage-based auth (not in Redux)
+    if (!token) {
+      try {
+        if (localStorage.getItem("tendr_coordinator_token")) { navigate("/coordinator/dashboard"); return; }
+      } catch {}
+      navigate("/login");
+      return;
+    }
+    if (user?.isAdmin) { navigate("/AdminDashboard"); return; }
+    // Dual-identity account (picked vendor/coordinator at signup, or
+    // currently viewing the professional side) — show Personal/Professional/
+    // Logout instead of jumping straight to one of them.
+    const hasDualIdentity = !!user?.professional?.type || (() => {
+      try { return !!localStorage.getItem("tendr_personal_token"); } catch { return false; }
+    })();
+    if (hasDualIdentity) {
+      setProfileOpen(o => !o);
+      return;
+    }
+    // Vendor: Redux user has serviceType
+    if (user?.serviceType) {
+      navigate("/vendor/dashboard");
+      return;
+    }
+    navigate("/dashboard");
+  };
 
   return (
     <div className="mobile-bottom-nav-root">
@@ -383,21 +399,6 @@ function BottomNavInner() {
                 </button>
               ))}
             </div>
-
-            {/* Register as Vendor */}
-            <button
-              onClick={() => { goToListYourService(navigate, { user, token }); setBrowseOpen(false); }}
-              style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.06)", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)" }}
-              onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.12)"}
-              onTouchEnd={e => e.currentTarget.style.background = "rgba(196,122,46,0.06)"}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-              <div style={{ textAlign: "left" }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#7A4A1E" }}>Register as Vendor</div>
-                <div style={{ fontSize: 11, color: "#9B7450", marginTop: 1 }}>List your business on Tendr</div>
-              </div>
-              <span style={{ marginLeft: "auto", fontSize: 14, color: "#C47A2E" }}>→</span>
-            </button>
           </motion.div>
         </>
       )}
@@ -586,6 +587,66 @@ function BottomNavInner() {
               >
                 <span style={{ color: "#DC2626", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></>)}</span>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#DC2626" }}>Logout</div>
+              </button>
+            </div>
+          </motion.div>
+        </>
+      )}
+      </AnimatePresence>
+
+      {/* Menu sheet — Refer & Earn / Sign In-Sign Up / List Your Service */}
+      <AnimatePresence>
+      {menuOpen && (
+        <>
+          <motion.div key="menu-bd" initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }} transition={{ duration:0.18 }}
+            onClick={() => setMenuOpen(false)}
+            style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
+          <motion.div key="menu-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
+            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
+              <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
+            </div>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Menu</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (!user?._id) { navigate("/login", { state: { returnTo: "/dashboard#refer-earn" } }); }
+                  else { navigate("/dashboard"); setTimeout(() => document.getElementById("refer-earn")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400); }
+                }}
+                style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.15)", background: "#fff", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)", textAlign: "left" }}
+                onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
+                onTouchEnd={e => e.currentTarget.style.background = "#fff"}
+              >
+                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></>)}</span>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Refer & Earn</div>
+                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Invite friends, earn rewards</div>
+                </div>
+              </button>
+              <button
+                onClick={() => { setMenuOpen(false); goToAccount(); }}
+                style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.15)", background: "#fff", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)", textAlign: "left" }}
+                onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
+                onTouchEnd={e => e.currentTarget.style.background = "#fff"}
+              >
+                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>)}</span>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{token ? "My Account" : "Sign Up / Sign In"}</div>
+                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{token ? "View your dashboard" : "Create an account or log in"}</div>
+                </div>
+              </button>
+              <button
+                onClick={() => { setMenuOpen(false); goToListYourService(navigate, { user, token }); }}
+                style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.06)", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)", textAlign: "left" }}
+                onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.12)"}
+                onTouchEnd={e => e.currentTarget.style.background = "rgba(196,122,46,0.06)"}
+              >
+                <span style={{ color: "#C47A2E", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></>)}</span>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#7A4A1E" }}>List Your Service</div>
+                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Register as a vendor on Tendr</div>
+                </div>
               </button>
             </div>
           </motion.div>
