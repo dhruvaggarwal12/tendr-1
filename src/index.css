@@ -5,6 +5,47 @@
   @apply font-kulfam;
 } */
 
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS
+   Single source of truth for brand color, spacing,
+   radius and shadow values. Nothing reads from these
+   yet — this is additive only, existing styles are
+   untouched. New and migrated styles should use these
+   instead of typing raw numbers.
+───────────────────────────────────────────── */
+:root {
+  /* Brand color */
+  --color-gold: #C47A2E;
+  --color-gold-light: #CCAB4A;
+  --color-text-dark: #2C1A0E;
+  --color-text-muted: #6B3A1F; /* canonical — legacy near-duplicates still in use: #9B7450, #7A5535, #5a3a1a */
+  --color-surface: #FFFCF5;
+  --color-bg-start: #FAF5EE;
+  --color-bg-mid: #FDF8F1;
+  --color-bg-end: #F6EEE0;
+
+  /* Spacing scale (px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadow levels */
+  --shadow-subtle: 0 2px 16px rgba(196, 122, 46, 0.06);
+  --shadow-card: 0 4px 20px rgba(196, 122, 46, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-elevated: 0 8px 32px rgba(196, 122, 46, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
 /* ── Page transition fade-in (opacity only — no transform to avoid containing block) ── */
 @keyframes route-fade {
   from { opacity: 0; }
