@@ -230,7 +230,7 @@ function T5_SplitCard({ d }) {
 
         {d.events.length > 0 && (
           <div>
-            <div style={{ fontSize:9, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:8 }}>For</div>
+            <div style={{ fontSize:9, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:8 }}>For</div>
             <div style={{ display:'flex', flexDirection:'column', gap:4 }}>
               {d.events.slice(0,6).map(e => (
                 <div key={e} style={{ display:'flex', alignItems:'center', gap:8 }}>
@@ -244,7 +244,7 @@ function T5_SplitCard({ d }) {
 
         {d.phone && (
           <div style={{ background:`rgba(196,122,46,0.08)`, borderRadius:10, padding:'10px 14px', border:`1px solid rgba(196,122,46,0.2)` }}>
-            <div style={{ fontSize:9, color:'#9B7450', fontWeight:700, letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:3 }}>Contact</div>
+            <div style={{ fontSize:9, color:'rgba(107, 58, 31, 0.7)', fontWeight:700, letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:3 }}>Contact</div>
             <div style={{ fontSize:13, fontWeight:700, color:ink }}>📞 {d.phone}</div>
           </div>
         )}
@@ -393,19 +393,19 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
 
   return (
     <div style={{ fontFamily: font, color: ink }}>
-      <div style={{ fontSize: 13, color: '#9B7450', marginBottom: 20, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 20, lineHeight: 1.6 }}>
         Pick a template, fill in your details, and download a flyer to share with clients on WhatsApp or Instagram.
       </div>
 
       {/* ── Template picker ── */}
       <div style={{ marginBottom: 24 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Choose Template</div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Choose Template</div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           {TEMPLATES.map(t => (
             <button key={t.id} onClick={() => setSel(t.id)}
               style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, padding: '12px 14px', borderRadius: 12, border: sel === t.id ? `2px solid ${gold}` : '1.5px solid rgba(196,122,46,0.18)', background: sel === t.id ? 'rgba(196,122,46,0.06)' : '#fff', cursor: 'pointer', minWidth: 70, fontFamily: font }}>
               <span style={{ fontSize: 22 }}>{t.preview}</span>
-              <span style={{ fontSize: 10, fontWeight: 700, color: sel === t.id ? gold : '#9B7450' }}>{t.name}</span>
+              <span style={{ fontSize: 10, fontWeight: 700, color: sel === t.id ? gold : 'rgba(107, 58, 31, 0.7)' }}>{t.name}</span>
             </button>
           ))}
         </div>
@@ -430,7 +430,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <input type="color" value={accent} onChange={e => setAccent(e.target.value)}
                 style={{ width: 38, height: 38, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.3)', padding: 2, cursor: 'pointer', background: 'none' }} />
-              <span style={{ fontSize: 12, color: '#9B7450' }}>{accent}</span>
+              <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>{accent}</span>
               <button onClick={() => setAccent(gold)} style={{ fontSize: 11, color: gold, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Reset</button>
             </div>
           </Field>
@@ -449,7 +449,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
               {EVENT_OPTS.map(e => (
                 <button key={e} onClick={() => toggleEvent(e)}
-                  style={{ fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 100, border: events.includes(e) ? `1.5px solid ${gold}` : '1.5px solid rgba(196,122,46,0.2)', background: events.includes(e) ? `rgba(196,122,46,0.1)` : '#fff', color: events.includes(e) ? gold : '#9B7450', cursor: 'pointer', fontFamily: font }}>
+                  style={{ fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 100, border: events.includes(e) ? `1.5px solid ${gold}` : '1.5px solid rgba(196,122,46,0.2)', background: events.includes(e) ? `rgba(196,122,46,0.1)` : '#fff', color: events.includes(e) ? gold : 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', fontFamily: font }}>
                   {e}
                 </button>
               ))}
@@ -464,7 +464,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
 
         {/* ── Live preview ── */}
         <div style={{ flex: '0 0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-start' }}>Preview</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-start' }}>Preview</div>
           {/* Outer box is sized to the *scaled* (visual) dimensions so it reserves
               only that much layout space — transform:scale() on the inner box below
               doesn't shrink its own layout footprint, so without this wrapper the
@@ -486,7 +486,7 @@ const inp = { width: '100%', padding: '9px 12px', borderRadius: 9, border: '1.5p
 function Field({ label, children }) {
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>{label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>{label}</div>
       {children}
     </div>
   );

@@ -184,7 +184,7 @@ const Corporate = () => {
                   style={{
                     fontSize: 14,
                     fontWeight: 400,
-                    color: "#7A5535",
+                    color: "#6B3A1F",
                     margin: 0,
                     lineHeight: 1.55,
                   }}

@@ -46,7 +46,7 @@ const PaymentFailedPage = () => {
           </p>
 
           {amount && (
-            <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 28px" }}>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 28px" }}>
               Amount: <strong style={{ color: "#1C1C1C" }}>₹{Number(amount).toLocaleString("en-IN")}</strong>
             </p>
           )}
@@ -69,13 +69,13 @@ const PaymentFailedPage = () => {
 
             <button
               onClick={() => navigate("/")}
-              style={{ width: "100%", padding: "10px", borderRadius: 12, border: "none", background: "transparent", color: "#9B7450", fontSize: 13, cursor: "pointer", fontFamily: font }}
+              style={{ width: "100%", padding: "10px", borderRadius: 12, border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", fontFamily: font }}
             >
               Return to Home
             </button>
           </div>
 
-          <p style={{ fontSize: 13, color: "#9B7450" }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>
             Need help?{" "}
             <a href="https://wa.me/919211668427" target="_blank" rel="noopener noreferrer"
               style={{ color: "#C47A2E", fontWeight: 600, textDecoration: "none" }}>

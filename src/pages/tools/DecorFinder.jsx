@@ -416,13 +416,13 @@ export default function DecorFinder() {
             <div style={{ padding: "20px 22px 24px" }}>
               <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>{decorQV.vendorName}</h2>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-                {vendorMap[decorQV.vendorId]?.avgReviewScore > 0 && <div style={{ fontSize: 12, color: "#7A5535", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "4px 11px", border: "1px solid rgba(196,122,46,0.12)" }}>⭐ {vendorMap[decorQV.vendorId].avgReviewScore.toFixed(1)}</div>}
+                {vendorMap[decorQV.vendorId]?.avgReviewScore > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "4px 11px", border: "1px solid rgba(196,122,46,0.12)" }}>⭐ {vendorMap[decorQV.vendorId].avgReviewScore.toFixed(1)}</div>}
                 {vendorMap[decorQV.vendorId]?.price > 0 && <div style={{ fontSize: 12, color: "#C47A2E", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "4px 11px", border: "1px solid rgba(196,122,46,0.12)", fontWeight: 700 }}>₹{Number(vendorMap[decorQV.vendorId].price).toLocaleString("en-IN")}+</div>}
               </div>
               {/* Portfolio */}
               {decorQV.photos?.length > 1 && (
                 <div style={{ marginBottom: 18 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Portfolio</p>
+                  <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Portfolio</p>
                   <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 4 }}>
                     {decorQV.photos.slice(0, 6).map((p, i) => <img key={i} src={p.imageUrl} alt="" style={{ width: 82, height: 66, objectFit: "cover", borderRadius: 9, flexShrink: 0, border: "1.5px solid rgba(196,122,46,0.12)" }} />)}
                   </div>
@@ -452,7 +452,7 @@ export default function DecorFinder() {
           <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 100001, background: "#FFFCF5", borderRadius: 20, width: "min(95vw,440px)", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", fontFamily: font, overflow: "hidden" }}>
             <div style={{ padding: "16px 22px 12px", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
               <h3 style={{ fontSize: 16, fontWeight: 900, color: "#2C1A0E", margin: "0 0 2px" }}>Quick Event Details</h3>
-              <p style={{ fontSize: 11.5, color: "#9B7450", margin: 0 }}>
+              <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
                 {miniFormAction === 'profile' ? `Viewing: ${miniFormVendor.vendorName || miniFormVendor.name}` : `Chatting with: ${miniFormVendor.vendorName || miniFormVendor.name}`}
               </p>
             </div>
@@ -510,7 +510,7 @@ export default function DecorFinder() {
                 <div style={{ fontSize: 12, color: "#C47A2E", fontWeight: 700, marginBottom: 4 }}>★ {vendorMap[vendorProfile.vendorId].avgReviewScore.toFixed(1)}</div>
               )}
               {vendorMap[vendorProfile.vendorId]?.price > 0 && (
-                <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 10 }}>Starts from ₹{Number(vendorMap[vendorProfile.vendorId].price).toLocaleString("en-IN")}</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>Starts from ₹{Number(vendorMap[vendorProfile.vendorId].price).toLocaleString("en-IN")}</div>
               )}
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <button onClick={() => { setVendorProfile(null); openChatForm({ _id: vendorProfile.vendorId, name: vendorProfile.vendorName, serviceType: "Decorator" }); }}
@@ -540,22 +540,22 @@ export default function DecorFinder() {
             </div>
             <div style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>What's the event?</label>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>What's the event?</label>
                 <input type="text" placeholder="e.g. Birthday party, wedding, anniversary..." value={chatForm.eventType} onChange={e => setChatForm(p => ({ ...p, eventType: e.target.value }))}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
               </div>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>How many guests?</label>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>How many guests?</label>
                 <input type="number" placeholder="Approximate is fine" value={chatForm.guests} onChange={e => setChatForm(p => ({ ...p, guests: e.target.value }))}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
               </div>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>Event date</label>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>Event date</label>
                 <input type="date" value={chatForm.date} onChange={e => setChatForm(p => ({ ...p, date: e.target.value }))} min={new Date().toISOString().split('T')[0]}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
               </div>
               <div>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>Anything specific? <span style={{ textTransform: "none", fontWeight: 500 }}>(optional)</span></label>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>Anything specific? <span style={{ textTransform: "none", fontWeight: 500 }}>(optional)</span></label>
                 <textarea placeholder="Colour preferences, must-have elements, reference photos..." value={chatForm.requirements} onChange={e => setChatForm(p => ({ ...p, requirements: e.target.value }))}
                   rows={2} style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", resize: "vertical", boxSizing: "border-box" }} />
               </div>
@@ -574,7 +574,7 @@ export default function DecorFinder() {
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div style={{ fontSize: 38, marginBottom: 8 }}>🎨</div>
           <h1 style={{ fontSize: 24, fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.02em" }}>Find Your Perfect Décor</h1>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Answer {QUIZ_STEPS.length} quick questions → get your perfect décor match</p>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Answer {QUIZ_STEPS.length} quick questions → get your perfect décor match</p>
         </div>
 
         {/* ── QUIZ ── */}
@@ -593,12 +593,12 @@ export default function DecorFinder() {
                     <div key={i} style={{ width: i === qIdx ? 20 : 7, height: 7, borderRadius: 100, background: i < qIdx ? "#C47A2E" : i === qIdx ? "#CCAB4A" : "rgba(196,122,46,0.15)", transition: "all 0.3s" }} />
                   ))}
                 </div>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", marginLeft: 4 }}>{qIdx + 1} of {QUIZ_STEPS.length}</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginLeft: 4 }}>{qIdx + 1} of {QUIZ_STEPS.length}</span>
               </div>
 
               {/* Question */}
               <h2 style={{ fontSize: 20, fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", lineHeight: 1.3, letterSpacing: "-0.01em" }}>{currentStep.q}</h2>
-              {currentStep.sub && <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 22px", fontStyle: "italic" }}>{currentStep.sub}</p>}
+              {currentStep.sub && <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 22px", fontStyle: "italic" }}>{currentStep.sub}</p>}
               {!currentStep.sub && <div style={{ marginBottom: 22 }} />}
 
               {/* Options grid */}
@@ -636,7 +636,7 @@ export default function DecorFinder() {
                       {/* Text content */}
                       <div style={{ padding: "10px 12px 12px", flex: 1 }}>
                         <div style={{ fontSize: 14, fontWeight: 800, color: isSelected ? "#C47A2E" : "#2C1A0E", lineHeight: 1.3, marginBottom: 3 }}>{opt.label}</div>
-                        {opt.sub && <div style={{ fontSize: 11, color: isSelected ? "rgba(196,122,46,0.75)" : "#9B7450", lineHeight: 1.35 }}>{opt.sub}</div>}
+                        {opt.sub && <div style={{ fontSize: 11, color: isSelected ? "rgba(196,122,46,0.75)" : "rgba(107, 58, 31, 0.7)", lineHeight: 1.35 }}>{opt.sub}</div>}
                       </div>
                       {isSelected && (
                         <div style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: "#C47A2E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", fontWeight: 800, boxShadow: "0 2px 6px rgba(196,122,46,0.4)" }}>✓</div>
@@ -648,7 +648,7 @@ export default function DecorFinder() {
 
               {qIdx > 0 && (
                 <button onClick={() => setQIdx(qIdx - 1)}
-                  style={{ marginTop: 16, background: "none", border: "none", color: "#9B7450", fontSize: 13, cursor: "pointer", fontFamily: font, padding: 0 }}>
+                  style={{ marginTop: 16, background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", fontFamily: font, padding: 0 }}>
                   ← Previous question
                 </button>
               )}
@@ -743,13 +743,13 @@ export default function DecorFinder() {
                             </button>
                             <div style={{ display: "flex", gap: 8, marginTop: 2, flexWrap: "wrap" }}>
                               {vInfo.avgReviewScore > 0 && <span style={{ fontSize: 10, color: "#C47A2E" }}>★ {vInfo.avgReviewScore.toFixed(1)}</span>}
-                              {vInfo.price > 0 && <span style={{ fontSize: 10, color: "#9B7450" }}>from ₹{Number(vInfo.price).toLocaleString("en-IN")}</span>}
+                              {vInfo.price > 0 && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>from ₹{Number(vInfo.price).toLocaleString("en-IN")}</span>}
                               {wb !== null && <span style={{ fontSize: 10, fontWeight: 700, color: wb ? "#16a34a" : "#b45309" }}>{wb ? "✓ In budget" : "↑ Above"}</span>}
                             </div>
                           </div>
                           {vendors.length > 1 && (
                             <>
-                              <span style={{ fontSize: 10, color: "#9B7450", flexShrink: 0 }}>{safeIdx + 1}/{vendors.length}</span>
+                              <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>{safeIdx + 1}/{vendors.length}</span>
                               <button onClick={goNext}
                                 style={{ width: 28, height: 28, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>›</button>
                             </>
@@ -807,7 +807,7 @@ export default function DecorFinder() {
                       </div>
                       {/* Copy to chat button */}
                       <button onClick={() => copyItems(theme)}
-                        style={{ marginTop: 10, width: "100%", padding: "8px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.2)", background: copied === `copy_${theme}` ? "rgba(34,197,94,0.08)" : "rgba(196,122,46,0.04)", color: copied === `copy_${theme}` ? "#15803d" : "#9B7450", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
+                        style={{ marginTop: 10, width: "100%", padding: "8px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.2)", background: copied === `copy_${theme}` ? "rgba(34,197,94,0.08)" : "rgba(196,122,46,0.04)", color: copied === `copy_${theme}` ? "#15803d" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
                         {copied === `copy_${theme}` ? "✓ Copied!" : "→ Copy this list to send on chat"}
                       </button>
                       <button onClick={() => goToVendors(theme)}

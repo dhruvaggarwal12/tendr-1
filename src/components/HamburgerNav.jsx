@@ -663,7 +663,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 <button onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
               </div>
               {savedList.length === 0 ? (
-                <div style={{ padding: "40px 24px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>No saved vendors yet.</div>
+                <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No saved vendors yet.</div>
               ) : (
                 <div style={{ overflowY: "auto", padding: "10px 16px", flex: 1 }}>
                   {savedList.map(v => (
@@ -671,7 +671,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                       {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: "rgba(196,122,46,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 14 }}>{v.name}</div>
-                        <div style={{ fontSize: 11, color: "#9B7450" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
                       </div>
                       <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                         <button onClick={() => openSavedVendor(v)}
@@ -694,7 +694,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 401, background: "#FFFCF5", borderRadius: 20, width: "min(95vw,440px)", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", fontFamily: font, overflow: "hidden" }}>
               <div style={{ padding: "16px 22px 12px", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
                 <h3 style={{ fontSize: 16, fontWeight: 900, color: "#2C1A0E", margin: "0 0 2px" }}>Quick Event Details</h3>
-                <p style={{ fontSize: 11.5, color: "#9B7450", margin: 0 }}>Viewing: <strong>{savedVendorTarget.name}</strong> · {savedVendorTarget.serviceType}</p>
+                <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Viewing: <strong>{savedVendorTarget.name}</strong> · {savedVendorTarget.serviceType}</p>
               </div>
               <form onSubmit={(e) => {
                 e.preventDefault();
@@ -935,12 +935,12 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   {sec.items.map(item => (
                     item.comingSoon ? (
                       <div key={item.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 20px", opacity: 0.5 }}>
-                        <span style={{ fontSize: 14, color: "#9B7450", fontFamily: font }}>{item.label}</span>
+                        <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>{item.label}</span>
                         <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.1)", color: "#C47A2E", padding: "2px 7px", borderRadius: 20 }}>Coming Soon</span>
                       </div>
                     ) : item.disabled ? (
                       <div key={item.label} title="Fill your event details first" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 20px", opacity: 0.4, cursor: "not-allowed" }}>
-                        <span style={{ fontSize: 14, color: "#9B7450", fontFamily: font }}>{item.label}</span>
+                        <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>{item.label}</span>
                         <span style={{ fontSize: 9, fontWeight: 700, color: "#C47A2E" }}>fill form first</span>
                       </div>
                     ) : (
@@ -998,11 +998,11 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   Play Store review, not just present somewhere on the website. */}
               <div style={{ display: "flex", justifyContent: "center", gap: 14, marginBottom: 10 }}>
                 <button onClick={() => { navigate("/privacy"); close(); }}
-                  style={{ background: "none", border: "none", color: "#9B7450", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+                  style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
                   Privacy Policy
                 </button>
                 <button onClick={() => { navigate("/terms"); close(); }}
-                  style={{ background: "none", border: "none", color: "#9B7450", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
+                  style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
                   Terms of Service
                 </button>
               </div>
@@ -1026,7 +1026,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               <button onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
             {savedList.length === 0 ? (
-              <div style={{ padding: "40px 24px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>No saved vendors yet.<br />Tap ♡ on any vendor card to save them here.</div>
+              <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No saved vendors yet.<br />Tap ♡ on any vendor card to save them here.</div>
             ) : (
               <div style={{ overflowY: "auto", padding: "10px 16px", flex: 1 }}>
                 {savedList.map(v => (
@@ -1034,7 +1034,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                     {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: "rgba(196,122,46,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 14, textAlign: "left" }}>{v.name}</div>
-                      <div style={{ fontSize: 11, color: "#9B7450", textAlign: "left" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
+                      <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "left" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
                     </div>
                     <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                       <button onClick={() => { setBookmarksOpen(false); navigate(`/vendor/${v._id}`); }}
@@ -1096,7 +1096,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 1000, background: "#FFFCF5", borderRadius: 20, padding: "32px 28px", width: "90%", maxWidth: 400, boxShadow: "0 20px 60px rgba(139,69,19,0.2)", fontFamily: font, textAlign: "center" }}>
             <div style={{ fontSize: 40, marginBottom: 14 }}>🎉</div>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: "#2C1A0E", margin: "0 0 10px", letterSpacing: "-0.01em" }}>Ready to confirm?</h2>
-            <p style={{ fontSize: 14, color: "#9B7450", lineHeight: 1.65, margin: "0 0 24px" }}>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.65, margin: "0 0 24px" }}>
               Do you want to complete your booking, add more vendors, or go back home?
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -1114,7 +1114,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               </button>
               <button
                 onClick={() => { setReviewPopup(false); navigate("/"); }}
-                style={{ width: "100%", padding: "10px", borderRadius: 12, border: "none", background: "transparent", color: "#9B7450", fontSize: 13, cursor: "pointer", fontFamily: font }}
+                style={{ width: "100%", padding: "10px", borderRadius: 12, border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", fontFamily: font }}
               >
                 Return to Home
               </button>

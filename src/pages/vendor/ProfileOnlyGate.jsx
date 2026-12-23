@@ -70,7 +70,7 @@ export default function ProfileOnlyGate({ comingSoonNotice }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <div style={{ fontSize: 20, fontWeight: 800, color: INK }}>My Profile</div>
           <button onClick={() => dispatch(logout()).then(() => navigate("/"))}
-            style={{ background: "none", border: "none", color: "#9B7450", fontSize: 12.5, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+            style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 12.5, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
             Log out
           </button>
         </div>
@@ -102,7 +102,7 @@ export default function ProfileOnlyGate({ comingSoonNotice }) {
                 {upgrading ? "Opening checkout…" : "Unlock for 30 days — ₹399"}
               </button>
             </div>
-            <div style={{ fontSize: 11.5, color: "#9B7450", marginTop: 10 }}>
+            <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 10 }}>
               ₹399 unlocks the dashboard for 30 days. It doesn't auto-renew — come back and pay again anytime to keep it unlocked, your data stays exactly as you left it.
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function ProfileOnlyGate({ comingSoonNotice }) {
         <div style={{ display: "flex", gap: 2, marginBottom: 16, borderBottom: "2px solid rgba(196,122,46,0.1)" }}>
           {SECTIONS.map(([key, label]) => (
             <button key={key} onClick={() => setSection(key)}
-              style={{ padding: "8px 16px", border: "none", background: "transparent", fontFamily: font, fontSize: 13, fontWeight: section === key ? 700 : 500, color: section === key ? GOLD : "#9B7450", cursor: "pointer", borderBottom: section === key ? `2.5px solid ${GOLD}` : "2.5px solid transparent", marginBottom: -2, transition: "all 0.15s" }}>
+              style={{ padding: "8px 16px", border: "none", background: "transparent", fontFamily: font, fontSize: 13, fontWeight: section === key ? 700 : 500, color: section === key ? GOLD : "rgba(107, 58, 31, 0.7)", cursor: "pointer", borderBottom: section === key ? `2.5px solid ${GOLD}` : "2.5px solid transparent", marginBottom: -2, transition: "all 0.15s" }}>
               {label}
             </button>
           ))}

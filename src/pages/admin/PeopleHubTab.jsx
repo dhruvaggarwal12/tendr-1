@@ -264,13 +264,13 @@ export default function PeopleHubTab({
               )}
             </div>
 
-            <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: "#5a3a1a" }}>
+            <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: "#6B3A1F" }}>
               <span>📞 {app.phoneNumber}</span>
               {app.whatsappNumber && app.whatsappNumber !== app.phoneNumber && <span>💬 {app.whatsappNumber}</span>}
               {app.email && <span>✉️ {app.email}</span>}
             </div>
 
-            <div style={{ fontSize: 12, color: "#9B7450", marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 4 }}>
               📍 {app.city || app.address || "—"} · {app.createdAt ? new Date(app.createdAt).toLocaleDateString("en-IN") : "—"}
               {isCoord && app.experience && ` · ${app.experience}`}
               {isCoord && app.eventsPerMonth && ` · ${app.eventsPerMonth} events/mo`}
@@ -287,7 +287,7 @@ export default function PeopleHubTab({
 
             {/* Coordinator bio */}
             {isCoord && app.bio && (
-              <p style={{ fontSize: 12.5, color: "#5A3A1A", lineHeight: 1.6, margin: "8px 0 0", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #4F46E5" }}>
+              <p style={{ fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.6, margin: "8px 0 0", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #4F46E5" }}>
                 {app.bio}
               </p>
             )}
@@ -363,7 +363,7 @@ export default function PeopleHubTab({
             </div>
             <div>
               <p style={{ margin: 0, fontWeight: 800, color: "#2C1A0E", fontSize: 15 }}>{c.name}</p>
-              <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#9B7450" }}>
+              <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>
                 {c.city}{c.experience ? ` · ${c.experience}` : ""}{c.eventsPerMonth ? ` · ${c.eventsPerMonth} events/mo` : ""}
               </p>
             </div>
@@ -390,7 +390,7 @@ export default function PeopleHubTab({
             ...(c.referralCode ? [["🔑 Referral", c.referralCode]] : []),
           ].map(([k, v]) => (
             <div key={k} style={{ background: "#F8F4EF", borderRadius: 8, padding: "6px 10px" }}>
-              <p style={{ margin: 0, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+              <p style={{ margin: 0, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
               <p style={{ margin: "2px 0 0", fontSize: 12, fontWeight: 700, color: "#2C1A0E", wordBreak: "break-all" }}>{v || "—"}</p>
             </div>
           ))}
@@ -418,7 +418,7 @@ export default function PeopleHubTab({
               ["🏠 Organized events?", c.hasOrganizedEvents === "Yes" ? `Yes${c.eventsOrganizedCount ? ` (${c.eventsOrganizedCount})` : ""}` : c.hasOrganizedEvents],
             ].filter(([, v]) => v).map(([k, v]) => (
               <div key={k} style={{ background: "#F8F4EF", borderRadius: 8, padding: "6px 10px" }}>
-                <p style={{ margin: 0, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                <p style={{ margin: 0, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                 <p style={{ margin: "2px 0 0", fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{v}</p>
               </div>
             ))}
@@ -445,7 +445,7 @@ export default function PeopleHubTab({
         )}
 
         {c.customerInteractionComfort > 0 && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 10, fontSize: 11, color: "#9B7450" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 10, fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>
             <span>Customers {c.customerInteractionComfort}/5</span>
             <span>Calls {c.callComfort}/5</span>
             <span>In-person {c.inPersonMeetingComfort}/5</span>
@@ -454,13 +454,13 @@ export default function PeopleHubTab({
         )}
 
         {c.planningExperience && (
-          <p style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5, margin: "0 0 10px" }}>
-            <strong style={{ color: "#5A3A1A" }}>Experience: </strong>{c.planningExperience}
+          <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, margin: "0 0 10px" }}>
+            <strong style={{ color: "#6B3A1F" }}>Experience: </strong>{c.planningExperience}
           </p>
         )}
 
         {c.bio && (
-          <p style={{ fontSize: 12.5, color: "#5A3A1A", lineHeight: 1.6, margin: "0 0 10px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid " + GOLD }}>
+          <p style={{ fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.6, margin: "0 0 10px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid " + GOLD }}>
             {c.bio}
           </p>
         )}
@@ -496,7 +496,7 @@ export default function PeopleHubTab({
         )}
         <div style={{ minWidth: 0 }}>
           <p style={{ margin: 0, fontWeight: 800, color: "#2C1A0E", fontSize: 15, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name}</p>
-          <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#9B7450" }}>{v.city || "—"} · {v.phoneNumber || v.phone || "—"}</p>
+          <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{v.city || "—"} · {v.phoneNumber || v.phone || "—"}</p>
         </div>
       </div>
       <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", flexShrink: 0 }}>
@@ -529,7 +529,7 @@ export default function PeopleHubTab({
             onClick={e => e.stopPropagation()}>
             <p style={{ fontSize: 13, fontWeight: 700, color: GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>SMS sent ✓</p>
             <p style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 12 }}>Also send on WhatsApp?</p>
-            <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "12px 14px", fontSize: 13, color: "#5a3a1a", lineHeight: 1.6, marginBottom: 18, whiteSpace: "pre-wrap" }}>{waPopup.msg}</div>
+            <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "12px 14px", fontSize: 13, color: "#6B3A1F", lineHeight: 1.6, marginBottom: 18, whiteSpace: "pre-wrap" }}>{waPopup.msg}</div>
             <div style={{ display: "flex", gap: 10 }}>
               <a href={`https://wa.me/91${waPopup.phone}?text=${encodeURIComponent(waPopup.msg)}`}
                 target="_blank" rel="noopener noreferrer"
@@ -538,7 +538,7 @@ export default function PeopleHubTab({
                 Send on WhatsApp
               </a>
               <button type="button" onClick={() => setWaPopup(null)}
-                style={{ padding: "11px 18px", borderRadius: 10, border: "1.5px solid #E5D5C0", background: "#F9F6F1", color: "#9B7450", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: F }}>
+                style={{ padding: "11px 18px", borderRadius: 10, border: "1.5px solid #E5D5C0", background: "#F9F6F1", color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: F }}>
                 Skip
               </button>
             </div>
@@ -551,7 +551,7 @@ export default function PeopleHubTab({
         <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", fontFamily: F, marginBottom: 4 }}>
           👥 People Hub
         </h2>
-        <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F }}>
+        <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
           Manage artist &amp; coordinator registrations, performers on platform, and chat assignments.
         </p>
       </div>
@@ -562,7 +562,7 @@ export default function PeopleHubTab({
           <div key={s.label} style={{ background: CARD, borderRadius: 12, padding: "14px 16px", border: "1.5px solid rgba(196,122,46,0.15)", boxShadow: "0 2px 8px rgba(44,26,14,0.04)" }}>
             <div style={{ fontSize: 20, marginBottom: 4 }}>{s.icon}</div>
             <div style={{ fontSize: 24, fontWeight: 800, color: s.color, fontFamily: F, lineHeight: 1 }}>{s.value}</div>
-            <div style={{ fontSize: 11, color: "#9B7450", fontFamily: F, marginTop: 4, lineHeight: 1.3 }}>{s.label}</div>
+            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginTop: 4, lineHeight: 1.3 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -614,7 +614,7 @@ export default function PeopleHubTab({
                 padding: "8px 18px", borderRadius: 100, fontSize: 13, fontWeight: 700, fontFamily: F,
                 cursor: "pointer",
                 background: subTab === val ? GOLD : "transparent",
-                color: subTab === val ? "#fff" : "#9B7450",
+                color: subTab === val ? "#fff" : "rgba(107, 58, 31, 0.7)",
                 border: subTab === val ? "none" : "1.5px solid #E5D5C0",
                 transition: "all .15s",
                 display: "flex", alignItems: "center", gap: 6,
@@ -638,7 +638,7 @@ export default function PeopleHubTab({
       {/* ─── APPLICATIONS > VENDORS ─────────────────────────────────────── */}
       {section === "applications" && subTab === "vendors" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             New business/vendor applications — Caterer, Decorator, DJ, Photographer, etc. — newest first.
           </p>
 
@@ -657,7 +657,7 @@ export default function PeopleHubTab({
             ].map(([val, lbl, cnt]) => (
               <button
                 key={val} onClick={() => setAppFilter(val)}
-                style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: appFilter === val ? GOLD : "#fff", color: appFilter === val ? "#fff" : "#9B7450", border: appFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}
+                style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: appFilter === val ? GOLD : "#fff", color: appFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)", border: appFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}
               >
                 {lbl}
                 <span style={{ fontSize: 10, background: appFilter === val ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: appFilter === val ? "#fff" : GOLD, borderRadius: 100, padding: "1px 6px" }}>{cnt}</span>
@@ -666,7 +666,7 @@ export default function PeopleHubTab({
           </div>
 
           {filteredBusinessApps.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "56px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "56px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E", marginBottom: 4 }}>No vendor applications found</p>
               <p style={{ fontSize: 13 }}>New Caterer/Decorator/DJ/Photographer etc. applications appear here automatically.</p>
@@ -682,7 +682,7 @@ export default function PeopleHubTab({
       {/* ─── APPLICATIONS > PERFORMERS ──────────────────────────────────── */}
       {section === "applications" && subTab === "performers" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             New artist/performer applications — Singer, Band, Anchor, Choreographer, Musician, Emcee etc. — newest first.
           </p>
 
@@ -701,7 +701,7 @@ export default function PeopleHubTab({
             ].map(([val, lbl, cnt]) => (
               <button
                 key={val} onClick={() => setPerfAppFilter(val)}
-                style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: perfAppFilter === val ? GOLD : "#fff", color: perfAppFilter === val ? "#fff" : "#9B7450", border: perfAppFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}
+                style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: perfAppFilter === val ? GOLD : "#fff", color: perfAppFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)", border: perfAppFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}
               >
                 {lbl}
                 <span style={{ fontSize: 10, background: perfAppFilter === val ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: perfAppFilter === val ? "#fff" : GOLD, borderRadius: 100, padding: "1px 6px" }}>{cnt}</span>
@@ -710,7 +710,7 @@ export default function PeopleHubTab({
           </div>
 
           {filteredPerformerApps.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "56px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "56px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E", marginBottom: 4 }}>No performer applications found</p>
               <p style={{ fontSize: 13 }}>New Singer/Band/Anchor/Choreographer etc. applications appear here automatically.</p>
@@ -726,7 +726,7 @@ export default function PeopleHubTab({
       {/* ─── APPLICATIONS > COORDINATORS ────────────────────────────────── */}
       {section === "applications" && subTab === "coordinators" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             New Event Coordinator applications — approve to move them into Active and activate their login.
           </p>
           <div style={{ display: "flex", gap: 10, marginBottom: 16, flexWrap: "wrap", alignItems: "center" }}>
@@ -739,7 +739,7 @@ export default function PeopleHubTab({
               const cnt = val === "all" ? pendingOrRejectedCoords.length : pendingOrRejectedCoords.filter(c => c.status === val).length;
               return (
                 <button key={val} onClick={() => setCoordFilter(val)}
-                  style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? GOLD : "#fff", color: coordFilter === val ? "#fff" : "#9B7450", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}>
+                  style={{ padding: "7px 14px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? GOLD : "#fff", color: coordFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 5 }}>
                   {lbl}
                   <span style={{ fontSize: 10, background: coordFilter === val ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: coordFilter === val ? "#fff" : GOLD, borderRadius: 100, padding: "1px 6px" }}>{cnt}</span>
                 </button>
@@ -747,9 +747,9 @@ export default function PeopleHubTab({
             })}
           </div>
 
-          {!coordsLoaded && <p style={{ color: "#9B7450", fontFamily: F, fontSize: 13 }}>Loading coordinators…</p>}
+          {!coordsLoaded && <p style={{ color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontSize: 13 }}>Loading coordinators…</p>}
           {coordsLoaded && filteredCoords.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>📭</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No {coordFilter !== "all" ? coordFilter : ""} coordinator applications found</p>
             </div>
@@ -764,7 +764,7 @@ export default function PeopleHubTab({
       {/* ─── ACTIVE > VENDORS ───────────────────────────────────────────── */}
       {section === "active" && subTab === "vendors" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             Business/vendor accounts already registered and live on the platform.
           </p>
           <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
@@ -777,7 +777,7 @@ export default function PeopleHubTab({
               const cnt = t === "all" ? activeVendors.length : activeVendors.filter(v => v.serviceType === t).length;
               return (
                 <button key={t} onClick={() => setVendorActiveFilter(t)}
-                  style={{ padding: "6px 13px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: vendorActiveFilter === t ? GOLD : "#fff", color: vendorActiveFilter === t ? "#fff" : "#9B7450", border: vendorActiveFilter === t ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 4 }}>
+                  style={{ padding: "6px 13px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: vendorActiveFilter === t ? GOLD : "#fff", color: vendorActiveFilter === t ? "#fff" : "rgba(107, 58, 31, 0.7)", border: vendorActiveFilter === t ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 4 }}>
                   {t === "all" ? "All" : t}
                   <span style={{ fontSize: 10, background: vendorActiveFilter === t ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: vendorActiveFilter === t ? "#fff" : GOLD, borderRadius: 100, padding: "1px 6px" }}>{cnt}</span>
                 </button>
@@ -786,7 +786,7 @@ export default function PeopleHubTab({
           </div>
 
           {filteredActiveVendors.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>🏪</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No vendors found</p>
             </div>
@@ -801,7 +801,7 @@ export default function PeopleHubTab({
       {/* ─── ACTIVE > PERFORMERS ────────────────────────────────────────── */}
       {section === "active" && subTab === "performers" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             Performers already registered and live on the platform.
           </p>
           <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
@@ -814,7 +814,7 @@ export default function PeopleHubTab({
               const cnt = t === "all" ? performers.length : performers.filter(v => v.serviceType === t).length;
               return (
                 <button key={t} onClick={() => setPerfFilter(t)}
-                  style={{ padding: "6px 13px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: perfFilter === t ? GOLD : "#fff", color: perfFilter === t ? "#fff" : "#9B7450", border: perfFilter === t ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 4 }}>
+                  style={{ padding: "6px 13px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: perfFilter === t ? GOLD : "#fff", color: perfFilter === t ? "#fff" : "rgba(107, 58, 31, 0.7)", border: perfFilter === t ? "none" : "1.5px solid #E5D5C0", display: "flex", alignItems: "center", gap: 4 }}>
                   {t === "all" ? "All" : t}
                   <span style={{ fontSize: 10, background: perfFilter === t ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: perfFilter === t ? "#fff" : GOLD, borderRadius: 100, padding: "1px 6px" }}>{cnt}</span>
                 </button>
@@ -823,7 +823,7 @@ export default function PeopleHubTab({
           </div>
 
           {filteredPerformers.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>🎤</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No performers found</p>
               <p style={{ fontSize: 13 }}>Registered performers with types like Anchor, Band, Vocalist etc. appear here.</p>
@@ -839,7 +839,7 @@ export default function PeopleHubTab({
       {/* ─── ACTIVE > COORDINATORS ──────────────────────────────────────── */}
       {section === "active" && subTab === "coordinators" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             Approved, active coordinators.
           </p>
           <div style={{ display: "flex", gap: 10, marginBottom: 16, flexWrap: "wrap", alignItems: "center" }}>
@@ -851,7 +851,7 @@ export default function PeopleHubTab({
           </div>
 
           {coordsLoaded && filteredCoords.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>📭</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No active coordinators yet</p>
             </div>
@@ -866,12 +866,12 @@ export default function PeopleHubTab({
       {/* ─── CHAT TRANSFERS ─────────────────────────────────────────────── */}
       {section === "chats" && (
         <div>
-          <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>
             Chats transferred to a coordinator. <strong style={{ color: "#2C1A0E" }}>{coordAssignedChats.length}</strong> total.
           </p>
 
           {coordAssignedChats.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>💬</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No chats transferred yet</p>
               <p style={{ fontSize: 13 }}>When you transfer a chat request to a coordinator it appears here.</p>
@@ -886,7 +886,7 @@ export default function PeopleHubTab({
                     <p style={{ margin: 0, fontWeight: 800, color: "#2C1A0E", fontSize: 15 }}>
                       {c.customerName || c.customerId?.name || "Customer"}
                     </p>
-                    <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#9B7450" }}>
+                    <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>
                       {c.eventType || "Event"} · {c.date ? new Date(c.date).toLocaleDateString("en-IN") : "—"}
                     </p>
                   </div>
@@ -902,7 +902,7 @@ export default function PeopleHubTab({
                     ["📞 Phone",       c.customerPhone || c.customerId?.phoneNumber || "—"],
                   ].map(([k, v]) => (
                     <div key={k} style={{ background: "#F8F4EF", borderRadius: 8, padding: "6px 10px" }}>
-                      <p style={{ margin: 0, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                      <p style={{ margin: 0, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                       <p style={{ margin: "2px 0 0", fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{v}</p>
                     </div>
                   ))}

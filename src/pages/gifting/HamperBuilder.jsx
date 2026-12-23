@@ -24,7 +24,7 @@ const BASES = [
   {
     id: "kraft", name: "Kraft Box", sub: "Eco Gift Box",
     hint: "Minimal & sustainable — for the thoughtful gifter",
-    palette: { body: "#8B6540", bg: "#F5EDE0", rimBg: "#9B7450" },
+    palette: { body: "#8B6540", bg: "#F5EDE0", rimBg: "rgba(107, 58, 31, 0.7)" },
     zone: { top: "44%", left: "18%", width: "64%", height: "42%" },
   },
   {
@@ -160,7 +160,7 @@ function BaseStep({ onSelect }) {
         <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.9rem, 5.5vw, 2.8rem)", fontWeight: 600, color: INK, margin: 0, lineHeight: 1.08 }}>
           Choose your base
         </h1>
-        <p style={{ fontSize: 13.5, color: "#9B7450", margin: "10px 0 0", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 13.5, color: "rgba(107, 58, 31, 0.7)", margin: "10px 0 0", lineHeight: 1.6 }}>
           Slide to browse · the centred one is your pick
         </p>
       </motion.div>
@@ -209,7 +209,7 @@ function BaseStep({ onSelect }) {
               {/* Labels */}
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontSize: 17, fontWeight: 800, color: INK, marginBottom: 3 }}>{b.name}</div>
-                <div style={{ fontSize: 12, color: "#9B7450" }}>{b.sub}</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{b.sub}</div>
               </div>
             </motion.button>
           );
@@ -225,7 +225,7 @@ function BaseStep({ onSelect }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.28 }}
-            style={{ textAlign: "center", fontSize: 13, color: "#9B7450", marginBottom: 18, lineHeight: 1.6 }}
+            style={{ textAlign: "center", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 18, lineHeight: 1.6 }}
           >
             {base.hint}
           </motion.p>
@@ -295,7 +295,7 @@ function FillStep({ base, placedItems, activeCategory, setActiveCategory, addIte
         <button onClick={onBack} style={{ background: "none", border: "none", color: GOLD, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: FONT, padding: 0 }}>
           ← Base
         </button>
-        <div style={{ fontSize: 12, color: "#9B7450", fontWeight: 600 }}>
+        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>
           {base.name} · {placedItems.length} item{placedItems.length !== 1 ? "s" : ""}
         </div>
         <AnimatePresence>
@@ -464,7 +464,7 @@ function FillStep({ base, placedItems, activeCategory, setActiveCategory, addIte
               flexShrink: 0, padding: "6px 13px", borderRadius: 100,
               border: `1.5px solid ${activeCategory === c.id ? GOLD : "rgba(196,122,46,0.18)"}`,
               background: activeCategory === c.id ? GOLD : "#fff",
-              color: activeCategory === c.id ? "#fff" : "#7A5535",
+              color: activeCategory === c.id ? "#fff" : "#6B3A1F",
               fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: FONT,
               transition: "all 0.17s", whiteSpace: "nowrap",
             }}
@@ -562,7 +562,7 @@ function ReviewStep({ base, placedItems, total, onBack, onEnquire }) {
             <Svg color={base.palette.body} rimColor={base.palette.rimBg} />
           </div>
           <div style={{ fontSize: 18, fontWeight: 800, color: INK }}>Your {base.name} Hamper</div>
-          <div style={{ fontSize: 13, color: "#9B7450" }}>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>
             {placedItems.length} item{placedItems.length !== 1 ? "s" : ""} selected
           </div>
         </motion.div>
@@ -579,7 +579,7 @@ function ReviewStep({ base, placedItems, total, onBack, onEnquire }) {
                 <div style={{ fontSize: 13, fontWeight: 600, color: INK }}>{item.name}</div>
                 <div style={{ fontSize: 11, color: GOLD, fontWeight: 700, marginTop: 1 }}>
                   {fmt(item.price[0])}–{fmt(item.price[1])}
-                  {item.qty > 1 && <span style={{ color: "#9B7450", fontWeight: 600 }}> × {item.qty}</span>}
+                  {item.qty > 1 && <span style={{ color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}> × {item.qty}</span>}
                 </div>
               </div>
             </div>
@@ -592,7 +592,7 @@ function ReviewStep({ base, placedItems, total, onBack, onEnquire }) {
           padding: "15px 20px", marginBottom: 24,
           display: "flex", justifyContent: "space-between", alignItems: "center",
         }}>
-          <div style={{ fontSize: 13, color: "#9B7450", fontWeight: 600 }}>Estimated total</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>Estimated total</div>
           <div style={{ fontSize: 19, fontWeight: 800, color: INK }}>
             {fmt(total.min)}–{fmt(total.max)}
           </div>
@@ -612,7 +612,7 @@ function ReviewStep({ base, placedItems, total, onBack, onEnquire }) {
         >
           Enquire for this Hamper →
         </motion.button>
-        <p style={{ textAlign: "center", marginTop: 12, fontSize: 12, color: "#9B7450", lineHeight: 1.6 }}>
+        <p style={{ textAlign: "center", marginTop: 12, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6 }}>
           A vendor confirms price &amp; packaging within 2–4 hrs
         </p>
       </div>

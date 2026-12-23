@@ -36,7 +36,7 @@ export default function OccasionsPage() {
         <div style={{ position:"absolute", bottom:-30, right:-20, width:140, height:140, borderRadius:"50%", background:"rgba(96,165,250,0.07)", pointerEvents:"none" }} />
 
         {/* Back — the global top bar is hidden on this page, so this is the only way back */}
-        <button onClick={() => navigate(-1)} style={{ position:"absolute", top:"max(14px, env(safe-area-inset-top))", left:16, zIndex:2, width:34, height:34, borderRadius:"50%", border:"1.5px solid rgba(196,122,46,0.2)", background:"rgba(255,255,255,0.85)", color:"#9B7450", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
+        <button onClick={() => navigate(-1)} style={{ position:"absolute", top:"max(14px, env(safe-area-inset-top))", left:16, zIndex:2, width:34, height:34, borderRadius:"50%", border:"1.5px solid rgba(196,122,46,0.2)", background:"rgba(255,255,255,0.85)", color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
@@ -54,13 +54,13 @@ export default function OccasionsPage() {
             margin: "0 0 8px",
             letterSpacing: "0.01em",
           }}>What are you celebrating?</h1>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: "0 auto 20px", maxWidth: 360, lineHeight: 1.55 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 auto 20px", maxWidth: 360, lineHeight: 1.55 }}>
             Tap an occasion to explore décor ideas, gift suggestions and planning checklists.
           </p>
 
           {/* Search pill inside hero */}
           <div style={{ maxWidth: 380, margin: "0 auto", display: "flex", alignItems: "center", background: "#fff", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "0 16px", gap: 8 }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink: 0 }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink: 0 }}>
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             <input
@@ -71,7 +71,7 @@ export default function OccasionsPage() {
               style={{ flex: 1, border: "none", outline: "none", background: "transparent", fontSize: 14, fontFamily: font, color: "#2C1A0E", padding: "11px 0" }}
             />
             {search && (
-              <button onClick={() => setSearch("")} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 16, padding: 0, lineHeight: 1 }}>✕</button>
+              <button onClick={() => setSearch("")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, padding: 0, lineHeight: 1 }}>✕</button>
             )}
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function OccasionsPage() {
           <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.2)" }}>
             <div style={{ fontSize: 36, marginBottom: 10 }}>🎉</div>
             <p style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", margin: "0 0 4px" }}>No occasions found</p>
-            <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Try a different search term</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Try a different search term</p>
           </div>
         ) : (
           <>
@@ -158,7 +158,7 @@ export default function OccasionsPage() {
                 </div>
                 <div className="occ-pg-info" style={{ padding: "10px 13px 12px" }}>
                   <div className="occ-pg-name" style={{ fontSize: 13, fontWeight: 800, color: "#C47A2E", lineHeight: 1.25 }}>Your occasion not here?</div>
-                  <div style={{ fontSize: 10, color: "#9B7450", fontWeight: 500, marginTop: 3, lineHeight: 1.4 }}>Tell us about it — we'll help you plan it</div>
+                  <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500, marginTop: 3, lineHeight: 1.4 }}>Tell us about it — we'll help you plan it</div>
                 </div>
               </button>
             )}

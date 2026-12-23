@@ -198,7 +198,7 @@ const SecondaryFilters_ListingPage = ({
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {config.map(({ key, title, type, options }) => (
           <div key={key}>
-            <h4 style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>
+            <h4 style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>
               {title}
             </h4>
 
@@ -275,7 +275,7 @@ const SecondaryFilters_ListingPage = ({
 
         {/* Minimum Rating */}
         <div>
-          <h4 style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>
+          <h4 style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>
             Minimum Rating
           </h4>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

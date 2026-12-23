@@ -55,7 +55,7 @@ export default function MemoriesPage() {
       {/* Product grid */}
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 16px 120px" }}>
         {products.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "60px 24px", color: "#9B7450", fontSize: 14 }}>
+          <div style={{ textAlign: "center", padding: "60px 24px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>
             No products available yet.
           </div>
         ) : (
@@ -115,7 +115,7 @@ function ProductCard({ product, isMobile, onClick }) {
         <div style={{ fontSize: isMobile ? 13 : 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 3, lineHeight: 1.2 }}>
           {product.name}
         </div>
-        <div style={{ fontSize: isMobile ? 10 : 12, color: "#9B7450", lineHeight: 1.4, marginBottom: 12 }}>
+        <div style={{ fontSize: isMobile ? 10 : 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.4, marginBottom: 12 }}>
           {product.tagline}
         </div>
 
@@ -128,7 +128,7 @@ function ProductCard({ product, isMobile, onClick }) {
               </span>
             ))}
             {product.perfectFor.length > 3 && (
-              <span style={{ fontSize: 10, color: "#9B7450", padding: "2px 4px" }}>+{product.perfectFor.length - 3}</span>
+              <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", padding: "2px 4px" }}>+{product.perfectFor.length - 3}</span>
             )}
           </div>
         )}

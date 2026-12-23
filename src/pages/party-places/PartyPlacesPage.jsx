@@ -139,7 +139,7 @@ export default function PartyPlacesPage() {
               const active = placeType === t.id;
               return (
                 <button key={t.id} onClick={() => setPlaceType(t.id)}
-                  style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 100, border: `1.5px solid ${active ? gold : "rgba(196,122,46,0.2)"}`, background: active ? `rgba(196,122,46,0.1)` : "transparent", color: active ? gold : "#7A5535", fontFamily: font, fontSize: 12.5, fontWeight: active ? 800 : 600, cursor: "pointer", whiteSpace: "nowrap", transition: "all 0.15s", flexShrink: 0 }}>
+                  style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 100, border: `1.5px solid ${active ? gold : "rgba(196,122,46,0.2)"}`, background: active ? `rgba(196,122,46,0.1)` : "transparent", color: active ? gold : "#6B3A1F", fontFamily: font, fontSize: 12.5, fontWeight: active ? 800 : 600, cursor: "pointer", whiteSpace: "nowrap", transition: "all 0.15s", flexShrink: 0 }}>
                   <span>{t.icon}</span> {t.label}
                 </button>
               );
@@ -151,7 +151,7 @@ export default function PartyPlacesPage() {
               const active = occasion === o.id;
               return (
                 <button key={o.id} onClick={() => setOccasion(o.id)}
-                  style={{ padding: "5px 12px", borderRadius: 100, border: "none", background: active ? ink : "rgba(28,9,0,0.06)", color: active ? "#fff" : "#5a3a1a", fontFamily: font, fontSize: 11.5, fontWeight: active ? 700 : 500, cursor: "pointer", whiteSpace: "nowrap", transition: "all 0.15s", flexShrink: 0 }}>
+                  style={{ padding: "5px 12px", borderRadius: 100, border: "none", background: active ? ink : "rgba(28,9,0,0.06)", color: active ? "#fff" : "#6B3A1F", fontFamily: font, fontSize: 11.5, fontWeight: active ? 700 : 500, cursor: "pointer", whiteSpace: "nowrap", transition: "all 0.15s", flexShrink: 0 }}>
                   {o.label}
                 </button>
               );
@@ -163,7 +163,7 @@ export default function PartyPlacesPage() {
       {/* ── Results ── */}
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "28px 24px 80px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-          <div style={{ fontSize: 13, color: "#7A5535", fontWeight: 600 }}>
+          <div style={{ fontSize: 13, color: "#6B3A1F", fontWeight: 600 }}>
             {places.length === 0 ? "No places found" : `${places.length} place${places.length > 1 ? "s" : ""} available`}
             {occasion !== "all" ? ` for ${OCCASION_TAGS.find(o => o.id === occasion)?.label}` : ""}
           </div>
@@ -179,7 +179,7 @@ export default function PartyPlacesPage() {
           <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: 20, border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>🏡</div>
             <div style={{ fontSize: 17, fontWeight: 800, color: ink, marginBottom: 8 }}>No places found</div>
-            <div style={{ fontSize: 13, color: "#9B7450" }}>Try adjusting your filters or clearing the guest count and location.</div>
+            <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>Try adjusting your filters or clearing the guest count and location.</div>
           </div>
         ) : (
           <div className="pp-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
@@ -216,7 +216,7 @@ export default function PartyPlacesPage() {
                     {/* Rating chip */}
                     <div style={{ position: "absolute", bottom: 12, right: 12, background: "rgba(255,255,255,0.95)", borderRadius: 100, padding: "4px 10px", display: "flex", alignItems: "center", gap: 5 }}>
                       <Stars rating={place.rating || 4.8} />
-                      <span style={{ fontSize: 11, color: "#5a3a1a", fontWeight: 600 }}>({place.reviewCount || 0})</span>
+                      <span style={{ fontSize: 11, color: "#6B3A1F", fontWeight: 600 }}>({place.reviewCount || 0})</span>
                     </div>
 
                     {/* Type chip */}
@@ -228,15 +228,15 @@ export default function PartyPlacesPage() {
                   {/* Card body */}
                   <div style={{ padding: "11px 13px 13px" }}>
                     <div style={{ fontSize: 15, fontWeight: 800, color: ink, marginBottom: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{place.name}</div>
-                    <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 10, display: "flex", alignItems: "center", gap: 4 }}>
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10, display: "flex", alignItems: "center", gap: 4 }}>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                       {place.location}
                     </div>
 
                     {/* Service pills */}
                     <div style={{ display: "flex", gap: 5, marginBottom: 10, flexWrap: "wrap" }}>
                       {Object.keys(place.packages || {}).map(svc => (
-                        <span key={svc} style={{ fontSize: 10.5, color: "#7A5535", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "3px 9px", fontWeight: 600 }}>
+                        <span key={svc} style={{ fontSize: 10.5, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "3px 9px", fontWeight: 600 }}>
                           {svc}
                         </span>
                       ))}
@@ -244,12 +244,12 @@ export default function PartyPlacesPage() {
 
                     {/* Capacity + price row */}
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                      <span style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11.5, color: "#7A5535", fontWeight: 600 }}>
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      <span style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11.5, color: "#6B3A1F", fontWeight: 600 }}>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         {place.minGuests}–{place.maxGuests} guests
                       </span>
                       <div style={{ textAlign: "right" }}>
-                        <span style={{ fontSize: 11, color: "#9B7450" }}>from </span>
+                        <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>from </span>
                         <span style={{ fontSize: 14, fontWeight: 900, color: gold }}>{fmt(basePrice)}</span>
                       </div>
                     </div>

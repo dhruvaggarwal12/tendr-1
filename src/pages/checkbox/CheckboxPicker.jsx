@@ -204,7 +204,7 @@ export default function CheckboxPicker() {
                   </span>
                 </div>
               )}
-              <button onClick={() => setStep(3)} style={{ width: "100%", marginTop: 16, padding: "12px", borderRadius: 12, border: "none", background: "transparent", color: "#9B7450", fontSize: 13, cursor: "pointer", fontFamily: font }}>
+              <button onClick={() => setStep(3)} style={{ width: "100%", marginTop: 16, padding: "12px", borderRadius: 12, border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", fontFamily: font }}>
                 {eventDate ? "" : "Skip for now →"}
               </button>
             </div>
@@ -220,7 +220,7 @@ export default function CheckboxPicker() {
                   style={{ background: guestCount === g.id ? "linear-gradient(135deg,rgba(196,122,46,0.15),rgba(204,171,74,0.15))" : "#FFFCF5", border: guestCount === g.id ? "2px solid #C47A2E" : "1.5px solid rgba(196,122,46,0.15)", borderRadius: 18, padding: "clamp(14px,3.5vw,28px) 16px", cursor: "pointer", fontFamily: font, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, transition: "all 0.2s" }}>
                   <span style={{ fontSize: "clamp(24px,4.5vw,36px)" }}>{g.icon}</span>
                   <span style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>{g.label}</span>
-                  <span style={{ fontSize: 12, color: "#9B7450", textAlign: "center" }}>{g.sub}</span>
+                  <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", textAlign: "center" }}>{g.sub}</span>
                 </button>
               ))}
             </div>
@@ -263,7 +263,7 @@ export default function CheckboxPicker() {
                 style={{ width: "100%", maxWidth: 400, padding: "16px", borderRadius: 14, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 16, fontWeight: 800, fontFamily: font, cursor: "pointer", boxShadow: "0 6px 20px rgba(196,122,46,0.35)", letterSpacing: "0.01em" }}>
                 Generate My Checklist ✨
               </button>
-              <p style={{ fontSize: 12, color: "#9B7450", margin: 0 }}>
+              <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
                 {services.length === 0 ? "No service selected — we'll add core tasks only." : `${services.length} service${services.length > 1 ? "s" : ""} selected`}
               </p>
             </div>
@@ -315,7 +315,7 @@ function StepWrapper({ label, title, sub, children }) {
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>{label}</p>
         <h2 style={{ fontSize: "clamp(1.4rem,3.5vw,2rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.015em", margin: "0 0 8px" }}>{title}</h2>
-        <p style={{ fontSize: 14, color: "#9B7450" }}>{sub}</p>
+        <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>{sub}</p>
         <div style={{ width: 40, height: 3, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, margin: "14px auto 0" }} />
       </div>
       {children}

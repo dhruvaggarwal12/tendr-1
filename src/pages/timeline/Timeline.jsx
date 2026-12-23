@@ -124,7 +124,7 @@ function NotifyModal({ phases, eventDate, eventType, planKey, onClose }) {
               {/* Phone input */}
               <label style={{ fontSize: 12, fontWeight: 700, color: '#2C1A0E', display: 'block', marginBottom: 6 }}>Your WhatsApp number</label>
               <div style={{ display: 'flex', alignItems: 'center', border: `1.5px solid ${errMsg ? '#ef4444' : 'rgba(44,26,14,0.18)'}`, borderRadius: 11, overflow: 'hidden', background: '#fff', marginBottom: 6 }}>
-                <span style={{ padding: '11px 12px', fontSize: 13, fontWeight: 700, color: '#9B7450', background: 'rgba(196,122,46,0.05)', borderRight: '1px solid rgba(44,26,14,0.1)', flexShrink: 0 }}>🇮🇳 +91</span>
+                <span style={{ padding: '11px 12px', fontSize: 13, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', background: 'rgba(196,122,46,0.05)', borderRight: '1px solid rgba(44,26,14,0.1)', flexShrink: 0 }}>🇮🇳 +91</span>
                 <input
                   type="tel"
                   inputMode="numeric"
@@ -136,7 +136,7 @@ function NotifyModal({ phases, eventDate, eventType, planKey, onClose }) {
                 />
               </div>
               {errMsg && <p style={{ fontSize: 11.5, color: '#ef4444', margin: '0 0 10px' }}>{errMsg}</p>}
-              <p style={{ fontSize: 11, color: '#9B7450', margin: '0 0 14px' }}>Messages sent via Tendr's WhatsApp. Reply STOP anytime to unsubscribe.</p>
+              <p style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', margin: '0 0 14px' }}>Messages sent via Tendr's WhatsApp. Reply STOP anytime to unsubscribe.</p>
 
               <button type="submit" disabled={status === 'loading'}
                 style={{ width: '100%', padding: '12px', borderRadius: 11, border: 'none', background: status === 'loading' ? '#E5E7EB' : 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: status === 'loading' ? '#9CA3AF' : '#fff', fontSize: 14, fontWeight: 800, cursor: status === 'loading' ? 'not-allowed' : 'pointer', fontFamily: F, boxShadow: status === 'loading' ? 'none' : '0 4px 14px rgba(196,122,46,0.3)', marginBottom: 18 }}>
@@ -148,14 +148,14 @@ function NotifyModal({ phases, eventDate, eventType, planKey, onClose }) {
           {/* Schedule preview */}
           {schedule.length > 0 && (
             <div style={{ borderTop: '1.5px solid rgba(44,26,14,0.08)', paddingTop: 14 }}>
-              <p style={{ fontSize: 10, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 10px' }}>Your reminder schedule</p>
+              <p style={{ fontSize: 10, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 10px' }}>Your reminder schedule</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                 {schedule.map((s, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 9, background: 'rgba(196,122,46,0.05)', border: '1px solid rgba(196,122,46,0.1)' }}>
                     <span style={{ fontSize: 14 }}>{s.lead === 0 ? '🎉' : '📅'}</span>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 11.5, fontWeight: 700, color: '#2C1A0E' }}>{s.lead === 0 ? 'Event Day' : `${s.lead} days before: ${s.label}`}</div>
-                      <div style={{ fontSize: 10.5, color: '#9B7450' }}>{fmtReminderDate(s.remindOn)}</div>
+                      <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)' }}>{fmtReminderDate(s.remindOn)}</div>
                     </div>
                     <span style={{ fontSize: 10, fontWeight: 700, color: '#C47A2E', background: 'rgba(196,122,46,0.1)', padding: '2px 8px', borderRadius: 100 }}>WhatsApp</span>
                   </div>
@@ -738,7 +738,7 @@ export default function Timeline() {
               <div style={{ height: 5, background: "#f3e8d4", borderRadius: 100, overflow: "hidden" }}>
                 <div style={{ height: "100%", width: `${pct}%`, background: pct === 100 ? "linear-gradient(90deg,#15803d,#22c55e)" : "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, transition: "width 0.4s ease" }} />
               </div>
-              <div style={{ fontSize: 10, color: "#9B7450", marginTop: 2 }}>{done} of {total} tasks done</div>
+              <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{done} of {total} tasks done</div>
             </div>
             <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
               <button className="tl-save-btn" onClick={saveTimeline}
@@ -803,7 +803,7 @@ export default function Timeline() {
                     <div>
                       <span style={{ fontWeight: 800, fontSize: 15, color: phase.color }}>{phase.label}</span>
                     </div>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: allDone ? "#15803d" : "#9B7450" }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: allDone ? "#15803d" : "rgba(107, 58, 31, 0.7)" }}>
                       {phaseDone}/{phaseTotal} done
                     </span>
                   </div>
@@ -869,7 +869,7 @@ export default function Timeline() {
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
           <button onClick={() => applyPlan(planKey)}
-            style={{ padding: "10px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+            style={{ padding: "10px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
             Reset to Plan
           </button>
           <button onClick={() => navigate("/timeline-picker")}
@@ -882,19 +882,19 @@ export default function Timeline() {
         <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }} className="tl-seo-grid">
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Why phase-wise planning works</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Event planning fails when everything is left to the last few weeks. Phase-wise planning breaks the work into manageable time blocks — 90 days for venue and anchor vendors, 30 days for confirmations and logistics, 7 days for briefings, and event day for coordination. Each phase has a clear focus so nothing competes for attention at once.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Event planning fails when everything is left to the last few weeks. Phase-wise planning breaks the work into manageable time blocks — 90 days for venue and anchor vendors, 30 days for confirmations and logistics, 7 days for briefings, and event day for coordination. Each phase has a clear focus so nothing competes for attention at once.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Booking timelines in Delhi NCR</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Delhi NCR venues book out fastest — popular banquet halls in South Delhi and Gurugram often have weekends taken 6–8 weeks in advance. Photographers and decorators follow, typically needing 4–6 weeks. Caterers are more flexible unless you need live counters, which need 3–4 weeks notice. Weekday events have more availability across all categories.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Delhi NCR venues book out fastest — popular banquet halls in South Delhi and Gurugram often have weekends taken 6–8 weeks in advance. Photographers and decorators follow, typically needing 4–6 weeks. Caterers are more flexible unless you need live counters, which need 3–4 weeks notice. Weekday events have more availability across all categories.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>The 7-day final checklist</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>In the final week: confirm all vendors via call (don't rely on old messages), share a written day-of schedule with arrival times and setup windows, do a venue walkthrough if possible, finalize the guest list one last time, prepare tip envelopes for day-of vendor payments, and build a backup contact for each vendor in case of emergencies on the day.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>In the final week: confirm all vendors via call (don't rely on old messages), share a written day-of schedule with arrival times and setup windows, do a venue walkthrough if possible, finalize the guest list one last time, prepare tip envelopes for day-of vendor payments, and build a backup contact for each vendor in case of emergencies on the day.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>What most people forget to plan</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>The most overlooked planning items are: parking logistics for guests, a point-of-contact on-site who handles vendor issues so the host doesn't have to, a music playlist backup in case the DJ is late, food allergy or dietary notes for the caterer, and a rain contingency if any part of the event is outdoor. Adding these to your timeline prevents scrambling on the day.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>The most overlooked planning items are: parking logistics for guests, a point-of-contact on-site who handles vendor issues so the host doesn't have to, a music playlist backup in case the DJ is late, food allergy or dietary notes for the caterer, and a rain contingency if any part of the event is outdoor. Adding these to your timeline prevents scrambling on the day.</p>
           </div>
         </div>
         <style>{`@media(max-width:600px){.tl-seo-grid{grid-template-columns:1fr !important;}}`}</style>

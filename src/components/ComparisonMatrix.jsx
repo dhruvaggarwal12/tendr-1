@@ -140,7 +140,7 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
 
       {/* Price */}
       <div style={{ margin: "8px 10px", padding: "10px 12px", borderRadius: 10, textAlign: "center", background: isBestPrice ? "rgba(21,128,61,0.07)" : "rgba(201,168,76,0.06)", border: `1.5px solid ${isBestPrice ? "rgba(21,128,61,0.3)" : "rgba(201,168,76,0.2)"}` }}>
-        <div style={{ fontSize: 10, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3 }}>Starting price</div>
+        <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3 }}>Starting price</div>
         <div style={{ fontSize: 18, fontWeight: 900, color: isBestPrice ? "#15803d" : "#C9A84C" }}>
           {price ? fmtINR(price) : <span style={{ color: "#bbb", fontSize: 12 }}>Price based on request</span>}
         </div>
@@ -148,12 +148,12 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
 
       {/* Stats */}
       <div style={{ padding: "0 12px 10px", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
-        {loc               && <div style={{ fontSize: 12, color: "#5A3A1A" }}>📍 {loc}</div>}
-        {spec              && <div style={{ fontSize: 12, color: "#5A3A1A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>🌟 {spec}</div>}
-        {exp  != null      && <div style={{ fontSize: 12, color: "#5A3A1A" }}>⏱ {exp} yrs experience</div>}
-        {evts != null      && <div style={{ fontSize: 12, color: "#5A3A1A" }}>🎉 {evts}+ events done</div>}
-        {team != null      && <div style={{ fontSize: 12, color: "#5A3A1A" }}>👥 Team of {team}</div>}
-        {portfolio != null && portfolio > 0 && <div style={{ fontSize: 12, color: "#5A3A1A" }}>📸 {portfolio} portfolio photos</div>}
+        {loc               && <div style={{ fontSize: 12, color: "#6B3A1F" }}>📍 {loc}</div>}
+        {spec              && <div style={{ fontSize: 12, color: "#6B3A1F", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>🌟 {spec}</div>}
+        {exp  != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>⏱ {exp} yrs experience</div>}
+        {evts != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>🎉 {evts}+ events done</div>}
+        {team != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>👥 Team of {team}</div>}
+        {portfolio != null && portfolio > 0 && <div style={{ fontSize: 12, color: "#6B3A1F" }}>📸 {portfolio} portfolio photos</div>}
       </div>
 
       {/* CTAs */}
@@ -165,7 +165,7 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
         </button>
         <button
           onClick={() => navigate(`/vendor/${v._id}`)}
-          style={{ width: "100%", padding: "10px 6px", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.35)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
+          style={{ width: "100%", padding: "10px 6px", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.35)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
           View Profile
         </button>
       </div>
@@ -181,7 +181,7 @@ function StatRow({ values, winIdx, icon, label, tendersPickIdx }) {
     <tr>
       <td style={{ width: 70, padding: "10px 6px", background: "#FDFAF5", borderBottom: "1px solid rgba(201,168,76,0.08)", verticalAlign: "middle", textAlign: "center" }}>
         <div style={{ fontSize: 16, lineHeight: 1 }}>{icon}</div>
-        {label && <div style={{ fontSize: 9, fontWeight: 700, color: "#9B7450", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.2 }}>{label}</div>}
+        {label && <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.2 }}>{label}</div>}
       </td>
       {values.map((val, i) => {
         const isWinner = winIdx != null && i === winIdx && val != null;
@@ -195,7 +195,7 @@ function StatRow({ values, winIdx, icon, label, tendersPickIdx }) {
             borderLeft: isWinner ? "3px solid #22c55e" : isPick ? "3px solid rgba(201,168,76,0.35)" : "3px solid transparent",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, fontWeight: isWinner ? 800 : 500, color: isWinner ? "#15803d" : "#5A3A1A", lineHeight: 1.4 }}>
+              <span style={{ fontSize: 13, fontWeight: isWinner ? 800 : 500, color: isWinner ? "#15803d" : "#6B3A1F", lineHeight: 1.4 }}>
                 {val ?? <span style={{ color: "#d1d5db" }}>—</span>}
               </span>
               {isWinner && (
@@ -254,7 +254,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
         <div style={{ fontSize: 13, fontWeight: 800, color: "#7A5C1E" }}>
           Tendr's Pick: {getName(pickVendor)}
         </div>
-        <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2, lineHeight: 1.5 }}>
           {pickReason(pickVendor) || "Best available option based on profile strength"}. Chat with them first.
         </div>
       </div>
@@ -300,7 +300,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
           ))}
         </div>
         {n >= 3 && (
-          <div style={{ textAlign: "center", fontSize: 11, color: "#9B7450", paddingBottom: 8 }}>← swipe to see all vendors →</div>
+          <div style={{ textAlign: "center", fontSize: 11, color: "rgba(107, 58, 31, 0.7)", paddingBottom: 8 }}>← swipe to see all vendors →</div>
         )}
       </div>
     );
@@ -366,7 +366,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
 
                     {/* Price */}
                     <div style={{ margin: "0 12px 12px", padding: "10px 12px", borderRadius: 10, textAlign: "center", background: isBestPrice ? "rgba(21,128,61,0.07)" : "rgba(201,168,76,0.06)", border: `1.5px solid ${isBestPrice ? "rgba(21,128,61,0.3)" : "rgba(201,168,76,0.2)"}` }}>
-                      <div style={{ fontSize: 10, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>Starting price</div>
+                      <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>Starting price</div>
                       <div style={{ fontSize: 20, fontWeight: 900, color: isBestPrice ? "#15803d" : "#C9A84C", lineHeight: 1.2 }}>
                         {price ? fmtINR(price) : <span style={{ color: "#bbb", fontSize: 12 }}>Price based on request</span>}
                       </div>
@@ -408,7 +408,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
                     </button>
                     <button
                       onClick={() => navigate(`/vendor/${v._id}`)}
-                      style={{ width: "100%", padding: "10px 6px", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.35)", background: "transparent", color: "#9B7450", fontSize: 12, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
+                      style={{ width: "100%", padding: "10px 6px", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.35)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
                       View Profile
                     </button>
                   </div>

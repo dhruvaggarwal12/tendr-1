@@ -66,7 +66,7 @@ export default function ChatSafetyMenu({ conversationId, token, otherPartyName, 
   };
 
   const textColor = dark ? "rgba(245,240,232,0.75)" : "#2C1A0E";
-  const mutedColor = dark ? "rgba(245,240,232,0.5)" : "#7A5535";
+  const mutedColor = dark ? "rgba(245,240,232,0.5)" : "#6B3A1F";
   const cardBg = dark ? "#1a140c" : "#FFFCF5";
   const cardBorder = dark ? "rgba(196,155,48,0.2)" : "rgba(196,122,46,0.18)";
 

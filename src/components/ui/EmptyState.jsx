@@ -32,7 +32,7 @@ export default function EmptyState({ icon, title, description, action }) {
         <p
           style={{
             fontSize: 14,
-            color: "#9B7450",
+            color: "rgba(107, 58, 31, 0.7)",
             margin: "0 0 16px",
             fontFamily: "'Outfit', sans-serif",
           }}

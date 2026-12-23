@@ -98,7 +98,7 @@ export default function WeddingInvitations() {
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>Wedding Studio</p>
           <h1 style={{ fontSize: "clamp(1.6rem,3vw,2.3rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 8px" }}>Wedding Invitation Designs</h1>
-          <p style={{ fontSize: 13.5, color: "#7A5535" }}>5 designs, built for weddings — separate from Tendr's general Invitation Studio.</p>
+          <p style={{ fontSize: 13.5, color: "#6B3A1F" }}>5 designs, built for weddings — separate from Tendr's general Invitation Studio.</p>
           <Link to="/wedding" style={{ fontSize: 12.5, color: "#C47A2E", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>← Back to Wedding Stationery</Link>
         </div>
 
@@ -109,7 +109,7 @@ export default function WeddingInvitations() {
                 style={{ background: "#FFFCF5", borderRadius: 14, padding: 12, border: "1.5px solid rgba(196,122,46,0.15)", boxShadow: "0 3px 14px rgba(139,69,19,0.07)", cursor: "pointer", fontFamily: font, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, width: 164 }}>
                 <Thumb template={t} />
                 <span style={{ fontSize: 12.5, fontWeight: 700, color: "#2C1A0E", textAlign: "center" }}>{t.name}</span>
-                <span style={{ fontSize: 10.5, color: "#9B7450", textAlign: "center", lineHeight: 1.3 }}>{t.tagline}</span>
+                <span style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", lineHeight: 1.3 }}>{t.tagline}</span>
               </button>
             ))}
           </div>
@@ -127,7 +127,7 @@ export default function WeddingInvitations() {
                 <div style={{ display: "flex" }}>
                   {TABS.map(t => (
                     <button key={t.id} onClick={() => setTab(t.id)}
-                      style={{ flex: 1, padding: "13px 2px", border: "none", borderBottom: tab === t.id ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: tab === t.id ? "rgba(196,122,46,0.08)" : "transparent", color: tab === t.id ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+                      style={{ flex: 1, padding: "13px 2px", border: "none", borderBottom: tab === t.id ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: tab === t.id ? "rgba(196,122,46,0.08)" : "transparent", color: tab === t.id ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
                       {t.label}
                     </button>
                   ))}
@@ -138,7 +138,7 @@ export default function WeddingInvitations() {
                     <div>
                       {WEDDING_FIELDS.map(f => (
                         <div key={f.key} style={{ marginBottom: 11 }}>
-                          <label style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 4 }}>{f.label}{f.required ? " *" : ""}</label>
+                          <label style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 4 }}>{f.label}{f.required ? " *" : ""}</label>
                           <input value={data[f.key] || ""} onChange={e => change(f.key, e.target.value)} placeholder={f.placeholder}
                             style={{ width: "100%", padding: "7px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.22)", fontSize: 13, fontFamily: font, outline: "none", boxSizing: "border-box" }} />
                         </div>
@@ -148,7 +148,7 @@ export default function WeddingInvitations() {
 
                   {tab === "functions" && (
                     <div>
-                      <p style={{ fontSize: 11.5, color: "#9B7450", margin: "0 0 12px" }}>Each with its own date, time & venue.</p>
+                      <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px" }}>Each with its own date, time & venue.</p>
                       {functions.map((f, i) => (
                         <div key={i} style={{ border: "1px solid rgba(196,122,46,0.2)", borderRadius: 10, padding: 10, marginBottom: 8 }}>
                           <div style={{ display: "flex", gap: 6, marginBottom: 6 }}>

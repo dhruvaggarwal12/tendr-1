@@ -292,7 +292,7 @@ export function useShortlistFloat() {
                 <span style={{ fontSize: 28 }}>{CAT_EMOJI[cat] || "🏷️"}</span>
                 <div>
                   <div style={{ fontSize: 17, fontWeight: 800, color: INK }}>{cat}</div>
-                  <div style={{ fontSize: 11.5, color: "#9B7450" }}>Step {wizardStep + 1} of {wizardCategories.length}</div>
+                  <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>Step {wizardStep + 1} of {wizardCategories.length}</div>
                 </div>
               </div>
 
@@ -338,7 +338,7 @@ export function useShortlistFloat() {
                 </button>
                 <button
                   onClick={() => { if (wizardStep > 0) setWizardStep(s => s - 1); else setWizardOpen(false); }}
-                  style={{ padding: "13px 16px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.22)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: F }}>
+                  style={{ padding: "13px 16px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.22)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: F }}>
                   {wizardStep === 0 ? "✕" : "←"}
                 </button>
               </div>
@@ -359,7 +359,7 @@ export function useShortlistFloat() {
           <div style={{ background: CREAM, borderRadius: 20, padding: "32px 28px", maxWidth: 380, width: "100%", textAlign: "center", boxShadow: "0 20px 60px rgba(44,26,14,0.25)" }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>🎉</div>
             <div style={{ fontSize: 20, fontWeight: 800, color: INK, marginBottom: 8 }}>Request Sent!</div>
-            <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.6, marginBottom: 24 }}>
+            <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6, marginBottom: 24 }}>
               Your vendor shortlist has been sent. Our Tendr Concierge will coordinate with all selected vendors and get back to you.
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -388,9 +388,9 @@ export function useShortlistFloat() {
             <div style={{ padding: "18px 20px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
               <div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: INK }}>Your Shortlist</div>
-                <div style={{ fontSize: 11.5, color: "#9B7450" }}>{totalCount} vendor{totalCount !== 1 ? "s" : ""} across {categories.length} categor{categories.length !== 1 ? "ies" : "y"}</div>
+                <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{totalCount} vendor{totalCount !== 1 ? "s" : ""} across {categories.length} categor{categories.length !== 1 ? "ies" : "y"}</div>
               </div>
-              <button onClick={() => setPanelOpen(false)} style={{ ...btnBase, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", color: "#9B7450", fontSize: 16 }}>✕</button>
+              <button onClick={() => setPanelOpen(false)} style={{ ...btnBase, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>✕</button>
             </div>
 
             {/* Vendor list */}
@@ -410,7 +410,7 @@ export function useShortlistFloat() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, color: INK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name}</div>
                         {(v.city || v.price) && (
-                          <div style={{ fontSize: 11, color: "#9B7450" }}>
+                          <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>
                             {[v.city, v.price && `₹${Number(v.price).toLocaleString("en-IN")}+`].filter(Boolean).join(" · ")}
                           </div>
                         )}

@@ -498,7 +498,7 @@ export default function CommunityWall() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", marginBottom: 2 }}>Add Tendr to your home screen</div>
-              <div style={{ fontSize: 11, color: "#9B7450", lineHeight: 1.4 }}>Get the full community experience as an app — no app store needed.</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.4 }}>Get the full community experience as an app — no app store needed.</div>
             </div>
             <button
               onClick={() => canInstall ? triggerInstall() : null}
@@ -622,7 +622,7 @@ export default function CommunityWall() {
                       <div key={i} style={{ position: "relative" }}>
                         <img src={url} alt="" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.2)", display: "block" }} />
                         <button type="button" onClick={() => setForm(p => ({ ...p, images: p.images.filter((_, idx) => idx !== i) }))}
-                          style={{ position: "absolute", top: -5, right: -5, width: 18, height: 18, borderRadius: "50%", background: "#9B7450", color: "#fff", border: "none", cursor: "pointer", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, padding: 0 }}>
+                          style={{ position: "absolute", top: -5, right: -5, width: 18, height: 18, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", color: "#fff", border: "none", cursor: "pointer", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, padding: 0 }}>
                           ×
                         </button>
                       </div>
@@ -630,7 +630,7 @@ export default function CommunityWall() {
                   </div>
                 )}
                 {(form.images?.length || 0) < 3 && (
-                  <label style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 100, border: "1.5px dashed rgba(196,122,46,0.35)", color: uploadingImages ? "#9B7450" : "#C47A2E", fontSize: 12, fontWeight: 600, cursor: uploadingImages ? "wait" : "pointer", fontFamily: font }}>
+                  <label style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 100, border: "1.5px dashed rgba(196,122,46,0.35)", color: uploadingImages ? "rgba(107, 58, 31, 0.7)" : "#C47A2E", fontSize: 12, fontWeight: 600, cursor: uploadingImages ? "wait" : "pointer", fontFamily: font }}>
                     <input type="file" accept="image/*" multiple onChange={e => handleImageUpload(e.target.files)} style={{ display: "none" }} disabled={uploadingImages} />
                     {uploadingImages ? "Uploading…" : "📷 Add Photos"}
                   </label>
@@ -642,7 +642,7 @@ export default function CommunityWall() {
               <button type="submit" disabled={uploadingImages} style={{ padding: "11px 28px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 800, cursor: uploadingImages ? "wait" : "pointer", fontFamily: font, opacity: uploadingImages ? 0.7 : 1 }}>
                 Post to Wall
               </button>
-              <button type="button" onClick={() => setFormOpen(false)} style={{ padding: "11px 20px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+              <button type="button" onClick={() => setFormOpen(false)} style={{ padding: "11px 20px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                 Cancel
               </button>
             </div>
@@ -669,14 +669,14 @@ export default function CommunityWall() {
 
       {/* Sort bar */}
       <div style={{ maxWidth: 900, margin: "16px auto 0", padding: "0 20px", display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ fontSize: 12, color: "#9B7450", fontWeight: 600, marginRight: 4 }}>Sort:</span>
+        <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, marginRight: 4 }}>Sort:</span>
         {[
           { key: "latest",   label: "Latest"       },
           { key: "top",      label: "Most Reacted" },
           { key: "comments", label: "Most Discussed"},
         ].map(s => (
           <button key={s.key} onClick={() => setSortBy(s.key)}
-            style={{ padding: "6px 14px", borderRadius: 100, border: sortBy === s.key ? "2px solid #C47A2E" : "1.5px solid rgba(196,122,46,0.2)", background: sortBy === s.key ? "rgba(196,122,46,0.1)" : "#fff", color: sortBy === s.key ? "#C47A2E" : "#9B7450", fontSize: 12, fontWeight: sortBy === s.key ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+            style={{ padding: "6px 14px", borderRadius: 100, border: sortBy === s.key ? "2px solid #C47A2E" : "1.5px solid rgba(196,122,46,0.2)", background: sortBy === s.key ? "rgba(196,122,46,0.1)" : "#fff", color: sortBy === s.key ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: sortBy === s.key ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
             {s.label}
           </button>
         ))}
@@ -685,14 +685,14 @@ export default function CommunityWall() {
       {/* Feed */}
       <div style={{ maxWidth: 900, margin: "24px auto 0", padding: "0 20px calc(80px + env(safe-area-inset-bottom, 0px))" }}>
         {postsLoading && (
-          <div style={{ textAlign: "center", padding: "60px 24px", color: "#9B7450" }}>
+          <div style={{ textAlign: "center", padding: "60px 24px", color: "rgba(107, 58, 31, 0.7)" }}>
             <div style={{ width: 32, height: 32, border: "3px solid rgba(196,122,46,0.2)", borderTopColor: "#C47A2E", borderRadius: "50%", animation: "cw-spin 0.65s linear infinite", margin: "0 auto 14px" }} />
             <style>{`@keyframes cw-spin { to { transform: rotate(360deg); } }`}</style>
             <p style={{ fontSize: 14, fontWeight: 600 }}>Loading community posts…</p>
           </div>
         )}
         {!postsLoading && sorted.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 24px", color: "#9B7450" }}>
+          <div style={{ textAlign: "center", padding: "60px 24px", color: "rgba(107, 58, 31, 0.7)" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🌟</div>
             <p style={{ fontSize: 15, fontWeight: 600 }}>No posts here yet. Be the first to share!</p>
           </div>
@@ -731,7 +731,7 @@ export default function CommunityWall() {
                     </div>
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{post.author}</div>
-                      <div style={{ fontSize: 11, color: "#9B7450" }}>
+                      <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>
                         {post.event && <span>{post.event}</span>}
                         {post.event && post.city && <span> · </span>}
                         {post.city && <span>{post.city}</span>}
@@ -780,7 +780,7 @@ export default function CommunityWall() {
                                     <span style={{ fontSize: 13, color: isChosen ? "#C47A2E" : "#4A2810", fontWeight: isChosen ? 700 : 400 }}>
                                       {isChosen ? "✓ " : ""}{opt.text}
                                     </span>
-                                    <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>{pct}%</span>
+                                    <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>{pct}%</span>
                                   </div>
                                   <div style={{ height: 7, borderRadius: 100, background: "rgba(196,122,46,0.1)", overflow: "hidden" }}>
                                     <div style={{ height: "100%", width: `${pct}%`, borderRadius: 100, background: isChosen ? "#C47A2E" : "rgba(196,122,46,0.3)", transition: "width 0.5s ease" }} />
@@ -818,7 +818,7 @@ export default function CommunityWall() {
                           </button>
                         )}
 
-                        <div style={{ fontSize: 11, color: "#9B7450", marginTop: 8 }}>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 8 }}>
                           {post.pollOptions.reduce((s, o) => s + (o.votes || 0), 0)} vote{post.pollOptions.reduce((s, o) => s + (o.votes || 0), 0) !== 1 ? "s" : ""} so far
                           {pollSel == null ? " · Select an option to vote" : ""}
                         </div>
@@ -848,7 +848,7 @@ export default function CommunityWall() {
                     const count = post.reactions[r.key] || 0;
                     return (
                       <button key={r.key} onClick={() => handleReaction(postId, r.key)}
-                        style={{ display: "flex", alignItems: "center", gap: 4, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${isActive ? "#C47A2E" : "rgba(196,122,46,0.15)"}`, background: isActive ? "rgba(196,122,46,0.1)" : "transparent", color: isActive ? "#C47A2E" : "#9B7450", fontSize: 12, fontWeight: isActive ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                        style={{ display: "flex", alignItems: "center", gap: 4, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${isActive ? "#C47A2E" : "rgba(196,122,46,0.15)"}`, background: isActive ? "rgba(196,122,46,0.1)" : "transparent", color: isActive ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: isActive ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                         {r.icon}
                         <span style={{ fontWeight: 700 }}>{count}</span>
                         <span>{r.label}</span>
@@ -857,15 +857,15 @@ export default function CommunityWall() {
                   })}
                   <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
                     <button onClick={() => toggleComments(postId, post.isFromApi)}
-                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${openComments[postId] ? "#C47A2E" : "rgba(196,122,46,0.15)"}`, background: openComments[postId] ? "rgba(196,122,46,0.08)" : "transparent", color: openComments[postId] ? "#C47A2E" : "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${openComments[postId] ? "#C47A2E" : "rgba(196,122,46,0.15)"}`, background: openComments[postId] ? "rgba(196,122,46,0.08)" : "transparent", color: openComments[postId] ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> {post.comments}
                     </button>
                     <button onClick={() => toggleBookmark(postId)}
-                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${isBookmarked ? "#CCAB4A" : "rgba(196,122,46,0.15)"}`, background: isBookmarked ? "rgba(204,171,74,0.12)" : "transparent", color: isBookmarked ? "#CCAB4A" : "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${isBookmarked ? "#CCAB4A" : "rgba(196,122,46,0.15)"}`, background: isBookmarked ? "rgba(204,171,74,0.12)" : "transparent", color: isBookmarked ? "#CCAB4A" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill={isBookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> {post.bookmarks}
                     </button>
                     <button onClick={() => handleShare(post)}
-                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${shareCopied[postId] ? "#15803d" : "rgba(196,122,46,0.15)"}`, background: shareCopied[postId] ? "rgba(21,128,61,0.08)" : "transparent", color: shareCopied[postId] ? "#15803d" : "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 100, border: `1.5px solid ${shareCopied[postId] ? "#15803d" : "rgba(196,122,46,0.15)"}`, background: shareCopied[postId] ? "rgba(21,128,61,0.08)" : "transparent", color: shareCopied[postId] ? "#15803d" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                       {shareCopied[postId] ? "✓ Shared" : "↗ Share"}
                     </button>
                   </div>
@@ -876,9 +876,9 @@ export default function CommunityWall() {
                   <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid rgba(196,122,46,0.1)" }}>
                     {/* Existing comments */}
                     {commentData[postId]?.loading ? (
-                      <div style={{ textAlign: "center", padding: "10px 0", color: "#9B7450", fontSize: 13 }}>Loading…</div>
+                      <div style={{ textAlign: "center", padding: "10px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>Loading…</div>
                     ) : (commentData[postId]?.comments || []).length === 0 ? (
-                      <p style={{ fontSize: 13, color: "#9B7450", fontStyle: "italic", margin: "0 0 14px" }}>No comments yet — be the first!</p>
+                      <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic", margin: "0 0 14px" }}>No comments yet — be the first!</p>
                     ) : (
                       <div style={{ marginBottom: 16 }}>
                         {(commentData[postId]?.comments || []).map((c, idx) => (
@@ -889,7 +889,7 @@ export default function CommunityWall() {
                             <div style={{ flex: 1 }}>
                               <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 2 }}>
                                 <span style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{c.authorName || "Community Member"}</span>
-                                <span style={{ fontSize: 11, color: "#9B7450" }}>{new Date(c.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
+                                <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{new Date(c.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
                               </div>
                               <p style={{ fontSize: 13, color: "#4A2810", lineHeight: 1.55, margin: 0 }}>{c.text}</p>
                             </div>
@@ -926,11 +926,11 @@ export default function CommunityWall() {
                   <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px dashed rgba(196,122,46,0.15)" }}>
                     <div style={{ display: "flex", gap: 6, marginBottom: adminTagOpen[postId] ? 8 : 0, flexWrap: "wrap" }}>
                     <button onClick={() => setAdminTagOpen(prev => ({ ...prev, [postId]: !prev[postId] }))}
-                      style={{ fontSize: 11, color: "#9B7450", background: "none", border: "1px dashed rgba(196,122,46,0.3)", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontFamily: font, fontWeight: 600 }}>
+                      style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "1px dashed rgba(196,122,46,0.3)", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontFamily: font, fontWeight: 600 }}>
                       {adminTagOpen[postId] ? "Close" : (post.adminTags?.length > 0 ? `Edit Tags (${post.adminTags.length})` : "Add Tag")}
                     </button>
                     <button onClick={() => handleTogglePin(postId, post)}
-                      style={{ fontSize: 11, color: post.isPinned ? "#C47A2E" : "#9B7450", background: post.isPinned ? "rgba(196,122,46,0.08)" : "none", border: `1px dashed ${post.isPinned ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontFamily: font, fontWeight: post.isPinned ? 700 : 600 }}>
+                      style={{ fontSize: 11, color: post.isPinned ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", background: post.isPinned ? "rgba(196,122,46,0.08)" : "none", border: `1px dashed ${post.isPinned ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontFamily: font, fontWeight: post.isPinned ? 700 : 600 }}>
                       {post.isPinned ? "Unpin" : "Pin to top"}
                     </button>
                     </div>
@@ -940,7 +940,7 @@ export default function CommunityWall() {
                           const isTagged = post.adminTags?.includes(tag.key);
                           return (
                             <button key={tag.key} onClick={() => handleAdminTag(postId, tag.key)}
-                              style={{ padding: "5px 12px", borderRadius: 100, border: `1.5px solid ${isTagged ? "#C47A2E" : "rgba(196,122,46,0.2)"}`, background: isTagged ? "rgba(196,122,46,0.1)" : "transparent", color: isTagged ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: isTagged ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                              style={{ padding: "5px 12px", borderRadius: 100, border: `1.5px solid ${isTagged ? "#C47A2E" : "rgba(196,122,46,0.2)"}`, background: isTagged ? "rgba(196,122,46,0.1)" : "transparent", color: isTagged ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: isTagged ? 700 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                               {tag.label}
                             </button>
                           );

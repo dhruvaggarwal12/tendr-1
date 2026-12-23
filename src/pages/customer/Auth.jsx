@@ -74,7 +74,7 @@ function PhoneCompletionStep({ phone, setPhone, error, setError, loading, onComp
         {loading ? "Creating account…" : "Complete Sign Up"}
       </button>
       <button type="button" onClick={onBack}
-        style={{ display: "block", width: "100%", background: "none", border: "none", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center", padding: "4px 0" }}>
+        style={{ display: "block", width: "100%", background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center", padding: "4px 0" }}>
         ← Back
       </button>
     </div>
@@ -308,7 +308,7 @@ const labelStyle = {
   display: "block",
   fontSize: 12.5,
   fontWeight: 600,
-  color: "#7A5535",
+  color: "#6B3A1F",
   marginBottom: 6,
   fontFamily: font,
   textTransform: "uppercase",
@@ -689,7 +689,7 @@ const Auth = () => {
             <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.01em" }}>
               {isSignup ? "Create your account" : "Welcome back"}
             </h2>
-            <p style={{ fontSize: 13.5, color: "#9B7450", margin: 0 }}>
+            <p style={{ fontSize: 13.5, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
               {isSignup ? "Join Tendr and start planning your event" : "Sign in to continue planning your event"}
             </p>
           </div>
@@ -732,7 +732,7 @@ const Auth = () => {
 
               <div>
                 {presetIntent ? (
-                  <div style={{ background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 10, padding: "9px 12px", fontSize: 12.5, color: "#7A5535", fontFamily: font, lineHeight: 1.5 }}>
+                  <div style={{ background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 10, padding: "9px 12px", fontSize: 12.5, color: "#6B3A1F", fontFamily: font, lineHeight: 1.5 }}>
                     Signing up to {presetIntent === "coordinator" ? "register as an event coordinator" : "list your service as a vendor"} on Tendr.
                   </div>
                 ) : (
@@ -754,7 +754,7 @@ const Auth = () => {
                             fontSize: 12, fontWeight: 700, transition: "all 0.15s",
                             border: professionalType === type ? "2px solid #C47A2E" : "1.5px solid rgba(139,69,19,0.18)",
                             background: professionalType === type ? "rgba(196,122,46,0.07)" : "#fff",
-                            color: professionalType === type ? "#C47A2E" : "#9B7450",
+                            color: professionalType === type ? "#C47A2E" : "rgba(107, 58, 31, 0.7)",
                           }}
                         >
                           {label}
@@ -762,7 +762,7 @@ const Auth = () => {
                       ))}
                     </div>
                     {professionalType && (
-                      <p style={{ fontSize: 11.5, color: "#9B7450", margin: "7px 0 0", fontFamily: font, lineHeight: 1.5 }}>
+                      <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: "7px 0 0", fontFamily: font, lineHeight: 1.5 }}>
                         You'll get a normal Tendr account now — finish your {professionalType === "vendor" ? "vendor" : "coordinator"} registration anytime from your profile.
                       </p>
                     )}
@@ -810,7 +810,7 @@ const Auth = () => {
                     placeholder="Minimum 8 characters" disabled={isBusy} required
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}
-                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9B7450", display: "flex", alignItems: "center", padding: 0 }}>
+                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", padding: 0 }}>
                     <EyeIcon open={showPassword} />
                   </button>
                 </div>
@@ -866,14 +866,14 @@ const Auth = () => {
                     fontSize: 12.5, fontWeight: 700, transition: "all 0.15s",
                     border: loginType === type ? "2px solid #C47A2E" : "1.5px solid rgba(139,69,19,0.18)",
                     background: loginType === type ? "rgba(196,122,46,0.07)" : "#fff",
-                    color: loginType === type ? "#C47A2E" : "#9B7450",
+                    color: loginType === type ? "#C47A2E" : "rgba(107, 58, 31, 0.7)",
                   }}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <div style={{ textAlign: "center", marginBottom: 18, fontSize: 12, color: "#9B7450", fontFamily: font }}>
+            <div style={{ textAlign: "center", marginBottom: 18, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>
               Corporate account?{" "}
               <button type="button" onClick={() => navigate("/corporate/login")}
                 style={{ background: "none", border: "none", color: "#C47A2E", fontWeight: 700, fontSize: 12, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
@@ -907,7 +907,7 @@ const Auth = () => {
                     placeholder="Enter your password" disabled={isBusy} required
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}
-                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9B7450", display: "flex", alignItems: "center", padding: 0 }}>
+                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", padding: 0 }}>
                     <EyeIcon open={showPassword} />
                   </button>
                 </div>
@@ -937,7 +937,7 @@ const Auth = () => {
             <>
               <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "20px 0 4px" }}>
                 <div style={{ flex: 1, height: 1, background: "rgba(139,69,19,0.15)" }} />
-                <span style={{ fontSize: 12, color: "#9B7450", fontFamily: font, fontWeight: 500, whiteSpace: "nowrap" }}>or continue with</span>
+                <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, fontWeight: 500, whiteSpace: "nowrap" }}>or continue with</span>
                 <div style={{ flex: 1, height: 1, background: "rgba(139,69,19,0.15)" }} />
               </div>
               {HAS_GOOGLE && <GoogleAuthBtn isBusy={isBusy} />}
@@ -947,7 +947,7 @@ const Auth = () => {
 
           {/* Toggle */}
           <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 13.5, fontFamily: font }}>
-            <span style={{ color: "#7A5535" }}>{isSignup ? "Already have an account?" : "New to Tendr?"}</span>
+            <span style={{ color: "#6B3A1F" }}>{isSignup ? "Already have an account?" : "New to Tendr?"}</span>
             <button
               onClick={toggleAuthMode}
               style={{ background: "none", border: "none", fontFamily: font, fontSize: 13.5, fontWeight: 700, color: "#C47A2E", cursor: "pointer", padding: 0, textDecoration: "underline", textUnderlineOffset: 3 }}
@@ -958,7 +958,7 @@ const Auth = () => {
         </div>
 
         {/* Serving cities note */}
-        <p style={{ marginTop: 20, fontSize: 12.5, color: "#9B7450", textAlign: "center", fontFamily: font, position: "relative", zIndex: 2 }}>
+        <p style={{ marginTop: 20, fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", fontFamily: font, position: "relative", zIndex: 2 }}>
           Serving Delhi · Noida · Greater Noida · Ghaziabad
         </p>
       </div>

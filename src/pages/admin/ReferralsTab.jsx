@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 const F = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
 const INK = "#2C1A0E";
-const MUTED = "#9B7450";
+const MUTED = "rgba(107, 58, 31, 0.7)";
 
 const STATUS_COLOR = { pending: "#C47A2E", approved: "#0EA5E9", processing: "#0EA5E9", paid: "#16A34A", rejected: "#DC2626", failed: "#DC2626" };
 const STATUS_FLOW = { pending: "approved", approved: "processing", processing: "paid" };
@@ -342,7 +342,7 @@ function AttemptsSection({ token, BASE_URL }) {
                   return (
                     <div key={i} style={{ marginBottom: 10, padding: "8px 12px", background: "#FDFAF0", borderRadius: 8 }}>
                       <div style={{ fontSize: 11.5, fontWeight: 700, color: INK, marginBottom: 3 }}>{a.assignedOpinionIds?.[i]?.questionText}</div>
-                      <div style={{ fontSize: 12, color: "#5a3a1a", lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{ans.text || <em style={{ color: MUTED }}>No answer</em>}</div>
+                      <div style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{ans.text || <em style={{ color: MUTED }}>No answer</em>}</div>
                       {grading && (
                         <div style={{ fontSize: 11, marginTop: 5, color: grading.passed ? "#15803d" : "#DC2626", fontWeight: 600 }}>
                           {grading.passed ? "✓ Passed" : "✕ Failed"} — {grading.reason}
@@ -354,7 +354,7 @@ function AttemptsSection({ token, BASE_URL }) {
                 <div style={{ fontSize: 11, fontWeight: 700, color: "#0EA5E9", textTransform: "uppercase", letterSpacing: "0.06em", margin: "10px 0 6px" }}>Photo task</div>
                 <div style={{ fontSize: 11.5, fontWeight: 700, color: INK, marginBottom: 4 }}>{a.assignedPhotoTaskId?.questionText}</div>
                 {a.photoTask?.imageUrl && <img src={a.photoTask.imageUrl} alt="submission" style={{ maxWidth: 220, borderRadius: 8, display: "block", marginBottom: 6 }} />}
-                <div style={{ fontSize: 12, color: "#5a3a1a", lineHeight: 1.5 }}>{a.photoTask?.explanation || <em style={{ color: MUTED }}>No explanation</em>}</div>
+                <div style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.5 }}>{a.photoTask?.explanation || <em style={{ color: MUTED }}>No explanation</em>}</div>
                 {a.photoGrading && (
                   <div style={{ fontSize: 11, marginTop: 5, color: a.photoGrading.passed ? "#15803d" : "#DC2626", fontWeight: 600 }}>
                     {a.photoGrading.passed ? "✓ Passed" : "✕ Failed"} — {a.photoGrading.reason}

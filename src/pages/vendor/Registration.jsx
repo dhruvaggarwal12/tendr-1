@@ -16,7 +16,7 @@ const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font  = "'Outfit', sans-serif";
 const gold  = "#C47A2E";
 const ink   = "#1C0E04";
-const muted = "#7A5535";
+const muted = "#6B3A1F";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 

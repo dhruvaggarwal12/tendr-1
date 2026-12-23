@@ -57,7 +57,7 @@ export default function StudioCustomizer() {
   if (!template) {
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexDirection: "column", gap: 14 }}>
-        <p style={{ color: "#9B7450" }}>Template not found.</p>
+        <p style={{ color: "rgba(107, 58, 31, 0.7)" }}>Template not found.</p>
         <Link to="/invitation/studio" style={{ color: "#C47A2E", fontWeight: 700 }}>← Back to the Studio</Link>
       </div>
     );
@@ -133,7 +133,7 @@ export default function StudioCustomizer() {
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 24px 80px" }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <h1 style={{ fontSize: "clamp(1.4rem,2.5vw,2rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.01em" }}>{template.name}</h1>
-          <p style={{ fontSize: 13.5, color: "#7A5535", margin: 0 }}>{occasion ? `${occasion.icon} ${occasion.name} · ` : ""}{template.tagline}</p>
+          <p style={{ fontSize: 13.5, color: "#6B3A1F", margin: 0 }}>{occasion ? `${occasion.icon} ${occasion.name} · ` : ""}{template.tagline}</p>
           <Link to="/invitation/studio" style={{ fontSize: 12.5, color: "#C47A2E", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Choose a different design</Link>
         </div>
 
@@ -148,7 +148,7 @@ export default function StudioCustomizer() {
             <div style={{ display: "flex" }}>
               {TABS.map(t => (
                 <button key={t.id} onClick={() => setTab(t.id)}
-                  style={{ flex: 1, padding: "13px 4px", border: "none", borderBottom: tab === t.id ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: tab === t.id ? "rgba(196,122,46,0.08)" : "transparent", color: tab === t.id ? "#C47A2E" : "#9B7450", fontSize: 12.5, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+                  style={{ flex: 1, padding: "13px 4px", border: "none", borderBottom: tab === t.id ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: tab === t.id ? "rgba(196,122,46,0.08)" : "transparent", color: tab === t.id ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12.5, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
                   {t.label}
                 </button>
               ))}
@@ -159,7 +159,7 @@ export default function StudioCustomizer() {
                 <div>
                   {fields.map(f => (
                     <div key={f.key} style={{ marginBottom: 11 }}>
-                      <label style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+                      <label style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
                         <span>{f.label}{f.required ? " *" : ""}</span>
                         {f.optional && (
                           <label style={{ display: "flex", alignItems: "center", gap: 4, fontWeight: 600, textTransform: "none", letterSpacing: 0, fontSize: 10, cursor: "pointer" }}>
@@ -189,7 +189,7 @@ export default function StudioCustomizer() {
                     {exporting === "pdf" ? "Preparing…" : "🖨️ Download Printable PDF"}
                   </button>
                   <button onClick={() => { navigator.clipboard?.writeText(waText); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 1800); }}
-                    style={{ padding: "9px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "#9B7450", fontSize: 12.5, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                    style={{ padding: "9px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12.5, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                     {linkCopied ? "Copied!" : "Copy invitation message"}
                   </button>
                 </div>
@@ -197,7 +197,7 @@ export default function StudioCustomizer() {
 
               {tab === "share" && (
                 <div>
-                  <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>Get a link guests can open to RSVP — no account needed, responses update live.</p>
+                  <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>Get a link guests can open to RSVP — no account needed, responses update live.</p>
 
                   {!allFilled && <p style={{ fontSize: 11, color: "#b45309", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, padding: "6px 10px", margin: "0 0 10px" }}>Fill your name, Date, Time & Venue in the Details tab to continue</p>}
                   {createError && <p style={{ fontSize: 11, color: "#991B1B", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, padding: "6px 10px", margin: "0 0 10px" }}>{createError}</p>}
@@ -207,7 +207,7 @@ export default function StudioCustomizer() {
                       <div style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 10, padding: 12, textAlign: "center", marginBottom: 10 }}>
                         <div style={{ fontSize: 22, marginBottom: 4 }}>🎉</div>
                         <div style={{ fontSize: 13, fontWeight: 700, color: "#15803d" }}>Invite created!</div>
-                        <div style={{ fontSize: 11, color: "#9B7450", marginTop: 3 }}>Share this link — guests RSVP instantly.</div>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Share this link — guests RSVP instantly.</div>
                       </div>
                       <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
                         <input readOnly value={createdInvite.link} onFocus={e => e.target.select()}

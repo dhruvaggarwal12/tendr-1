@@ -117,7 +117,7 @@ function StatCard({ value, label, started, noCount }) {
       >
         {display}
       </div>
-      <div style={{ fontSize: 14, fontWeight: 600, color: "#9B7450", fontFamily: font, letterSpacing: "0.03em" }}>
+      <div style={{ fontSize: 14, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, letterSpacing: "0.03em" }}>
         {label}
       </div>
     </div>
@@ -185,7 +185,7 @@ export default function AboutUs() {
             We Curate.<br />
             <em style={{ color: "#CCAB4A", fontStyle: "italic" }}>You Celebrate.</em>
           </h1>
-          <p className="au-in-2" style={{ fontSize: 18, color: "#7A5535", lineHeight: 1.7, margin: "0 auto", maxWidth: 580 }}>
+          <p className="au-in-2" style={{ fontSize: 18, color: "#6B3A1F", lineHeight: 1.7, margin: "0 auto", maxWidth: 580 }}>
             Tendr was built for one simple reason — planning a celebration in India
             should feel exciting, not exhausting.
           </p>
@@ -240,17 +240,17 @@ export default function AboutUs() {
             >
               Born from the chaos of event planning
             </h2>
-            <p style={{ fontSize: 16, color: "#7A5535", lineHeight: 1.78, margin: "0 0 18px" }}>
+            <p style={{ fontSize: 16, color: "#6B3A1F", lineHeight: 1.78, margin: "0 0 18px" }}>
               Anyone who has planned an event in Delhi NCR knows the drill — dozens of
               vendor calls, no-shows, inconsistent pricing, and last-minute drama. We
               lived through it ourselves, and we knew there had to be a better way.
             </p>
-            <p style={{ fontSize: 16, color: "#7A5535", lineHeight: 1.78, margin: "0 0 18px" }}>
+            <p style={{ fontSize: 16, color: "#6B3A1F", lineHeight: 1.78, margin: "0 0 18px" }}>
               Tendr started as a simple idea: what if finding a photographer, caterer,
               or DJ was as easy as booking a cab? One platform, verified options,
               transparent pricing, and real conversations before you commit.
             </p>
-            <p style={{ fontSize: 16, color: "#7A5535", lineHeight: 1.78, margin: 0 }}>
+            <p style={{ fontSize: 16, color: "#6B3A1F", lineHeight: 1.78, margin: 0 }}>
               Today we serve customers across Delhi, Noida, Greater Noida, Ghaziabad, and Gurgaon
               — connecting them with the region's finest event professionals through
               technology that actually works.
@@ -297,7 +297,7 @@ export default function AboutUs() {
                   >
                     ✓
                   </span>
-                  <span style={{ fontSize: 14.5, color: "#5a3a1a", fontWeight: 500, lineHeight: 1.5 }}>{item}</span>
+                  <span style={{ fontSize: 14.5, color: "#6B3A1F", fontWeight: 500, lineHeight: 1.5 }}>{item}</span>
                 </div>
               ))}
             </div>
@@ -317,7 +317,7 @@ export default function AboutUs() {
               }}
             >
               Delhi NCR's<br />
-              <span style={{ fontSize: 11, fontWeight: 500, color: "#9B7450" }}>Curated Event Platform</span>
+              <span style={{ fontSize: 11, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>Curated Event Platform</span>
             </div>
           </div>
         </div>
@@ -351,7 +351,7 @@ export default function AboutUs() {
               textAlign: "left",
             }}
           >
-            <p style={{ fontSize: 17, color: "#5a3a1a", lineHeight: 1.78, margin: "0 0 16px", fontStyle: "italic" }}>
+            <p style={{ fontSize: 17, color: "#6B3A1F", lineHeight: 1.78, margin: "0 0 16px", fontStyle: "italic" }}>
               "We believe that every birthday, wedding, anniversary, and corporate
               gathering deserves to be planned with ease, confidence, and joy — not
               stress, uncertainty, and regret."
@@ -425,7 +425,7 @@ export default function AboutUs() {
               <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px", letterSpacing: "-0.01em" }}>
                 {v.title}
               </h3>
-              <p style={{ fontSize: 14, color: "#7A5535", lineHeight: 1.65, margin: 0 }}>
+              <p style={{ fontSize: 14, color: "#6B3A1F", lineHeight: 1.65, margin: 0 }}>
                 {v.body}
               </p>
             </div>
@@ -500,7 +500,7 @@ export default function AboutUs() {
         >
           Rooted in Delhi NCR
         </h2>
-        <p style={{ fontSize: 16, color: "#7A5535", lineHeight: 1.7, margin: "0 auto 44px", maxWidth: 580 }}>
+        <p style={{ fontSize: 16, color: "#6B3A1F", lineHeight: 1.7, margin: "0 auto 44px", maxWidth: 580 }}>
           We're hyper-focused on Delhi NCR because we believe doing one region exceptionally well is better than spreading thin across the country.
         </p>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>

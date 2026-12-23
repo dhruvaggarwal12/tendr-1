@@ -192,7 +192,7 @@ export default function MyEvent() {
         <div style={{ textAlign: 'center', padding: 32, maxWidth: 340 }}>
           <div style={{ fontSize: 52, marginBottom: 16 }}>📋</div>
           <h2 style={{ fontSize: 22, fontWeight: 800, color: ink, marginBottom: 8 }}>No event in progress</h2>
-          <p style={{ fontSize: 14, color: '#9B7450', marginBottom: 28, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 28, lineHeight: 1.6 }}>
             Start filling the event form and your planning dashboard will appear here automatically.
           </p>
           <button onClick={() => openBookVendors()}
@@ -222,14 +222,14 @@ export default function MyEvent() {
       <div style={{ position: 'sticky', top: 0, zIndex: 100, background: '#fff', borderBottom: '1px solid rgba(196,122,46,0.12)', boxShadow: '0 2px 8px rgba(196,122,46,0.07)' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', height: 56, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
           <button onClick={() => navigate(-1)}
-            style={{ width: 32, height: 32, borderRadius: '50%', border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', color: '#9B7450', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>
+            style={{ width: 32, height: 32, borderRadius: '50%', border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>
             ←
           </button>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 14, fontWeight: 800, color: ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {eventDetails.eventType || 'My Event'}
             </div>
-            <div style={{ fontSize: 11, color: '#9B7450' }}>{eventDateFmt}</div>
+            <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>{eventDateFmt}</div>
           </div>
           {daysUntil !== null && (
             <div style={{ padding: '4px 11px', borderRadius: 100, fontSize: 11, fontWeight: 800, flexShrink: 0, background: countdownStyle.bg, color: countdownStyle.color }}>
@@ -294,9 +294,9 @@ export default function MyEvent() {
             },
           ].map(tile => (
             <div key={tile.label} style={{ background: '#fff', borderRadius: 14, padding: '14px 16px', border: '1px solid rgba(196,122,46,0.1)', boxShadow: '0 2px 8px rgba(196,122,46,0.05)' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 5 }}>{tile.label}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 5 }}>{tile.label}</div>
               <div style={{ fontSize: 26, fontWeight: 800, color: tile.valColor, lineHeight: 1 }}>{tile.value}</div>
-              <div style={{ fontSize: 10.5, color: '#9B7450', marginTop: 4, lineHeight: 1.4 }}>{tile.sub}</div>
+              <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4, lineHeight: 1.4 }}>{tile.sub}</div>
             </div>
           ))}
         </div>
@@ -307,13 +307,13 @@ export default function MyEvent() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 16 }}>
             {[
-              { label: 'Total Budget',  value: totalBudget,                        color: '#9B7450' },
+              { label: 'Total Budget',  value: totalBudget,                        color: 'rgba(107, 58, 31, 0.7)' },
               { label: 'Committed',     value: committed,                           color: gold },
               { label: 'Paid',          value: totalPaid,                           color: '#16A34A' },
               { label: 'Remaining',     value: Math.max(0, remaining),              color: remaining < 0 ? '#DC2626' : '#1E40AF' },
             ].map(b => (
               <div key={b.label} style={{ padding: '10px 14px', borderRadius: 12, background: '#FFFCF5', border: '1px solid rgba(196,122,46,0.1)' }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>{b.label}</div>
+                <div style={{ fontSize: 10, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>{b.label}</div>
                 <div style={{ fontSize: 19, fontWeight: 800, color: b.color }}>
                   {b.label === 'Total Budget' && !totalBudget ? '—' : `₹${b.value.toLocaleString('en-IN')}`}
                 </div>
@@ -336,7 +336,7 @@ export default function MyEvent() {
 
           {vendorSlots.length > 0 && (
             <div>
-              <div style={{ fontSize: 10, fontWeight: 800, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Per Category — enter paid amount</div>
+              <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Per Category — enter paid amount</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {vendorSlots.map(s => {
                   const paid = Number(paidAmounts[s.category]) || 0;
@@ -381,7 +381,7 @@ export default function MyEvent() {
           </div>
 
           {vendorSlots.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '24px 0', color: '#9B7450', fontSize: 13 }}>
+            <div style={{ textAlign: 'center', padding: '24px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
               No vendor slots in this plan
             </div>
           ) : (
@@ -397,7 +397,7 @@ export default function MyEvent() {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 800, color: ink }}>{s.category}</div>
-                      <div style={{ fontSize: 11, color: '#9B7450', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {s.vendorName || 'No vendor assigned'} · ₹{Number(s.estimatedCost || 0).toLocaleString('en-IN')}
                       </div>
                     </div>
@@ -418,14 +418,14 @@ export default function MyEvent() {
         <div style={{ background: '#fff', borderRadius: 18, padding: '18px 20px', border: '1px solid rgba(196,122,46,0.12)', marginBottom: 16, boxShadow: '0 2px 12px rgba(196,122,46,0.06)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: ink }}>Event Checklist</div>
-            <div style={{ fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 100, background: doneCount === tasks.length ? 'rgba(22,163,74,0.1)' : 'rgba(196,122,46,0.08)', color: doneCount === tasks.length ? '#166534' : '#9B7450' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 100, background: doneCount === tasks.length ? 'rgba(22,163,74,0.1)' : 'rgba(196,122,46,0.08)', color: doneCount === tasks.length ? '#166534' : 'rgba(107, 58, 31, 0.7)' }}>
               {doneCount}/{tasks.length}
             </div>
           </div>
 
           {taskCats.map((cat, ci) => (
             <div key={cat} style={{ marginBottom: ci < taskCats.length - 1 ? 18 : 0 }}>
-              <div style={{ fontSize: 10, fontWeight: 800, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>{cat}</div>
+              <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>{cat}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {tasks.filter(t => t.cat === cat).map(task => {
                   const done = !!tasksDone[task.id];
@@ -434,7 +434,7 @@ export default function MyEvent() {
                       style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 10, background: done ? 'rgba(22,163,74,0.04)' : cream, border: `1px solid ${done ? 'rgba(22,163,74,0.15)' : 'rgba(196,122,46,0.08)'}`, cursor: 'pointer', transition: 'all 0.15s' }}>
                       <input type="checkbox" checked={done} onChange={() => setTasksDone(p => ({ ...p, [task.id]: !p[task.id] }))}
                         style={{ width: 16, height: 16, accentColor: '#16A34A', flexShrink: 0, cursor: 'pointer' }} />
-                      <span style={{ fontSize: 13, fontWeight: 500, color: done ? '#9B7450' : ink, textDecoration: done ? 'line-through' : 'none', flex: 1, lineHeight: 1.4 }}>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: done ? 'rgba(107, 58, 31, 0.7)' : ink, textDecoration: done ? 'line-through' : 'none', flex: 1, lineHeight: 1.4 }}>
                         {task.label}
                       </span>
                     </label>
@@ -489,9 +489,9 @@ export default function MyEvent() {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: ink }}>{hubLabel}</div>
-                <div style={{ fontSize: 12, color: '#9B7450', marginTop: 1 }}>Checklists, guest tools, ideas & more for your event</div>
+                <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 1 }}>Checklists, guest tools, ideas & more for your event</div>
               </div>
-              <div style={{ color: '#9B7450', fontSize: 18, flexShrink: 0 }}>→</div>
+              <div style={{ color: 'rgba(107, 58, 31, 0.7)', fontSize: 18, flexShrink: 0 }}>→</div>
             </div>
           );
         })()}

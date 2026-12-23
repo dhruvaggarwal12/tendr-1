@@ -85,7 +85,7 @@ export default function InstallApp() {
           <h1 className="ia-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 300, color: "#1C0A04", lineHeight: 1.15, margin: "0 0 14px" }}>
             Install <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Tendr</em>
           </h1>
-          <p className="ia-in-2" style={{ fontSize: 15, color: "#7A5535", maxWidth: 380, margin: "0 auto", lineHeight: 1.65 }}>
+          <p className="ia-in-2" style={{ fontSize: 15, color: "#6B3A1F", maxWidth: 380, margin: "0 auto", lineHeight: 1.65 }}>
             Add Tendr to your home screen for an app-like experience — no app store required.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function InstallApp() {
               style={{
                 flex: 1, padding: "10px 8px", borderRadius: 10, border: "none", cursor: "pointer",
                 background: active === t.id ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "transparent",
-                color: active === t.id ? "#fff" : "#9B7450",
+                color: active === t.id ? "#fff" : "rgba(107, 58, 31, 0.7)",
                 fontFamily: font, transition: "all 0.18s",
               }}>
               <div style={{ fontSize: 18, marginBottom: 2 }}>{t.icon}</div>
@@ -126,11 +126,11 @@ export default function InstallApp() {
                 <div style={{ textAlign: "center" }}>
                   <div style={{ fontSize: 40, marginBottom: 10 }}>✅</div>
                   <div style={{ fontSize: 16, fontWeight: 800, color: "#15803d", marginBottom: 6 }}>Already installed!</div>
-                  <div style={{ fontSize: 13, color: "#9B7450" }}>Tendr is on your home screen.</div>
+                  <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>Tendr is on your home screen.</div>
                 </div>
               ) : (
                 <>
-                  <p style={{ fontSize: 14, color: "#7A5535", margin: "0 0 24px", textAlign: "center", lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 14, color: "#6B3A1F", margin: "0 0 24px", textAlign: "center", lineHeight: 1.6 }}>
                     {active === "android"
                       ? "Tap the button below to install Tendr directly to your Android home screen — no app store needed."
                       : "Click the button below to install Tendr as a desktop app — opens instantly without a browser."}
@@ -141,7 +141,7 @@ export default function InstallApp() {
                       {installing ? "Installing..." : "📲 Install Tendr App"}
                     </button>
                   ) : (
-                    <p style={{ fontSize: 13, color: "#9B7450", textAlign: "center", margin: "0 0 12px", lineHeight: 1.6, background: "rgba(196,122,46,0.06)", borderRadius: 12, padding: "14px 16px" }}>
+                    <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "0 0 12px", lineHeight: 1.6, background: "rgba(196,122,46,0.06)", borderRadius: 12, padding: "14px 16px" }}>
                       💡 Open <strong>tendr.co.in</strong> in{" "}
                       {active === "android" ? "Chrome" : "Chrome or Edge"} and look for the
                       {active === "android" ? " install banner at the bottom of the screen" : ' ⊕ icon in the address bar'} to install.
@@ -181,14 +181,14 @@ export default function InstallApp() {
                 </div>
               ))}
             </div>
-            <div style={{ margin: "0 22px 22px", background: "rgba(196,122,46,0.06)", borderRadius: 10, padding: "10px 14px", fontSize: 12, color: "#7A5535" }}>
+            <div style={{ margin: "0 22px 22px", background: "rgba(196,122,46,0.06)", borderRadius: 10, padding: "10px 14px", fontSize: 12, color: "#6B3A1F" }}>
               ⚠️ Only works in Safari — not Chrome or Firefox on iPhone
             </div>
           </div>
         )}
 
         <button onClick={() => navigate("/")}
-          style={{ width: "100%", marginTop: 16, padding: "12px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+          style={{ width: "100%", marginTop: 16, padding: "12px", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
           Go to Home →
         </button>
       </div>

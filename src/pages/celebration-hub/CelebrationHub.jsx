@@ -76,7 +76,7 @@ function ReactionBar({ reactions, userReaction, onReact }) {
         const active = userReaction === key;
         return (
           <button key={key} onClick={() => onReact(key)}
-            style={{ fontSize: 11, color: active ? "#fff" : "#9B7450", background: active ? GOLD : "rgba(196,122,46,0.07)", border: `1px solid ${active ? GOLD : "rgba(196,122,46,0.15)"}`, borderRadius: 100, padding: "5px 10px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", fontFamily: font, touchAction: "manipulation", transition: "all 0.15s", fontWeight: active ? 700 : 500 }}>
+            style={{ fontSize: 11, color: active ? "#fff" : "rgba(107, 58, 31, 0.7)", background: active ? GOLD : "rgba(196,122,46,0.07)", border: `1px solid ${active ? GOLD : "rgba(196,122,46,0.15)"}`, borderRadius: 100, padding: "5px 10px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", fontFamily: font, touchAction: "manipulation", transition: "all 0.15s", fontWeight: active ? 700 : 500 }}>
             {icon} {count > 0 ? count.toLocaleString() : ""} {label}
           </button>
         );
@@ -137,7 +137,7 @@ function PostCard({ post, liked, onLike, onRemove, isAdmin, onAddComment, userRe
           <div style={{ fontSize: 13, fontWeight: 700, color: BROWN }}>
             {post.isAnonymous ? "Anonymous" : post.author}
           </div>
-          <div style={{ fontSize: 11, color: "#9B7450" }}>{post.date}</div>
+          <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{post.date}</div>
         </div>
         <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
           <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: catColor, borderRadius: 100, padding: "2px 10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
@@ -157,23 +157,23 @@ function PostCard({ post, liked, onLike, onRemove, isAdmin, onAddComment, userRe
       {/* Body */}
       {expanded
         ? <p style={{ fontSize: 13, color: "#5A3E2B", lineHeight: 1.6, margin: "0 0 10px" }}>{bodyText}</p>
-        : <p style={{ fontSize: 13, color: "#7A5535", lineHeight: 1.5, margin: "0 0 10px", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{bodyText}</p>
+        : <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5, margin: "0 0 10px", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{bodyText}</p>
       }
       <button onClick={() => setExpanded(v => !v)} style={{ fontSize: 12, color: GOLD, fontWeight: 700, background: "none", border: "none", cursor: "pointer", fontFamily: font, padding: 0, marginBottom: 10 }}>
         {expanded ? "Show less ↑" : "Read more ↓"}
       </button>
 
       {/* Actions row */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontSize: 12, color: "#9B7450", flexWrap: "wrap", gap: 8 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", flexWrap: "wrap", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {/* Like button */}
           <button onClick={() => onLike(post.id || post._id)}
-            style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700, color: liked ? "#e05d2e" : "#9B7450", background: liked ? "rgba(224,93,46,0.08)" : "transparent", border: liked ? "1px solid rgba(224,93,46,0.2)" : "1px solid transparent", borderRadius: 100, padding: "6px 12px", cursor: "pointer", fontFamily: font, transition: "all 0.15s", touchAction: "manipulation" }}>
+            style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700, color: liked ? "#e05d2e" : "rgba(107, 58, 31, 0.7)", background: liked ? "rgba(224,93,46,0.08)" : "transparent", border: liked ? "1px solid rgba(224,93,46,0.2)" : "1px solid transparent", borderRadius: 100, padding: "6px 12px", cursor: "pointer", fontFamily: font, transition: "all 0.15s", touchAction: "manipulation" }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> {(post.likes || 0) + (liked ? 1 : 0)}
           </button>
           {/* Comments toggle */}
           <button onClick={toggleComments}
-            style={{ fontSize: 12, color: "#9B7450", background: "none", border: "none", cursor: "pointer", fontFamily: font, fontWeight: 600, padding: "6px 8px", touchAction: "manipulation" }}>
+            style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", fontFamily: font, fontWeight: 600, padding: "6px 8px", touchAction: "manipulation" }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> {post.commentsCount ?? comments.length ?? post.answers ?? 0} replies
           </button>
           {/* Admin remove */}
@@ -197,7 +197,7 @@ function PostCard({ post, liked, onLike, onRemove, isAdmin, onAddComment, userRe
       {/* Comments section */}
       {showComments && (
         <div style={{ marginTop: 14, borderTop: "1px solid rgba(196,122,46,0.1)", paddingTop: 12 }}>
-          {commentsLoading && <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 8 }}>Loading comments…</div>}
+          {commentsLoading && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 8 }}>Loading comments…</div>}
           {comments.map((c, i) => (
             <div key={c._id || i} style={{ background: "rgba(196,122,46,0.04)", borderRadius: 10, padding: "8px 12px", marginBottom: 8, borderLeft: `3px solid ${GOLD}` }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, marginBottom: 3 }}>{c.authorName || c.author || "Community Member"}</div>
@@ -242,13 +242,13 @@ function PollCard({ poll }) {
               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${pct}%`, background: isWinner ? "rgba(196,122,46,0.12)" : "rgba(196,122,46,0.06)", borderRadius: 10, transition: "width 0.4s" }} />
               <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 13, fontWeight: isWinner ? 700 : 500, color: isWinner ? BROWN : "#5A3E2B" }}>{opt.label}</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: isWinner ? GOLD : "#9B7450" }}>{pct}%</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: isWinner ? GOLD : "rgba(107, 58, 31, 0.7)" }}>{pct}%</span>
               </div>
             </button>
           );
         })}
       </div>
-      <p style={{ fontSize: 11, color: "#9B7450", margin: "12px 0 0", textAlign: "right" }}>
+      <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: "12px 0 0", textAlign: "right" }}>
         {poll.totalVotes.toLocaleString()} votes · {poll.date}
       </p>
     </div>
@@ -263,19 +263,19 @@ function IdeaCard({ idea }) {
       <div style={{ position: "relative", height: 180 }}>
         <img src={idea.image} alt={idea.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
         <button onClick={() => setSaved(v => !v)}
-          style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: "50%", background: "rgba(255,255,255,0.9)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: saved ? "#e05d2e" : "#9B7450" }}>
+          style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: "50%", background: "rgba(255,255,255,0.9)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: saved ? "#e05d2e" : "rgba(107, 58, 31, 0.7)" }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
       </div>
       <div style={{ padding: "14px 16px" }}>
         <h3 style={{ fontSize: 14, fontWeight: 800, color: BROWN, margin: "0 0 5px" }}>{idea.title}</h3>
-        <p style={{ fontSize: 12, color: "#7A5535", margin: "0 0 10px", lineHeight: 1.5 }}>{idea.desc}</p>
+        <p style={{ fontSize: 12, color: "#6B3A1F", margin: "0 0 10px", lineHeight: 1.5 }}>{idea.desc}</p>
         <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 8 }}>
           {idea.tags.slice(0, 3).map(t => (
-            <span key={t} style={{ fontSize: 10, color: "#9B7450", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "2px 8px" }}>#{t}</span>
+            <span key={t} style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "2px 8px" }}>#{t}</span>
           ))}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: "#9B7450" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>
           <span>by {idea.author}</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "#e05d2e" }}><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> {(idea.saved + (saved ? 1 : 0)).toLocaleString()} saved</span>
         </div>
@@ -320,18 +320,18 @@ function NewPostModal({ onClose, onSubmit, authorName }) {
         {/* Scrollable body */}
         <div style={{ flex: 1, overflowY: "auto", padding: "18px 22px 8px" }}>
           {/* Category */}
-          <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Category</label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Category</label>
           <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
             style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.22)", background: "#fff", fontFamily: font, fontSize: 13, color: BROWN, marginBottom: 14, outline: "none" }}>
             {POST_CATS.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.label}</option>)}
           </select>
           {/* Title */}
-          <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Title *</label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Title *</label>
           <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
             placeholder="Give your post a clear title…"
             style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.22)", background: "#fff", fontFamily: font, fontSize: 13, color: BROWN, marginBottom: 14, outline: "none", boxSizing: "border-box" }} />
           {/* Body */}
-          <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Your Story / Question *</label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Your Story / Question *</label>
           <textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
             placeholder="Share what happened, what you learned, or what you're asking…"
             rows={5}
@@ -339,7 +339,7 @@ function NewPostModal({ onClose, onSubmit, authorName }) {
           {/* Anonymous toggle */}
           <label style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12, cursor: "pointer" }}>
             <input type="checkbox" checked={form.isAnonymous} onChange={e => setForm(f => ({ ...f, isAnonymous: e.target.checked }))} style={{ width: 16, height: 16, accentColor: GOLD }} />
-            <span style={{ fontSize: 13, color: "#7A5535" }}>Post anonymously</span>
+            <span style={{ fontSize: 13, color: "#6B3A1F" }}>Post anonymously</span>
           </label>
         </div>
         {/* Sticky footer */}
@@ -542,7 +542,7 @@ export default function CelebrationHub() {
         }}>
           Celebration <em style={{ fontStyle: "italic", color: "#C47A2E" }}>Hub</em>
         </h1>
-        <p className="ch-in-2" style={{ position: "relative", fontSize: 15, color: "#7A5535", margin: "0 0 28px", lineHeight: 1.65, maxWidth: 420, marginLeft: "auto", marginRight: "auto" }}>
+        <p className="ch-in-2" style={{ position: "relative", fontSize: 15, color: "#6B3A1F", margin: "0 0 28px", lineHeight: 1.65, maxWidth: 420, marginLeft: "auto", marginRight: "auto" }}>
           Real couples, real vendors, real talk — share stories, ask questions, inspire each other.
         </p>
 
@@ -580,7 +580,7 @@ export default function CelebrationHub() {
                   padding: "9px 18px", borderRadius: 100, flexShrink: 0,
                   border: `1.5px solid ${active ? tab.accent : "rgba(44,26,14,0.12)"}`,
                   background: active ? tab.accent : "#FFFCF5",
-                  color: active ? "#fff" : "#7A5535",
+                  color: active ? "#fff" : "#6B3A1F",
                   fontSize: 13, fontWeight: active ? 700 : 500,
                   cursor: "pointer", fontFamily: font,
                   boxShadow: active ? `0 4px 14px ${tab.accent}35` : "none",
@@ -597,9 +597,9 @@ export default function CelebrationHub() {
         {(activeTab === "all" || activeTab === "stories" || activeTab === "ask") && (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {loading
-              ? <div style={{ textAlign: "center", padding: "48px 24px", color: "#9B7450", fontSize: 14 }}>Loading community posts…</div>
+              ? <div style={{ textAlign: "center", padding: "48px 24px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading community posts…</div>
               : postsForTab(activeTab).length === 0
-              ? <div style={{ textAlign: "center", padding: "48px 24px", color: "#9B7450", fontSize: 14 }}>No posts yet — be the first to share! ✨</div>
+              ? <div style={{ textAlign: "center", padding: "48px 24px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No posts yet — be the first to share! ✨</div>
               : postsForTab(activeTab).map(post => (
                   <PostCard
                     key={postId(post)}

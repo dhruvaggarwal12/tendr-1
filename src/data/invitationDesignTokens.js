@@ -3,7 +3,7 @@
 // fixing a palette/font pairing here updates every template that uses it.
 
 export const PALETTES = {
-  "cream-gold":        { bg: "#F7F2E9", bg2: "#FBF8F1", ink: "#2C1A0E", muted: "#7A5535", accent: "#B8922A", accent2: "#D4AF5E" },
+  "cream-gold":        { bg: "#F7F2E9", bg2: "#FBF8F1", ink: "#2C1A0E", muted: "#6B3A1F", accent: "#B8922A", accent2: "#D4AF5E" },
   "royal-maroon-gold":  { bg: "#2A0E14", bg2: "#3B1220", ink: "#F6E7C9", muted: "#D4AF5E", accent: "#D4AF5E", accent2: "#E8C878" },
   "navy-gold":          { bg: "#121B35", bg2: "#1B2B4F", ink: "#F3E9C8", muted: "#C9AD6B", accent: "#D4AF5E", accent2: "#F0D98C" },
   "blush-pink-gold":    { bg: "#FDF2F4", bg2: "#FCE8EC", ink: "#5A2436", muted: "#B8728A", accent: "#D88BA3", accent2: "#C98A3E" },
@@ -24,7 +24,7 @@ export const PALETTES = {
   "dusty-blue-emotion": { bg: "#EEF1F4", bg2: "#DCE3EA", ink: "#38454F", muted: "#7E8C96", accent: "#B8922A", accent2: "#8FA6B8" },
   "amber-retirement":   { bg: "#FBF1DF", bg2: "#F3E2BD", ink: "#4A3214", muted: "#8C6A33", accent: "#C47A2E", accent2: "#D4AF5E" },
   "diwali-maroon-gold": { bg: "#2B0F10", bg2: "#45161A", ink: "#F8E7C4", muted: "#D4AF5E", accent: "#E88A2E", accent2: "#D4AF5E" },
-  "holi-rainbow":       { bg: "#FFFBF2", bg2: "#FFF0E0", ink: "#3A2A1A", muted: "#9B7450", accent: "#E0632B", accent2: "#2E8B82" },
+  "holi-rainbow":       { bg: "#FFFBF2", bg2: "#FFF0E0", ink: "#3A2A1A", muted: "rgba(107, 58, 31, 0.7)", accent: "#E0632B", accent2: "#2E8B82" },
   "garba-vibrant":      { bg: "#3B0F14", bg2: "#53161C", ink: "#FDECC8", muted: "#E8A64A", accent: "#E8456B", accent2: "#D4AF5E" },
   "wedding-ivory-gold": { bg: "#FBF6EC", bg2: "#F3E8CF", ink: "#3A2412", muted: "#8A5A2E", accent: "#B5812E", accent2: "#D4AF5E" },
   "wedding-blush-modern":{ bg: "#FFFBF9", bg2: "#FBEEEE", ink: "#3A2A2A", muted: "#9C7A78", accent: "#C98A5E", accent2: "#D8A6A0" },

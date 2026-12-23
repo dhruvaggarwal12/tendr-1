@@ -7,7 +7,7 @@ const gold = '#C47A2E';
 const goldLt = '#CCAB4A';
 const ink = '#2C1A0E';
 const cream = '#FFFCF5';
-const muted = '#9B7450';
+const muted = 'rgba(107, 58, 31, 0.7)';
 const border = 'rgba(196,122,46,0.15)';
 const bg = '#FAF7F2';
 

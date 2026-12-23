@@ -27,7 +27,7 @@ function StarRating({ value, onChange, size = 36 }) {
         ))}
       </div>
       {(hover || value) > 0 && (
-        <div style={{ marginTop: 6, fontSize: 12.5, color: "#9B7450", fontStyle: "italic" }}>
+        <div style={{ marginTop: 6, fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic" }}>
           {labels[hover || value]}
         </div>
       )}
@@ -152,7 +152,7 @@ export default function ReviewForm() {
           <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2rem,5vw,2.8rem)", fontWeight: 400, color: "#2C1A0E", margin: "0 0 12px" }}>
             Thank You!
           </h1>
-          <p style={{ fontSize: 15, color: "#9B7450", lineHeight: 1.7, maxWidth: 380, margin: "0 auto 28px" }}>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, maxWidth: 380, margin: "0 auto 28px" }}>
             Your review means a lot to us. We're always working to make every Tendr event unforgettable — and you help us do that.
           </p>
           <img src={logo} alt="Tendr" style={{ height: 36, opacity: 0.65 }} />
@@ -196,7 +196,7 @@ export default function ReviewForm() {
               ? `How was your ${eventType}?`
               : "How was your event?"}
           </h1>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: 0 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
             Takes 2 minutes — your feedback helps vendors improve and helps others choose
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function ReviewForm() {
                   <span style={{ fontSize: 24 }}>{SVC_EMOJI[v.serviceType] || "⭐"}</span>
                   <div>
                     <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E" }}>{v.vendorName}</div>
-                    <div style={{ fontSize: 11, color: "#9B7450" }}>{v.serviceType}</div>
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType}</div>
                   </div>
                 </div>
                 <StarRating
@@ -229,7 +229,7 @@ export default function ReviewForm() {
             <span style={{ fontSize: 24 }}>🏆</span>
             <div>
               <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E" }}>Tendr Overall</div>
-              <div style={{ fontSize: 11, color: "#9B7450" }}>Platform experience *</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Platform experience *</div>
             </div>
           </div>
           <StarRating value={overall} onChange={setOverall} size={34} />
@@ -252,7 +252,7 @@ export default function ReviewForm() {
         {/* Photo upload */}
         <div style={{ background: "#FFFCF7", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.15)", padding: "20px 22px", marginBottom: 24 }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 12 }}>
-            📸 Event Photos <span style={{ fontWeight: 400, color: "#9B7450", textTransform: "none", letterSpacing: 0 }}>(optional — up to 10)</span>
+            📸 Event Photos <span style={{ fontWeight: 400, color: "rgba(107, 58, 31, 0.7)", textTransform: "none", letterSpacing: 0 }}>(optional — up to 10)</span>
           </div>
 
           {photos.length > 0 && (
@@ -287,7 +287,7 @@ export default function ReviewForm() {
           <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 4 }}>
             🎉 Planning Another Event?
           </div>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.6 }}>
             Tell us a little about your next event — we'll reach out and make sure you get the best vendors for it!
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -321,7 +321,7 @@ export default function ReviewForm() {
           {submitting ? "Submitting…" : "Submit Review ✨"}
         </button>
 
-        <p style={{ textAlign: "center", fontSize: 11, color: "#9B7450", marginTop: 16, lineHeight: 1.6 }}>
+        <p style={{ textAlign: "center", fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 16, lineHeight: 1.6 }}>
           Your feedback is private and helps us improve every event we plan.
         </p>
       </div>

@@ -5,7 +5,7 @@ const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
 
 const THEMES = {
-  gold:    { bg: '#FFFCF5', accent: '#C47A2E', text: '#2C1A0E', card: '#fff',    sub: '#9B7450' },
+  gold:    { bg: '#FFFCF5', accent: '#C47A2E', text: '#2C1A0E', card: '#fff',    sub: 'rgba(107, 58, 31, 0.7)' },
   night:   { bg: '#0f172a', accent: '#a78bfa', text: '#f1f5f9', card: '#1e293b', sub: '#94a3b8' },
   rose:    { bg: '#fff1f5', accent: '#e11d48', text: '#1a0a12', card: '#fff',    sub: '#9f1239' },
   emerald: { bg: '#f0fdf4', accent: '#16a34a', text: '#14532d', card: '#fff',    sub: '#15803d' },
@@ -26,7 +26,7 @@ export default function LinktreePage() {
   }, [vendorId]);
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: '#FFFCF5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, color: '#9B7450' }}>
+    <div style={{ minHeight: '100vh', background: '#FFFCF5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, color: 'rgba(107, 58, 31, 0.7)' }}>
       Loading…
     </div>
   );

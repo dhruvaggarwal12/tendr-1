@@ -69,7 +69,7 @@ function QuickEventForm({ vendor, onClose, onSubmit }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
           <div>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Your Event Details</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Tell us about your event to view {vendor?.name}'s profile</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Tell us about your event to view {vendor?.name}'s profile</p>
           </div>
           <button onClick={onClose} style={{ border: "none", background: "#f3f4f6", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", fontSize: 16, color: "#555", lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
         </div>
@@ -249,7 +249,7 @@ export default function TopRatedVendors() {
 
           {/* Mobile: compact dropdown */}
           <div className="top-rated-mobile-select" style={{ display: "none", alignItems: "center", gap: 8, width: "100%" }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: "#9B7450", flexShrink: 0 }}>Category:</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>Category:</span>
             <select
               value={category}
               onChange={e => navigate(`/top-rated/${e.target.value}`)}
@@ -339,15 +339,15 @@ export default function TopRatedVendors() {
         {/* 20-sec save tip */}
         {showTip && (
           <div style={{ position: "fixed", bottom: "calc(61px + env(safe-area-inset-bottom,0px))", left: "50%", transform: "translateX(-50%)", zIndex: 100010, background: "#FFFCF5", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(44,26,14,0.2)", border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, maxWidth: 320, width: "90%" }}>
-            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 14, lineHeight: 1 }}>✕</button>
+            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, lineHeight: 1 }}>✕</button>
             <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>💡 Don't lose a great vendor</div>
-            <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
           </div>
         )}
         {fetchError ? (
           <div style={{ textAlign: "center", padding: "60px 0" }}>
             <div style={{ fontSize: 40, marginBottom: 14 }}>⚠️</div>
-            <p style={{ color: "#9B7450", fontSize: 16, marginBottom: 18 }}>Couldn't load vendors. Please try again.</p>
+            <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 16, marginBottom: 18 }}>Couldn't load vendors. Please try again.</p>
             <button onClick={loadVendors} style={{ padding: "10px 28px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Try Again</button>
           </div>
         ) : (
@@ -367,7 +367,7 @@ export default function TopRatedVendors() {
         {!fetchError && (
           <div style={{ textAlign: "center", padding: "20px 0 40px" }}>
             <div style={{ height: 1, background: "rgba(196,122,46,0.12)", marginBottom: 28 }} />
-            <p style={{ fontSize: 14, color: "#9B7450", marginBottom: 16 }}>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>
               Want to plan your full event and compare all vendors?
             </p>
             <button
@@ -389,9 +389,9 @@ export default function TopRatedVendors() {
             </div>
             <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
               {galleryLoading ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>Loading gallery...</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading gallery...</div>
               ) : galleryPhotos.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>No photos available.</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No photos available.</div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
                   {galleryPhotos.map((url, i) => (

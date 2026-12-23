@@ -589,15 +589,15 @@ export default function BudgetAllocator() {
         {/* Budget + guests input */}
         <div style={{ background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.15)", padding: "16px 24px", marginBottom: 12, boxShadow: "0 2px 12px rgba(139,69,19,0.06)", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 140 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>Total Budget</div>
-            <div style={{ fontSize: 11, color: "#9B7450" }}>Recalculates all category allocations</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>Total Budget</div>
+            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Recalculates all category allocations</div>
             <button onClick={() => openPriceEstimator({ onFinalise: (avg) => setTotalBudget(avg) })}
               style={{ background: "none", border: "none", padding: 0, marginTop: 4, fontSize: 11, fontWeight: 700, color: "#C47A2E", cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
               Not sure what to budget? Try the Price Estimator →
             </button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#fff", border: "1.5px solid rgba(196,122,46,0.25)", borderRadius: 10, padding: "8px 14px" }}>
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#9B7450" }}>₹</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>₹</span>
             <input
               type="number"
               value={totalBudget}
@@ -607,7 +607,7 @@ export default function BudgetAllocator() {
             />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#fff", border: "1.5px solid rgba(196,122,46,0.25)", borderRadius: 10, padding: "8px 14px" }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#9B7450" }}>Guests</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>Guests</span>
             <input
               type="number"
               value={guestCount || ""}
@@ -630,7 +630,7 @@ export default function BudgetAllocator() {
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: col, flexShrink: 0 }} />
               <div>
                 <span style={{ fontSize: 12, fontWeight: 800, color: col }}>{info.label}</span>
-                <span style={{ fontSize: 12, color: "#9B7450", marginLeft: 8 }}>— {info.hint}</span>
+                <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginLeft: 8 }}>— {info.hint}</span>
               </div>
             </div>
           );
@@ -640,7 +640,7 @@ export default function BudgetAllocator() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 10, marginBottom: 20 }}>
           {summaryCards.map(({ label, value, color, bg }) => (
             <div key={label} style={{ background: bg, borderRadius: 14, padding: "16px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>{label}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>{label}</div>
               <div style={{ fontSize: 22, fontWeight: 900, color }}>{value}</div>
             </div>
           ))}
@@ -655,7 +655,7 @@ export default function BudgetAllocator() {
             <div style={{ position: "relative", width: 180, height: 180, margin: "0 auto 20px" }}>
               <div style={{ width: 180, height: 180, borderRadius: "50%", background: buildPie(categories), boxShadow: "0 4px 20px rgba(0,0,0,0.1)" }} />
               <div style={{ position: "absolute", inset: 30, borderRadius: "50%", background: "#FFFCF5", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-                <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>Total %</div>
+                <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>Total %</div>
                 <div style={{ fontSize: 20, fontWeight: 900, color: totalPct > 100 ? "#c0392b" : "#2C1A0E" }}>{totalPct}%</div>
                 {totalPct > 100 && <div style={{ fontSize: 9, color: "#c0392b", fontWeight: 700 }}>Over!</div>}
               </div>
@@ -665,7 +665,7 @@ export default function BudgetAllocator() {
               {categories.map(c => (
                 <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <div style={{ width: 10, height: 10, borderRadius: 3, background: c.color, flexShrink: 0 }} />
-                  <span style={{ fontSize: 12, color: "#5a3a1a", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
+                  <span style={{ fontSize: 12, color: "#6B3A1F", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
                   <span style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{c.pct}%</span>
                 </div>
               ))}
@@ -675,7 +675,7 @@ export default function BudgetAllocator() {
           {/* Category rows */}
           <div style={{ flex: 1, minWidth: 280 }}>
             <div style={{ background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.15)", boxShadow: "0 2px 12px rgba(139,69,19,0.06)", overflow: "hidden" }}>
-              <div className="budget-table-hdr" style={{ padding: "14px 20px", borderBottom: "1px solid rgba(196,122,46,0.1)", display: "grid", gridTemplateColumns: "1fr 70px 100px 120px 32px", gap: 8, fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              <div className="budget-table-hdr" style={{ padding: "14px 20px", borderBottom: "1px solid rgba(196,122,46,0.1)", display: "grid", gridTemplateColumns: "1fr 70px 100px 120px 32px", gap: 8, fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                 <span>Category</span>
                 <span>%</span>
                 <span>Allocated</span>
@@ -732,7 +732,7 @@ export default function BudgetAllocator() {
                       {tl ? (
                         <span style={{ fontSize: 11, fontWeight: 700, color: tl.color, whiteSpace: "nowrap" }}>{tl.label}</span>
                       ) : (
-                        <span style={{ fontSize: 11, color: "#9B7450", whiteSpace: "nowrap" }}>No spend logged</span>
+                        <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>No spend logged</span>
                       )}
                     </div>
 
@@ -767,7 +767,7 @@ export default function BudgetAllocator() {
 
             <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
               <button onClick={() => setCategories(initCategories(eventKey, guestCount))}
-                style={{ padding: "9px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "#9B7450", fontSize: "clamp(12px,2vw,14px)", fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                style={{ padding: "9px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: "clamp(12px,2vw,14px)", fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                 Reset to defaults
               </button>
               <button onClick={() => navigate("/budget-picker")}
@@ -782,19 +782,19 @@ export default function BudgetAllocator() {
         <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }} className="budget-seo-grid">
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>How does the budget split work?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Each category gets a percentage of your total. The percentages are based on typical event spending patterns in Delhi NCR. For example, birthdays put more toward decoration and entertainment; corporate events put more toward venue AV and branding. You can adjust any category to match your priorities.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Each category gets a percentage of your total. The percentages are based on typical event spending patterns in Delhi NCR. For example, birthdays put more toward decoration and entertainment; corporate events put more toward venue AV and branding. You can adjust any category to match your priorities.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Track what you actually spend</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>The "Spent" column lets you log actual vendor quotes as you collect them. Green means you're on track; amber means nearly at the limit; red means you've gone over for that category. This gives you a live picture of where you stand vs your plan before any money is paid.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>The "Spent" column lets you log actual vendor quotes as you collect them. Green means you're on track; amber means nearly at the limit; red means you've gone over for that category. This gives you a live picture of where you stand vs your plan before any money is paid.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Finding vendors within your category budget</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Each category row has a "See vendors within budget" button for service categories like decoration, catering, and photography. Clicking it filters Tendr's vendor listings to show only vendors priced at or below your allocated amount, so you never browse vendors you can't afford.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Each category row has a "See vendors within budget" button for service categories like decoration, catering, and photography. Clicking it filters Tendr's vendor listings to show only vendors priced at or below your allocated amount, so you never browse vendors you can't afford.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "22px 20px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Why is venue typically the largest cost?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>In Delhi NCR, venue costs include space rental, basic furniture, parking, and in many cases security. Banquet halls in South Delhi and Gurugram typically charge ₹25,000–₹80,000+ for a 4–6 hour slot. Home events reduce venue cost to near zero, freeing up budget for decor and entertainment.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>In Delhi NCR, venue costs include space rental, basic furniture, parking, and in many cases security. Banquet halls in South Delhi and Gurugram typically charge ₹25,000–₹80,000+ for a 4–6 hour slot. Home events reduce venue cost to near zero, freeing up budget for decor and entertainment.</p>
           </div>
         </div>
       </div>
@@ -835,11 +835,11 @@ export default function BudgetAllocator() {
               <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>
                 {vendorPanel.serviceType}s within your budget
               </h3>
-              <p style={{ fontSize: 12, color: "#9B7450", margin: "3px 0 0" }}>
+              <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "3px 0 0" }}>
                 Budget for {vendorPanel.catName}: <strong style={{ color: "#C47A2E" }}>{formatINR(vendorPanel.budget)}</strong> — showing vendors at or under this range
               </p>
             </div>
-            <button onClick={() => setVendorPanel(null)} style={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "#9B7450", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={() => setVendorPanel(null)} style={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
           </div>
 
           {/* Body */}
@@ -853,7 +853,7 @@ export default function BudgetAllocator() {
             ) : panelVendors.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 20px" }}>
                 <div style={{ fontSize: 36, marginBottom: 12 }}>🔍</div>
-                <p style={{ fontSize: 14, color: "#9B7450" }}>No vendors found yet. Add vendors from the admin dashboard first.</p>
+                <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>No vendors found yet. Add vendors from the admin dashboard first.</p>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -864,15 +864,15 @@ export default function BudgetAllocator() {
                       <img src={v.image || v.portfolioPhotos?.[0] || "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=100&q=60"} alt={v.name} style={{ width: 52, height: 52, borderRadius: 10, objectFit: "cover", flexShrink: 0 }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E" }}>{v.name}</div>
-                        <div style={{ fontSize: 12, color: "#9B7450" }}>{v.serviceType} · {v.address?.city || v.city || ""}</div>
+                        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType} · {v.address?.city || v.city || ""}</div>
                         {v.price ? (
                           <div style={{ fontSize: 13, fontWeight: 700, color: fits ? "#15803d" : "#C47A2E", marginTop: 2 }}>
                             ₹{Number(v.price).toLocaleString("en-IN")}
                             {fits && <span style={{ fontSize: 10, background: "rgba(21,128,61,0.1)", color: "#15803d", padding: "1px 6px", borderRadius: 20, marginLeft: 6 }}>Within budget</span>}
-                            {!fits && <span style={{ fontSize: 10, color: "#9B7450", marginLeft: 6 }}>Over budget</span>}
+                            {!fits && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginLeft: 6 }}>Over budget</span>}
                           </div>
                         ) : (
-                          <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Price on request</div>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Price on request</div>
                         )}
                       </div>
                       <button onClick={() => openMiniForm({ type: "profile", vendorId: v._id, budget: vendorPanel.budget, serviceType: vendorPanel.serviceType })}
@@ -908,7 +908,7 @@ export default function BudgetAllocator() {
         <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 501, width: "min(95vw,460px)", maxHeight: "calc(100dvh - 160px - env(safe-area-inset-bottom, 0px))", background: "#FFFCF5", borderRadius: 20, boxShadow: "0 24px 64px rgba(28,10,0,0.25)", border: "1.5px solid rgba(196,122,46,0.2)", fontFamily: font, overflowY: "auto" }}>
           <div style={{ padding: "18px 22px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
             <h3 style={{ fontSize: 16, fontWeight: 900, color: "#2C1A0E", margin: "0 0 3px" }}>Quick Event Details</h3>
-            <p style={{ fontSize: 12, color: "#9B7450", margin: 0 }}>
+            <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
               Budget set: <strong style={{ color: "#C47A2E" }}>{formatINR(pendingAction.budget)}</strong> for {pendingAction.serviceType}
             </p>
           </div>

@@ -35,7 +35,7 @@ export default function Input({
           style={{
             fontSize: 11,
             fontWeight: 700,
-            color: "#9B7450",
+            color: "rgba(107, 58, 31, 0.7)",
             textTransform: "uppercase",
             letterSpacing: "0.07em",
             display: "block",

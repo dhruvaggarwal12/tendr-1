@@ -67,7 +67,7 @@ const goTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 const today = new Date().toISOString().split("T")[0];
 
 const card = { background: "#fff", borderRadius: 18, padding: "22px 20px", boxShadow: "0 3px 16px rgba(139,69,19,0.06)" };
-const labelSm = { fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em" };
+const labelSm = { fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em" };
 
 export default function HomeWeddingPlanner() {
   const navigate = useNavigate();
@@ -129,7 +129,7 @@ export default function HomeWeddingPlanner() {
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexDirection: "column", gap: 16, background: "#F8F4EF" }}>
         <div style={{ fontSize: 40 }}>🔒</div>
         <div style={{ fontSize: 16, fontWeight: 700, color: "#2C1A0E" }}>Admin Preview Only</div>
-        <div style={{ fontSize: 13, color: "#9B7450" }}>This feature is not yet available to customers.</div>
+        <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>This feature is not yet available to customers.</div>
         <button onClick={() => navigate("/")} style={{ marginTop: 8, padding: "10px 24px", borderRadius: 10, border: "none", background: "#C47A2E", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Go Home</button>
       </div>
     );
@@ -148,7 +148,7 @@ export default function HomeWeddingPlanner() {
             <h1 style={{ fontSize: "clamp(1.6rem,5vw,2.2rem)", fontWeight: 900, color: BROWN, margin: "0 0 10px", letterSpacing: "-0.02em" }}>
               Home Wedding Planner
             </h1>
-            <p style={{ color: "#9B7450", fontSize: 15, margin: 0, lineHeight: 1.6 }}>
+            <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 15, margin: 0, lineHeight: 1.6 }}>
               Plan every ritual — Haldi to Reception — day by day, step by step.
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function HomeWeddingPlanner() {
               style={{
                 padding: "15px", borderRadius: 12, border: "none", width: "100%",
                 background: ready ? `linear-gradient(135deg,${GOLD},#CCAB4A)` : "rgba(44,26,14,0.1)",
-                color: ready ? "#fff" : "#9B7450", fontWeight: 800, fontFamily: font, fontSize: 15,
+                color: ready ? "#fff" : "rgba(107, 58, 31, 0.7)", fontWeight: 800, fontFamily: font, fontSize: 15,
                 cursor: ready ? "pointer" : "not-allowed",
                 boxShadow: ready ? "0 4px 14px rgba(196,122,46,0.3)" : "none",
               }}>
@@ -216,7 +216,7 @@ export default function HomeWeddingPlanner() {
         <div style={{ maxWidth: 560, margin: "0 auto", padding: "40px 20px 100px" }}>
 
           <button onClick={() => { goTop(); setStep(0); }}
-            style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 28, display: "block" }}>
+            style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 28, display: "block" }}>
             ← Basic Info
           </button>
 
@@ -225,7 +225,7 @@ export default function HomeWeddingPlanner() {
             <h2 style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 900, color: BROWN, margin: "0 0 8px", letterSpacing: "-0.02em" }}>
               Home Decoration
             </h2>
-            <p style={{ color: "#9B7450", fontSize: 15, margin: 0, lineHeight: 1.6 }}>
+            <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 15, margin: 0, lineHeight: 1.6 }}>
               Do you want to decorate your home or venue for any of the days? We'll arrange a decorator accordingly.
             </p>
           </div>
@@ -239,7 +239,7 @@ export default function HomeWeddingPlanner() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                     <div>
                       <div style={{ fontWeight: 800, color: BROWN, fontSize: 15 }}>Day {i + 1}</div>
-                      {dateStr && <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{dateStr}</div>}
+                      {dateStr && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{dateStr}</div>}
                     </div>
                     <div style={{ display: "flex", gap: 8 }}>
                       {[{ val: true, label: "Yes ✨" }, { val: false, label: "No" }].map(({ val, label }) => (
@@ -266,7 +266,7 @@ export default function HomeWeddingPlanner() {
             style={{
               padding: "15px", borderRadius: 12, border: "none", width: "100%",
               background: allSet ? `linear-gradient(135deg,${GOLD},#CCAB4A)` : "rgba(44,26,14,0.1)",
-              color: allSet ? "#fff" : "#9B7450", fontWeight: 800, fontFamily: font, fontSize: 15,
+              color: allSet ? "#fff" : "rgba(107, 58, 31, 0.7)", fontWeight: 800, fontFamily: font, fontSize: 15,
               cursor: allSet ? "pointer" : "not-allowed",
               boxShadow: allSet ? "0 4px 14px rgba(196,122,46,0.3)" : "none",
             }}>
@@ -290,7 +290,7 @@ export default function HomeWeddingPlanner() {
           {/* Progress */}
           <div style={{ marginBottom: 28 }}>
             <button onClick={() => { goTop(); setStep(step - 1); }}
-              style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 14, display: "block" }}>
+              style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 14, display: "block" }}>
               ← {step === 2 ? "Home Decoration" : `Day ${dayIdx}`}
             </button>
             <div style={{ display: "flex", gap: 6 }}>
@@ -298,12 +298,12 @@ export default function HomeWeddingPlanner() {
                 <div key={i} style={{ height: 5, flex: 1, borderRadius: 100, background: i < dayIdx ? `linear-gradient(90deg,${GOLD},#CCAB4A)` : i === dayIdx ? GOLD : "rgba(44,26,14,0.12)", transition: "background 0.3s" }} />
               ))}
             </div>
-            <div style={{ fontSize: 12, color: "#9B7450", marginTop: 8, fontWeight: 600 }}>Day {dayIdx + 1} of {numDays}</div>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 8, fontWeight: 600 }}>Day {dayIdx + 1} of {numDays}</div>
           </div>
 
           {/* Day header */}
           <div style={{ marginBottom: 24 }}>
-            {dateStr && <div style={{ fontSize: 13, color: "#9B7450", fontWeight: 600, marginBottom: 4 }}>{dateStr}</div>}
+            {dateStr && <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, marginBottom: 4 }}>{dateStr}</div>}
             <h2 style={{ fontSize: "clamp(1.4rem,4vw,1.9rem)", fontWeight: 900, color: BROWN, margin: 0, letterSpacing: "-0.02em" }}>
               What's planned for Day {dayIdx + 1}?
             </h2>
@@ -314,7 +314,7 @@ export default function HomeWeddingPlanner() {
             {/* 1. Ceremonies — MULTI SELECT */}
             <div style={card}>
               <div style={{ ...labelSm, marginBottom: 6 }}>Which functions are happening? *</div>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>
                 You can select multiple — Haldi + Mehendi can both be on Day 1.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 8 }}>
@@ -352,7 +352,7 @@ export default function HomeWeddingPlanner() {
             {/* 2. Guests */}
             <div style={card}>
               <div style={{ ...labelSm, marginBottom: 6 }}>How many guests?</div>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 12px" }}>Approximate count — helps vendors give accurate quotes.</p>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px" }}>Approximate count — helps vendors give accurate quotes.</p>
               <input type="number" min="1" value={plan.guests} onChange={e => updateDay("guests", e.target.value)}
                 placeholder="e.g. 80"
                 style={{ width: "100%", padding: "13px 16px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 18, fontWeight: 700, color: BROWN, outline: "none", boxSizing: "border-box" }} />
@@ -361,7 +361,7 @@ export default function HomeWeddingPlanner() {
             {/* 3. Services */}
             <div style={card}>
               <div style={{ ...labelSm, marginBottom: 6 }}>Which services do you need?</div>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>
                 Select all vendors needed for this day. Selecting Caterer will let you plan meals next.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -391,7 +391,7 @@ export default function HomeWeddingPlanner() {
                   <span style={{ fontSize: 20 }}>🍽️</span>
                   <div style={{ ...labelSm }}>Meals for this day</div>
                 </div>
-                <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>
+                <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>
                   Select all meals being served — including snacks between main meals.
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -407,7 +407,7 @@ export default function HomeWeddingPlanner() {
                           <span style={{ fontSize: 22, flexShrink: 0 }}>{m.emoji}</span>
                           <div style={{ flex: 1, textAlign: "left" }}>
                             <div style={{ fontSize: 14, fontWeight: 700, color: BROWN }}>{m.label}</div>
-                            <div style={{ fontSize: 11, color: "#9B7450" }}>{m.time}</div>
+                            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{m.time}</div>
                           </div>
                           <div style={{
                             width: 22, height: 22, borderRadius: "50%", border: `2px solid ${sel ? GOLD : "rgba(44,26,14,0.2)"}`,
@@ -418,14 +418,14 @@ export default function HomeWeddingPlanner() {
                         </button>
                         {sel && (
                           <div style={{ padding: "10px 14px 12px", background: "rgba(196,122,46,0.04)", borderTop: "1px solid rgba(196,122,46,0.12)" }}>
-                            <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", marginBottom: 8 }}>Food type for {m.label}</div>
+                            <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 8 }}>Food type for {m.label}</div>
                             <div style={{ display: "flex", gap: 8 }}>
                               {FOOD_TYPES.map(f => (
                                 <button key={f.key} type="button" onClick={() => setMealFood(m.key, f.key)} style={{
                                   flex: 1, padding: "8px 4px", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font,
                                   border: `2px solid ${ft === f.key ? f.color : "rgba(44,26,14,0.12)"}`,
                                   background: ft === f.key ? f.bg : "#fff",
-                                  color: ft === f.key ? f.color : "#9B7450",
+                                  color: ft === f.key ? f.color : "rgba(107, 58, 31, 0.7)",
                                 }}>{f.label}</button>
                               ))}
                             </div>
@@ -455,7 +455,7 @@ export default function HomeWeddingPlanner() {
                     <span style={{ fontSize: 20 }}>🌸</span>
                     <div style={{ ...labelSm }}>{decorLabel}</div>
                   </div>
-                  <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>
+                  <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>
                     Floral arrangements, lighting, backdrops, entrance décor — we'll include a Decorator in your requirements.
                   </p>
                   <div style={{ display: "flex", gap: 10 }}>
@@ -489,7 +489,7 @@ export default function HomeWeddingPlanner() {
               style={{
                 padding: "15px", borderRadius: 14, border: "none", width: "100%",
                 background: canNextDay ? `linear-gradient(135deg,${GOLD},#CCAB4A)` : "rgba(44,26,14,0.1)",
-                color: canNextDay ? "#fff" : "#9B7450", fontWeight: 800, fontFamily: font, fontSize: 15,
+                color: canNextDay ? "#fff" : "rgba(107, 58, 31, 0.7)", fontWeight: 800, fontFamily: font, fontSize: 15,
                 cursor: canNextDay ? "pointer" : "not-allowed",
                 boxShadow: canNextDay ? "0 4px 14px rgba(196,122,46,0.3)" : "none",
               }}>
@@ -514,7 +514,7 @@ export default function HomeWeddingPlanner() {
       <div style={{ maxWidth: 620, margin: "0 auto", padding: "40px 20px 100px" }}>
 
         <button onClick={() => { goTop(); setStep(numDays + 1); }}
-          style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 28, display: "block" }}>
+          style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 13, fontWeight: 600, padding: 0, fontFamily: font, marginBottom: 28, display: "block" }}>
           ← Edit Day {numDays}
         </button>
 
@@ -540,7 +540,7 @@ export default function HomeWeddingPlanner() {
                     <div style={{ fontWeight: 900, color: BROWN, fontSize: 16, marginBottom: 3 }}>
                       <span style={{ marginRight: 8 }}>{firstCer?.emoji || "📅"}</span>Day {i + 1}
                     </div>
-                    {dateStr && <div style={{ fontSize: 12, color: "#9B7450" }}>{dateStr}</div>}
+                    {dateStr && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{dateStr}</div>}
                   </div>
                   <button onClick={() => { goTop(); setStep(i + 2); }}
                     style={{ fontSize: 12, color: GOLD, background: "rgba(196,122,46,0.07)", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 8, padding: "4px 12px", cursor: "pointer", fontFamily: font, fontWeight: 600 }}>
@@ -551,7 +551,7 @@ export default function HomeWeddingPlanner() {
                 {/* Functions */}
                 {cers.length > 0 && (
                   <div style={{ marginBottom: 10 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Functions</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Functions</div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {d.ceremonies.map(k => {
                         const info = CEREMONIES.find(c => c.key === k);
@@ -567,7 +567,7 @@ export default function HomeWeddingPlanner() {
 
                 {/* Guests */}
                 {d.guests && (
-                  <div style={{ marginBottom: 10, fontSize: 13, color: "#7A5535" }}>
+                  <div style={{ marginBottom: 10, fontSize: 13, color: "#6B3A1F" }}>
                     👥 <strong>{d.guests}</strong> guests expected
                   </div>
                 )}
@@ -575,7 +575,7 @@ export default function HomeWeddingPlanner() {
                 {/* Meals */}
                 {d.meals.length > 0 && (
                   <div style={{ marginBottom: 10 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Meals</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Meals</div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {d.meals.map(mk => {
                         const ml  = MEAL_LABELS[mk];
@@ -594,7 +594,7 @@ export default function HomeWeddingPlanner() {
                 {/* Vendors */}
                 {d.vendors.length > 0 && (
                   <div style={{ marginBottom: d.notes ? 10 : 0 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Services</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Services</div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {d.vendors.map(vid => {
                         const v = VENDORS.find(x => x.id === vid);
@@ -610,12 +610,12 @@ export default function HomeWeddingPlanner() {
 
                 {/* Decoration */}
                 {d.decoration !== null && (
-                  <div style={{ marginTop: d.vendors.length > 0 || d.meals.length > 0 ? 10 : 0, fontSize: 13, color: d.decoration ? "#16a34a" : "#9B7450", fontWeight: 600 }}>
+                  <div style={{ marginTop: d.vendors.length > 0 || d.meals.length > 0 ? 10 : 0, fontSize: 13, color: d.decoration ? "#16a34a" : "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>
                     🌸 {d.decoration ? "Home / venue decoration planned" : "No decoration needed"}
                   </div>
                 )}
 
-                {d.notes && <p style={{ margin: "10px 0 0", fontSize: 13, color: "#9B7450", fontStyle: "italic", lineHeight: 1.5 }}>{d.notes}</p>}
+                {d.notes && <p style={{ margin: "10px 0 0", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic", lineHeight: 1.5 }}>{d.notes}</p>}
               </div>
             );
           })}
@@ -624,7 +624,7 @@ export default function HomeWeddingPlanner() {
         {/* Consolidated vendors */}
         {allVendorIds.length > 0 && (
           <div style={{ background: "#fff", borderRadius: 18, border: "1.5px solid rgba(196,122,46,0.15)", padding: "18px 20px", boxShadow: "0 2px 12px rgba(139,69,19,0.05)", marginBottom: 28 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
               Total Vendors Needed
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -635,7 +635,7 @@ export default function HomeWeddingPlanner() {
                   <div key={vid} style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 10, background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.18)" }}>
                     <span style={{ fontSize: 16 }}>{v.emoji}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: BROWN }}>{v.label}</span>
-                    {count > 1 && <span style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>× {count} days</span>}
+                    {count > 1 && <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>× {count} days</span>}
                   </div>
                 ) : null;
               })}

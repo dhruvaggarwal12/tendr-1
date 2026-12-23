@@ -62,7 +62,7 @@ const CATEGORIES = [
 function Field({ label, required, children }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+      <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
         {label}{required && <span style={{ color: "#ef4444", marginLeft: 2 }}>*</span>}
       </span>
       {children}
@@ -230,7 +230,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
       <Overlay onClose={onClose}>
         <div style={{ padding: "28px 28px 32px" }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 24, fontWeight: 400, color: "#2C1A0E", margin: "0 0 6px" }}>Add New Vendor</h2>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 28px" }}>Choose the service category for this vendor.</p>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 28px" }}>Choose the service category for this vendor.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 14 }}>
             {CATEGORIES.map(cat => (
               <button key={cat.id} onClick={() => { setCategory(cat.id); setStep("form"); }}
@@ -240,7 +240,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
               >
                 <div style={{ fontSize: 28, marginBottom: 8 }}>{cat.icon}</div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 3 }}>{cat.label}</div>
-                <div style={{ fontSize: 12, color: "#9B7450" }}>{cat.desc}</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{cat.desc}</div>
               </button>
             ))}
           </div>
@@ -257,7 +257,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
           <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
           <h3 style={{ fontSize: 20, fontWeight: 800, color: "#15803d", margin: "0 0 8px" }}>Vendor Added!</h3>
           <p style={{ fontSize: 14, color: "#2C1A0E", margin: "0 0 4px" }}>{result?.message}</p>
-          <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 28px" }}>ID: {result?.vendorId}</p>
+          <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 28px" }}>ID: {result?.vendorId}</p>
           <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
             <button onClick={() => { setStep("category"); setCategory(null); setF({ name:"",phoneNumber:"",whatsappNumber:"",password:"",email:"",bio:"",gstNumber:"",panNumber:"",street:"",city:"Delhi",state:"Delhi",locations:["Delhi"],yearsOfExperience:"",teamSize:"",totalEventsCompleted:"",maxConcurrentEvents:"5",startingPrice:"",portfolioPhotos:"" }); setError(""); }}
               style={{ padding: "11px 24px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
@@ -281,7 +281,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
 
         {/* Header */}
         <div style={{ padding: "18px 24px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", gap: 12, flexShrink: 0, background: "#FFFCF7" }}>
-          <button onClick={() => setStep("category")} style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "4px 0" }}>← Back</button>
+          <button onClick={() => setStep("category")} style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "4px 0" }}>← Back</button>
           <div style={{ width: 1, height: 18, background: "#EDE6D8" }} />
           <span style={{ fontSize: 22, marginRight: 4 }}>{cat.icon}</span>
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#2C1A0E", margin: 0 }}>
@@ -335,7 +335,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
           {/* ── PHOTOS ── */}
           <SectionTitle>Portfolio Photos</SectionTitle>
           <div style={{ marginTop: 12, marginBottom: 20 }}>
-            <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 10px" }}>
+            <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 10px" }}>
               After creating the vendor, use the <strong>Edit</strong> button to upload photos directly from your device.
             </p>
             <Field label="Or paste image URLs now (one per line, max 10)">
@@ -462,7 +462,7 @@ export default function AddVendorModal({ onClose, onAdded }) {
               {submitting ? "Adding Vendor..." : `Add ${cat.label} Vendor`}
             </button>
             <button type="button" onClick={onClose}
-              style={{ padding: "13px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+              style={{ padding: "13px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
               Cancel
             </button>
           </div>
@@ -489,7 +489,7 @@ function Overlay({ children, onClose, wide = false }) {
         fontFamily: font,
       }}>
         {/* Close button */}
-        <button onClick={onClose} style={{ position: "absolute", top: "calc(10px + env(safe-area-inset-top, 0px))", right: 14, zIndex: 10, width: 40, height: 40, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "#9B7450", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+        <button onClick={onClose} style={{ position: "absolute", top: "calc(10px + env(safe-area-inset-top, 0px))", right: 14, zIndex: 10, width: 40, height: 40, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         {children}
       </div>
     </>

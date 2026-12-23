@@ -423,7 +423,7 @@ export default function EquipmentGenerator() {
     padding: "7px 14px", borderRadius: 100, border: `1.5px solid`,
     borderColor: active ? gold : "rgba(196,122,46,0.22)",
     background: active ? gold : "transparent",
-    color: active ? "#fff" : "#9B7450",
+    color: active ? "#fff" : "rgba(107, 58, 31, 0.7)",
     fontFamily: font, fontSize: 13, fontWeight: 600, cursor: "pointer",
     display: "flex", alignItems: "center", gap: 6, transition: "all 0.15s",
   });
@@ -447,7 +447,7 @@ export default function EquipmentGenerator() {
         <div style={{ display: "flex", gap: 8, marginBottom: 28, alignItems: "center" }}>
           {[1, 2, 3, 4].map(s => (
             <React.Fragment key={s}>
-              <div style={{ width: 28, height: 28, borderRadius: "50%", background: step >= s ? `linear-gradient(135deg,${gold},${goldLt})` : "rgba(196,122,46,0.1)", color: step >= s ? "#fff" : "#9B7450", fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{s}</div>
+              <div style={{ width: 28, height: 28, borderRadius: "50%", background: step >= s ? `linear-gradient(135deg,${gold},${goldLt})` : "rgba(196,122,46,0.1)", color: step >= s ? "#fff" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{s}</div>
               {s < 4 && <div style={{ flex: 1, height: 2, background: step > s ? gold : "rgba(196,122,46,0.15)", borderRadius: 2 }} />}
             </React.Fragment>
           ))}
@@ -479,7 +479,7 @@ export default function EquipmentGenerator() {
             <div style={{ fontSize: 16, fontWeight: 800, color: ink, marginBottom: 16 }}>Guest count & venue</div>
 
             <div style={{ background: "#fff", borderRadius: 16, padding: "20px", border: "1.5px solid rgba(196,122,46,0.15)", marginBottom: 16 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", marginBottom: 10 }}>HOW MANY GUESTS?</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>HOW MANY GUESTS?</div>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <button onClick={() => setGuests(g => String(Math.max(10, (Number(g) || 50) - 10)))}
                   style={{ width: 38, height: 38, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: gold, fontSize: 20, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>−</button>
@@ -488,10 +488,10 @@ export default function EquipmentGenerator() {
                 <button onClick={() => setGuests(g => String((Number(g) || 50) + 10))}
                   style={{ width: 38, height: 38, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: gold, fontSize: 20, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>+</button>
               </div>
-              <div style={{ fontSize: 11, color: "#9B7450", textAlign: "center", marginTop: 6 }}>Expected number of guests</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", marginTop: 6 }}>Expected number of guests</div>
             </div>
 
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", marginBottom: 10 }}>VENUE TYPE</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>VENUE TYPE</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10, marginBottom: 28 }}>
               {VENUE_TYPES.map(v => (
                 <button key={v.id} onClick={() => setVenueType(v.id)} style={selCard(venueType === v.id)}>
@@ -515,7 +515,7 @@ export default function EquipmentGenerator() {
         {step === 3 && (
           <div>
             <div style={{ fontSize: 16, fontWeight: 800, color: ink, marginBottom: 4 }}>Which services are you arranging?</div>
-            <div style={{ fontSize: 13, color: "#9B7450", marginBottom: 16 }}>Select all that apply — equipment will be tailored to each one.</div>
+            <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>Select all that apply — equipment will be tailored to each one.</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 28 }}>
               {SERVICES.map(s => (
                 <button key={s.id} onClick={() => toggleService(s.id)} style={pill(services.includes(s.id))}>
@@ -545,7 +545,7 @@ export default function EquipmentGenerator() {
                   <div style={{ fontSize: 13, fontWeight: 800, color: ink }}>
                     {EVENT_TYPES.find(e => e.id === eventType)?.label} · {guests} guests · {VENUE_TYPES.find(v => v.id === venueType)?.label}
                   </div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                     {arrangedCount} of {allItems.length} items arranged ({progress}%)
                   </div>
                 </div>
@@ -584,7 +584,7 @@ export default function EquipmentGenerator() {
                   <div style={{ padding: "12px 16px", background: "rgba(196,122,46,0.04)", borderBottom: "1px solid rgba(196,122,46,0.1)", display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 18 }}>{section.icon}</span>
                     <span style={{ fontSize: 14, fontWeight: 800, color: ink }}>{section.label}</span>
-                    <span style={{ marginLeft: "auto", fontSize: 11, fontWeight: 700, color: "#9B7450" }}>
+                    <span style={{ marginLeft: "auto", fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>
                       {section.items.filter(i => checkedItems[i.id] || itemStatus[i.id] === "Have it").length}/{section.items.length}
                     </span>
                   </div>
@@ -609,7 +609,7 @@ export default function EquipmentGenerator() {
                             <div style={{ fontSize: 13, fontWeight: 600, color: ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textDecoration: checked ? "line-through" : "none" }}>
                               {item.name}
                             </div>
-                            {item.note && <div style={{ fontSize: 10, color: "#9B7450", marginTop: 1 }}>{item.note}</div>}
+                            {item.note && <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginTop: 1 }}>{item.note}</div>}
                           </div>
 
                           {/* Quantity */}
@@ -645,7 +645,7 @@ export default function EquipmentGenerator() {
               <div style={{ fontSize: 22, fontWeight: 900, color: ink, marginBottom: 2 }}>
                 {EVENT_TYPES.find((e) => e.id === eventType)?.label} · {guests} guests
               </div>
-              <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 20 }}>{VENUE_TYPES.find((v) => v.id === venueType)?.label}</div>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 20 }}>{VENUE_TYPES.find((v) => v.id === venueType)?.label}</div>
               {equipment.map((sec) => (
                 <div key={sec.id} style={{ marginBottom: 16 }}>
                   <div style={{ fontSize: 13, fontWeight: 800, color: ink, marginBottom: 7, borderBottom: "1px solid #eee", paddingBottom: 5 }}>

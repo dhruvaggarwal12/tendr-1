@@ -62,9 +62,9 @@ function Stat({ label, value, sub, icon, accent }) {
     <div style={{ background: '#fff', borderRadius: 16, padding: '18px 20px', boxShadow: '0 2px 12px rgba(196,122,46,0.08)', border: '1px solid rgba(196,122,46,0.12)', flex: 1, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
         <div>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>{label}</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>{label}</div>
           <div style={{ fontSize: 26, fontWeight: 800, color: ink, lineHeight: 1 }}>{value}</div>
-          {sub && <div style={{ fontSize: 12, color: '#9B7450', marginTop: 4 }}>{sub}</div>}
+          {sub && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4 }}>{sub}</div>}
         </div>
         <div style={{ width: 38, height: 38, borderRadius: 10, background: accent || 'rgba(196,122,46,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{icon}</div>
       </div>
@@ -582,9 +582,9 @@ function generateInvoice(order, vendorName, serviceType = '') {
   body{font-family:'Outfit',Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 24px;color:#2C1A0E;background:#fff}
   .hdr{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:2px solid #C47A2E;margin-bottom:24px}
   .brand{font-size:22px;font-weight:800;color:#C47A2E}
-  .brand-sub{font-size:12px;color:#9B7450;margin-top:2px}
+  .brand-sub{font-size:12px;color:rgba(107, 58, 31, 0.7);margin-top:2px}
   .inv-meta{text-align:right;font-size:13px;color:#6B4A2A}
-  h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#9B7450;margin:20px 0 8px;border-bottom:1px solid #f0e8dc;padding-bottom:4px}
+  h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(107, 58, 31, 0.7);margin:20px 0 8px;border-bottom:1px solid #f0e8dc;padding-bottom:4px}
   .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f8f2ea;font-size:13px}
   .row.bold{font-weight:700;font-size:15px;border-bottom:2px solid #C47A2E;margin-top:4px}
   .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
@@ -607,8 +607,8 @@ function generateInvoice(order, vendorName, serviceType = '') {
 
 <h3>Bill To</h3>
 <div style="font-size:14px;font-weight:700">${escapeHtml(order.clientName)}</div>
-${order.clientPhone ? `<div style="font-size:13px;color:#9B7450">📞 ${escapeHtml(order.clientPhone)}</div>` : ''}
-${order.clientEmail ? `<div style="font-size:13px;color:#9B7450">✉ ${escapeHtml(order.clientEmail)}</div>` : ''}
+${order.clientPhone ? `<div style="font-size:13px;color:rgba(107, 58, 31, 0.7)">📞 ${escapeHtml(order.clientPhone)}</div>` : ''}
+${order.clientEmail ? `<div style="font-size:13px;color:rgba(107, 58, 31, 0.7)">✉ ${escapeHtml(order.clientEmail)}</div>` : ''}
 
 <h3>Event Details</h3>
 <div class="row"><span>Event Type</span><span>${escapeHtml(order.eventType || '—')}</span></div>
@@ -624,7 +624,7 @@ ${order.notes ? `<div class="row"><span>Notes</span><span style="max-width:60%;t
 <h3>Payment Schedule</h3>
 ${order.milestones?.length ? order.milestones.map(m => `
 <div class="row">
-  <span>${escapeHtml(m.label)}${m.dueDate ? ` <span style="font-size:11px;color:#9B7450">(due ${new Date(m.dueDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'})})</span>` : ''}</span>
+  <span>${escapeHtml(m.label)}${m.dueDate ? ` <span style="font-size:11px;color:rgba(107, 58, 31, 0.7)">(due ${new Date(m.dueDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'})})</span>` : ''}</span>
   <span style="display:flex;align-items:center;gap:8px">₹${Number(m.amount).toLocaleString('en-IN')} <span class="pill ${m.paid ? 'paid' : 'pending'}">${m.paid ? '✓ Paid' : 'Pending'}</span></span>
 </div>`).join('') : `
 <div class="row"><span>Total Amount</span><span>₹${Number(order.amount||0).toLocaleString('en-IN')}</span></div>
@@ -715,9 +715,9 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div>
               <div style={{ fontSize: 17, fontWeight: 800, color: ink }}>{initial ? 'Edit Order' : 'Add Outside Order'}</div>
-              <div style={{ fontSize: 12, color: '#9B7450', marginTop: 1 }}>Log a booking received outside Tendr</div>
+              <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 1 }}>Log a booking received outside Tendr</div>
             </div>
-            <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(196,122,46,0.1)', border: 'none', cursor: 'pointer', fontSize: 17, color: '#9B7450', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+            <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(196,122,46,0.1)', border: 'none', cursor: 'pointer', fontSize: 17, color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
           </div>
         </div>
 
@@ -734,7 +734,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                     style={{ padding: '5px 12px', borderRadius: 100, fontSize: 12.5, fontWeight: 600, fontFamily: font, cursor: 'pointer', border: '1.5px solid', transition: 'all 0.15s',
                       borderColor: form.source === s ? gold : 'rgba(196,122,46,0.22)',
                       background: form.source === s ? gold : 'transparent',
-                      color: form.source === s ? '#fff' : '#9B7450' }}>
+                      color: form.source === s ? '#fff' : 'rgba(107, 58, 31, 0.7)' }}>
                     {SOURCE_EMOJI[s]} {s}
                   </button>
                 ))}
@@ -756,7 +756,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '9px 12px', borderRadius: 10, background: 'rgba(196,122,46,0.07)', border: '1.5px solid rgba(196,122,46,0.25)' }}>
                 <div>
                   <div style={{ fontSize: 12.5, fontWeight: 700, color: ink }}>Existing client: {matchedClient.clientName}</div>
-                  <div style={{ fontSize: 11, color: '#9B7450' }}>Fill their name automatically?</div>
+                  <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>Fill their name automatically?</div>
                 </div>
                 <button onClick={() => { set('clientName', matchedClient.clientName); if (matchedClient.clientEmail) set('clientEmail', matchedClient.clientEmail); }}
                   style={{ padding: '5px 14px', borderRadius: 8, border: 'none', background: gold, color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: font, whiteSpace: 'nowrap', flexShrink: 0 }}>
@@ -802,7 +802,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                   </button>
                 </div>
                 {(form.equipment || []).length === 0 ? (
-                  <div style={{ fontSize: 12, color: '#9B7450', fontStyle: 'italic', padding: '4px 0' }}>e.g. main speaker, lighting rig, DJ console, wireless mic</div>
+                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', fontStyle: 'italic', padding: '4px 0' }}>e.g. main speaker, lighting rig, DJ console, wireless mic</div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {(form.equipment || []).map((it, i) => (
@@ -832,7 +832,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                 </div>
               </div>
               {Number(form.guestCount) > 0 && Number(form.perPlateRate) > 0 && (
-                <div style={{ padding: '8px 12px', borderRadius: 9, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.15)', fontSize: 12.5, color: '#9B7450' }}>
+                <div style={{ padding: '8px 12px', borderRadius: 9, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.15)', fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>
                   Auto-total: <span style={{ fontWeight: 700, color: gold }}>₹{(Number(form.guestCount) * Number(form.perPlateRate)).toLocaleString('en-IN')}</span>
                   <span style={{ marginLeft: 6 }}>· {form.guestCount} guests × ₹{Number(form.perPlateRate).toLocaleString('en-IN')}/plate</span>
                 </div>
@@ -842,7 +842,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                 <div style={{ display: 'flex', gap: 8 }}>
                   {[['vegCount','🟢 Veg'],['nonvegCount','🔴 Non-Veg'],['jainCount','🟡 Jain']].map(([key, dietLabel]) => (
                     <div key={key} style={{ flex: 1 }}>
-                      <div style={{ fontSize: 10.5, color: '#9B7450', marginBottom: 3 }}>{dietLabel}</div>
+                      <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 3 }}>{dietLabel}</div>
                       <input style={inp()} type="number" min="0" value={form[key]} onChange={e => set(key, e.target.value)} placeholder="0" />
                     </div>
                   ))}
@@ -852,7 +852,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                   const guestTotal = Number(form.guestCount) || 0;
                   if (!dietTotal || !guestTotal) return null;
                   if (dietTotal > guestTotal) return <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4 }}>⚠️ Split ({dietTotal}) exceeds guest count ({guestTotal})</div>;
-                  if (dietTotal < guestTotal) return <div style={{ fontSize: 11, color: '#9B7450', marginTop: 4 }}>{guestTotal - dietTotal} guests unaccounted for</div>;
+                  if (dietTotal < guestTotal) return <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4 }}>{guestTotal - dietTotal} guests unaccounted for</div>;
                   return <div style={{ fontSize: 11, color: '#16A34A', marginTop: 4 }}>✓ Dietary split accounts for all {guestTotal} guests</div>;
                 })()}
               </div>
@@ -865,7 +865,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                   </button>
                 </div>
                 {(form.menuItems || []).length === 0 ? (
-                  <div style={{ fontSize: 12, color: '#9B7450', fontStyle: 'italic' }}>e.g. Paneer Butter Masala, Dal Makhani, Biryani, Raita, Gulab Jamun</div>
+                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', fontStyle: 'italic' }}>e.g. Paneer Butter Masala, Dal Makhani, Biryani, Raita, Gulab Jamun</div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {(form.menuItems || []).map((item, i) => (
@@ -894,16 +894,16 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
               </div>
             )}
             {useMilestones && (
-              <div style={{ padding: '8px 12px', borderRadius: 9, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.15)', fontSize: 12.5, color: '#9B7450' }}>
+              <div style={{ padding: '8px 12px', borderRadius: 9, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.15)', fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>
                 Payment split across {form.milestones.length} milestone{form.milestones.length > 1 ? 's' : ''} · ₹{milestonePaid.toLocaleString('en-IN')} of ₹{milestoneTotal.toLocaleString('en-IN')} collected
               </div>
             )}
 
             {(effectiveTotal > 0) && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 9, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.15)' }}>
-                <span style={{ fontSize: 12, color: '#9B7450' }}>Payment:</span>
+                <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>Payment:</span>
                 <span style={{ fontSize: 12.5, fontWeight: 700, color: PAY_COLOR[payStatus] }}>{payStatus}</span>
-                <span style={{ fontSize: 11, color: '#9B7450' }}>(₹{effectivePaid.toLocaleString('en-IN')} / ₹{effectiveTotal.toLocaleString('en-IN')})</span>
+                <span style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>(₹{effectivePaid.toLocaleString('en-IN')} / ₹{effectiveTotal.toLocaleString('en-IN')})</span>
               </div>
             )}
 
@@ -923,7 +923,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                       style={{ flex: 1, padding: '7px 4px', borderRadius: 9, fontSize: 12, fontWeight: 700, fontFamily: font, cursor: 'pointer', border: '1.5px solid', transition: 'all 0.15s',
                         borderColor: active ? c.dot : 'rgba(196,122,46,0.15)',
                         background: active ? c.bg : 'transparent',
-                        color: active ? c.color : '#9B7450' }}>
+                        color: active ? c.color : 'rgba(107, 58, 31, 0.7)' }}>
                       {s}
                     </button>
                   );
@@ -948,7 +948,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
             </div>
 
             {form.milestones.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 0', color: '#9B7450', fontSize: 13 }}>
+              <div style={{ textAlign: 'center', padding: '24px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
                 <div style={{ fontSize: 28, marginBottom: 8 }}>💳</div>
                 <div style={{ marginBottom: 4 }}>No milestones yet</div>
                 <div style={{ fontSize: 12 }}>Split your payment into advance, pre-event, and final installments</div>
@@ -972,13 +972,13 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                     </div>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                       <div style={{ flex: 1, minWidth: 120 }}>
-                        <div style={{ fontSize: 10.5, color: '#9B7450', marginBottom: 3 }}>Due date</div>
+                        <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 3 }}>Due date</div>
                         <input type="date" value={m.dueDate} onChange={e => updateMilestone(i, 'dueDate', e.target.value)} style={{ width: '100%', ...inp(), padding: '6px 10px', fontSize: 12 }} />
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                         <button onClick={() => updateMilestone(i, 'paid', !m.paid)}
-                          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '7px 14px', borderRadius: 9, border: `1.5px solid ${m.paid ? '#16A34A' : 'rgba(196,122,46,0.3)'}`, background: m.paid ? 'rgba(22,163,74,0.1)' : 'transparent', color: m.paid ? '#16A34A' : '#9B7450', fontFamily: font, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s' }}>
-                          <div style={{ width: 14, height: 14, borderRadius: '50%', background: m.paid ? '#16A34A' : 'transparent', border: `2px solid ${m.paid ? '#16A34A' : '#9B7450'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '7px 14px', borderRadius: 9, border: `1.5px solid ${m.paid ? '#16A34A' : 'rgba(196,122,46,0.3)'}`, background: m.paid ? 'rgba(22,163,74,0.1)' : 'transparent', color: m.paid ? '#16A34A' : 'rgba(107, 58, 31, 0.7)', fontFamily: font, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s' }}>
+                          <div style={{ width: 14, height: 14, borderRadius: '50%', background: m.paid ? '#16A34A' : 'transparent', border: `2px solid ${m.paid ? '#16A34A' : 'rgba(107, 58, 31, 0.7)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             {m.paid && <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>}
                           </div>
                           {m.paid ? 'Received' : 'Mark Received'}
@@ -1003,9 +1003,9 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                 ))}
 
                 <div style={{ display: 'flex', gap: 16, padding: '10px 14px', borderRadius: 10, background: 'rgba(196,122,46,0.06)', border: '1px solid rgba(196,122,46,0.12)', fontSize: 13 }}>
-                  <div><span style={{ color: '#9B7450' }}>Total: </span><strong>₹{milestoneTotal.toLocaleString('en-IN')}</strong></div>
-                  <div><span style={{ color: '#9B7450' }}>Collected: </span><strong style={{ color: '#16A34A' }}>₹{milestonePaid.toLocaleString('en-IN')}</strong></div>
-                  <div><span style={{ color: '#9B7450' }}>Pending: </span><strong style={{ color: '#D97706' }}>₹{(milestoneTotal - milestonePaid).toLocaleString('en-IN')}</strong></div>
+                  <div><span style={{ color: 'rgba(107, 58, 31, 0.7)' }}>Total: </span><strong>₹{milestoneTotal.toLocaleString('en-IN')}</strong></div>
+                  <div><span style={{ color: 'rgba(107, 58, 31, 0.7)' }}>Collected: </span><strong style={{ color: '#16A34A' }}>₹{milestonePaid.toLocaleString('en-IN')}</strong></div>
+                  <div><span style={{ color: 'rgba(107, 58, 31, 0.7)' }}>Pending: </span><strong style={{ color: '#D97706' }}>₹{(milestoneTotal - milestonePaid).toLocaleString('en-IN')}</strong></div>
                 </div>
               </div>
             )}
@@ -1022,7 +1022,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
             </div>
 
             {form.expenses.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 0', color: '#9B7450', fontSize: 13 }}>
+              <div style={{ textAlign: 'center', padding: '24px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
                 <div style={{ fontSize: 28, marginBottom: 8 }}>📦</div>
                 <div style={{ marginBottom: 4 }}>No expenses yet</div>
                 <div style={{ fontSize: 12 }}>Track materials, labour, transport and other costs to see your actual profit</div>
@@ -1049,17 +1049,17 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
 
                 <div style={{ display: 'flex', gap: 12, padding: '12px 14px', borderRadius: 12, background: profit >= 0 ? 'rgba(22,163,74,0.06)' : 'rgba(220,38,38,0.06)', border: `1.5px solid ${profit >= 0 ? 'rgba(22,163,74,0.2)' : 'rgba(220,38,38,0.2)'}`, marginTop: 4 }}>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Revenue</div>
+                    <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Revenue</div>
                     <div style={{ fontSize: 15, fontWeight: 800, color: ink }}>₹{effectivePaid.toLocaleString('en-IN')}</div>
                   </div>
-                  <div style={{ fontSize: 20, color: '#9B7450', alignSelf: 'center' }}>−</div>
+                  <div style={{ fontSize: 20, color: 'rgba(107, 58, 31, 0.7)', alignSelf: 'center' }}>−</div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Expenses</div>
+                    <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Expenses</div>
                     <div style={{ fontSize: 15, fontWeight: 800, color: '#DC2626' }}>₹{totalExpenses.toLocaleString('en-IN')}</div>
                   </div>
-                  <div style={{ fontSize: 20, color: '#9B7450', alignSelf: 'center' }}>=</div>
+                  <div style={{ fontSize: 20, color: 'rgba(107, 58, 31, 0.7)', alignSelf: 'center' }}>=</div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Net Profit</div>
+                    <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Net Profit</div>
                     <div style={{ fontSize: 15, fontWeight: 800, color: profit >= 0 ? '#16A34A' : '#DC2626' }}>₹{profit.toLocaleString('en-IN')}</div>
                   </div>
                 </div>
@@ -1072,7 +1072,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: ink }}>Crew for this Gig</div>
-                <div style={{ fontSize: 11.5, color: '#9B7450', marginTop: 2 }}>Who's coming with you — band members, techs, assistants</div>
+                <div style={{ fontSize: 11.5, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2 }}>Who's coming with you — band members, techs, assistants</div>
               </div>
               <button onClick={addCrewMember}
                 style={{ padding: '6px 14px', borderRadius: 8, border: 'none', background: '#7C3AED', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: font, flexShrink: 0 }}>
@@ -1081,7 +1081,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
             </div>
 
             {(form.crew || []).length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '28px 0', color: '#9B7450', fontSize: 13 }}>
+              <div style={{ textAlign: 'center', padding: '28px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
                 <div style={{ fontSize: 28, marginBottom: 8 }}>👥</div>
                 <div style={{ fontWeight: 600, marginBottom: 4 }}>No crew added yet</div>
                 <div style={{ fontSize: 12 }}>Add band members, sound engineers, assistants or technicians coming to this gig</div>
@@ -1118,7 +1118,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
             const tr = form.travel || {};
             return <div style={{ borderTop: '1.5px solid rgba(196,122,46,0.12)', paddingTop: 16 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: ink, marginBottom: 2 }}>Travel</div>
-              <div style={{ fontSize: 12, color: '#9B7450', marginBottom: 14 }}>Venue, how you're getting there, stay details</div>
+              <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 14 }}>Venue, how you're getting there, stay details</div>
 
               <div>
                 <label style={lbl}>Venue / Location</label>
@@ -1134,7 +1134,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                       style={{ padding: '5px 12px', borderRadius: 100, fontSize: 12, fontWeight: 600, fontFamily: font, cursor: 'pointer', border: '1.5px solid', transition: 'all 0.14s',
                         borderColor: tr.mode === m ? '#0891B2' : 'rgba(196,122,46,0.22)',
                         background: tr.mode === m ? '#0891B2' : 'transparent',
-                        color: tr.mode === m ? '#fff' : '#9B7450' }}>
+                        color: tr.mode === m ? '#fff' : 'rgba(107, 58, 31, 0.7)' }}>
                       {m}
                     </button>
                   ))}
@@ -1156,7 +1156,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 11, background: tr.hotelNeeded ? 'rgba(8,145,178,0.06)' : 'rgba(196,122,46,0.04)', border: `1.5px solid ${tr.hotelNeeded ? 'rgba(8,145,178,0.25)' : 'rgba(196,122,46,0.15)'}` }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 13, fontWeight: 700, color: ink }}>Hotel / Stay needed?</div>
-                  <div style={{ fontSize: 11.5, color: '#9B7450', marginTop: 1 }}>Out-of-city or late-night gig</div>
+                  <div style={{ fontSize: 11.5, color: 'rgba(107, 58, 31, 0.7)', marginTop: 1 }}>Out-of-city or late-night gig</div>
                 </div>
                 <button onClick={() => setTravel('hotelNeeded', !tr.hotelNeeded)}
                   style={{ width: 44, height: 24, borderRadius: 12, border: 'none', background: tr.hotelNeeded ? '#0891B2' : 'rgba(196,122,46,0.2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', flexShrink: 0 }}>
@@ -1183,7 +1183,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
           {/* ── Reminders ── */}
           <div style={{ borderTop: '1.5px solid rgba(196,122,46,0.12)', paddingTop: 16 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: ink, marginBottom: 6 }}>Reminders</div>
-            <div style={{ fontSize: 12, color: '#9B7450', marginBottom: 10, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 10, lineHeight: 1.5 }}>
               Get reminded before this {isEntertainment ? 'gig' : 'booking'}. Appears on your dashboard home.
             </div>
 
@@ -1217,7 +1217,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '11px 14px', borderRadius: 11, border: `1.5px solid ${alreadySet ? '#2563EB' : 'rgba(196,122,46,0.2)'}`, background: alreadySet ? 'rgba(59,130,246,0.07)' : '#FFFCF5', cursor: isPast && !alreadySet ? 'default' : 'pointer', opacity: isPast && !alreadySet ? 0.45 : 1, fontFamily: font, transition: 'all 0.15s' }}>
                           <div style={{ textAlign: 'left' }}>
                             <div style={{ fontSize: 13, fontWeight: 700, color: alreadySet ? '#2563EB' : ink }}>{preset.label}</div>
-                            <div style={{ fontSize: 11, color: '#9B7450', marginTop: 2 }}>
+                            <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2 }}>
                               {isPast ? 'Date already passed' : reminderDate.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}
                             </div>
                           </div>
@@ -1236,7 +1236,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <input type="number" min="0" max="365" id="customReminderDays" placeholder="e.g. 10"
                       style={{ width: 90, padding: '9px 12px', borderRadius: 9, border: '1.5px solid rgba(196,122,46,0.25)', fontFamily: font, fontSize: 13.5, color: ink, outline: 'none', background: '#FFFCF5', boxSizing: 'border-box' }} />
-                    <span style={{ fontSize: 13, color: '#9B7450' }}>days before the event</span>
+                    <span style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>days before the event</span>
                     <button onClick={() => {
                       const input = document.getElementById('customReminderDays');
                       const d = parseInt(input?.value, 10);
@@ -1263,7 +1263,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                         <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5, color: ink }}>
                           <span>🔔 {r.label} — {new Date(r.reminderDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                           <button onClick={() => set('reminders', (form.reminders||[]).filter((_,idx) => idx !== i))}
-                            style={{ background: 'none', border: 'none', color: '#9B7450', cursor: 'pointer', fontSize: 15, padding: '0 4px', lineHeight: 1 }}>×</button>
+                            style={{ background: 'none', border: 'none', color: 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', fontSize: 15, padding: '0 4px', lineHeight: 1 }}>×</button>
                         </div>
                       ))}
                     </div>
@@ -1276,7 +1276,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
 
         {/* Footer */}
         <div style={{ padding: '12px 22px 18px', borderTop: '1px solid rgba(196,122,46,0.1)', display: 'flex', gap: 10, flexShrink: 0 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: 'transparent', color: '#9B7450', fontFamily: font, fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
+          <button onClick={onClose} style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontFamily: font, fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
           <button onClick={() => onSave(formToSave)} disabled={saving || !form.clientName.trim()}
             style={{ flex: 2, padding: '11px', borderRadius: 10, border: 'none', background: `linear-gradient(135deg,${gold},${goldLt})`, color: '#fff', fontFamily: font, fontSize: 13.5, fontWeight: 800, cursor: saving || !form.clientName.trim() ? 'default' : 'pointer', opacity: saving || !form.clientName.trim() ? 0.6 : 1, boxShadow: '0 3px 12px rgba(196,122,46,0.35)' }}>
             {saving ? 'Saving…' : initial ? 'Save Changes' : '+ Add Order'}
@@ -1422,9 +1422,9 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
         <div style={{ padding:'16px 20px 14px', borderBottom:'1px solid rgba(196,122,46,0.12)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
           <div>
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>New Quote / Estimate</div>
-            <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Share a price estimate with your client before booking</div>
+            <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Share a price estimate with your client before booking</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:11, flex:1 }}>
           <div style={{ display:'flex', gap:10 }}>
@@ -1447,7 +1447,7 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
               <button onClick={addItem} style={{ padding:'4px 11px', borderRadius:7, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ Add Item</button>
             </div>
             <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>
                 <span>Description</span><span style={{ textAlign:'center' }}>Qty</span><span style={{ textAlign:'right' }}>Rate (₹)</span><span />
               </div>
               {form.items.map((it, i) => (
@@ -1467,14 +1467,14 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
           <div style={{ display:'flex', gap:10, alignItems:'flex-end' }}>
             <div style={{ flex:1 }}><label style={lbl}>Discount (₹)</label><input style={inp} type="number" min="0" value={form.discount} onChange={e => set('discount', e.target.value)} placeholder="0" /></div>
             <div style={{ flex:1, padding:'9px 14px', borderRadius:9, background:'rgba(196,122,46,0.07)', border:'1px solid rgba(196,122,46,0.15)', textAlign:'right' }}>
-              <div style={{ fontSize:10, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total Estimate</div>
+              <div style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total Estimate</div>
               <div style={{ fontSize:20, fontWeight:800, color:gold }}>₹{total.toLocaleString('en-IN')}</div>
             </div>
           </div>
           <div><label style={lbl}>Notes (optional)</label><textarea style={{ ...inp, height:60, resize:'vertical' }} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Payment terms, inclusions, validity, advance required…" /></div>
         </div>
         <div style={{ padding:'12px 20px 16px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', gap:8, flexShrink:0, flexWrap:'wrap' }}>
-          <button onClick={onClose} style={{ padding:'10px 16px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={onClose} style={{ padding:'10px 16px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13, fontWeight:600, cursor:'pointer' }}>Cancel</button>
           <button onClick={() => generateQuote(form, '', serviceType)} disabled={!form.clientName.trim()}
             style={{ padding:'10px 14px', borderRadius:10, border:'1.5px solid rgba(124,58,237,0.3)', background:'rgba(124,58,237,0.08)', color:'#7C3AED', fontFamily:font, fontSize:13, fontWeight:700, cursor:form.clientName.trim()?'pointer':'default', opacity:form.clientName.trim()?1:0.5, display:'flex', alignItems:'center', gap:6 }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1510,9 +1510,9 @@ function ViewDocModal({ kind, doc, job, vendorName, serviceType, onClose, onOpen
         <div style={{ padding:'16px 20px 14px', borderBottom:'1px solid rgba(196,122,46,0.12)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
           <div>
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Quote' : 'Invoice'} already sent</div>
-            <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>To revise it, open the chat — it'll replace this one everywhere.</div>
+            <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>To revise it, open the chat — it'll replace this one everywhere.</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:10, flex:1 }}>
           <div style={{ fontSize:14, fontWeight:700, color:ink }}>{doc.clientName}</div>
@@ -1539,7 +1539,7 @@ function ViewDocModal({ kind, doc, job, vendorName, serviceType, onClose, onOpen
             ⬇ Download PDF
           </button>
           <div style={{ display:'flex', gap:10 }}>
-            <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
+            <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
             <button onClick={() => { onOpenChat(job); onClose(); }} disabled={!job.conversationId}
               style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default' }}>
               💬 Open Chat to Revise
@@ -1568,9 +1568,9 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
         <div style={{ padding:'16px 20px 14px', borderBottom:'1px solid rgba(196,122,46,0.12)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
           <div>
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Send Quote' : 'Send Invoice'}</div>
-            <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>To {clientName || 'this client'} — posts straight into your chat</div>
+            <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>To {clientName || 'this client'} — posts straight into your chat</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:11, flex:1 }}>
           {noChat && (
@@ -1584,7 +1584,7 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
               <button onClick={addItem} style={{ padding:'4px 11px', borderRadius:7, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ Add Item</button>
             </div>
             <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>
                 <span>Description</span><span style={{ textAlign:'center' }}>Qty</span><span style={{ textAlign:'right' }}>Rate (₹)</span><span />
               </div>
               {items.map((it, i) => (
@@ -1602,7 +1602,7 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
           </div>
         </div>
         <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', gap:10, flexShrink:0 }}>
-          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
           <button onClick={() => onSubmit({ clientName, items, total })} disabled={saving || !total}
             style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving||!total?'default':'pointer', opacity:saving||!total?0.6:1 }}>
             {saving ? 'Sending…' : kind === 'quote' ? 'Send Quote' : 'Send Invoice'}
@@ -1635,7 +1635,7 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
             <span style={{ fontWeight: 700, color: ink, fontSize: 14 }}>{b.customerName || 'Customer'}</span>
             <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: sc.bg, color: sc.color }}>{b.status}</span>
           </div>
-          <div style={{ fontSize: 12, color: '#9B7450', marginTop: 2, display: 'flex', flexWrap: 'wrap', gap: '2px 10px' }}>
+          <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2, display: 'flex', flexWrap: 'wrap', gap: '2px 10px' }}>
             {b.eventType && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>)}{b.eventType}</span>}
             {b.eventDate && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>)}{new Date(b.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
             {b.guestCount && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>)}{b.guestCount}</span>}
@@ -1643,18 +1643,18 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           {b.amount != null && <div style={{ fontWeight: 800, color: ink, fontSize: 15 }}>₹{b.amount.toLocaleString('en-IN')}</div>}
-          <span style={{ fontSize: 13, color: '#9B7450' }}>{expanded ? '▲' : '▼'}</span>
+          <span style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>{expanded ? '▲' : '▼'}</span>
         </div>
       </div>
       {expanded && (
         <div style={{ padding: '0 16px 14px', borderTop: '1px solid rgba(196,122,46,0.1)' }}>
           <div style={{ paddingTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-            {b.location && <span style={{ fontSize: 12, color: '#5a3a1a', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>📍 {b.location}</span>}
+            {b.location && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>📍 {b.location}</span>}
             {b.customerPhone && <a href={`tel:${b.customerPhone}`} style={{ fontSize: 12, color: gold, background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', textDecoration: 'none' }}>📞 {b.customerPhone}</a>}
-            {b.serviceType && <span style={{ fontSize: 12, color: '#5a3a1a', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>{b.serviceType}</span>}
+            {b.serviceType && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>{b.serviceType}</span>}
           </div>
           {b.specialRequests && (
-            <div style={{ fontSize: 12, color: '#5a3a1a', marginBottom: 10, background: 'rgba(196,122,46,0.04)', borderRadius: 8, padding: '8px 10px', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 10, background: 'rgba(196,122,46,0.04)', borderRadius: 8, padding: '8px 10px', lineHeight: 1.5 }}>
               <span style={{ fontWeight: 700, color: gold }}>Notes: </span>{b.specialRequests}
             </div>
           )}
@@ -1716,7 +1716,7 @@ function EnquiryCard({ e, font: fnt }) {
               <span style={{ fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(124,58,237,0.1)', color:'#7C3AED' }}>Enquiry — no price agreed yet</span>
             )}
           </div>
-          <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
+          <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
             {e.eventType && <span>{e.eventType}</span>}
             {e.eventDate && <span>{new Date(e.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
             {e.guestCount && <span>{e.guestCount} guests</span>}
@@ -1758,7 +1758,7 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
   const artistReadOnlyTendr = isArtist && isTendr;
   const payStatus = j.paymentStatus || 'Pending';
   const payTag = PAY_TAG_COLOR[payStatus] || PAY_TAG_COLOR.Unpaid;
-  const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
+  const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
   return (
     <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
       {needsConfirm && (artistReadOnlyTendr ? (
@@ -1784,7 +1784,7 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
         </select>
       ))}
       {isCommitted && j.amount != null && (
-        <span style={{ fontSize:11.5, color:'#9B7450', fontWeight:700, alignSelf:'center' }}>₹{(j.paidAmount||0).toLocaleString('en-IN')} / ₹{(j.amount||0).toLocaleString('en-IN')}</span>
+        <span style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', fontWeight:700, alignSelf:'center' }}>₹{(j.paidAmount||0).toLocaleString('en-IN')} / ₹{(j.amount||0).toLocaleString('en-IN')}</span>
       )}
       {/* Outside-sourced rows only — the artist sets their own total price here;
           Tendr rows are priced by admin (chat + booking card), never here. */}
@@ -1817,12 +1817,12 @@ function PayAmountModal({ job, status, onClose, onSave }) {
     <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
       <div style={{ width:'100%', maxWidth:380, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, padding:'20px 22px' }} onClick={e => e.stopPropagation()}>
         <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>Mark as {status}</div>
-        <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:16 }}>How much has {label} actually paid? {total ? `(Total: ₹${total.toLocaleString('en-IN')})` : ''}</div>
+        <div style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>How much has {label} actually paid? {total ? `(Total: ₹${total.toLocaleString('en-IN')})` : ''}</div>
         <label style={{ display:'block', fontSize:11.5, fontWeight:700, color:'#6B3A1F', marginBottom:5 }}>Amount paid (₹)</label>
         <input type="number" value={amount} onChange={e => setAmount(e.target.value)} autoFocus
           style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:14, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:18 }} />
         <div style={{ display:'flex', gap:10 }}>
-          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
           <button onClick={save} disabled={saving}
             style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving?'default':'pointer', opacity:saving?0.7:1 }}>
             {saving ? 'Saving…' : 'Save'}
@@ -1850,12 +1850,12 @@ function AmountEditModal({ job, onClose, onSave }) {
     <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={onClose}>
       <div style={{ width:'100%', maxWidth:380, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, padding:'20px 22px' }} onClick={e => e.stopPropagation()}>
         <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>Edit total price</div>
-        <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:16 }}>What's the total agreed price with {label}?</div>
+        <div style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>What's the total agreed price with {label}?</div>
         <label style={{ display:'block', fontSize:11.5, fontWeight:700, color:'#6B3A1F', marginBottom:5 }}>Total price (₹)</label>
         <input type="number" value={amount} onChange={e => setAmount(e.target.value)} autoFocus
           style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:14, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:18 }} />
         <div style={{ display:'flex', gap:10 }}>
-          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+          <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Cancel</button>
           <button onClick={save} disabled={saving}
             style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:saving?'default':'pointer', opacity:saving?0.7:1 }}>
             {saving ? 'Saving…' : 'Save'}
@@ -1924,7 +1924,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
       <div style={{ padding: '14px 16px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
           {/* Source badge */}
-          <div style={{ width: 38, height: 38, borderRadius: 10, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.15)' : 'rgba(196,122,46,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: order.source === 'Tendr Profile' ? '#C47A2E' : '#9B7450', flexShrink: 0, border: order.source === 'Tendr Profile' ? '1.5px solid rgba(196,122,46,0.3)' : 'none' }}>
+          <div style={{ width: 38, height: 38, borderRadius: 10, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.15)' : 'rgba(196,122,46,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: order.source === 'Tendr Profile' ? '#C47A2E' : 'rgba(107, 58, 31, 0.7)', flexShrink: 0, border: order.source === 'Tendr Profile' ? '1.5px solid rgba(196,122,46,0.3)' : 'none' }}>
             {SOURCE_ICON[order.source] || dsic(<><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>)}
           </div>
 
@@ -1933,9 +1933,9 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 700, color: ink, fontSize: 14 }}>{order.clientName}</span>
               <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: sc.bg, color: sc.color }}>{order.status}</span>
-              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.08)', color: order.source === 'Tendr Profile' ? '#C47A2E' : '#9B7450', border: order.source === 'Tendr Profile' ? '1px solid rgba(196,122,46,0.25)' : 'none' }}>{order.source === 'Tendr Profile' ? '🔗 Tendr Profile' : order.source}</span>
+              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.08)', color: order.source === 'Tendr Profile' ? '#C47A2E' : 'rgba(107, 58, 31, 0.7)', border: order.source === 'Tendr Profile' ? '1px solid rgba(196,122,46,0.25)' : 'none' }}>{order.source === 'Tendr Profile' ? '🔗 Tendr Profile' : order.source}</span>
             </div>
-            <div style={{ fontSize: 12, color: '#9B7450', marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '2px 12px' }}>
+            <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '2px 12px' }}>
               {order.clientPhone && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></>)}{order.clientPhone}</span>}
               {order.eventType   && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>)}{order.eventType}</span>}
               {order.eventDate   && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>)}{new Date(order.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
@@ -1958,10 +1958,10 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             {order.clientRating > 0 && (
               <div style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11 }}>
                 {'★'.repeat(order.clientRating)}{'☆'.repeat(5 - order.clientRating)}
-                <span style={{ color: '#9B7450', fontWeight: 600 }}>from client</span>
+                <span style={{ color: 'rgba(107, 58, 31, 0.7)', fontWeight: 600 }}>from client</span>
               </div>
             )}
-            {order.notes && <div style={{ fontSize: 12, color: '#9B7450', marginTop: 4, fontStyle: 'italic' }}>"{order.notes}"</div>}
+            {order.notes && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4, fontStyle: 'italic' }}>"{order.notes}"</div>}
           </div>
 
           {/* Amount + menu */}
@@ -1969,11 +1969,11 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             {effectiveTotal > 0 && (
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontWeight: 800, color: ink, fontSize: 15 }}>₹{effectiveTotal.toLocaleString('en-IN')}</div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: effectivePaid >= effectiveTotal ? '#16A34A' : effectivePaid > 0 ? '#D97706' : '#9B7450' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: effectivePaid >= effectiveTotal ? '#16A34A' : effectivePaid > 0 ? '#D97706' : 'rgba(107, 58, 31, 0.7)' }}>
                   {effectivePaid >= effectiveTotal ? 'Paid' : effectivePaid > 0 ? 'Partial' : 'Pending'}
                 </div>
                 {effectivePaid > 0 && effectivePaid < effectiveTotal && (
-                  <div style={{ fontSize: 10, color: '#9B7450' }}>₹{effectivePaid.toLocaleString('en-IN')} paid</div>
+                  <div style={{ fontSize: 10, color: 'rgba(107, 58, 31, 0.7)' }}>₹{effectivePaid.toLocaleString('en-IN')} paid</div>
                 )}
                 {totalExpenses > 0 && (
                   <div style={{ fontSize: 10, fontWeight: 700, color: cardProfit >= 0 ? '#16A34A' : '#DC2626', marginTop: 2 }}>
@@ -1985,7 +1985,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             {/* Kebab menu */}
             <div ref={menuRef} style={{ position: 'relative' }}>
               <button onClick={() => setMenuOpen(m => !m)}
-                style={{ width: 28, height: 28, borderRadius: 7, border: '1px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', fontSize: 16, color: '#9B7450', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>⋮</button>
+                style={{ width: 28, height: 28, borderRadius: 7, border: '1px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>⋮</button>
               {menuOpen && (
                 <div style={{ position: 'absolute', top: 32, right: 0, background: '#fff', borderRadius: 12, boxShadow: '0 8px 28px rgba(0,0,0,0.14)', border: '1px solid rgba(196,122,46,0.15)', zIndex: 50, minWidth: 160, padding: '6px 0', fontFamily: font }}>
                   <button onClick={() => { onEdit(order); setMenuOpen(false); }}
@@ -2059,7 +2059,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
         {/* Expand toggle */}
         {hasDetails && (
           <button onClick={() => setExpanded(e => !e)}
-            style={{ marginTop: 10, width: '100%', padding: '6px', borderRadius: 8, border: '1px dashed rgba(196,122,46,0.25)', background: 'transparent', color: '#9B7450', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: font, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            style={{ marginTop: 10, width: '100%', padding: '6px', borderRadius: 8, border: '1px dashed rgba(196,122,46,0.25)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: font, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
             {expanded ? '▲ Hide details' : `▼ Show ${[milestones.length > 0 && `${milestones.length} payment${milestones.length > 1 ? 's' : ''}`, expenses.length > 0 && `${expenses.length} expense${expenses.length > 1 ? 's' : ''}`, crew.length > 0 && `${crew.length} crew`, hasTravelInfo && 'travel'].filter(Boolean).join(' · ') || 'details'}`}
           </button>
         )}
@@ -2081,7 +2081,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {/* Milestones */}
           {milestones.length > 0 && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Payment Schedule</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Payment Schedule</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {milestones.map((m, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 9, background: m.paid ? 'rgba(22,163,74,0.06)' : '#fff', border: `1px solid ${m.paid ? 'rgba(22,163,74,0.2)' : 'rgba(196,122,46,0.12)'}` }}>
@@ -2089,12 +2089,12 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                       {m.paid && <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>}
                     </div>
                     <span style={{ flex: 1, fontSize: 12.5, fontWeight: 600, color: ink }}>{m.label}</span>
-                    {m.dueDate && <span style={{ fontSize: 11, color: '#9B7450' }}>{new Date(m.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
+                    {m.dueDate && <span style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>{new Date(m.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
                     <span style={{ fontSize: 13, fontWeight: 700, color: m.paid ? '#16A34A' : ink }}>₹{Number(m.amount || 0).toLocaleString('en-IN')}</span>
                     <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 100, background: m.paid ? 'rgba(22,163,74,0.1)' : 'rgba(217,119,6,0.1)', color: m.paid ? '#16A34A' : '#D97706' }}>{m.paid ? 'Received' : 'Pending'}</span>
                   </div>
                 ))}
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', fontSize: 12, color: '#9B7450' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>
                   <span>Total ₹{milestoneTotal.toLocaleString('en-IN')}</span>
                   <span style={{ color: '#16A34A', fontWeight: 700 }}>₹{milestonePaid.toLocaleString('en-IN')} collected</span>
                   {milestoneTotal > milestonePaid && <span style={{ color: '#D97706', fontWeight: 700 }}>₹{(milestoneTotal - milestonePaid).toLocaleString('en-IN')} pending</span>}
@@ -2106,7 +2106,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {/* Expenses */}
           {expenses.length > 0 && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Expenses</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Expenses</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {expenses.map((e, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 10px', borderRadius: 8, background: '#fff', border: '1px solid rgba(220,38,38,0.1)' }}>
@@ -2122,10 +2122,10 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {/* Performance details */}
           {hasPerformanceDetails && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Performance Details</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Performance Details</div>
               {(order.startTime || order.endTime) && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', borderRadius: 9, background: '#fff', border: '1px solid rgba(196,122,46,0.12)', marginBottom: 6 }}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <span style={{ fontSize: 12.5, color: ink, fontWeight: 600 }}>
                     {order.startTime}{order.endTime ? ` – ${order.endTime}` : ''}
                   </span>
@@ -2144,7 +2144,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {/* Crew */}
           {crew.length > 0 && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Crew ({crew.length})</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Crew ({crew.length})</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {crew.map((c, i) => (
                   <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, padding: '4px 10px', borderRadius: 100, background: 'rgba(124,58,237,0.08)', color: '#7C3AED', fontWeight: 600 }}>
@@ -2159,11 +2159,11 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {/* Travel */}
           {hasTravelInfo && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Travel</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Travel</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {travel.venueAddress && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: ink }}>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     {travel.venueAddress}
                   </div>
                 )}
@@ -2173,7 +2173,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                   {travel.distance && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(22,163,74,0.08)', color: '#16A34A', fontWeight: 600 }}>{travel.distance}</span>}
                   {travel.hotelNeeded && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(124,58,237,0.08)', color: '#7C3AED', fontWeight: 600 }}>🏨 {travel.hotelName || 'Hotel needed'}</span>}
                 </div>
-                {travel.notes && <div style={{ fontSize: 12, color: '#9B7450', fontStyle: 'italic', paddingLeft: 2 }}>"{travel.notes}"</div>}
+                {travel.notes && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', fontStyle: 'italic', paddingLeft: 2 }}>"{travel.notes}"</div>}
               </div>
             </div>
           )}
@@ -2182,18 +2182,18 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
           {(expenses.length > 0 || milestones.length > 0) && (
             <div style={{ display: 'flex', gap: 10, padding: '10px 14px', borderRadius: 12, background: cardProfit >= 0 ? 'rgba(22,163,74,0.07)' : 'rgba(220,38,38,0.07)', border: `1.5px solid ${cardProfit >= 0 ? 'rgba(22,163,74,0.25)' : 'rgba(220,38,38,0.25)'}` }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 10, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Collected</div>
+                <div style={{ fontSize: 10, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Collected</div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: '#16A34A' }}>₹{effectivePaid.toLocaleString('en-IN')}</div>
               </div>
               {expenses.length > 0 && <>
-                <div style={{ fontSize: 18, color: '#9B7450', alignSelf: 'center' }}>−</div>
+                <div style={{ fontSize: 18, color: 'rgba(107, 58, 31, 0.7)', alignSelf: 'center' }}>−</div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 10, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Expenses</div>
+                  <div style={{ fontSize: 10, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Expenses</div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: '#DC2626' }}>₹{totalExpenses.toLocaleString('en-IN')}</div>
                 </div>
-                <div style={{ fontSize: 18, color: '#9B7450', alignSelf: 'center' }}>=</div>
+                <div style={{ fontSize: 18, color: 'rgba(107, 58, 31, 0.7)', alignSelf: 'center' }}>=</div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 10, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Net Profit</div>
+                  <div style={{ fontSize: 10, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Net Profit</div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: cardProfit >= 0 ? '#16A34A' : '#DC2626' }}>₹{cardProfit.toLocaleString('en-IN')}</div>
                 </div>
               </>}
@@ -2213,7 +2213,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>
               {order.contract?.terms ? 'Edit Contract Terms' : 'Create Contract'}
             </div>
-            <div style={{ fontSize:12, color:'#9B7450', marginBottom:16 }}>
+            <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>
               {order.clientName} · {order.eventType || 'Event'}
               {order.contract?.signedByClient && <span style={{ marginLeft:8, color:'#16A34A', fontWeight:700 }}>✅ Signed</span>}
             </div>
@@ -2235,7 +2235,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                 {contractSaving ? 'Saving…' : 'Save & Close'}
               </button>
             </div>
-            <div style={{ marginTop:12, fontSize:11.5, color:'#9B7450', lineHeight:1.6 }}>
+            <div style={{ marginTop:12, fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', lineHeight:1.6 }}>
               After saving, share the contract link with your client via WhatsApp. They can read the terms and tap "I Agree" to confirm.
             </div>
           </div>
@@ -2262,10 +2262,10 @@ function RevenueChart({ orders }) {
   return (
     <div style={{ background: '#fff', borderRadius: 18, padding: '18px 20px', border: '1px solid rgba(196,122,46,0.12)', boxShadow: '0 2px 12px rgba(196,122,46,0.06)', marginTop: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <div style={{ fontSize: 15, fontWeight: 800, color: ink }}>Revenue Trend <span style={{ fontSize: 12, fontWeight: 500, color: '#9B7450' }}>(last 6 months)</span></div>
+        <div style={{ fontSize: 15, fontWeight: 800, color: ink }}>Revenue Trend <span style={{ fontSize: 12, fontWeight: 500, color: 'rgba(107, 58, 31, 0.7)' }}>(last 6 months)</span></div>
         <div style={{ display: 'flex', gap: 14 }}>
           {[['#C47A2E', 'Billed'], ['#16A34A', 'Collected']].map(([c, l]) => (
-            <span key={l} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#9B7450' }}>
+            <span key={l} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>
               <span style={{ width: 10, height: 10, borderRadius: 3, background: c, display: 'inline-block' }} />{l}
             </span>
           ))}
@@ -2283,13 +2283,13 @@ function RevenueChart({ orders }) {
                 </div>
                 <div style={{ width: '38%', background: '#16A34A', borderRadius: '4px 4px 0 0', height: `${ch}%`, minHeight: m.collected > 0 ? 3 : 0, opacity: 0.75 }} />
               </div>
-              <div style={{ fontSize: 9.5, color: '#9B7450', fontWeight: 600, fontFamily: font }}>{m.label}</div>
+              <div style={{ fontSize: 9.5, color: 'rgba(107, 58, 31, 0.7)', fontWeight: 600, fontFamily: font }}>{m.label}</div>
             </div>
           );
         })}
       </div>
       {months.every(m => m.revenue === 0) && (
-        <div style={{ textAlign: 'center', fontSize: 12, color: '#9B7450', marginTop: 8 }}>Add outside orders to see your revenue trend</div>
+        <div style={{ textAlign: 'center', fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 8 }}>Add outside orders to see your revenue trend</div>
       )}
     </div>
   );
@@ -3399,10 +3399,10 @@ const [tab, setTab] = useState('home');
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 {t('langToggle')}
               </button>
-              <button onClick={() => navigate('/vendor/chats')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'#9B7450', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
+              <button onClick={() => navigate('/vendor/chats')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
                 {dsic(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>)} {t('navChats')}
               </button>
-              <button onClick={() => setTab('about')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'#9B7450', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
+              <button onClick={() => setTab('about')} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10, marginBottom:1 }}>
                 {dsic(<><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></>)} {t('navEditProfile')}
               </button>
               <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'8px 12px', borderRadius:10, border:'none', background:'transparent', color:'rgba(220,38,38,0.7)', cursor:'pointer', fontFamily:font, fontSize:13, display:'flex', alignItems:'center', gap:10 }}>
@@ -3411,8 +3411,8 @@ const [tab, setTab] = useState('home');
               {/* Always reachable regardless of login state — required by App Store /
                   Play Store review, not just present somewhere on the website. */}
               <div style={{ display:'flex', justifyContent:'center', gap:12, marginTop:8 }}>
-                <button onClick={() => navigate('/privacy')} style={{ background:'none', border:'none', color:'#9B7450', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Privacy Policy</button>
-                <button onClick={() => navigate('/terms')} style={{ background:'none', border:'none', color:'#9B7450', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Terms of Service</button>
+                <button onClick={() => navigate('/privacy')} style={{ background:'none', border:'none', color:'rgba(107, 58, 31, 0.7)', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Privacy Policy</button>
+                <button onClick={() => navigate('/terms')} style={{ background:'none', border:'none', color:'rgba(107, 58, 31, 0.7)', fontSize:10.5, fontWeight:500, cursor:'pointer', fontFamily:font, textDecoration:'underline' }}>Terms of Service</button>
               </div>
             </div>
           </div>
@@ -3457,7 +3457,7 @@ const [tab, setTab] = useState('home');
               const count = notifs.length;
               return (
                 <div ref={notifRef} style={{ position:'relative' }}>
-                  <button onClick={() => setNotifOpen(p => !p)} style={{ width:34, height:34, borderRadius:'50%', border:`1.5px solid rgba(196,122,46,${count>0?0.4:0.18})`, background:count>0?'rgba(196,122,46,0.08)':'transparent', color:count>0?gold:'#9B7450', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', flexShrink:0 }}>
+                  <button onClick={() => setNotifOpen(p => !p)} style={{ width:34, height:34, borderRadius:'50%', border:`1.5px solid rgba(196,122,46,${count>0?0.4:0.18})`, background:count>0?'rgba(196,122,46,0.08)':'transparent', color:count>0?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', flexShrink:0 }}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     {count > 0 && <span style={{ position:'absolute', top:-3, right:-3, width:16, height:16, borderRadius:'50%', background:'#DC2626', color:'#fff', fontSize:9, fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center', border:'2px solid #fff' }}>{count > 9 ? '9+' : count}</span>}
                   </button>
@@ -3470,7 +3470,7 @@ const [tab, setTab] = useState('home');
                       {notifs.length === 0 ? (
                         <div style={{ padding:'24px 16px', textAlign:'center' }}>
                           <div style={{ fontSize:24, marginBottom:8 }}>✅</div>
-                          <div style={{ fontSize:13, color:'#9B7450' }}>All caught up! Nothing needs attention.</div>
+                          <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>All caught up! Nothing needs attention.</div>
                         </div>
                       ) : (
                         <div>
@@ -3481,7 +3481,7 @@ const [tab, setTab] = useState('home');
                               <span style={{ fontSize:18, flexShrink:0, marginTop:1 }}>{n.icon}</span>
                               <div style={{ flex:1, minWidth:0 }}>
                                 <div style={{ fontSize:12.5, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{n.title}</div>
-                                <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>{n.sub}</div>
+                                <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{n.sub}</div>
                               </div>
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink:0, marginTop:3 }}><polyline points="9 18 15 12 9 6"/></svg>
                             </button>
@@ -3507,8 +3507,8 @@ const [tab, setTab] = useState('home');
                   <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', margin:'4px 0' }} />
                   <button onClick={() => dispatch(logout()).then(() => navigate('/'))} style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:'#DC2626', cursor:'pointer', fontFamily:font }}>{t('navSignOut')}</button>
                   <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', margin:'4px 0' }} />
-                  <button onClick={() => { navigate('/privacy'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'#9B7450', cursor:'pointer', fontFamily:font }}>Privacy Policy</button>
-                  <button onClick={() => { navigate('/terms'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'#9B7450', cursor:'pointer', fontFamily:font }}>Terms of Service</button>
+                  <button onClick={() => { navigate('/privacy'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontFamily:font }}>Privacy Policy</button>
+                  <button onClick={() => { navigate('/terms'); setProfileOpen(false); }} style={{ width:'100%', padding:'7px 16px', border:'none', background:'none', textAlign:'left', fontSize:11.5, fontWeight:500, color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontFamily:font }}>Terms of Service</button>
                 </div>
               )}
             </div>
@@ -3531,11 +3531,11 @@ const [tab, setTab] = useState('home');
                   {[
                     { label: new Date().toLocaleDateString('en-IN',{month:'short'})+' gigs', value: thisMonthOutside, color: gold },
                     { label: 'Collected', value: thisMonthCollected > 0 ? `₹${thisMonthCollected >= 1000 ? (thisMonthCollected/1000).toFixed(1)+'k' : thisMonthCollected.toLocaleString('en-IN')}` : '₹0', color: '#16A34A' },
-                    { label: 'Profit', value: thisMonthProfit > 0 ? `₹${thisMonthProfit >= 1000 ? (thisMonthProfit/1000).toFixed(1)+'k' : thisMonthProfit.toLocaleString('en-IN')}` : '₹0', color: thisMonthProfit > 0 ? '#16A34A' : '#9B7450' },
+                    { label: 'Profit', value: thisMonthProfit > 0 ? `₹${thisMonthProfit >= 1000 ? (thisMonthProfit/1000).toFixed(1)+'k' : thisMonthProfit.toLocaleString('en-IN')}` : '₹0', color: thisMonthProfit > 0 ? '#16A34A' : 'rgba(107, 58, 31, 0.7)' },
                   ].map(({ label, value, color }) => (
                     <div key={label} style={{ background:'#fff', borderRadius:12, padding:'10px 12px', border:'1px solid rgba(196,122,46,0.1)', textAlign:'center' }}>
                       <div style={{ fontSize:isMobile?15:17, fontWeight:800, color, fontVariantNumeric:'tabular-nums' }}>{value}</div>
-                      <div style={{ fontSize:10.5, color:'#9B7450', fontWeight:600, marginTop:2, textTransform:'uppercase', letterSpacing:'0.04em' }}>{label}</div>
+                      <div style={{ fontSize:10.5, color:'rgba(107, 58, 31, 0.7)', fontWeight:600, marginTop:2, textTransform:'uppercase', letterSpacing:'0.04em' }}>{label}</div>
                     </div>
                   ))}
                 </div>
@@ -3547,7 +3547,7 @@ const [tab, setTab] = useState('home');
                   { label:'View Public Profile', icon:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', action:() => window.open(`${window.location.origin}/vendor/${vendorId}`, '_blank'), accent:gold },
                   { label:'Share Profile', icon:'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13', action:() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }, accent:'#16A34A' },
                   { label:'New Quote', icon:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8', action:() => { setEditQuote(null); setQuoteModal(true); }, accent:'#7C3AED' },
-                  { label:'Edit Profile', icon:'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z', action:() => setTab('about'), accent:'#9B7450' },
+                  { label:'Edit Profile', icon:'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z', action:() => setTab('about'), accent:'rgba(107, 58, 31, 0.7)' },
                 ].map((a, i) => (
                   <button key={i} onClick={a.action} style={{ padding:'12px 14px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.12)', display:'flex', alignItems:'center', gap:10, cursor:'pointer', fontFamily:font, boxShadow:'0 2px 8px rgba(28,10,4,0.04)', textAlign:'left' }}>
                     <div style={{ width:34, height:34, borderRadius:10, background:`${a.accent}18`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
@@ -3560,7 +3560,7 @@ const [tab, setTab] = useState('home');
 
               {/* Business Tools shortcut */}
               <div style={{ marginBottom: 18 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Business Tools</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Business Tools</div>
                 <button onClick={() => setTab('tools')}
                   style={{ width:'100%', padding:'14px 18px', borderRadius:14, background:'#fff', border:'1.5px solid rgba(196,122,46,0.18)', display:'flex', alignItems:'center', gap:14, cursor:'pointer', fontFamily:font, boxShadow:'0 2px 8px rgba(28,10,4,0.04)', textAlign:'left' }}>
                   <div style={{ width:40, height:40, borderRadius:12, background:'rgba(124,58,237,0.1)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
@@ -3568,7 +3568,7 @@ const [tab, setTab] = useState('home');
                   </div>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13.5, fontWeight:800, color:ink }}>Quotes · Invoices · Contracts</div>
-                    <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Create PDFs, use templates, manage estimates</div>
+                    <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Create PDFs, use templates, manage estimates</div>
                   </div>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -3580,9 +3580,9 @@ const [tab, setTab] = useState('home');
                   <div style={{ fontSize:34, flexShrink:0 }}>🎉</div>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:14, fontWeight:800, color:ink }}>{currentMilestone}+ {t('milestone')}</div>
-                    <div style={{ fontSize:12, color:'#9B7450', marginTop:2 }}>{t('milestoneShare')}</div>
+                    <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{t('milestoneShare')}</div>
                   </div>
-                  <button onClick={() => dismissMilestone(currentMilestone)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(196,122,46,0.12)', color:'#9B7450', cursor:'pointer', fontSize:15, flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:font }}>×</button>
+                  <button onClick={() => dismissMilestone(currentMilestone)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(196,122,46,0.12)', color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontSize:15, flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:font }}>×</button>
                 </div>
               )}
 
@@ -3595,7 +3595,7 @@ const [tab, setTab] = useState('home');
                       <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, padding:'8px 12px', background:'rgba(37,99,235,0.05)', borderRadius:10 }}>
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ fontSize:12.5, fontWeight:700, color:'#1D4ED8', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{r.order.clientName} · {r.order.eventType||'Event'}</div>
-                          <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>{r.label} — {r.order.eventDate ? new Date(r.order.eventDate).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}) : ''}</div>
+                          <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{r.label} — {r.order.eventDate ? new Date(r.order.eventDate).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}) : ''}</div>
                         </div>
                         {r.order.clientPhone && (
                           <a href={`https://wa.me/91${r.order.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${r.order.clientName}, just a reminder about your ${r.order.eventType||'event'}${r.order.eventDate?' on '+new Date(r.order.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''} 🎉`)}`}
@@ -3615,7 +3615,7 @@ const [tab, setTab] = useState('home');
                   <span style={{ color:'#DC2626', flexShrink:0 }}>{dsic(<><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></>)}</span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#DC2626', marginBottom:2 }}>{t('conflictTitle')}</div>
-                    <div style={{ fontSize:12, color:'#9B7450' }}>{gigConflicts.size} {lang==='en'?`gig${gigConflicts.size!==1?'s':''} overlap on the same date and time.`:t('conflictMsg')}</div>
+                    <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>{gigConflicts.size} {lang==='en'?`gig${gigConflicts.size!==1?'s':''} overlap on the same date and time.`:t('conflictMsg')}</div>
                   </div>
                   <button onClick={() => setTab('work')} style={{ fontSize:12, fontWeight:700, color:'#DC2626', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0, padding:0 }}>View →</button>
                 </div>
@@ -3627,7 +3627,7 @@ const [tab, setTab] = useState('home');
                   <span style={{ color:'#DC2626', flexShrink:0 }}>{dsic(<><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4"/></>)}</span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#DC2626', marginBottom:2 }}>Equipment double-booked</div>
-                    <div style={{ fontSize:12, color:'#9B7450' }}>{equipmentConflicts.size} order{equipmentConflicts.size!==1?'s':''} share gear with another event on the same date — check what's actually free.</div>
+                    <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>{equipmentConflicts.size} order{equipmentConflicts.size!==1?'s':''} share gear with another event on the same date — check what's actually free.</div>
                   </div>
                   <button onClick={() => setTab('work')} style={{ fontSize:12, fontWeight:700, color:'#DC2626', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0, padding:0 }}>View →</button>
                 </div>
@@ -3639,7 +3639,7 @@ const [tab, setTab] = useState('home');
                   <span style={{ fontSize:20, flexShrink:0 }}>💳</span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#D97706', marginBottom:2 }}>No UPI ID on file</div>
-                    <div style={{ fontSize:12, color:'#9B7450' }}>Add one so clients can pay you directly from a payment request link.</div>
+                    <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Add one so clients can pay you directly from a payment request link.</div>
                   </div>
                   <button onClick={() => { const upi = window.prompt('Enter your UPI ID (e.g. yourname@okaxis)'); if (upi && upi.trim()) saveUPI(upi.trim()); }}
                     style={{ fontSize:12, fontWeight:700, color:'#D97706', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0, padding:0, whiteSpace:'nowrap' }}>Add →</button>
@@ -3705,7 +3705,7 @@ const [tab, setTab] = useState('home');
                         <div style={{ width:36, height:36, borderRadius:'50%', background:'rgba(22,163,74,0.1)', display:'flex', alignItems:'center', justifyContent:'center', color:'#16A34A', fontWeight:800, fontSize:14, flexShrink:0 }}>{g.customerName?.charAt(0)?.toUpperCase()||g.clientName?.charAt(0)?.toUpperCase()||'?'}</div>
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{g.customerName||g.clientName||'Client'}</div>
-                          <div style={{ fontSize:11.5, color:'#9B7450' }}>{[g.eventType, g.startTime&&`${g.startTime}${g.endTime?`–${g.endTime}`:''}`].filter(Boolean).join(' · ')}</div>
+                          <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)' }}>{[g.eventType, g.startTime&&`${g.startTime}${g.endTime?`–${g.endTime}`:''}`].filter(Boolean).join(' · ')}</div>
                         </div>
                         <div style={{ textAlign:'right', flexShrink:0 }}>
                           {(g.amount||0) > 0 && <div style={{ fontSize:13, fontWeight:700, color:ink }}>₹{Number(g.amount).toLocaleString('en-IN')}</div>}
@@ -3726,7 +3726,7 @@ const [tab, setTab] = useState('home');
                         {t('collectPayment')}
                         <span style={{ fontSize:11, fontWeight:700, color:'#D97706', background:'rgba(217,119,6,0.1)', borderRadius:100, padding:'2px 7px', marginLeft:6 }}>{pendingPayments.length}</span>
                       </div>
-                      <div style={{ fontSize:12, color:'#9B7450', marginTop:1 }}>₹{totalDue.toLocaleString('en-IN')} outstanding</div>
+                      <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>₹{totalDue.toLocaleString('en-IN')} outstanding</div>
                     </div>
                     <button onClick={() => setTab('work')} style={{ fontSize:12, fontWeight:700, color:gold, background:'none', border:'none', cursor:'pointer', fontFamily:font }}>All →</button>
                   </div>
@@ -3736,7 +3736,7 @@ const [tab, setTab] = useState('home');
                         <div style={{ width:32, height:32, borderRadius:'50%', background:'rgba(217,119,6,0.1)', display:'flex', alignItems:'center', justifyContent:'center', color:'#D97706', fontWeight:800, fontSize:13, flexShrink:0 }}>{o.clientName?.charAt(0)?.toUpperCase()||'?'}</div>
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName}</div>
-                          <div style={{ fontSize:11, color:'#9B7450' }}>{o.eventType||''}</div>
+                          <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{o.eventType||''}</div>
                         </div>
                         <div style={{ fontSize:14, fontWeight:800, color:'#D97706', flexShrink:0 }}>₹{o.due.toLocaleString('en-IN')}</div>
                         {o.clientPhone && (
@@ -3755,7 +3755,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ background:'rgba(217,119,6,0.05)', border:'1.5px solid rgba(217,119,6,0.2)', borderRadius:14, padding:'12px 16px', marginBottom:16, display:'flex', flexDirection:'column', gap:8 }}>
                   <div style={{ fontSize:13, fontWeight:700, color:'#D97706' }}>🧳 Travel not sorted yet</div>
                   {travelGaps.slice(0,3).map(o => (
-                    <div key={o._id} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, fontSize:12, color:'#9B7450' }}>
+                    <div key={o._id} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>
                       <span style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName} · {o.eventType||'Event'} — {new Date(o.eventDate).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span>
                       <button onClick={() => setModal(o)} style={{ fontSize:11.5, fontWeight:700, color:'#D97706', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0 }}>Fix →</button>
                     </div>
@@ -3769,7 +3769,7 @@ const [tab, setTab] = useState('home');
                   <span style={{ fontSize:18, flexShrink:0 }}>📄</span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#1D4ED8', marginBottom:2 }}>{staleQuotes.length} quote{staleQuotes.length!==1?'s':''} awaiting a reply</div>
-                    <div style={{ fontSize:12, color:'#9B7450' }}>Sent 3+ days ago with no response — a follow-up often closes it.</div>
+                    <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Sent 3+ days ago with no response — a follow-up often closes it.</div>
                   </div>
                   <button onClick={() => setTab('docs')} style={{ fontSize:12, fontWeight:700, color:'#2563EB', background:'none', border:'none', cursor:'pointer', fontFamily:font, flexShrink:0 }}>View →</button>
                 </div>
@@ -3781,7 +3781,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ fontSize:13, fontWeight:700, color:'#16A34A' }}>⭐ Ask for a review</div>
                   {pendingReviewRequests.slice(0,3).map(o => (
                     <div key={o._id} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10 }}>
-                      <span style={{ fontSize:12, color:'#9B7450', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName} · {o.eventType||'Event'}</span>
+                      <span style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName} · {o.eventType||'Event'}</span>
                       <a href={`https://wa.me/91${o.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${o.clientName||'there'}, thank you for having me at your ${o.eventType||'event'}! 🎉 A quick review would mean a lot to me 🙏\n\n${window.location.origin}/rate/${o.reviewToken}`)}`}
                         target="_blank" rel="noopener noreferrer"
                         style={{ padding:'5px 10px', borderRadius:8, background:'#25D366', color:'#fff', fontSize:11, fontWeight:700, textDecoration:'none', flexShrink:0 }}>WA</a>
@@ -3802,15 +3802,15 @@ const [tab, setTab] = useState('home');
                       <div key={g._id||i} style={{ display:'flex', alignItems:'center', gap:12 }}>
                         <div style={{ width:40, height:40, borderRadius:10, background:'rgba(196,122,46,0.06)', border:'1px solid rgba(196,122,46,0.12)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                           <div style={{ fontSize:14, fontWeight:800, color:gold, lineHeight:1 }}>{new Date(g.eventDate).getDate()}</div>
-                          <div style={{ fontSize:9, fontWeight:700, color:'#9B7450', textTransform:'uppercase' }}>{new Date(g.eventDate).toLocaleDateString('en-IN',{month:'short'})}</div>
+                          <div style={{ fontSize:9, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase' }}>{new Date(g.eventDate).toLocaleDateString('en-IN',{month:'short'})}</div>
                         </div>
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{g.customerName||g.clientName}</div>
-                          <div style={{ fontSize:11.5, color:'#9B7450' }}>{[g.eventType, g.startTime&&`${g.startTime}${g.endTime?`–${g.endTime}`:''}`].filter(Boolean).join(' · ')}</div>
+                          <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)' }}>{[g.eventType, g.startTime&&`${g.startTime}${g.endTime?`–${g.endTime}`:''}`].filter(Boolean).join(' · ')}</div>
                         </div>
                         <div style={{ textAlign:'right', flexShrink:0 }}>
                           {g.amount>0 && <div style={{ fontSize:13, fontWeight:700, color:ink }}>₹{Number(g.amount).toLocaleString('en-IN')}</div>}
-                          <div style={{ fontSize:10, fontWeight:700, padding:'1px 6px', borderRadius:100, background:STATUS_COLOR[g.status]?.bg||'rgba(196,122,46,0.08)', color:STATUS_COLOR[g.status]?.color||'#9B7450', display:'inline-block', marginTop:2 }}>{g.status||'Pending'}</div>
+                          <div style={{ fontSize:10, fontWeight:700, padding:'1px 6px', borderRadius:100, background:STATUS_COLOR[g.status]?.bg||'rgba(196,122,46,0.08)', color:STATUS_COLOR[g.status]?.color||'rgba(107, 58, 31, 0.7)', display:'inline-block', marginTop:2 }}>{g.status||'Pending'}</div>
                         </div>
                       </div>
                     ))}
@@ -3821,7 +3821,7 @@ const [tab, setTab] = useState('home');
               {/* Tendr vs Outside booking breakdown */}
               {(tendrCount > 0 || outsideCount > 0) && (
                 <div style={{ background:'#fff', borderRadius:16, border:'1px solid rgba(196,122,46,0.12)', padding:'14px 18px', marginBottom:18 }}>
-                  <div style={{ fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Booking Sources</div>
+                  <div style={{ fontSize:12, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Booking Sources</div>
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
                     <div style={{ background:'rgba(196,122,46,0.05)', borderRadius:12, padding:'12px 14px', border:'1.5px solid rgba(196,122,46,0.15)' }}>
                       <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:6 }}>
@@ -3829,7 +3829,7 @@ const [tab, setTab] = useState('home');
                         <span style={{ fontSize:10, fontWeight:700, background:gold, color:'#fff', borderRadius:100, padding:'1px 6px' }}>{tendrCount}</span>
                       </div>
                       <div style={{ fontSize:17, fontWeight:800, color:ink }}>₹{tendrRevenue.toLocaleString('en-IN')}</div>
-                      <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Platform bookings</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>Platform bookings</div>
                     </div>
                     <div style={{ background:'rgba(22,163,74,0.04)', borderRadius:12, padding:'12px 14px', border:'1.5px solid rgba(22,163,74,0.15)' }}>
                       <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:6 }}>
@@ -3837,7 +3837,7 @@ const [tab, setTab] = useState('home');
                         <span style={{ fontSize:10, fontWeight:700, background:'#16A34A', color:'#fff', borderRadius:100, padding:'1px 6px' }}>{outsideCount}</span>
                       </div>
                       <div style={{ fontSize:17, fontWeight:800, color:ink }}>₹{outsideRevenue.toLocaleString('en-IN')}</div>
-                      <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Collected ₹{outsideCollected.toLocaleString('en-IN')}</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>Collected ₹{outsideCollected.toLocaleString('en-IN')}</div>
                     </div>
                   </div>
                 </div>
@@ -3848,7 +3848,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ textAlign:'center', padding:'32px 20px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                   <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
                   <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No bookings yet</div>
-                  <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, lineHeight:1.55 }}>Start by logging a booking — WhatsApp, referral, direct — it all goes here.</div>
+                  <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16, lineHeight:1.55 }}>Start by logging a booking — WhatsApp, referral, direct — it all goes here.</div>
                   <button onClick={() => setModal('add')} style={{ padding:'11px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
                     + Log your first {term.toLowerCase()}
                   </button>
@@ -3860,7 +3860,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ fontSize:26, flexShrink:0 }}>🔗</div>
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ fontSize:13, fontWeight:700, color:ink }}>Share your profile</div>
-                  <div style={{ fontSize:11.5, color:'#9B7450', marginTop:2, lineHeight:1.45 }}>Send to clients directly — they can book through Tendr or contact you straight.</div>
+                  <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:2, lineHeight:1.45 }}>Send to clients directly — they can book through Tendr or contact you straight.</div>
                 </div>
                 <button onClick={() => {
                   const url = `${window.location.origin}/vendor/${vendorId}`;
@@ -3885,7 +3885,7 @@ const [tab, setTab] = useState('home');
                   ['clients', lang==='hi'?'क्लाइंट':'Clients', clientList.length>0?clientList.length:''],
                 ].map(([key,label,badge]) => (
                   <button key={key} onClick={() => { setWorkSubTab(key); setOSearch(''); setOFilter('all'); }}
-                    style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:workSubTab===key?700:500, color:workSubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:workSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', display:'flex', alignItems:'center', gap:5, whiteSpace:'nowrap', flexShrink:0 }}>
+                    style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:workSubTab===key?700:500, color:workSubTab===key?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', borderBottom:workSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', display:'flex', alignItems:'center', gap:5, whiteSpace:'nowrap', flexShrink:0 }}>
                     {label}
                     {badge ? <span style={{ fontSize:10.5, fontWeight:700, background:'rgba(196,122,46,0.12)', color:gold, borderRadius:10, padding:'1px 6px' }}>{badge}</span> : null}
                   </button>
@@ -3906,10 +3906,10 @@ const [tab, setTab] = useState('home');
                   <div>
                     {!isTendrTab && (
                       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:10 }}>
-                        <div style={{ fontSize:12, color:'#9B7450' }}>
+                        <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>
                           {workSubTab==='outside' ? 'Booked through your own shared profile link — no Tendr commission.' : 'Logged by you — WhatsApp, Instagram, referrals, walk-ins.'}
                         </div>
-                        {sourceJobs.length>0 && <button onClick={exportCSV} style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', gap:5, flexShrink:0 }}>{dsic(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>)} CSV</button>}
+                        {sourceJobs.length>0 && <button onClick={exportCSV} style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', gap:5, flexShrink:0 }}>{dsic(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>)} CSV</button>}
                       </div>
                     )}
                     {gigConflicts.size>0 && sourceJobs.some(j=>gigConflicts.has(j._id)) && (
@@ -3923,7 +3923,7 @@ const [tab, setTab] = useState('home');
                         <span style={{ fontSize:20 }}>📲</span>
                         <div style={{ flex:1 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:'#15803D' }}>Log a WhatsApp / Direct Booking</div>
-                          <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Record bookings from WhatsApp, Instagram, referrals or walk-ins</div>
+                          <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Record bookings from WhatsApp, Instagram, referrals or walk-ins</div>
                         </div>
                         <span style={{ fontSize:14, color:'#15803D', fontWeight:700 }}>+</span>
                       </button>
@@ -3936,7 +3936,7 @@ const [tab, setTab] = useState('home');
                           const active = oFilter===s||(s==='all'&&oFilter==='all');
                           return (
                             <button key={s} onClick={() => setOFilter(s==='all'?'all':s)}
-                              style={{ padding:'5px 13px', borderRadius:100, fontSize:12, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?gold:'rgba(196,122,46,0.2)', background:active?gold:'#fff', color:active?'#fff':'#9B7450', transition:'all 0.15s' }}>
+                              style={{ padding:'5px 13px', borderRadius:100, fontSize:12, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?gold:'rgba(196,122,46,0.2)', background:active?gold:'#fff', color:active?'#fff':'rgba(107, 58, 31, 0.7)', transition:'all 0.15s' }}>
                               {s==='all'?'All':s} ({n})
                             </button>
                           );
@@ -3945,14 +3945,14 @@ const [tab, setTab] = useState('home');
                     )}
                     <input value={oSearch} onChange={e => setOSearch(e.target.value)} placeholder="Search by name, event type, or phone…"
                       style={{ width:'100%', maxWidth:380, padding:'9px 14px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.22)', fontFamily:font, fontSize:13, color:ink, outline:'none', background:'#fff', boxSizing:'border-box', marginBottom:14 }} />
-                    {(loading || outsideLoading) ? <div style={{ textAlign:'center', padding:'24px', color:'#9B7450' }}>Loading…</div>
+                    {(loading || outsideLoading) ? <div style={{ textAlign:'center', padding:'24px', color:'rgba(107, 58, 31, 0.7)' }}>Loading…</div>
                     : visible.length===0 ? (
                       <div style={{ background:'#fff', borderRadius:16, padding:'40px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                         <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
                         <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>{sourceJobs.length===0?`No ${terms.toLowerCase()} yet`:`No ${terms.toLowerCase()} match`}</div>
-                        {sourceJobs.length===0 && isTendrTab && <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto' }}>Clients browsing Tendr will book you here automatically.</div>}
+                        {sourceJobs.length===0 && isTendrTab && <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto' }}>Clients browsing Tendr will book you here automatically.</div>}
                         {sourceJobs.length===0 && !isTendrTab && <>
-                          <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:300, margin:'0 auto 16px' }}>{workSubTab==='outside' ? 'Share your Tendr profile link — enquiries land here automatically.' : 'Log a WhatsApp, Instagram, referral or walk-in booking to track it here.'}</div>
+                          <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16, maxWidth:300, margin:'0 auto 16px' }}>{workSubTab==='outside' ? 'Share your Tendr profile link — enquiries land here automatically.' : 'Log a WhatsApp, Instagram, referral or walk-in booking to track it here.'}</div>
                           <button onClick={() => setModal('add')} style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>+ Log Your First {term}</button>
                         </>}
                       </div>
@@ -3985,9 +3985,9 @@ const [tab, setTab] = useState('home');
                     )}
                     {sourceJobs.length>0 && (
                       <div style={{ display:'flex', gap:20, padding:'14px 18px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.1)', marginTop:16, flexWrap:'wrap' }}>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{rev.toLocaleString('en-IN')}</div></div>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Collected</div><div style={{ fontSize:18, fontWeight:800, color:'#16A34A' }}>₹{col.toLocaleString('en-IN')}</div></div>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Pending</div><div style={{ fontSize:18, fontWeight:800, color:'#D97706' }}>₹{Math.max(0,rev-col).toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{rev.toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Collected</div><div style={{ fontSize:18, fontWeight:800, color:'#16A34A' }}>₹{col.toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Pending</div><div style={{ fontSize:18, fontWeight:800, color:'#D97706' }}>₹{Math.max(0,rev-col).toLocaleString('en-IN')}</div></div>
                       </div>
                     )}
                   </div>
@@ -4000,7 +4000,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ background:'#fff', borderRadius:18, padding:'48px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                       <div style={{ fontSize:40, marginBottom:12 }}>👥</div>
                       <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:8 }}>No clients yet</div>
-                      <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto 18px' }}>Log outside bookings and your client history will build up automatically.</div>
+                      <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto 18px' }}>Log outside bookings and your client history will build up automatically.</div>
                       <button onClick={() => { setWorkSubTab('manual'); setModal('add'); }}
                         style={{ padding:'11px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
                         + Log First {term}
@@ -4010,9 +4010,9 @@ const [tab, setTab] = useState('home');
                     <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                       {/* Summary strip */}
                       <div style={{ display:'flex', gap:16, padding:'14px 18px', borderRadius:14, background:'#fff', border:'1px solid rgba(196,122,46,0.1)', flexWrap:'wrap', marginBottom:4 }}>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Clients</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>{clientList.length}</div></div>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{clientList.reduce((s,c)=>s+c.totalSpent,0).toLocaleString('en-IN')}</div></div>
-                        <div><div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Repeat Clients</div><div style={{ fontSize:18, fontWeight:800, color:gold }}>{clientList.filter(c=>c.gigs.length>1).length}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Clients</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>{clientList.length}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total Revenue</div><div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{clientList.reduce((s,c)=>s+c.totalSpent,0).toLocaleString('en-IN')}</div></div>
+                        <div><div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Repeat Clients</div><div style={{ fontSize:18, fontWeight:800, color:gold }}>{clientList.filter(c=>c.gigs.length>1).length}</div></div>
                       </div>
 
                       {clientList.map((c, i) => {
@@ -4051,11 +4051,11 @@ const [tab, setTab] = useState('home');
                                   )}
                                 </div>
                                 {c.clientPhone && (
-                                  <div style={{ fontSize:12, color:'#9B7450', marginTop:2 }}>{c.clientPhone}</div>
+                                  <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{c.clientPhone}</div>
                                 )}
                                 <div style={{ display:'flex', gap:12, marginTop:6, flexWrap:'wrap' }}>
                                   <div>
-                                    <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.07em' }}>{c.gigs.length} {c.gigs.length===1?term:terms}</div>
+                                    <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.07em' }}>{c.gigs.length} {c.gigs.length===1?term:terms}</div>
                                     <div style={{ fontSize:14, fontWeight:800, color:ink }}>₹{c.totalSpent.toLocaleString('en-IN')}</div>
                                   </div>
                                   {due > 0 && (
@@ -4066,7 +4066,7 @@ const [tab, setTab] = useState('home');
                                   )}
                                   {c.lastEventDate && (
                                     <div>
-                                      <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.07em' }}>Last Event</div>
+                                      <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.07em' }}>Last Event</div>
                                       <div style={{ fontSize:12, fontWeight:600, color:ink }}>{c.lastEventType||'Event'} · {new Date(c.lastEventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
                                     </div>
                                   )}
@@ -4078,7 +4078,7 @@ const [tab, setTab] = useState('home');
                             {phoneDigits && (
                               <div style={{ display:'flex', gap:6, marginTop:12 }}>
                                 <a href={`tel:${c.clientPhone}`}
-                                  style={{ flex:1, padding:'7px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none', textAlign:'center' }}>
+                                  style={{ flex:1, padding:'7px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none', textAlign:'center' }}>
                                   📞 Call
                                 </a>
                                 <a href={`https://wa.me/91${phoneDigits}`} target="_blank" rel="noopener noreferrer"
@@ -4100,7 +4100,7 @@ const [tab, setTab] = useState('home');
                               {c.gigs.slice(0,3).map((g,gi) => (
                                 <div key={g._id||gi} style={{ display:'flex', alignItems:'center', gap:8 }}>
                                   <div style={{ width:6, height:6, borderRadius:'50%', background:g.status==='Completed'?'#16A34A':g.status==='Cancelled'?'#DC2626':'#D97706', flexShrink:0 }} />
-                                  <div style={{ flex:1, fontSize:11.5, color:'#9B7450' }}>
+                                  <div style={{ flex:1, fontSize:11.5, color:'rgba(107, 58, 31, 0.7)' }}>
                                     {[g.eventType, g.eventDate&&new Date(g.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})].filter(Boolean).join(' · ')}
                                   </div>
                                   <div style={{ fontSize:11.5, fontWeight:700, color:ink }}>₹{(g.amount||0).toLocaleString('en-IN')}</div>
@@ -4108,7 +4108,7 @@ const [tab, setTab] = useState('home');
                                 </div>
                               ))}
                               {c.gigs.length > 3 && (
-                                <div style={{ fontSize:11, color:'#9B7450', paddingLeft:14 }}>+{c.gigs.length-3} more {c.gigs.length-3===1?term:terms}</div>
+                                <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', paddingLeft:14 }}>+{c.gigs.length-3} more {c.gigs.length-3===1?term:terms}</div>
                               )}
                             </div>
                           </div>
@@ -4128,7 +4128,7 @@ const [tab, setTab] = useState('home');
               <div style={{ display:'flex', gap:2, marginBottom:16, borderBottom:'2px solid rgba(196,122,46,0.1)' }}>
                 {[['tendr','Tendr Bookings'],['direct','Direct Messages']].map(([key,label]) => (
                   <button key={key} onClick={() => setChatSubTab(key)}
-                    style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:chatSubTab===key?700:500, color:chatSubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:chatSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s' }}>
+                    style={{ padding:'8px 16px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:chatSubTab===key?700:500, color:chatSubTab===key?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', borderBottom:chatSubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s' }}>
                     {label}
                   </button>
                 ))}
@@ -4185,7 +4185,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ display:'flex', gap:2, marginBottom:18, borderBottom:'2px solid rgba(196,122,46,0.1)' }}>
                   {[['pl','P&L'],['stats','Stats']].map(([key,label]) => (
                     <button key={key} onClick={() => setMoneySubTab(key)}
-                      style={{ padding:'8px 18px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:moneySubTab===key?700:500, color:moneySubTab===key?gold:'#9B7450', cursor:'pointer', borderBottom:moneySubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', whiteSpace:'nowrap' }}>
+                      style={{ padding:'8px 18px', border:'none', background:'transparent', fontFamily:font, fontSize:13, fontWeight:moneySubTab===key?700:500, color:moneySubTab===key?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', borderBottom:moneySubTab===key?`2.5px solid ${gold}`:'2.5px solid transparent', marginBottom:-2, transition:'all 0.15s', whiteSpace:'nowrap' }}>
                       {label}
                     </button>
                   ))}
@@ -4202,10 +4202,10 @@ const [tab, setTab] = useState('home');
                 {/* Monthly bar chart */}
                 <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-                    <div style={{ fontSize:15, fontWeight:800, color:ink }}>Monthly Revenue <span style={{ fontSize:12, fontWeight:500, color:'#9B7450' }}>(last 6 months)</span></div>
+                    <div style={{ fontSize:15, fontWeight:800, color:ink }}>Monthly Revenue <span style={{ fontSize:12, fontWeight:500, color:'rgba(107, 58, 31, 0.7)' }}>(last 6 months)</span></div>
                     <div style={{ display:'flex', gap:12 }}>
                       {[['#C47A2E','Billed'],['#16A34A','Collected'],['#DC2626','Expenses']].map(([c,l]) => (
-                        <span key={l} style={{ display:'flex', alignItems:'center', gap:4, fontSize:11, color:'#9B7450' }}>
+                        <span key={l} style={{ display:'flex', alignItems:'center', gap:4, fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>
                           <span style={{ width:9, height:9, borderRadius:3, background:c, display:'inline-block' }} />{l}
                         </span>
                       ))}
@@ -4223,19 +4223,19 @@ const [tab, setTab] = useState('home');
                             <div style={{ width:'30%', background:'#16A34A', borderRadius:'3px 3px 0 0', height:`${ch}%`, minHeight:m.collected>0?3:0, opacity:0.8 }} />
                             <div style={{ width:'30%', background:'#DC2626', borderRadius:'3px 3px 0 0', height:`${eh}%`, minHeight:m.expenses>0?3:0, opacity:0.7 }} />
                           </div>
-                          <div style={{ fontSize:9.5, color:'#9B7450', fontWeight:600, marginTop:3, fontFamily:font }}>{m.label}</div>
+                          <div style={{ fontSize:9.5, color:'rgba(107, 58, 31, 0.7)', fontWeight:600, marginTop:3, fontFamily:font }}>{m.label}</div>
                         </div>
                       );
                     })}
                   </div>
-                  {plMonths.every(m => m.revenue === 0) && <div style={{ textAlign:'center', fontSize:12, color:'#9B7450', marginTop:8 }}>Log outside orders to see revenue trend here</div>}
+                  {plMonths.every(m => m.revenue === 0) && <div style={{ textAlign:'center', fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:8 }}>Log outside orders to see revenue trend here</div>}
                 </div>
 
                 {/* Yearly event heatmap */}
                 <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:20 }}>
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:14 }}>
-                    <div style={{ fontSize:15, fontWeight:800, color:ink }}>Event Calendar <span style={{ fontSize:11.5, fontWeight:500, color:'#9B7450' }}>{heatYear}</span></div>
-                    <div style={{ fontSize:11, color:'#9B7450' }}>all {terms.toLowerCase()}</div>
+                    <div style={{ fontSize:15, fontWeight:800, color:ink }}>Event Calendar <span style={{ fontSize:11.5, fontWeight:500, color:'rgba(107, 58, 31, 0.7)' }}>{heatYear}</span></div>
+                    <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>all {terms.toLowerCase()}</div>
                   </div>
                   <div style={{ display:'grid', gridTemplateColumns:'repeat(6,1fr)', gap:8 }}>
                     {heatMap.map(m => {
@@ -4244,7 +4244,7 @@ const [tab, setTab] = useState('home');
                       return (
                         <div key={m.month} style={{ textAlign:'center', padding:'10px 4px', borderRadius:10, background:`rgba(196,122,46,${0.05+intensity*0.45})`, border:`1.5px solid ${isNow?gold:'rgba(196,122,46,'+(0.1+intensity*0.2)+')'}`, transition:'background 0.2s' }}>
                           <div style={{ fontSize:18, fontWeight:800, color:intensity>0.25?gold:ink, fontVariantNumeric:'tabular-nums' }}>{m.count}</div>
-                          <div style={{ fontSize:10, color:'#9B7450', fontWeight:600, marginTop:2, letterSpacing:'0.04em' }}>{m.label}</div>
+                          <div style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)', fontWeight:600, marginTop:2, letterSpacing:'0.04em' }}>{m.label}</div>
                           {isNow && <div style={{ width:5, height:5, borderRadius:'50%', background:gold, margin:'3px auto 0' }} />}
                         </div>
                       );
@@ -4253,15 +4253,15 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'flex', alignItems:'center', gap:14, marginTop:12, justifyContent:'flex-end' }}>
                     <div style={{ display:'flex', alignItems:'center', gap:5 }}>
                       <div style={{ width:12, height:12, borderRadius:3, background:'rgba(196,122,46,0.1)', border:'1px solid rgba(196,122,46,0.15)' }} />
-                      <span style={{ fontSize:10, color:'#9B7450' }}>0 events</span>
+                      <span style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)' }}>0 events</span>
                     </div>
                     <div style={{ display:'flex', alignItems:'center', gap:5 }}>
                       <div style={{ width:12, height:12, borderRadius:3, background:'rgba(196,122,46,0.5)' }} />
-                      <span style={{ fontSize:10, color:'#9B7450' }}>busy</span>
+                      <span style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)' }}>busy</span>
                     </div>
                     <div style={{ display:'flex', alignItems:'center', gap:5 }}>
                       <div style={{ width:5, height:5, borderRadius:'50%', background:gold }} />
-                      <span style={{ fontSize:10, color:'#9B7450' }}>current month</span>
+                      <span style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)' }}>current month</span>
                     </div>
                   </div>
                 </div>
@@ -4274,7 +4274,7 @@ const [tab, setTab] = useState('home');
                       <thead>
                         <tr style={{ borderBottom:'1.5px solid rgba(196,122,46,0.12)' }}>
                           {['Month','Orders','Billed','Collected','Expenses','Net Profit'].map(h => (
-                            <th key={h} style={{ padding:'7px 10px', textAlign:h==='Month'||h==='Orders'?'left':'right', fontSize:10.5, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', whiteSpace:'nowrap' }}>{h}</th>
+                            <th key={h} style={{ padding:'7px 10px', textAlign:h==='Month'||h==='Orders'?'left':'right', fontSize:10.5, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', whiteSpace:'nowrap' }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -4284,10 +4284,10 @@ const [tab, setTab] = useState('home');
                           return (
                             <tr key={m.label} style={{ borderBottom:'1px solid rgba(196,122,46,0.07)', background:i===0?'rgba(196,122,46,0.03)':'transparent' }}>
                               <td style={{ padding:'9px 10px', fontWeight:i===0?700:400, color:ink }}>{m.label}{i===0?<span style={{ fontSize:10, color:gold, marginLeft:5, fontWeight:700 }}>← this month</span>:null}</td>
-                              <td style={{ padding:'9px 10px', textAlign:'left', color:'#9B7450' }}>{m.count}</td>
+                              <td style={{ padding:'9px 10px', textAlign:'left', color:'rgba(107, 58, 31, 0.7)' }}>{m.count}</td>
                               <td style={{ padding:'9px 10px', textAlign:'right', color:ink, fontWeight:600 }}>₹{m.revenue.toLocaleString('en-IN')}</td>
                               <td style={{ padding:'9px 10px', textAlign:'right', color:'#16A34A', fontWeight:600 }}>₹{m.collected.toLocaleString('en-IN')}</td>
-                              <td style={{ padding:'9px 10px', textAlign:'right', color:m.expenses>0?'#DC2626':'#9B7450', fontWeight:600 }}>₹{m.expenses.toLocaleString('en-IN')}</td>
+                              <td style={{ padding:'9px 10px', textAlign:'right', color:m.expenses>0?'#DC2626':'rgba(107, 58, 31, 0.7)', fontWeight:600 }}>₹{m.expenses.toLocaleString('en-IN')}</td>
                               <td style={{ padding:'9px 10px', textAlign:'right', fontWeight:700, color:net>=0?'#16A34A':'#DC2626' }}>₹{net.toLocaleString('en-IN')}</td>
                             </tr>
                           );
@@ -4316,7 +4316,7 @@ const [tab, setTab] = useState('home');
                       {pendingPayments.slice(0,5).map(o => (
                         <div key={o._id} style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 12px', background:'#FFFCF5', borderRadius:10, border:'1px solid rgba(217,119,6,0.1)' }}>
                           <div style={{ width:28, height:28, borderRadius:'50%', background:'rgba(217,119,6,0.1)', color:'#D97706', fontWeight:800, fontSize:12, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{o.clientName?.charAt(0)||'?'}</div>
-                          <div style={{ flex:1, minWidth:0 }}><div style={{ fontSize:12.5, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName}</div><div style={{ fontSize:11, color:'#9B7450' }}>{o.eventType}</div></div>
+                          <div style={{ flex:1, minWidth:0 }}><div style={{ fontSize:12.5, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName}</div><div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{o.eventType}</div></div>
                           <div style={{ fontSize:13, fontWeight:800, color:'#D97706', flexShrink:0 }}>₹{o.due.toLocaleString('en-IN')}</div>
                           {o.clientPhone && (
                             <a href={`https://wa.me/91${o.clientPhone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${o.clientName}, gentle reminder — ₹${o.due.toLocaleString('en-IN')} is pending for your ${o.eventType||'event'}. Thank you! 🙏`)}`}
@@ -4370,7 +4370,7 @@ const [tab, setTab] = useState('home');
               <div style={{ padding:'0 0 40px' }}>
                 <div style={{ marginBottom:22 }}>
                   <h2 style={{ fontFamily:"'Cormorant Garamond',Georgia,serif", fontSize:'1.55rem', fontWeight:600, color:ink2, margin:'0 0 4px' }}>{t('statsTitle')}</h2>
-                  <p style={{ fontSize:12.5, color:'#9B7450', margin:0 }}>{lang==='hi'?'आपके सभी गिग और क्लाइंट डेटा की झलक।':'Your business at a glance — from all gigs and client data.'}</p>
+                  <p style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', margin:0 }}>{lang==='hi'?'आपके सभी गिग और क्लाइंट डेटा की झलक।':'Your business at a glance — from all gigs and client data.'}</p>
                 </div>
 
                 {/* KPI row */}
@@ -4400,19 +4400,19 @@ const [tab, setTab] = useState('home');
                         </div>
                       </div>
                     ))}
-                    {totalGigs===0 && <p style={{ fontSize:12, color:'#9B7450', marginTop:4 }}>No gigs recorded yet.</p>}
+                    {totalGigs===0 && <p style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:4 }}>No gigs recorded yet.</p>}
                   </div>
 
                   <div style={card}>
                     {sh('eventTypes')}
                     {topEventTypes.length===0
-                      ? <p style={{ fontSize:12, color:'#9B7450', margin:0 }}>No outside orders yet.</p>
+                      ? <p style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', margin:0 }}>No outside orders yet.</p>
                       : <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                           {topEventTypes.map(([type, count]) => (
                             <div key={type}>
                               <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
                                 <span style={{ fontSize:12, fontWeight:500, color:ink2 }}>{type}</span>
-                                <span style={{ fontSize:11, fontWeight:700, color:'#9B7450' }}>{count} · {evtTypeTotal>0?Math.round((count/evtTypeTotal)*100):0}%</span>
+                                <span style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)' }}>{count} · {evtTypeTotal>0?Math.round((count/evtTypeTotal)*100):0}%</span>
                               </div>
                               <div style={{ height:5, background:'rgba(44,26,14,0.07)', borderRadius:100, overflow:'hidden' }}>
                                 <div style={{ height:'100%', width:evtTypeTotal>0?`${(count/evtTypeTotal)*100}%`:'0%', background:gold, borderRadius:100 }} />
@@ -4428,12 +4428,12 @@ const [tab, setTab] = useState('home');
                 <div style={{ ...card, marginBottom:11 }}>
                   {sh('monthlyActivity')}
                   {bestMonth&&bestMonth.count>0&&(
-                    <p style={{ fontSize:11.5, color:'#9B7450', margin:'0 0 14px' }}>
+                    <p style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', margin:'0 0 14px' }}>
                       Best month: <strong style={{ color:ink2 }}>{bestMonth.label}</strong> ({bestMonth.count} gig{bestMonth.count!==1?'s':''})
                     </p>
                   )}
                   {totalGigs===0
-                    ? <p style={{ fontSize:12, color:'#9B7450', margin:0 }}>No gig data yet.</p>
+                    ? <p style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', margin:0 }}>No gig data yet.</p>
                     : <div style={{ display:'flex', alignItems:'flex-end', gap:5, height:88 }}>
                         {last12.map((m,i) => (
                           <div key={i} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', height:'100%', justifyContent:'flex-end' }}>
@@ -4441,7 +4441,7 @@ const [tab, setTab] = useState('home');
                               title={`${m.label}: ${m.count} gig${m.count!==1?'s':''}`}
                               style={{ width:'100%', minHeight:m.count>0?4:2, height:`${m.count>0?Math.max((m.count/chartMax)*100,6):2}%`, background:m.count>0?gold:'rgba(44,26,14,0.07)', borderRadius:'3px 3px 0 0', transition:'height 0.4s ease' }}
                             />
-                            <span style={{ fontSize:8.5, color:'#9B7450', whiteSpace:'nowrap', display:'block', marginTop:5, transform:'rotate(-40deg)', transformOrigin:'top center' }}>{m.label}</span>
+                            <span style={{ fontSize:8.5, color:'rgba(107, 58, 31, 0.7)', whiteSpace:'nowrap', display:'block', marginTop:5, transform:'rotate(-40deg)', transformOrigin:'top center' }}>{m.label}</span>
                           </div>
                         ))}
                       </div>
@@ -4459,7 +4459,7 @@ const [tab, setTab] = useState('home');
                         </div>
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ fontSize:13, fontWeight:600, color:ink2, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{c.clientName||'Unknown'}</div>
-                          <div style={{ fontSize:11, color:'#9B7450' }}>{c.gigs.length} gig{c.gigs.length!==1?'s':''} · {c.lastEventType||'—'}</div>
+                          <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{c.gigs.length} gig{c.gigs.length!==1?'s':''} · {c.lastEventType||'—'}</div>
                         </div>
                         <div style={{ textAlign:'right', flexShrink:0 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:ink2 }}>₹{c.totalSpent.toLocaleString('en-IN')}</div>
@@ -4481,10 +4481,10 @@ const [tab, setTab] = useState('home');
                     <div key={label} style={{ ...card, opacity:0.6 }}>
                       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
                         <div style={{ width:28, height:28, borderRadius:7, background:'rgba(44,26,14,0.06)', display:'flex', alignItems:'center', justifyContent:'center' }}>{icon}</div>
-                        <span style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em' }}>{label}</span>
+                        <span style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em' }}>{label}</span>
                       </div>
                       <div style={{ fontSize:22, fontWeight:800, color:'rgba(44,26,14,0.2)', marginBottom:4 }}>—</div>
-                      <div style={{ fontSize:11, color:'#9B7450' }}>{desc}</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{desc}</div>
                       <div style={{ marginTop:8, fontSize:10, fontWeight:700, color:gold, background:'rgba(196,122,46,0.08)', borderRadius:5, padding:'3px 8px', display:'inline-block' }}>{t('comingSoon')}</div>
                     </div>
                   ))}
@@ -4534,7 +4534,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ background:'#fff', borderRadius:20, padding:'48px 24px', textAlign:'center', border:'1px solid rgba(196,122,46,0.12)' }}>
                     <div style={{ fontSize:44, marginBottom:12 }}>{typeConfig.invEmoji}</div>
                     <div style={{ fontSize:17, fontWeight:800, color:ink, marginBottom:8 }}>No {typeConfig.invLabel.toLowerCase()} logged yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450', marginBottom:20, maxWidth:360, margin:'0 auto 20px' }}>
+                    <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:20, maxWidth:360, margin:'0 auto 20px' }}>
                       Track everything you own — know what you have, what needs attention, and plan each {term.toLowerCase()} better.
                     </div>
                     <button onClick={() => setInvModal(true)} style={{ padding:'11px 24px', borderRadius:12, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:700, cursor:'pointer', boxShadow:'0 4px 14px rgba(196,122,46,0.35)' }}>
@@ -4543,7 +4543,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ marginTop:22, display:'flex', flexWrap:'wrap', gap:8, justifyContent:'center' }}>
                       {INV_CATS.slice(0,5).map(cat => (
                         <button key={cat} onClick={() => { setInvForm(f => ({...f, category:cat})); setInvModal(true); }}
-                          style={{ padding:'6px 14px', borderRadius:100, border:'1.5px solid rgba(196,122,46,0.2)', background:'#FFFCF5', color:'#9B7450', fontSize:12.5, fontWeight:600, cursor:'pointer', fontFamily:font }}>
+                          style={{ padding:'6px 14px', borderRadius:100, border:'1.5px solid rgba(196,122,46,0.2)', background:'#FFFCF5', color:'rgba(107, 58, 31, 0.7)', fontSize:12.5, fontWeight:600, cursor:'pointer', fontFamily:font }}>
                           + {cat}
                         </button>
                       ))}
@@ -4553,14 +4553,14 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
                     {INV_CATS.filter(cat => grouped[cat]?.length>0).map(cat => (
                       <div key={cat}>
-                        <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{cat} <span style={{ fontWeight:500, opacity:0.6 }}>({grouped[cat].length})</span></div>
+                        <div style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{cat} <span style={{ fontWeight:500, opacity:0.6 }}>({grouped[cat].length})</span></div>
                         <div style={{ display:'flex', flexDirection:'column', gap:7 }}>
                           {grouped[cat].map(item => (
                             <div key={item.id} style={{ background:'#fff', borderRadius:14, padding:'11px 15px', border:'1px solid rgba(196,122,46,0.1)', display:'flex', alignItems:'center', gap:12 }}>
                               <div style={{ flex:1, minWidth:0 }}>
                                 <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{item.name}</div>
-                                {(item.qty>1||item.unit) && <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>Qty: {item.qty}{item.unit?` ${item.unit}`:''}</div>}
-                                {item.notes && <div style={{ fontSize:11, color:'#9B7450', fontStyle:'italic', marginTop:1 }}>{item.notes}</div>}
+                                {(item.qty>1||item.unit) && <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Qty: {item.qty}{item.unit?` ${item.unit}`:''}</div>}
+                                {item.notes && <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', fontStyle:'italic', marginTop:1 }}>{item.notes}</div>}
                               </div>
                               <div style={{ display:'flex', gap:5, alignItems:'center', flexShrink:0 }}>
                                 {['Good','Needs Service','Out of Order'].map(c => (
@@ -4577,7 +4577,7 @@ const [tab, setTab] = useState('home');
                     ))}
                     {uncategorized.length>0 && (
                       <div>
-                        <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>Other</div>
+                        <div style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>Other</div>
                         {uncategorized.map(item => (
                           <div key={item.id} style={{ background:'#fff', borderRadius:14, padding:'11px 15px', border:'1px solid rgba(196,122,46,0.1)', display:'flex', alignItems:'center', gap:12, marginBottom:7 }}>
                             <div style={{ flex:1 }}><div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{item.name}</div></div>
@@ -4645,7 +4645,7 @@ const [tab, setTab] = useState('home');
                         <div style={{ width:18, height:18, borderRadius:'50%', background:c.done?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.07)', border:`1.5px solid ${c.done?'#16A34A':'rgba(196,122,46,0.2)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                           {c.done && <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>}
                         </div>
-                        <span style={{ fontSize:12.5, color:c.done?ink:'#9B7450', fontWeight:c.done?600:400, flex:1 }}>{c.label}</span>
+                        <span style={{ fontSize:12.5, color:c.done?ink:'rgba(107, 58, 31, 0.7)', fontWeight:c.done?600:400, flex:1 }}>{c.label}</span>
                         {!c.done && <button onClick={() => setTab(c.goTab)} style={{ fontSize:11, color:gold, fontWeight:700, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>Add →</button>}
                       </div>
                     ))}
@@ -4666,14 +4666,14 @@ const [tab, setTab] = useState('home');
                     <div style={{ display:'flex', gap:8 }}>
                       <input ref={photoFileRef} type="file" accept="image/*" multiple style={{ display:'none' }} onChange={e => { uploadPortfolioPhotos(e.target.files); e.target.value=''; }} />
                       <button onClick={() => photoFileRef.current?.click()} disabled={photoUploading || (portfolioPhotos||[]).length >= 10}
-                        style={{ padding:'7px 16px', borderRadius:9, border:'none', background:(portfolioPhotos||[]).length >= 10?'#e5e7eb':`linear-gradient(135deg,${gold},${goldLt})`, color:(portfolioPhotos||[]).length >= 10?'#9B7450':'#fff', fontSize:12.5, fontWeight:700, cursor:(portfolioPhotos||[]).length >= 10?'not-allowed':'pointer', fontFamily:font }}>
+                        style={{ padding:'7px 16px', borderRadius:9, border:'none', background:(portfolioPhotos||[]).length >= 10?'#e5e7eb':`linear-gradient(135deg,${gold},${goldLt})`, color:(portfolioPhotos||[]).length >= 10?'rgba(107, 58, 31, 0.7)':'#fff', fontSize:12.5, fontWeight:700, cursor:(portfolioPhotos||[]).length >= 10?'not-allowed':'pointer', fontFamily:font }}>
                         {photoUploading ? 'Uploading…' : (portfolioPhotos||[]).length >= 10 ? 'Max 10' : '+ Upload Photos'}
                       </button>
                     </div>
                   </div>
 
                   {(portfolioPhotos||[]).length === 0 ? (
-                    <div style={{ textAlign:'center', padding:'32px 0', color:'#9B7450' }}>
+                    <div style={{ textAlign:'center', padding:'32px 0', color:'rgba(107, 58, 31, 0.7)' }}>
                       <div style={{ fontSize:40, marginBottom:10 }}>📸</div>
                       <div style={{ fontSize:13, fontWeight:600, marginBottom:4 }}>No photos yet</div>
                       <div style={{ fontSize:12 }}>Upload up to 10 photos — customers see these on your public profile</div>
@@ -4701,14 +4701,14 @@ const [tab, setTab] = useState('home');
                       );})}
                       {(portfolioPhotos||[]).length < 10 && (
                         <button onClick={() => photoFileRef.current?.click()} disabled={photoUploading}
-                          style={{ aspectRatio:'1', borderRadius:12, border:'2px dashed rgba(196,122,46,0.25)', background:'transparent', cursor:'pointer', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6, color:'#9B7450' }}>
+                          style={{ aspectRatio:'1', borderRadius:12, border:'2px dashed rgba(196,122,46,0.25)', background:'transparent', cursor:'pointer', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6, color:'rgba(107, 58, 31, 0.7)' }}>
                           <span style={{ fontSize:24 }}>+</span>
                           <span style={{ fontSize:11, fontWeight:600 }}>Add Photo</span>
                         </button>
                       )}
                     </div>
                   )}
-                  <div style={{ marginTop:12, fontSize:11.5, color:'#9B7450' }}>{(portfolioPhotos||[]).length}/10 photos uploaded. First photo is your cover image. Give each one a category so customers can filter your gallery.</div>
+                  <div style={{ marginTop:12, fontSize:11.5, color:'rgba(107, 58, 31, 0.7)' }}>{(portfolioPhotos||[]).length}/10 photos uploaded. First photo is your cover image. Give each one a category so customers can filter your gallery.</div>
                 </div>
 
                 {/* Video/Demo Links */}
@@ -4725,7 +4725,7 @@ const [tab, setTab] = useState('home');
                   {mediaLinks.length === 0 ? (
                     <button onClick={() => setMediaModal(true)}
                       style={{ width:'100%', padding:'14px', borderRadius:12, border:'2px dashed rgba(196,122,46,0.25)', background:'transparent', cursor:'pointer', fontFamily:font, textAlign:'center' }}>
-                      <div style={{ fontSize:12.5, color:'#9B7450', fontWeight:600 }}>+ Add a YouTube, Instagram, or SoundCloud link</div>
+                      <div style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', fontWeight:600 }}>+ Add a YouTube, Instagram, or SoundCloud link</div>
                       <div style={{ fontSize:11, color:'#BDA282', marginTop:4 }}>Customers see these on your profile page</div>
                     </button>
                   ) : (
@@ -4806,7 +4806,7 @@ const [tab, setTab] = useState('home');
                 {/* Pending */}
                 {pending.length > 0 && (
                   <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', marginBottom:16 }}>
-                    <div style={{ fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Pending ({pending.length})</div>
+                    <div style={{ fontSize:12, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Pending ({pending.length})</div>
                     <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                       {pending.sort((a,b) => (a.date||'9999') > (b.date||'9999') ? 1 : -1).map(rem => {
                         const isOverdue = rem.date && new Date(rem.date) < new Date();
@@ -4815,7 +4815,7 @@ const [tab, setTab] = useState('home');
                             <button onClick={() => toggleDone(rem)} style={{ width:20, height:20, borderRadius:'50%', border:`2px solid ${gold}`, background:'transparent', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }} />
                             <div style={{ flex:1, minWidth:0 }}>
                               <div style={{ fontSize:13, fontWeight:600, color:ink }}>{rem.text}</div>
-                              {rem.date && <div style={{ fontSize:11, color: isOverdue?'#DC2626':'#9B7450', marginTop:1 }}>{isOverdue?'Overdue · ':''}{new Date(rem.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
+                              {rem.date && <div style={{ fontSize:11, color: isOverdue?'#DC2626':'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{isOverdue?'Overdue · ':''}{new Date(rem.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
                             </div>
                             <button onClick={() => deleteRem(rem.id)} style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
                           </div>
@@ -4830,21 +4830,21 @@ const [tab, setTab] = useState('home');
                   <div style={{ textAlign:'center', padding:'40px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                     <div style={{ fontSize:36, marginBottom:10 }}>🔔</div>
                     <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No reminders yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450' }}>Set reminders for anything — follow-ups, renewals, rehearsals.</div>
+                    <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Set reminders for anything — follow-ups, renewals, rehearsals.</div>
                   </div>
                 )}
 
                 {/* Done */}
                 {done.length > 0 && (
                   <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.1)', opacity:0.7 }}>
-                    <div style={{ fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Completed ({done.length})</div>
+                    <div style={{ fontSize:12, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Completed ({done.length})</div>
                     <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
                       {done.map(rem => (
                         <div key={rem.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 12px', borderRadius:10, border:'1px solid rgba(196,122,46,0.1)' }}>
                           <button onClick={() => toggleDone(rem)} style={{ width:20, height:20, borderRadius:'50%', border:`2px solid #16A34A`, background:'rgba(22,163,74,0.1)', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                           </button>
-                          <div style={{ flex:1, fontSize:13, color:'#9B7450', textDecoration:'line-through' }}>{rem.text}</div>
+                          <div style={{ flex:1, fontSize:13, color:'rgba(107, 58, 31, 0.7)', textDecoration:'line-through' }}>{rem.text}</div>
                           <button onClick={() => deleteRem(rem.id)} style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14 }}>×</button>
                         </div>
                       ))}
@@ -4884,12 +4884,12 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'grid', gridTemplateColumns: byCategory.length ? `repeat(${Math.min(byCategory.length+1,4)},1fr)` : '1fr', gap:10, marginBottom:20 }}>
                     <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.15)', textAlign:'center' }}>
                       <div style={{ fontSize:20, fontWeight:800, color:ink }}>₹{totalExp.toLocaleString('en-IN')}</div>
-                      <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>Total Expenses</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>Total Expenses</div>
                     </div>
                     {byCategory.map(c => (
                       <div key={c.cat} style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1px solid rgba(196,122,46,0.12)', textAlign:'center' }}>
                         <div style={{ fontSize:18, fontWeight:800, color:ink }}>₹{c.total.toLocaleString('en-IN')}</div>
-                        <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>{c.cat}</div>
+                        <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{c.cat}</div>
                       </div>
                     ))}
                   </div>
@@ -4925,18 +4925,18 @@ const [tab, setTab] = useState('home');
                   <div style={{ textAlign:'center', padding:'40px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                     <div style={{ fontSize:36, marginBottom:10 }}>💸</div>
                     <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No expenses logged</div>
-                    <div style={{ fontSize:13, color:'#9B7450' }}>Track general business expenses — equipment, travel, subscriptions, anything not tied to a specific booking.</div>
+                    <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Track general business expenses — equipment, travel, subscriptions, anything not tied to a specific booking.</div>
                   </div>
                 ) : (
                   <div style={{ background:'#fff', borderRadius:18, border:'1px solid rgba(196,122,46,0.12)', overflow:'hidden' }}>
-                    <div style={{ padding:'14px 18px', borderBottom:'1px solid rgba(196,122,46,0.1)', fontSize:12, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>All Expenses ({genExpenses.length})</div>
+                    <div style={{ padding:'14px 18px', borderBottom:'1px solid rgba(196,122,46,0.1)', fontSize:12, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>All Expenses ({genExpenses.length})</div>
                     <div style={{ display:'flex', flexDirection:'column' }}>
                       {[...genExpenses].sort((a,b)=>(b.date||'0')>(a.date||'0')?1:-1).map((e,i) => (
                         <div key={e.id} style={{ display:'flex', alignItems:'center', gap:12, padding:'12px 18px', borderBottom: i < genExpenses.length-1 ? '1px solid rgba(196,122,46,0.08)' : 'none' }}>
                           {e.category && <span style={{ fontSize:11, fontWeight:700, padding:'2px 8px', borderRadius:20, background:'rgba(196,122,46,0.1)', color:'#6B3A1F', whiteSpace:'nowrap' }}>{e.category}</span>}
                           <div style={{ flex:1, minWidth:0 }}>
                             <div style={{ fontSize:13, fontWeight:600, color:ink }}>{e.description}</div>
-                            {e.date && <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>{new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
+                            {e.date && <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
                           </div>
                           <div style={{ fontSize:14, fontWeight:800, color:ink, whiteSpace:'nowrap' }}>₹{Number(e.amount||0).toLocaleString('en-IN')}</div>
                           <button onClick={() => deleteExp(e.id)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
@@ -4952,7 +4952,7 @@ const [tab, setTab] = useState('home');
           {/* ── AVAILABILITY ── */}
           {tab === 'calendar' && (
             <div>
-              <div style={{ fontSize:13, color:'#9B7450', marginBottom:16 }}>Block dates you're booked. Customers see your availability before reaching out. Each day has Morning (10AM–2PM) and Evening (4PM–9PM) slots.</div>
+              <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>Block dates you're booked. Customers see your availability before reaching out. Each day has Morning (10AM–2PM) and Evening (4PM–9PM) slots.</div>
               <div style={{ background:'#fff', borderRadius:18, padding:'20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                 <VendorAvailabilityCalendar vendorId={vendorId} isVendorView token={token} />
               </div>
@@ -5065,7 +5065,7 @@ const [tab, setTab] = useState('home');
                           </button>
                         ))}
                       </div>
-                      <div style={{ fontSize:11, color:'#9B7450', marginTop:8 }}>Click a template to open it in the quote builder, then edit and save.</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:8 }}>Click a template to open it in the quote builder, then edit and save.</div>
                     </div>
 
                     {/* New Quote button */}
@@ -5088,7 +5088,7 @@ const [tab, setTab] = useState('home');
                       <div style={{ textAlign:'center', padding:'36px 24px', background:'#fff', borderRadius:16, border:'1px solid rgba(196,122,46,0.1)' }}>
                         <div style={{ fontSize:30, marginBottom:8 }}>📋</div>
                         <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No quotes yet</div>
-                        <div style={{ fontSize:12, color:'#9B7450' }}>Create your first estimate and download it as a PDF to share with clients.</div>
+                        <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Create your first estimate and download it as a PDF to share with clients.</div>
                       </div>
                     ) : (
                       <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
@@ -5109,7 +5109,7 @@ const [tab, setTab] = useState('home');
                             <div key={qi} style={{ background:'#fff', borderRadius:14, border:'1px solid rgba(196,122,46,0.12)', padding:'14px 16px', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
                               <div style={{ flex:1, minWidth:0 }}>
                                 <div style={{ fontSize:14, fontWeight:700, color:ink }}>{q.clientName || 'Client'}</div>
-                                <div style={{ fontSize:11.5, color:'#9B7450', marginTop:2 }}>{q.eventType || ''}{q.eventDate ? ' · ' + new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}</div>
+                                <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{q.eventType || ''}{q.eventDate ? ' · ' + new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}</div>
                               </div>
                               <div style={{ fontSize:16, fontWeight:800, color:'#7C3AED' }}>₹{qTotal.toLocaleString('en-IN')}</div>
                               <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
@@ -5146,7 +5146,7 @@ const [tab, setTab] = useState('home');
                         {tplList.map((tpl, i) => (
                           <button key={i}
                             onClick={() => setToolInvoice(f => ({ ...f, items: f.items.some(it => it.desc === tpl) ? f.items : [...f.items.filter(it => it.desc), {desc:tpl,qty:1,rate:''}] }))}
-                            style={{ padding:'5px 12px', borderRadius:100, background:`rgba(196,122,46,0.12)`, border:`1.5px solid rgba(196,122,46,0.25)`, color:'#7A5535', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                            style={{ padding:'5px 12px', borderRadius:100, background:`rgba(196,122,46,0.12)`, border:`1.5px solid rgba(196,122,46,0.25)`, color:'#6B3A1F', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
                             + {tpl}
                           </button>
                         ))}
@@ -5171,7 +5171,7 @@ const [tab, setTab] = useState('home');
                           <button onClick={addInvItem} style={{ padding:'4px 11px', borderRadius:7, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ Add</button>
                         </div>
                         <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
-                          <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>
+                          <div style={{ display:'grid', gridTemplateColumns:'1fr 52px 90px 26px', padding:'7px 10px', background:'rgba(196,122,46,0.05)', fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>
                             <span>Description</span><span style={{textAlign:'center'}}>Qty</span><span style={{textAlign:'right'}}>Rate (₹)</span><span/>
                           </div>
                           {toolInvoice.items.map((it, i) => (
@@ -5188,7 +5188,7 @@ const [tab, setTab] = useState('home');
                       <div style={{ display:'flex', gap:10, alignItems:'flex-end' }}>
                         <div style={{ flex:1 }}>{toolLbl('Discount (₹)')}<input style={toolInp} type="number" min="0" value={toolInvoice.discount} onChange={e => setToolInvoice(f=>({...f,discount:e.target.value}))} placeholder="0" /></div>
                         <div style={{ flex:1, padding:'9px 14px', borderRadius:9, background:'rgba(196,122,46,0.07)', border:'1px solid rgba(196,122,46,0.15)', textAlign:'right' }}>
-                          <div style={{ fontSize:10, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total</div>
+                          <div style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em' }}>Total</div>
                           <div style={{ fontSize:20, fontWeight:800, color:gold }}>₹{invTotal.toLocaleString('en-IN')}</div>
                         </div>
                       </div>
@@ -5218,7 +5218,7 @@ const [tab, setTab] = useState('home');
                           </div>
                         ))}
                       </div>
-                      <div style={{ fontSize:11, color:'#9B7450', marginTop:8 }}>These are auto-included. Add custom terms below to override or extend.</div>
+                      <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:8 }}>These are auto-included. Add custom terms below to override or extend.</div>
                     </div>
 
                     <div style={{ background:'#fff', borderRadius:16, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)', display:'flex', flexDirection:'column', gap:12 }}>
@@ -5257,14 +5257,14 @@ const [tab, setTab] = useState('home');
             const QSTATUS = { Draft:{ bg:'rgba(156,163,175,0.12)', color:'#6B7280' }, Sent:{ bg:'rgba(59,130,246,0.1)', color:'#1D4ED8' }, Accepted:{ bg:'rgba(22,163,74,0.1)', color:'#166534' }, Declined:{ bg:'rgba(220,38,38,0.08)', color:'#991B1B' }, Converted:{ bg:'rgba(22,163,74,0.14)', color:'#15803D' } };
             return (
               <div>
-                <div style={{ fontSize:13, color:'#9B7450', marginBottom:18 }}>Every quote and invoice you've sent, across Tendr chats, Direct Messages, and anything you've logged manually — all in one place.</div>
+                <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:18 }}>Every quote and invoice you've sent, across Tendr chats, Direct Messages, and anything you've logged manually — all in one place.</div>
 
                 <div style={{ fontSize:13, fontWeight:800, color:ink, marginBottom:10 }}>Quotes ({quotes.length})</div>
                 {quotes.length === 0 ? (
                   <div style={{ background:'#fff', borderRadius:18, padding:'40px 24px', textAlign:'center', border:'1px solid rgba(196,122,46,0.1)', marginBottom:24 }}>
                     <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
                     <div style={{ fontSize:15, fontWeight:800, color:ink, marginBottom:6 }}>No quotes yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450', marginBottom:16, maxWidth:320, margin:'0 auto 16px' }}>
+                    <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16, maxWidth:320, margin:'0 auto 16px' }}>
                       Create estimates for clients before they confirm. A professional quote converts enquiries into bookings.
                     </div>
                     <button onClick={() => { setEditQuote(null); setQuoteModal(true); }} style={{ padding:'10px 22px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
@@ -5287,7 +5287,7 @@ const [tab, setTab] = useState('home');
                                 <span style={{ fontWeight:700, color:ink, fontSize:14 }}>{q.clientName}</span>
                                 <span style={{ fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:qs.bg, color:qs.color }}>{q.status||'Draft'}</span>
                               </div>
-                              <div style={{ fontSize:12, color:'#9B7450', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
+                              <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:2, display:'flex', flexWrap:'wrap', gap:'2px 10px' }}>
                                 {q.eventType && <span>{q.eventType}</span>}
                                 {q.eventDate && <span>{new Date(q.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
                                 {q.clientPhone && <span>{q.clientPhone}</span>}
@@ -5295,7 +5295,7 @@ const [tab, setTab] = useState('home');
                             </div>
                             <div style={{ textAlign:'right', flexShrink:0 }}>
                               <div style={{ fontSize:16, fontWeight:800, color:ink }}>₹{qtotal.toLocaleString('en-IN')}</div>
-                              <div style={{ fontSize:10, color:'#9B7450', marginTop:1 }}>{(q.items||[]).length} item{(q.items||[]).length!==1?'s':''}</div>
+                              <div style={{ fontSize:10, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{(q.items||[]).length} item{(q.items||[]).length!==1?'s':''}</div>
                             </div>
                           </div>
                           <div style={{ display:'flex', gap:6, marginTop:10, flexWrap:'wrap' }}>
@@ -5312,7 +5312,7 @@ const [tab, setTab] = useState('home');
                             )}
                             {q.status !== 'Converted' && ['Sent','Accepted','Declined'].filter(s => s !== q.status).map(s => (
                               <button key={s} onClick={() => updateQuoteStatus(q.id, s)}
-                                style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                                style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
                                 → {s}
                               </button>
                             ))}
@@ -5325,7 +5325,7 @@ const [tab, setTab] = useState('home');
                               </button>
                             )}
                             {q.status !== 'Converted' && <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
-                              style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                              style={{ padding:'5px 12px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
                               Edit
                             </button>}
                             {q.status !== 'Converted' && <button onClick={() => { if (window.confirm('Delete this quote?')) deleteQuote(q.id); }}
@@ -5341,7 +5341,7 @@ const [tab, setTab] = useState('home');
 
                 <div style={{ fontSize:13, fontWeight:800, color:ink, marginBottom:10 }}>Invoices ({invoices.length})</div>
                 {invoices.length === 0 ? (
-                  <div style={{ background:'#fff', borderRadius:14, padding:'24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)', color:'#9B7450', fontSize:13 }}>No invoices yet — send one from a Jobs row or a chat.</div>
+                  <div style={{ background:'#fff', borderRadius:14, padding:'24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)', color:'rgba(107, 58, 31, 0.7)', fontSize:13 }}>No invoices yet — send one from a Jobs row or a chat.</div>
                 ) : (
                   <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                     {invoices.slice().reverse().map(inv => {
@@ -5350,7 +5350,7 @@ const [tab, setTab] = useState('home');
                         <div key={inv.id} style={{ background:'#fff', borderRadius:12, border:'1px solid rgba(196,122,46,0.12)', padding:'11px 14px', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
                           <div style={{ flex:1, minWidth:120 }}>
                             <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{inv.clientName || 'Client'}</div>
-                            <div style={{ fontSize:11, color:'#9B7450' }}>{inv.gigType === 'booking' ? '🔷 Tendr booking' : '📋 Outside gig'}</div>
+                            <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{inv.gigType === 'booking' ? '🔷 Tendr booking' : '📋 Outside gig'}</div>
                           </div>
                           <div style={{ fontSize:14, fontWeight:800, color:ink }}>₹{Number(inv.total||0).toLocaleString('en-IN')}</div>
                           <select value={inv.status} onChange={(e) => setInvoiceStatus(inv.id, e.target.value)}
@@ -5392,7 +5392,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
                       <div>
                         <div style={{ fontSize:14, fontWeight:800, color:ink }}>My Plan</div>
-                        <div style={{ fontSize:11, color:'#9B7450', marginTop:1 }}>Tendr Business Dashboard</div>
+                        <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Tendr Business Dashboard</div>
                       </div>
                       <span style={{ padding:'4px 13px', borderRadius:100, background:isPro?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.1)', color:isPro?'#16A34A':gold, fontSize:12, fontWeight:700 }}>{isPro ? 'Pro ✓' : 'Free'}</span>
                     </div>
@@ -5407,10 +5407,10 @@ const [tab, setTab] = useState('home');
                           <div style={{ width:16, height:16, borderRadius:'50%', background:f.included?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.06)', border:`1.5px solid ${f.included?'#16A34A':'rgba(196,122,46,0.18)'}`, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                             {f.included
                               ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                              : <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                              : <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             }
                           </div>
-                          <span style={{ fontSize:12.5, color:f.included?ink:'#9B7450', fontWeight:f.included?500:400, flex:1 }}>{f.label}</span>
+                          <span style={{ fontSize:12.5, color:f.included?ink:'rgba(107, 58, 31, 0.7)', fontWeight:f.included?500:400, flex:1 }}>{f.label}</span>
                           {f.lockMsg && !f.included && <span style={{ fontSize:10.5, color:'#D97706', fontWeight:700 }}>{f.lockMsg}</span>}
                         </div>
                       ))}
@@ -5426,7 +5426,7 @@ const [tab, setTab] = useState('home');
                     )}
                     {/* No auto-renewal — each ₹399 payment is a one-time charge that buys
                         30 days, not a subscription, so there's nothing to "cancel". */}
-                    {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'#9B7450', marginTop:6 }}>No auto-renewal · No hidden fees · Instant activation · Renew anytime it runs out</div>}
+                    {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:6 }}>No auto-renewal · No hidden fees · Instant activation · Renew anytime it runs out</div>}
                     {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>{paidDaysLeft(user)} day{paidDaysLeft(user) === 1 ? '' : 's'} left this month ✓</div>}
                   </div>
                 );
@@ -5435,7 +5435,7 @@ const [tab, setTab] = useState('home');
               {/* GST & Business Info */}
               <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                 <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>GST & Business Info</div>
-                <div style={{ fontSize:12, color:'#9B7450', marginBottom:14 }}>Your GST number appears on invoices. Clients can claim input credit if you're GST registered.</div>
+                <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:14 }}>Your GST number appears on invoices. Clients can claim input credit if you're GST registered.</div>
                 <div style={{ marginBottom:12 }}>
                   <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>GST Number (optional)</label>
                   <input value={gstDraft} onChange={e => setGstDraft(e.target.value.toUpperCase())} placeholder="e.g. 07AABCU9603R1ZP"
@@ -5490,7 +5490,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ textAlign:'center', padding:'56px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
                   <div style={{ fontSize:40, marginBottom:12 }}>⭐</div>
                   <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No reviews yet</div>
-                  <div style={{ fontSize:13, color:'#9B7450', maxWidth:300, margin:'0 auto' }}>After completing a Tendr booking, customers can leave a review. Share your profile to get more bookings.</div>
+                  <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto' }}>After completing a Tendr booking, customers can leave a review. Share your profile to get more bookings.</div>
                   <button onClick={() => setTab('about')} style={{ marginTop:16, padding:'9px 20px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>View My Profile →</button>
                 </div>
               ) : (
@@ -5536,7 +5536,7 @@ const [tab, setTab] = useState('home');
                             <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{r.consumerName||'Customer'}</div>
                             <div style={{ display:'flex', gap:2, margin:'3px 0' }}>
                               {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:13, color:s<=(r.averageRating ?? r.ratings?.overall ?? 0)?'#CCAB4A':'#D1C5BB' }}>★</span>)}
-                              <span style={{ fontSize:11, color:'#9B7450', marginLeft:6 }}>{r.date||r.createdAt ? new Date(r.date||r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''}</span>
+                              <span style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginLeft:6 }}>{r.date||r.createdAt ? new Date(r.date||r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''}</span>
                             </div>
                           </div>
                         </div>
@@ -5573,7 +5573,7 @@ const [tab, setTab] = useState('home');
                                     {replyPending===r._id ? 'Posting…' : 'Post Response'}
                                   </button>
                                   <button onClick={() => setReviewReply(prev => { const n={...prev}; delete n[r._id]; return n; })}
-                                    style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:font }}>Cancel</button>
+                                    style={{ padding:'7px 14px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:font }}>Cancel</button>
                                 </div>
                               </div>
                             ) : (
@@ -5595,18 +5595,18 @@ const [tab, setTab] = useState('home');
             <div style={{ display:'flex', flexDirection:'column', gap:24 }}>
               {/* Flyer Builder */}
               <div>
-                <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:12 }}>Flyer Builder</div>
+                <div style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:12 }}>Flyer Builder</div>
                 <div style={{ background:'#fff', borderRadius:18, padding:'24px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                  <Suspense fallback={<div style={{ color:'#9B7450', fontSize:13 }}>Loading flyer builder…</div>}>
+                  <Suspense fallback={<div style={{ color:'rgba(107, 58, 31, 0.7)', fontSize:13 }}>Loading flyer builder…</div>}>
                     <FlyerBuilderLazy vendorName={vendorName} serviceType={serviceType} />
                   </Suspense>
                 </div>
               </div>
               {/* Link Hub */}
               <div>
-                <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:12 }}>Link Hub</div>
+                <div style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:12 }}>Link Hub</div>
                 <div style={{ background:'#fff', borderRadius:18, padding:'24px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
-                  <Suspense fallback={<div style={{ color:'#9B7450', fontSize:13 }}>Loading Link Hub…</div>}>
+                  <Suspense fallback={<div style={{ color:'rgba(107, 58, 31, 0.7)', fontSize:13 }}>Loading Link Hub…</div>}>
                     <LinktreeBuilderLazy token={token} vendorId={vendorId} vendorName={vendorName} />
                   </Suspense>
                 </div>
@@ -5678,9 +5678,9 @@ const [tab, setTab] = useState('home');
 
             const statCard = (label, value, sub, color='#C47A2E') => (
               <div style={{ background:'#fff', borderRadius:16, padding:'16px 18px', border:'1px solid rgba(196,122,46,0.12)', flex:1, minWidth:0 }}>
-                <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>{label}</div>
+                <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>{label}</div>
                 <div style={{ fontSize:24, fontWeight:800, color, fontVariantNumeric:'tabular-nums' }}>{value}</div>
-                {sub && <div style={{ fontSize:11, color:'#9B7450', marginTop:3 }}>{sub}</div>}
+                {sub && <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:3 }}>{sub}</div>}
               </div>
             );
 
@@ -5719,7 +5719,7 @@ const [tab, setTab] = useState('home');
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </div>
                     <div>
-                      <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em' }}>Profile Views (30 days)</div>
+                      <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em' }}>Profile Views (30 days)</div>
                       <div style={{ fontSize:24, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>{profileViews.toLocaleString('en-IN')}</div>
                     </div>
                   </div>
@@ -5732,7 +5732,7 @@ const [tab, setTab] = useState('home');
                 {pricingInsights && !pricingInsights.available && !pricingInsights.hasOwnPricing && (
                   <div style={{ background:'rgba(196,122,46,0.06)', borderRadius:18, padding:'18px 20px', border:'1.5px dashed rgba(196,122,46,0.3)' }}>
                     <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:6 }}>💰 Add your pricing</div>
-                    <div style={{ fontSize:12.5, color:'#9B7450', marginBottom:12, lineHeight:1.5 }}>Tell us what you typically charge to see how it compares to the market — and help other vendors see real numbers too. This also shows as a package on your public profile.</div>
+                    <div style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', marginBottom:12, lineHeight:1.5 }}>Tell us what you typically charge to see how it compares to the market — and help other vendors see real numbers too. This also shows as a package on your public profile.</div>
                     <div style={{ display:'flex', gap:8 }}>
                       <input type="number" min="0" value={quickPriceInput} onChange={e => setQuickPriceInput(e.target.value)}
                         placeholder="e.g. 25000" style={{ flex:1, padding:'9px 12px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:13, color:ink, outline:'none' }} />
@@ -5745,13 +5745,13 @@ const [tab, setTab] = useState('home');
                 {pricingInsights?.available && (
                   <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                     <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:4 }}>Market Pricing</div>
-                    <div style={{ fontSize:11, color:'#9B7450', marginBottom:14 }}>
+                    <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginBottom:14 }}>
                       {pricingInsights.scope === 'city' ? 'Your city' : 'All cities'} · {(pricingInsights.listed?.count||0) + (pricingInsights.actual?.count||0)} data points
                     </div>
                     <div style={{ display:'grid', gridTemplateColumns: pricingInsights.hasOwnPricing ? '1fr 1fr' : '1fr', gap:10, marginBottom: pricingInsights.actual ? 14 : 0 }}>
                       {pricingInsights.hasOwnPricing && (
                         <div>
-                          <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Your price</div>
+                          <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Your price</div>
                           <div style={{ fontSize:20, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>₹{pricingInsights.yourPrice.toLocaleString('en-IN')}</div>
                           {pricingInsights.yourPercentile != null && (
                             <div style={{ fontSize:11, marginTop:3, fontWeight:700, color: pricingInsights.yourPercentile < 33 ? '#DC2626' : pricingInsights.yourPercentile > 66 ? '#16A34A' : gold }}>
@@ -5762,24 +5762,24 @@ const [tab, setTab] = useState('home');
                       )}
                       {pricingInsights.listed && (
                         <div>
-                          <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Vendors in your category list</div>
+                          <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Vendors in your category list</div>
                           <div style={{ fontSize:20, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>₹{pricingInsights.listed.min.toLocaleString('en-IN')}–{pricingInsights.listed.max.toLocaleString('en-IN')}</div>
-                          <div style={{ fontSize:11, color:'#9B7450', marginTop:3 }}>avg ₹{pricingInsights.listed.avg.toLocaleString('en-IN')} · {pricingInsights.listed.count} vendors</div>
+                          <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:3 }}>avg ₹{pricingInsights.listed.avg.toLocaleString('en-IN')} · {pricingInsights.listed.count} vendors</div>
                         </div>
                       )}
                     </div>
                     {pricingInsights.actual && (
                       <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', paddingTop:12 }}>
-                        <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>What customers actually paid</div>
+                        <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>What customers actually paid</div>
                         <div style={{ fontSize:18, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>₹{pricingInsights.actual.min.toLocaleString('en-IN')}–₹{pricingInsights.actual.max.toLocaleString('en-IN')}</div>
-                        <div style={{ fontSize:11, color:'#9B7450', marginTop:3 }}>avg ₹{pricingInsights.actual.avg.toLocaleString('en-IN')} · {pricingInsights.actual.count} closed deals (Tendr + outside)</div>
+                        <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:3 }}>avg ₹{pricingInsights.actual.avg.toLocaleString('en-IN')} · {pricingInsights.actual.count} closed deals (Tendr + outside)</div>
                       </div>
                     )}
                     {pricingInsights.categoryConversion && (
                       <div style={{ borderTop:'1px solid rgba(196,122,46,0.1)', paddingTop:12, marginTop: pricingInsights.actual ? 12 : 0 }}>
-                        <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Category Lead Conversion</div>
+                        <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>Category Lead Conversion</div>
                         <div style={{ fontSize:18, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>{Math.round(pricingInsights.categoryConversion.conversionRate*100)}%</div>
-                        <div style={{ fontSize:11, color:'#9B7450', marginTop:3 }}>of chats with {serviceType} vendors site-wide end up paid · {pricingInsights.categoryConversion.totalLeads} chats tracked</div>
+                        <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:3 }}>of chats with {serviceType} vendors site-wide end up paid · {pricingInsights.categoryConversion.totalLeads} chats tracked</div>
                       </div>
                     )}
                   </div>
@@ -5792,12 +5792,12 @@ const [tab, setTab] = useState('home');
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </div>
                     <div>
-                      <div style={{ fontSize:10, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em' }}>Avg Response Time</div>
+                      <div style={{ fontSize:10, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em' }}>Avg Response Time</div>
                       <div style={{ fontSize:24, fontWeight:800, color:ink, fontVariantNumeric:'tabular-nums' }}>
                         {responseTime.avgResponseMinutes < 60 ? `${responseTime.avgResponseMinutes}m` : `${(responseTime.avgResponseMinutes/60).toFixed(1)}h`}
                       </div>
                       {responseTime.platformAvgResponseMinutes != null && (
-                        <div style={{ fontSize:11, color:'#9B7450', marginTop:2 }}>
+                        <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>
                           platform avg: {responseTime.platformAvgResponseMinutes < 60 ? `${responseTime.platformAvgResponseMinutes}m` : `${(responseTime.platformAvgResponseMinutes/60).toFixed(1)}h`}
                         </div>
                       )}
@@ -5808,10 +5808,10 @@ const [tab, setTab] = useState('home');
                 {/* Revenue trend chart */}
                 <div style={{ background:'#fff', borderRadius:18, padding:'18px 20px', border:'1px solid rgba(196,122,46,0.12)' }}>
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:14 }}>
-                    <div style={{ fontSize:14, fontWeight:800, color:ink }}>Revenue Trend <span style={{ fontSize:11, fontWeight:500, color:'#9B7450' }}>last 6 months</span></div>
+                    <div style={{ fontSize:14, fontWeight:800, color:ink }}>Revenue Trend <span style={{ fontSize:11, fontWeight:500, color:'rgba(107, 58, 31, 0.7)' }}>last 6 months</span></div>
                     <div style={{ display:'flex', gap:10 }}>
                       {[['#C47A2E','Revenue'],['#16A34A','Gigs']].map(([c,l])=>(
-                        <span key={l} style={{ display:'flex', alignItems:'center', gap:4, fontSize:10.5, color:'#9B7450' }}>
+                        <span key={l} style={{ display:'flex', alignItems:'center', gap:4, fontSize:10.5, color:'rgba(107, 58, 31, 0.7)' }}>
                           <span style={{ width:8,height:8,borderRadius:2,background:c,display:'inline-block'}} />{l}
                         </span>
                       ))}
@@ -5828,12 +5828,12 @@ const [tab, setTab] = useState('home');
                             <div style={{ flex:1, background:isLast?gold:'rgba(196,122,46,0.35)', borderRadius:'3px 3px 0 0', height:`${rh}%`, minHeight:m.rev>0?3:0, transition:'height 0.3s' }} />
                             <div style={{ flex:1, background:isLast?'#16A34A':'rgba(22,163,74,0.4)', borderRadius:'3px 3px 0 0', height:`${ch}%`, minHeight:m.count>0?3:0, transition:'height 0.3s' }} />
                           </div>
-                          <div style={{ fontSize:9.5, color:isLast?ink:'#9B7450', fontWeight:isLast?700:500, marginTop:4 }}>{m.label}</div>
+                          <div style={{ fontSize:9.5, color:isLast?ink:'rgba(107, 58, 31, 0.7)', fontWeight:isLast?700:500, marginTop:4 }}>{m.label}</div>
                         </div>
                       );
                     })}
                   </div>
-                  {months6.every(m=>m.rev===0) && <div style={{ textAlign:'center', fontSize:12, color:'#9B7450', marginTop:4 }}>Log gigs to see revenue trend</div>}
+                  {months6.every(m=>m.rev===0) && <div style={{ textAlign:'center', fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:4 }}>Log gigs to see revenue trend</div>}
                 </div>
 
                 {/* Top event types */}
@@ -5847,7 +5847,7 @@ const [tab, setTab] = useState('home');
                           <div key={type}>
                             <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
                               <span style={{ fontSize:12.5, fontWeight:600, color:ink }}>{type}</span>
-                              <span style={{ fontSize:12, color:'#9B7450', fontVariantNumeric:'tabular-nums' }}>{count} · {pct}%</span>
+                              <span style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', fontVariantNumeric:'tabular-nums' }}>{count} · {pct}%</span>
                             </div>
                             <div style={{ height:6, borderRadius:3, background:'rgba(196,122,46,0.1)', overflow:'hidden' }}>
                               <div style={{ height:'100%', width:`${pct}%`, background:`linear-gradient(90deg,${gold},${goldLt})`, borderRadius:3 }} />
@@ -5868,7 +5868,7 @@ const [tab, setTab] = useState('home');
                         <div key={src} style={{ display:'flex', alignItems:'center', gap:6, padding:'7px 14px', borderRadius:100, background:'rgba(196,122,46,0.06)', border:'1.5px solid rgba(196,122,46,0.14)' }}>
                           <span style={{ fontSize:14 }}>{SOURCE_EMOJI[src] || '📋'}</span>
                           <span style={{ fontSize:12, fontWeight:700, color:ink }}>{src}</span>
-                          <span style={{ fontSize:11, color:'#9B7450', fontVariantNumeric:'tabular-nums' }}>{count}</span>
+                          <span style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', fontVariantNumeric:'tabular-nums' }}>{count}</span>
                         </div>
                       ))}
                     </div>
@@ -5879,7 +5879,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ textAlign:'center', padding:'48px 24px', background:'#fff', borderRadius:18, border:'1px solid rgba(196,122,46,0.1)' }}>
                     <div style={{ fontSize:36, marginBottom:10 }}>📊</div>
                     <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No data yet</div>
-                    <div style={{ fontSize:13, color:'#9B7450' }}>Log your first gig in the Work tab to start seeing insights.</div>
+                    <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Log your first gig in the Work tab to start seeing insights.</div>
                   </div>
                 )}
               </div>
@@ -5908,7 +5908,7 @@ const [tab, setTab] = useState('home');
                   <button key={item.key} id={`tour-nav-${item.key}`} onClick={() => setTab(item.key)}
                     style={{ flex:1, minWidth:0, padding:'8px 4px 10px', border:'none', background:active?'rgba(196,122,46,0.06)':'transparent', cursor:'pointer', fontFamily:font, display:'flex', flexDirection:'column', alignItems:'center', gap:3 }}>
                     <span style={{ color:active?gold:'#BDA282', display:'flex' }}>{item.icon}</span>
-                    <span style={{ fontSize:9, fontWeight:active?700:500, color:active?gold:'#9B7450', whiteSpace:'nowrap' }}>{item.label}</span>
+                    <span style={{ fontSize:9, fontWeight:active?700:500, color:active?gold:'rgba(107, 58, 31, 0.7)', whiteSpace:'nowrap' }}>{item.label}</span>
                   </button>
                 );
               })}
@@ -5917,7 +5917,7 @@ const [tab, setTab] = useState('home');
                 <span style={{ color:moreActive?gold:'#BDA282', display:'flex' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                 </span>
-                <span style={{ fontSize:9, fontWeight:moreActive?700:500, color:moreActive?gold:'#9B7450', whiteSpace:'nowrap' }}>More</span>
+                <span style={{ fontSize:9, fontWeight:moreActive?700:500, color:moreActive?gold:'rgba(107, 58, 31, 0.7)', whiteSpace:'nowrap' }}>More</span>
               </button>
             </div>
 
@@ -5940,7 +5940,7 @@ const [tab, setTab] = useState('home');
                   </div>
                   {MORE_GROUPS.filter(g => g.items.length > 0).map(group => (
                     <div key={group.key} style={{ marginBottom:16 }}>
-                      <div style={{ fontSize:11, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{group.label}</div>
+                      <div style={{ fontSize:11, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{group.label}</div>
                       <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:8 }}>
                         {group.items.map(item => {
                           const active = tab === item.key;
@@ -6014,7 +6014,7 @@ const [tab, setTab] = useState('home');
         <div style={{ position:'fixed', inset:0, background:'rgba(28,10,4,0.6)', zIndex:2000, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={e => { if (e.target===e.currentTarget) setDisputeModal(null); }}>
           <div style={{ background:'#fff', borderRadius:20, padding:'24px 22px', width:'100%', maxWidth:420, boxShadow:'0 20px 60px rgba(28,10,4,0.25)' }}>
             <div style={{ fontSize:16, fontWeight:800, color:'#DC2626', marginBottom:4 }}>⚑ Raise a Dispute</div>
-            <div style={{ fontSize:12, color:'#9B7450', marginBottom:16 }}>Booking: {disputeModal.customerName||'Customer'} · {disputeModal.eventType||''}</div>
+            <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>Booking: {disputeModal.customerName||'Customer'} · {disputeModal.eventType||''}</div>
             <div style={{ marginBottom:12 }}>
               <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>Reason</label>
               <select value={disputeReason} onChange={e => setDisputeReason(e.target.value)}
@@ -6055,7 +6055,7 @@ const [tab, setTab] = useState('home');
                 style={{ flex:1, padding:'11px', borderRadius:10, border:'none', background:'#DC2626', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
                 Send to Support
               </button>
-              <button onClick={() => setDisputeModal(null)} style={{ padding:'11px 18px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:13, fontWeight:600, cursor:'pointer' }}>Cancel</button>
+              <button onClick={() => setDisputeModal(null)} style={{ padding:'11px 18px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13, fontWeight:600, cursor:'pointer' }}>Cancel</button>
             </div>
           </div>
         </div>
@@ -6075,10 +6075,10 @@ const [tab, setTab] = useState('home');
           <div style={{ width:'100%', maxWidth:420, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
             <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}>Add Video / Demo Link</div>
-              <button onClick={() => setMediaModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+              <button onClick={() => setMediaModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
-              <div style={{ fontSize:12, color:'#9B7450', lineHeight:1.5 }}>
+              <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', lineHeight:1.5 }}>
                 {isArtist
                   ? 'Paste a YouTube, Instagram Reel, SoundCloud, or Spotify link to your best work.'
                   : 'Paste a YouTube or Instagram link showcasing your work.'}
@@ -6129,9 +6129,9 @@ const [tab, setTab] = useState('home');
             <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div>
                 <div style={{ fontSize:16, fontWeight:800, color:ink }}>Request Payment</div>
-                <div style={{ fontSize:11.5, color:'#9B7450', marginTop:1 }}>{payReqModal.order?.clientName} · ₹{payReqModal.pendingAmt?.toLocaleString('en-IN')} pending</div>
+                <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{payReqModal.order?.clientName} · ₹{payReqModal.pendingAmt?.toLocaleString('en-IN')} pending</div>
               </div>
-              <button onClick={() => setPayReqModal(null)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+              <button onClick={() => setPayReqModal(null)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
               <div>
@@ -6143,7 +6143,7 @@ const [tab, setTab] = useState('home');
                   placeholder="yourname@upi or phone@bank"
                   autoFocus
                 />
-                <div style={{ fontSize:11, color:'#9B7450', marginTop:3 }}>e.g. 9876543210@paytm · saved for next time</div>
+                <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:3 }}>e.g. 9876543210@paytm · saved for next time</div>
               </div>
               {vendorUPI.trim() && (() => {
                 const amt = payReqModal.pendingAmt;
@@ -6153,10 +6153,10 @@ const [tab, setTab] = useState('home');
                 return (
                   <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                     <div style={{ padding:'12px 14px', borderRadius:12, background:'rgba(196,122,46,0.06)', border:'1px solid rgba(196,122,46,0.15)' }}>
-                      <div style={{ fontSize:10.5, fontWeight:700, color:'#9B7450', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:6 }}>Payment Details</div>
+                      <div style={{ fontSize:10.5, fontWeight:700, color:'rgba(107, 58, 31, 0.7)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:6 }}>Payment Details</div>
                       <div style={{ fontSize:12.5, color:ink, marginBottom:3 }}><strong>To:</strong> {vendorUPI}</div>
                       <div style={{ fontSize:12.5, color:ink, marginBottom:3 }}><strong>Amount:</strong> ₹{amt.toLocaleString('en-IN')}</div>
-                      <div style={{ fontSize:12, color:'#9B7450' }}><strong>Note:</strong> {desc}</div>
+                      <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}><strong>Note:</strong> {desc}</div>
                     </div>
                     <div style={{ display:'flex', gap:8 }}>
                       <a href={upiLink} style={{ flex:1, padding:'10px', borderRadius:10, border:`1.5px solid ${gold}`, color:gold, fontFamily:font, fontSize:12.5, fontWeight:700, textDecoration:'none', textAlign:'center' }}>
@@ -6169,13 +6169,13 @@ const [tab, setTab] = useState('home');
                       </a>
                     </div>
                     <button onClick={() => { navigator.clipboard?.writeText(upiLink).then(() => showToast('UPI link copied!')); }}
-                      style={{ padding:'9px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'#9B7450', fontFamily:font, fontSize:12.5, fontWeight:600, cursor:'pointer' }}>
+                      style={{ padding:'9px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12.5, fontWeight:600, cursor:'pointer' }}>
                       Copy UPI Link
                     </button>
                   </div>
                 );
               })()}
-              {!vendorUPI.trim() && <div style={{ fontSize:12, color:'#9B7450', textAlign:'center', padding:'8px 0' }}>Enter your UPI ID above to generate a payment link</div>}
+              {!vendorUPI.trim() && <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', textAlign:'center', padding:'8px 0' }}>Enter your UPI ID above to generate a payment link</div>}
             </div>
           </div>
         </div>
@@ -6235,7 +6235,7 @@ const [tab, setTab] = useState('home');
           <div style={{ width:'100%', maxWidth:440, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
             <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}><span style={{ marginRight:6 }}>{typeConfig.invEmoji}</span>Add {typeConfig.invLabel} Item</div>
-              <button onClick={() => setInvModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'#9B7450' }}>×</button>
+              <button onClick={() => setInvModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'16px 22px 20px', display:'flex', flexDirection:'column', gap:12 }}>
               {(() => {
@@ -6263,7 +6263,7 @@ const [tab, setTab] = useState('home');
                       {['Good','Needs Service','Out of Order'].map(c => {
                         const cc = COND_COLOR[c];
                         const active = invForm.condition===c;
-                        return <button key={c} onClick={() => setInvForm(f=>({...f,condition:c}))} style={{ flex:1, padding:'7px 4px', borderRadius:9, fontSize:11.5, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?cc.dot:'rgba(196,122,46,0.2)', background:active?cc.bg:'transparent', color:active?cc.color:'#9B7450', transition:'all 0.15s' }}>{c}</button>;
+                        return <button key={c} onClick={() => setInvForm(f=>({...f,condition:c}))} style={{ flex:1, padding:'7px 4px', borderRadius:9, fontSize:11.5, fontWeight:700, fontFamily:font, cursor:'pointer', border:'1.5px solid', borderColor:active?cc.dot:'rgba(196,122,46,0.2)', background:active?cc.bg:'transparent', color:active?cc.color:'rgba(107, 58, 31, 0.7)', transition:'all 0.15s' }}>{c}</button>;
                       })}
                     </div>
                   </div>

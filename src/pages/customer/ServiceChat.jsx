@@ -194,7 +194,7 @@ export default function ServiceChat({ serviceType }) {
           <h1 style={{ fontSize: "clamp(1.4rem, 4vw, 2rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 8px", letterSpacing: "-0.02em" }}>
             {cfg.title}
           </h1>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.6 }}>
             {cfg.subtitle}
           </p>
         </div>
@@ -223,7 +223,7 @@ export default function ServiceChat({ serviceType }) {
                 </span>
                 <button
                   onClick={() => { setRefPhotos([]); try { sessionStorage.removeItem("gh_chat_photos"); } catch {} }}
-                  style={{ fontSize: 11, color: "#9B7450", background: "none", border: "none", cursor: "pointer", padding: "0 2px" }}
+                  style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", padding: "0 2px" }}
                 >
                   Clear all
                 </button>
@@ -234,10 +234,10 @@ export default function ServiceChat({ serviceType }) {
                     <img src={p.url} alt={p.name || "reference"} style={{ width: 52, height: 52, objectFit: "cover", borderRadius: 8, display: "block", border: "1.5px solid rgba(196,122,46,0.3)" }} />
                     <button
                       onClick={() => setRefPhotos(prev => prev.filter((_, idx) => idx !== i))}
-                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "#9B7450", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
+                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
                     >✕</button>
                     {p.name && (
-                      <div style={{ fontSize: 9, color: "#7A5535", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
+                      <div style={{ fontSize: 9, color: "#6B3A1F", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
                     )}
                   </div>
                 ))}
@@ -255,16 +255,16 @@ export default function ServiceChat({ serviceType }) {
               onFocus={e => e.target.style.borderColor = "#C47A2E"}
               onBlur={e => e.target.style.borderColor = "rgba(196,122,46,0.3)"}
             />
-            <span style={{ position: "absolute", bottom: 10, right: 12, fontSize: 11, color: "#9B7450" }}>{charCount} chars</span>
+            <span style={{ position: "absolute", bottom: 10, right: 12, fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{charCount} chars</span>
           </div>
         </div>
 
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>Examples</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>Examples</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {cfg.suggestions.map((s, i) => (
               <button key={i} onClick={() => setText(s)}
-                style={{ textAlign: "left", padding: "9px 13px", borderRadius: 10, border: "1.5px dashed rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.04)", color: "#7A5535", fontSize: 12.5, fontFamily: font, cursor: "pointer", lineHeight: 1.5, transition: "background 0.15s" }}
+                style={{ textAlign: "left", padding: "9px 13px", borderRadius: 10, border: "1.5px dashed rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.04)", color: "#6B3A1F", fontSize: 12.5, fontFamily: font, cursor: "pointer", lineHeight: 1.5, transition: "background 0.15s" }}
                 onMouseEnter={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                 onMouseLeave={e => e.currentTarget.style.background = "rgba(196,122,46,0.04)"}
               >
@@ -277,13 +277,13 @@ export default function ServiceChat({ serviceType }) {
         <button
           onClick={handleSend}
           disabled={!text.trim() || sending}
-          style={{ width: "100%", padding: "14px", borderRadius: 14, border: "none", background: text.trim() && !sending ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "rgba(196,122,46,0.15)", color: text.trim() && !sending ? "#fff" : "#9B7450", fontSize: 16, fontWeight: 800, fontFamily: font, cursor: text.trim() && !sending ? "pointer" : "not-allowed", boxShadow: text.trim() && !sending ? "0 4px 18px rgba(196,122,46,0.35)" : "none", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}
+          style={{ width: "100%", padding: "14px", borderRadius: 14, border: "none", background: text.trim() && !sending ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "rgba(196,122,46,0.15)", color: text.trim() && !sending ? "#fff" : "rgba(107, 58, 31, 0.7)", fontSize: 16, fontWeight: 800, fontFamily: font, cursor: text.trim() && !sending ? "pointer" : "not-allowed", boxShadow: text.trim() && !sending ? "0 4px 18px rgba(196,122,46,0.35)" : "none", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}
         >
           <span style={{ fontSize: 20 }}>💬</span>
           {sending ? "Sending…" : !token ? "Sign in & Send →" : "Send →"}
         </button>
 
-        <p style={{ textAlign: "center", fontSize: 12, color: "#9B7450", marginTop: 8 }}>
+        <p style={{ textAlign: "center", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 8 }}>
           Tendr Team is reviewing your message — track it under My Chats.
         </p>
       </div>

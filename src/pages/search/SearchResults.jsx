@@ -153,7 +153,7 @@ export default function SearchResults() {
           <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>
             "{rawQuery}" isn't on Tendr yet
           </h2>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 32px", lineHeight: 1.65 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 32px", lineHeight: 1.65 }}>
             We currently cover five service categories for events in Delhi NCR. Here's what we offer:
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 32 }}>
@@ -191,7 +191,7 @@ export default function SearchResults() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(255,252,245,0.96)", backdropFilter: "blur(12px)", zIndex: 9999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20 }}>
           <div style={{ width: 52, height: 52, border: "4px solid rgba(196,122,46,0.15)", borderTopColor: "#C47A2E", borderRadius: "50%", animation: "searchSpin 0.7s linear infinite" }} />
           <div style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", textAlign: "center", maxWidth: 340 }}>{overlayText}</div>
-          <div style={{ fontSize: 13, color: "#9B7450" }}>Finding the best matches for you</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>Finding the best matches for you</div>
           <style>{`@keyframes searchSpin { to { transform: rotate(360deg); } }`}</style>
         </div>
       )}
@@ -253,7 +253,7 @@ export default function SearchResults() {
                   <button key={loc}
                     className="search-filter-chip"
                     onClick={() => { setLocalLoc(loc === "All" ? "" : loc); setCurrentPage(1); }}
-                    style={{ padding: "5px 12px", borderRadius: 100, border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: active ? "rgba(196,122,46,0.1)" : "transparent", color: active ? "#C47A2E" : "#7A5535", fontSize: 12, fontWeight: active ? 700 : 500, cursor: "pointer", fontFamily: font, flexShrink: 0, whiteSpace: "nowrap", transition: "all 0.15s" }}>
+                    style={{ padding: "5px 12px", borderRadius: 100, border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: active ? "rgba(196,122,46,0.1)" : "transparent", color: active ? "#C47A2E" : "#6B3A1F", fontSize: 12, fontWeight: active ? 700 : 500, cursor: "pointer", fontFamily: font, flexShrink: 0, whiteSpace: "nowrap", transition: "all 0.15s" }}>
                     {loc}
                   </button>
                 );
@@ -272,7 +272,7 @@ export default function SearchResults() {
                   <button key={val}
                     className="search-filter-chip"
                     onClick={() => { setLocalBudget(active ? null : val); setCurrentPage(1); }}
-                    style={{ padding: "5px 11px", borderRadius: 100, border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: active ? "rgba(196,122,46,0.1)" : "transparent", color: active ? "#C47A2E" : "#7A5535", fontSize: 12, fontWeight: active ? 700 : 500, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0, transition: "all 0.15s" }}>
+                    style={{ padding: "5px 11px", borderRadius: 100, border: `1.5px solid ${active ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: active ? "rgba(196,122,46,0.1)" : "transparent", color: active ? "#C47A2E" : "#6B3A1F", fontSize: 12, fontWeight: active ? 700 : 500, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0, transition: "all 0.15s" }}>
                     {label}
                   </button>
                 );
@@ -289,7 +289,7 @@ export default function SearchResults() {
                   style={{ fontFamily: font, fontSize: 12, padding: "5px 10px", borderRadius: 100, border: `1.5px solid ${dateFilter ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: dateFilter ? "rgba(196,122,46,0.07)" : "transparent", color: "#4a2c0e", cursor: "pointer", outline: "none" }}
                 />
                 {dateFilter && (
-                  <button onClick={() => { setDateFilter(""); setCurrentPage(1); }} style={{ fontSize: 13, color: "#9B7450", background: "none", border: "none", cursor: "pointer", padding: "2px 4px", lineHeight: 1, flexShrink: 0 }}>✕</button>
+                  <button onClick={() => { setDateFilter(""); setCurrentPage(1); }} style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", padding: "2px 4px", lineHeight: 1, flexShrink: 0 }}>✕</button>
                 )}
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function SearchResults() {
           {/* Sort row + Top Rated on right */}
           <div className="listings-sort-sticky" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "nowrap", overflowX: "auto", scrollbarWidth: "none" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ fontFamily: font, fontSize: 14, fontWeight: 600, color: "#9B7450", whiteSpace: "nowrap" }}>Sort:</span>
+              <span style={{ fontFamily: font, fontSize: 14, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Sort:</span>
               <select value={sortBy} onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}
                 style={{ fontFamily: font, fontSize: 13, padding: "3px 8px", borderRadius: 100, border: "1px solid rgba(204,171,74,0.6)", background: "#fff", color: "#4a2c0e", cursor: "pointer", outline: "none" }}>
                 <option value="rankingScore">Best Match</option>
@@ -315,7 +315,7 @@ export default function SearchResults() {
             <button
               className="search-filter-chip"
               onClick={() => { setTopRatedOnly(v => !v); setCurrentPage(1); }}
-              style={{ padding: "4px 12px", borderRadius: 100, border: `2px solid ${topRatedOnly ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: topRatedOnly ? "rgba(196,122,46,0.1)" : "#fff", color: topRatedOnly ? "#C47A2E" : "#9B7450", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap", flexShrink: 0 }}>
+              style={{ padding: "4px 12px", borderRadius: 100, border: `2px solid ${topRatedOnly ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: topRatedOnly ? "rgba(196,122,46,0.1)" : "#fff", color: topRatedOnly ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap", flexShrink: 0 }}>
               ⭐ Top Rated {topRatedOnly ? "✓" : ""}
             </button>
           </div>
@@ -326,7 +326,7 @@ export default function SearchResults() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
             {rawCats.map(cat => (
               <button key={cat} className="search-cat-chip" onClick={() => { setActiveCat(cat); setCurrentPage(1); }}
-                style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 18px", borderRadius: 100, border: `2px solid ${activeCat === cat ? "#C47A2E" : "rgba(196,122,46,0.2)"}`, background: activeCat === cat ? "rgba(196,122,46,0.08)" : "#fff", color: activeCat === cat ? "#C47A2E" : "#7A5535", fontSize: 14, fontWeight: activeCat === cat ? 800 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.18s", boxShadow: activeCat === cat ? "0 3px 10px rgba(196,122,46,0.2)" : "none" }}>
+                style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 18px", borderRadius: 100, border: `2px solid ${activeCat === cat ? "#C47A2E" : "rgba(196,122,46,0.2)"}`, background: activeCat === cat ? "rgba(196,122,46,0.08)" : "#fff", color: activeCat === cat ? "#C47A2E" : "#6B3A1F", fontSize: 14, fontWeight: activeCat === cat ? 800 : 500, cursor: "pointer", fontFamily: font, transition: "all 0.18s", boxShadow: activeCat === cat ? "0 3px 10px rgba(196,122,46,0.2)" : "none" }}>
                 <span style={{ fontSize: 16 }}>{CAT_EMOJI[cat] || "🏷"}</span> {cat}
                 {activeCat === cat && <span style={{ fontSize: 10, fontWeight: 700 }}>✓</span>}
               </button>
@@ -336,7 +336,7 @@ export default function SearchResults() {
 
         {/* Budget badge */}
         {(localBudget || rawBudget) > 0 && (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.07)", border: "1px solid rgba(196,122,46,0.2)", fontSize: 12, fontWeight: 600, color: "#7A5535", marginBottom: 16 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.07)", border: "1px solid rgba(196,122,46,0.2)", fontSize: 12, fontWeight: 600, color: "#6B3A1F", marginBottom: 16 }}>
             💰 Budget: up to ₹{Number(localBudget || rawBudget).toLocaleString("en-IN")}
           </div>
         )}
@@ -358,9 +358,9 @@ export default function SearchResults() {
         )}
         {showTip && (
           <div style={{ position: "fixed", bottom: "calc(61px + env(safe-area-inset-bottom,0px))", left: "50%", transform: "translateX(-50%)", zIndex: 100010, background: "#FFFCF5", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(44,26,14,0.2)", border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, maxWidth: 320, width: "90%" }}>
-            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 14, lineHeight: 1 }}>✕</button>
+            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, lineHeight: 1 }}>✕</button>
             <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>💡 Don't lose a great vendor</div>
-            <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
           </div>
         )}
 
@@ -395,7 +395,7 @@ export default function SearchResults() {
                 <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.6rem", fontWeight: 300, color: "#2C1A0E", margin: "0 0 10px" }}>
                   No {activeCat || "vendors"} found
                 </h3>
-                <p style={{ fontSize: 13.5, color: "#9B7450", margin: "0 0 24px", lineHeight: 1.6, maxWidth: 340, marginLeft: "auto", marginRight: "auto" }}>
+                <p style={{ fontSize: 13.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.6, maxWidth: 340, marginLeft: "auto", marginRight: "auto" }}>
                   {rawBudget ? "Try increasing your budget or removing the budget filter." : localLoc ? `No results in ${localLoc} — try removing the location filter.` : "Try a different category or tell us what you need."}
                 </p>
                 <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -463,9 +463,9 @@ export default function SearchResults() {
             </div>
             <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
               {galleryLoading ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>Loading gallery...</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading gallery...</div>
               ) : galleryPhotos.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>No photos available.</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No photos available.</div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
                   {galleryPhotos.map((url, i) => (

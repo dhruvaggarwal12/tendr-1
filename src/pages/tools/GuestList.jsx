@@ -50,13 +50,13 @@ function IntroScreen({ onStart }) {
           <h1 style={{ fontFamily: serif, fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 400, color: ink, margin: "0 0 14px" }}>
             Guest List Manager
           </h1>
-          <p style={{ fontSize: 16, color: "#9B7450", maxWidth: 500, margin: "0 auto 28px", lineHeight: 1.65 }}>
+          <p style={{ fontSize: 16, color: "rgba(107, 58, 31, 0.7)", maxWidth: 500, margin: "0 auto 28px", lineHeight: 1.65 }}>
             Add guests, track RSVPs, assign seats — then send invitations to everyone on WhatsApp in one smooth flow.
           </p>
           <button onClick={onStart} style={{ padding: "14px 36px", borderRadius: 12, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 18px rgba(196,122,46,0.35)" }}>
             Start Guest List →
           </button>
-          <p style={{ fontSize: 12.5, color: "#9B7450", marginTop: 14 }}>
+          <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 14 }}>
             Prefer guests RSVP themselves instead of you typing everyone in?{" "}
             <a href="/invitation" target="_blank" rel="noopener noreferrer" style={{ color: gold, fontWeight: 700, textDecoration: "underline" }}>
               Create a shareable invite →
@@ -73,18 +73,18 @@ function IntroScreen({ onStart }) {
           ].map(({ icon, title, desc }) => (
             <div key={title} style={{ background: "#FFFCF7", borderRadius: 14, padding: "18px", border: "1.5px solid rgba(196,122,46,0.14)", display: "flex", gap: 14, alignItems: "flex-start" }}>
               <div style={{ fontSize: 24, flexShrink: 0 }}>{icon}</div>
-              <div><div style={{ fontSize: 14, fontWeight: 800, color: ink, marginBottom: 4 }}>{title}</div><div style={{ fontSize: 12.5, color: "#9B7450", lineHeight: 1.5 }}>{desc}</div></div>
+              <div><div style={{ fontSize: 14, fontWeight: 800, color: ink, marginBottom: 4 }}>{title}</div><div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>{desc}</div></div>
             </div>
           ))}
         </div>
 
-        <p style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14 }}>What it looks like</p>
+        <p style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14 }}>What it looks like</p>
         <div style={{ background: "#FFFCF7", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.14)", overflow: "hidden", opacity: 0.88, pointerEvents: "none" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: font, fontSize: 13 }}>
             <thead>
               <tr style={{ background: "rgba(196,122,46,0.05)", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
                 {["Name", "RSVP", "Table", "Meal", "Gift"].map(h => (
-                  <th key={h} style={{ textAlign: "left", padding: "11px 14px", fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>{h}</th>
+                  <th key={h} style={{ textAlign: "left", padding: "11px 14px", fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -95,8 +95,8 @@ function IntroScreen({ onStart }) {
                   <tr key={g.id} style={{ borderBottom: "1px solid rgba(196,122,46,0.07)", background: i % 2 === 0 ? "#FFFCF7" : "#FDFAF5" }}>
                     <td style={{ padding: "11px 14px", fontWeight: 700, color: ink }}>{g.name}</td>
                     <td style={{ padding: "11px 14px" }}><span style={{ fontSize: 11, fontWeight: 700, background: sc.bg, color: sc.text, padding: "3px 9px", borderRadius: 20 }}>{sc.label}</span></td>
-                    <td style={{ padding: "11px 14px", color: "#9B7450" }}>{g.table ? `Table ${g.table}` : "—"}</td>
-                    <td style={{ padding: "11px 14px", color: "#9B7450" }}>{g.meal}</td>
+                    <td style={{ padding: "11px 14px", color: "rgba(107, 58, 31, 0.7)" }}>{g.table ? `Table ${g.table}` : "—"}</td>
+                    <td style={{ padding: "11px 14px", color: "rgba(107, 58, 31, 0.7)" }}>{g.meal}</td>
                     <td style={{ padding: "11px 14px" }}><span style={{ fontSize: 16, opacity: g.gift ? 1 : 0.2 }}>🎁</span></td>
                   </tr>
                 );
@@ -271,7 +271,7 @@ export default function GuestList() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 24, flexWrap: "wrap" }}>
           <div>
             <h1 style={{ fontFamily: serif, fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 400, color: ink, margin: "0 0 6px" }}>Guest List</h1>
-            <p style={{ fontSize: 14, color: "#9B7450", margin: 0 }}>Track RSVPs, seat assignments and gifts — then send invitations via WhatsApp.</p>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Track RSVPs, seat assignments and gifts — then send invitations via WhatsApp.</p>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {guests.length > 0 && (
@@ -300,7 +300,7 @@ export default function GuestList() {
           <div style={{ background: "#FFFCF7", borderRadius: 12, padding: "14px 18px", marginBottom: 20, border: "1.5px solid rgba(196,122,46,0.14)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, flexWrap: "wrap", gap: 6 }}>
               <span style={{ fontSize: 12.5, color: ink }}>Planned for <strong>{plannedGuests}</strong> guests — <strong style={{ color: gold }}>{guests.length}</strong> added so far</span>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450" }}>{Math.min(100, Math.round((guests.length / plannedGuests) * 100))}%</span>
+              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>{Math.min(100, Math.round((guests.length / plannedGuests) * 100))}%</span>
             </div>
             <div style={{ height: 6, borderRadius: 100, background: "rgba(196,122,46,0.12)", overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${Math.min(100, (guests.length / plannedGuests) * 100)}%`, background: `linear-gradient(135deg,${gold},${goldLt})`, borderRadius: 100, transition: "width 0.3s" }} />
@@ -358,7 +358,7 @@ export default function GuestList() {
           <div style={{ textAlign: "center", padding: "72px 24px", background: "#FFFCF7", borderRadius: 20, border: "1.5px dashed rgba(196,122,46,0.25)" }}>
             <div style={{ fontSize: 44, marginBottom: 14 }}>👥</div>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: ink, margin: "0 0 8px" }}>No guests added yet</h3>
-            <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 20px", maxWidth: 340, marginLeft: "auto", marginRight: "auto" }}>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px", maxWidth: 340, marginLeft: "auto", marginRight: "auto" }}>
               Add guests with their phone numbers and send WhatsApp invitations to all of them in one go.
             </p>
             <button onClick={openAdd} style={{ padding: "11px 24px", borderRadius: 10, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", fontSize: 14, fontWeight: 700, fontFamily: font, cursor: "pointer" }}>
@@ -377,7 +377,7 @@ export default function GuestList() {
                   style={{ padding: "9px 16px", borderRadius: 100, border: "1.5px solid", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, transition: "all 0.15s",
                     borderColor: filterRsvp === f ? goldLt : "rgba(196,122,46,0.22)",
                     background: filterRsvp === f ? goldLt : "transparent",
-                    color: filterRsvp === f ? "#fff" : "#9B7450",
+                    color: filterRsvp === f ? "#fff" : "rgba(107, 58, 31, 0.7)",
                   }}>
                   {f === "all" ? "All" : RSVP_COLORS[f]?.label}
                 </button>
@@ -390,7 +390,7 @@ export default function GuestList() {
                 <thead>
                   <tr style={{ background: "rgba(196,122,46,0.05)", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
                     {["Name", "Phone", "RSVP", "Table", "Meal", "Gift", ""].map(h => (
-                      <th key={h} style={{ textAlign: "left", padding: "12px 14px", fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", whiteSpace: "nowrap" }}>{h}</th>
+                      <th key={h} style={{ textAlign: "left", padding: "12px 14px", fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", whiteSpace: "nowrap" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -401,9 +401,9 @@ export default function GuestList() {
                       <tr key={g.id} style={{ borderBottom: "1px solid rgba(196,122,46,0.07)", background: i % 2 === 0 ? "#FFFCF7" : "#FDFAF5" }}>
                         <td style={{ padding: "12px 14px", fontWeight: 700, color: ink, fontSize: 14 }}>
                           {g.name}
-                          {g.notes && <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 400, marginTop: 2 }}>{g.notes}</div>}
+                          {g.notes && <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 400, marginTop: 2 }}>{g.notes}</div>}
                         </td>
-                        <td style={{ padding: "12px 14px", color: "#9B7450", fontSize: 13 }}>
+                        <td style={{ padding: "12px 14px", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>
                           {g.phone
                             ? <a href={`https://wa.me/${waPhone(g.phone)}`} target="_blank" rel="noreferrer"
                                 style={{ color: "#128C7E", fontWeight: 600, textDecoration: "none", fontSize: 13 }}>{g.phone}</a>
@@ -415,8 +415,8 @@ export default function GuestList() {
                             {sc.label}
                           </button>
                         </td>
-                        <td style={{ padding: "12px 14px", color: "#9B7450", fontSize: 13 }}>{g.table ? `Table ${g.table}` : "—"}</td>
-                        <td style={{ padding: "12px 14px", color: "#9B7450", fontSize: 13 }}>{g.meal}</td>
+                        <td style={{ padding: "12px 14px", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>{g.table ? `Table ${g.table}` : "—"}</td>
+                        <td style={{ padding: "12px 14px", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>{g.meal}</td>
                         <td style={{ padding: "12px 14px" }}>
                           <button onClick={() => toggleGift(g.id)} title="Toggle gift received"
                             style={{ fontSize: 18, background: "none", border: "none", cursor: "pointer", opacity: g.gift ? 1 : 0.3 }}>
@@ -433,7 +433,7 @@ export default function GuestList() {
                     );
                   })}
                   {filtered.length === 0 && (
-                    <tr><td colSpan={7} style={{ padding: "36px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>No guests match your filter.</td></tr>
+                    <tr><td colSpan={7} style={{ padding: "36px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No guests match your filter.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -451,21 +451,21 @@ export default function GuestList() {
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[["Guest Name *", "name", "text", "e.g. Rahul Sharma"], ["Phone (for WhatsApp)", "phone", "tel", "+91 9XXXXXXXXX"], ["Table Number", "table", "text", "e.g. 5"], ["Notes", "notes", "text", "Any special note"]].map(([lbl, key, type, ph]) => (
                 <label key={key} style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>{lbl}</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>{lbl}</span>
                   <input type={type} value={form[key]} onChange={e => setForm(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
                     style={{ padding: "10px 12px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13.5, color: "#1C1208", background: "#FDFCF8", outline: "none" }}
                     onFocus={e => (e.target.style.borderColor = goldLt)} onBlur={e => (e.target.style.borderColor = "rgba(196,122,46,0.25)")} />
                 </label>
               ))}
               <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>RSVP Status</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>RSVP Status</span>
                 <div style={{ display: "flex", gap: 8 }}>
                   {["yes", "pending", "no"].map(r => (
                     <button key={r} onClick={() => setForm(p => ({ ...p, rsvp: r }))}
                       style={{ flex: 1, padding: "9px", borderRadius: 8, border: "1.5px solid", fontFamily: font, fontSize: 12, fontWeight: 700, cursor: "pointer",
                         borderColor: form.rsvp === r ? RSVP_COLORS[r].text : "rgba(196,122,46,0.2)",
                         background: form.rsvp === r ? RSVP_COLORS[r].bg : "transparent",
-                        color: form.rsvp === r ? RSVP_COLORS[r].text : "#9B7450",
+                        color: form.rsvp === r ? RSVP_COLORS[r].text : "rgba(107, 58, 31, 0.7)",
                       }}>
                       {RSVP_COLORS[r].label}
                     </button>
@@ -473,7 +473,7 @@ export default function GuestList() {
                 </div>
               </label>
               <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>Meal Preference</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>Meal Preference</span>
                 <select value={form.meal} onChange={e => setForm(p => ({ ...p, meal: e.target.value }))}
                   style={{ padding: "10px 12px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13.5, color: "#1C1208", background: "#FDFCF8", outline: "none" }}>
                   {MEALS.map(m => <option key={m}>{m}</option>)}
@@ -488,7 +488,7 @@ export default function GuestList() {
               <button onClick={handleSave} style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", fontSize: 14, fontWeight: 700, fontFamily: font, cursor: "pointer", boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
                 {editing ? "Save Changes" : "Add Guest"}
               </button>
-              <button onClick={() => setShowForm(false)} style={{ padding: "12px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>Cancel</button>
+              <button onClick={() => setShowForm(false)} style={{ padding: "12px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>Cancel</button>
             </div>
           </div>
         </>
@@ -501,10 +501,10 @@ export default function GuestList() {
           <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 401, width: "min(90vw,320px)", background: "#FFFCF5", borderRadius: 16, padding: "24px", fontFamily: font, boxShadow: "0 16px 48px rgba(28,10,0,0.18)", textAlign: "center" }}>
             <div style={{ fontSize: 30, marginBottom: 10 }}>🗑️</div>
             <p style={{ fontSize: 15, fontWeight: 700, color: ink, margin: "0 0 6px" }}>Remove this guest?</p>
-            <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 20px" }}>This cannot be undone.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px" }}>This cannot be undone.</p>
             <div style={{ display: "flex", gap: 10 }}>
               <button onClick={() => { setGuests(prev => prev.filter(g => g.id !== deleteConfirm)); setDeleteConfirm(null); }} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "none", background: "#ef4444", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Remove</button>
-              <button onClick={() => setDeleteConfirm(null)} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Cancel</button>
+              <button onClick={() => setDeleteConfirm(null)} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Cancel</button>
             </div>
           </div>
         </>
@@ -526,7 +526,7 @@ export default function GuestList() {
                   {inviteStep === "compose" ? "Send Invitations" : inviteStep === "done" ? "Invitations Sent" : "Send via WhatsApp"}
                 </div>
               </div>
-              <button onClick={closeInvite} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "#9B7450", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+              <button onClick={closeInvite} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
             </div>
 
             {/* ── STEP 1: Compose ── */}
@@ -535,7 +535,7 @@ export default function GuestList() {
 
                 {/* Message */}
                 <div style={{ marginBottom: 18 }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 6 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 6 }}>
                     Invitation Message
                   </label>
                   <p style={{ fontSize: 11, color: "#B08A6A", margin: "0 0 8px", lineHeight: 1.5 }}>
@@ -553,7 +553,7 @@ export default function GuestList() {
 
                 {/* Photo attachment */}
                 <div style={{ marginBottom: 20 }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 6 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 6 }}>
                     Invitation Card / Photo (optional)
                   </label>
                   <input ref={photoInputRef} type="file" accept="image/*" onChange={handlePhotoUpload} style={{ display: "none" }} />
@@ -567,7 +567,7 @@ export default function GuestList() {
                     </div>
                   ) : (
                     <button onClick={() => photoInputRef.current?.click()}
-                      style={{ width: "100%", padding: "20px", borderRadius: 12, border: "2px dashed rgba(196,122,46,0.25)", background: "rgba(196,122,46,0.03)", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                      style={{ width: "100%", padding: "20px", borderRadius: 12, border: "2px dashed rgba(196,122,46,0.25)", background: "rgba(196,122,46,0.03)", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
                       <span style={{ fontSize: 28 }}>📎</span>
                       Tap to attach invitation card
                       <span style={{ fontSize: 11, fontWeight: 400, color: "#B08A6A" }}>On mobile, sends with WhatsApp via share sheet</span>
@@ -577,7 +577,7 @@ export default function GuestList() {
 
                 {/* Recipient filter */}
                 <div style={{ marginBottom: 20 }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 8 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 8 }}>
                     Send To
                   </label>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -590,7 +590,7 @@ export default function GuestList() {
                         style={{ padding: "8px 16px", borderRadius: 100, border: "1.5px solid", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font,
                           borderColor: inviteFilter === val ? "#128C7E" : "rgba(196,122,46,0.2)",
                           background: inviteFilter === val ? "#128C7E" : "transparent",
-                          color: inviteFilter === val ? "#fff" : "#9B7450",
+                          color: inviteFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)",
                         }}>
                         {label}
                       </button>
@@ -625,7 +625,7 @@ export default function GuestList() {
                 {/* Progress bar */}
                 <div style={{ marginBottom: 20 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450" }}>Progress</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>Progress</span>
                     <span style={{ fontSize: 11, fontWeight: 700, color: "#128C7E" }}>{inviteSent} sent · {inviteCurrent} of {inviteQueue.length}</span>
                   </div>
                   <div style={{ height: 6, borderRadius: 3, background: "rgba(0,0,0,0.06)", overflow: "hidden" }}>
@@ -656,7 +656,7 @@ export default function GuestList() {
                 {invitePhoto && (
                   <div style={{ display: "flex", gap: 10, alignItems: "center", background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.14)", borderRadius: 10, padding: "10px 14px", marginBottom: 16 }}>
                     <img src={invitePhoto} alt="invitation" style={{ width: 42, height: 42, borderRadius: 7, objectFit: "cover", flexShrink: 0 }} />
-                    <span style={{ fontSize: 12, color: "#7A5535", lineHeight: 1.5 }}>
+                    <span style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.5 }}>
                       {navigator.share ? "Photo will be shared via share sheet →" : "After WhatsApp opens, forward this photo too →"}
                     </span>
                   </div>
@@ -670,7 +670,7 @@ export default function GuestList() {
                     Send to {currentGuest.name.split(" ")[0]} via WhatsApp
                   </button>
                   <button onClick={skipGuest}
-                    style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.22)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
+                    style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.22)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}>
                     Skip →
                   </button>
                 </div>
@@ -682,7 +682,7 @@ export default function GuestList() {
               <div style={{ flex: 1, padding: "32px 22px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
                 <div style={{ fontSize: 52, marginBottom: 16 }}>🎉</div>
                 <h3 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: "0 0 10px" }}>Invitations sent!</h3>
-                <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 28px", lineHeight: 1.65 }}>
+                <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 28px", lineHeight: 1.65 }}>
                   You sent <strong style={{ color: "#128C7E" }}>{inviteSent} invitation{inviteSent !== 1 ? "s" : ""}</strong> via WhatsApp.
                   <br />Track RSVPs as guests reply and update their status here.
                 </p>

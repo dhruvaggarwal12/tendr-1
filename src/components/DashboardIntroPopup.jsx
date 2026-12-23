@@ -77,7 +77,7 @@ export default function DashboardIntroPopup() {
             Go to Dashboard
           </button>
           <button onClick={dismiss}
-            style={{ width: "100%", padding: "8px", borderRadius: 10, border: "none", background: "transparent", color: "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+            style={{ width: "100%", padding: "8px", borderRadius: 10, border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
             Got it
           </button>
         </div>

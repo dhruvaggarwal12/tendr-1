@@ -508,7 +508,7 @@ const Chat = () => {
       {vendor._id !== "concierge" && from !== "support" && (
         <div style={{ background: "rgba(196,122,46,0.06)", borderBottom: "1px solid rgba(196,122,46,0.12)", padding: "8px 24px", fontFamily: "'Outfit', sans-serif" }}>
           <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginRight: 4 }}>Next steps:</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginRight: 4 }}>Next steps:</span>
             {[
               { label: "Chat & Confirm",   done: false, active: !chatCompleted },
               { label: "Mark Complete",    done: false, active: vendorApproved && !chatCompleted && false, current: !chatCompleted && messages.length > 0 },
@@ -555,7 +555,7 @@ const Chat = () => {
           />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: 15, color: "#1a1a1a" }}>{vendor.name || "Vendor"}</div>
-            <div style={{ fontSize: 12, color: "#9B7450" }}>{vendor.serviceType || "Service Provider"}</div>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{vendor.serviceType || "Service Provider"}</div>
           </div>
           {isThisVendorFinalised && (
             <span
@@ -623,7 +623,7 @@ const Chat = () => {
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Your Event Details</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                       {lines.map((line, i) => (
-                        <span key={i} style={{ fontSize: 12.5, background: "#fff", borderRadius: 100, padding: "3px 12px", color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.2)" }}>{line}</span>
+                        <span key={i} style={{ fontSize: 12.5, background: "#fff", borderRadius: 100, padding: "3px 12px", color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.2)" }}>{line}</span>
                       ))}
                     </div>
                   </div>
@@ -794,7 +794,7 @@ const Chat = () => {
                                   }).catch(() => {});
                                 }
                               }}
-                              style={{ textAlign: "center", padding: "8px 12px", borderRadius: 10, border: "1px dashed rgba(139,69,19,0.25)", background: "transparent", color: "#9B7450", fontSize: 12, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
+                              style={{ textAlign: "center", padding: "8px 12px", borderRadius: 10, border: "1px dashed rgba(139,69,19,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
                             >
                               Skip → I'll discuss directly
                             </button>
@@ -888,14 +888,14 @@ const Chat = () => {
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
                   {["🔍 Checking availability for your event date", "💬 Coordinating with the vendor on pricing", "📩 WhatsApp confirmation coming soon"].map((s, i) => (
-                    <div key={i} style={{ fontSize: 12.5, color: "#5a3a1a" }}>{s}</div>
+                    <div key={i} style={{ fontSize: 12.5, color: "#6B3A1F" }}>{s}</div>
                   ))}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,rgba(196,122,46,0.1),rgba(204,171,74,0.08))", border: "1.5px solid rgba(196,122,46,0.28)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
                   <span style={{ fontSize: 22, flexShrink: 0 }}>📲</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", marginBottom: 2 }}>Install the Tendr App</div>
-                    <div style={{ fontSize: 11, color: "#7A5535", lineHeight: 1.4 }}>Get notified the moment your vendor is confirmed.</div>
+                    <div style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>Get notified the moment your vendor is confirmed.</div>
                   </div>
                   <button onClick={() => canInstall ? triggerInstall() : window.open("/install", "_self")} style={{ flexShrink: 0, padding: "6px 12px", borderRadius: 8, background: "#C47A2E", color: "#fff", fontSize: 11, fontWeight: 700, border: "none", cursor: "pointer", whiteSpace: "nowrap" }}>
                     Install →
@@ -905,7 +905,7 @@ const Chat = () => {
                 {[{ icon: "⏳", text: "WhatsApp confirmation usually within 2–4 hrs" }, { icon: "💬", text: "Once approved, you can message the vendor directly" }, { icon: "✅", text: "Finalise and pay after chatting" }].map((s, i) => (
                   <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: i < 2 ? 6 : 0 }}>
                     <span style={{ fontSize: 14, flexShrink: 0 }}>{s.icon}</span>
-                    <span style={{ fontSize: 12.5, color: "#5a3a1a", lineHeight: 1.5 }}>{s.text}</span>
+                    <span style={{ fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.5 }}>{s.text}</span>
                   </div>
                 ))}
               </div>
@@ -1171,7 +1171,7 @@ const Chat = () => {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #f0e8dc" }}>
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>
                 Selected Vendors
-                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "#9B7450" }}>
+                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>
                   ({compareSelected.length} total)
                 </span>
               </h3>
@@ -1184,7 +1184,7 @@ const Chat = () => {
             </div>
 
             {compareSelected.length === 0 ? (
-              <div style={{ padding: "40px 24px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>
+              <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>
                 No vendors selected yet. Use the Add to Compare button on vendor cards.
               </div>
             ) : (
@@ -1218,7 +1218,7 @@ const Chat = () => {
                         <img src={v.image || v.coverImage || (v.images && v.images[0]) || FALLBACK_VENDOR_IMG} alt={v.name || "Vendor"} style={{ width: 88, height: 66, objectFit: "cover", borderRadius: 10, flexShrink: 0 }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 15, marginBottom: 2 }}>{v.name || v.businessName || "Verified Vendor"}</div>
-                          <div style={{ fontSize: 13, color: "#7A5535" }}>{v.primaryService || activeModalCategory}{v.city ? " - " + v.city : ""}</div>
+                          <div style={{ fontSize: 13, color: "#6B3A1F" }}>{v.primaryService || activeModalCategory}{v.city ? " - " + v.city : ""}</div>
                           <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
                             <button onClick={() => toggleModalCompare(v._id)} style={{ fontSize: 12, fontWeight: 600, padding: "5px 12px", borderRadius: 8, border: "1.5px solid " + (isChecked ? "#C47A2E" : "rgba(139,69,19,0.22)"), background: isChecked ? "#C47A2E" : "#fff", color: isChecked ? "#fff" : "#6B3A1F", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
                               {isChecked ? "Comparing" : "Add to Compare"}

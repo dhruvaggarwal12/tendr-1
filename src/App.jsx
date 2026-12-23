@@ -48,7 +48,7 @@ function DecorAnalyzerFloat() {
                 <div style={{ fontSize: 18, fontWeight: 800, color: "#1C0900", marginTop: 2 }}>Venue Decor Analyser</div>
               </div>
               <button onClick={() => setOpen(false)}
-                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
             <DecorAnalyzer onClose={() => setOpen(false)} compact />
           </div>

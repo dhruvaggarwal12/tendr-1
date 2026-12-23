@@ -85,9 +85,9 @@ function ModerationTab() {
         ))}
       </div>
 
-      {loading && <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontSize: 14 }}>Loading…</div>}
+      {loading && <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading…</div>}
       {!loading && posts.length === 0 && (
-        <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontSize: 14 }}>No {status} posts.</div>
+        <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No {status} posts.</div>
       )}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -97,11 +97,11 @@ function ModerationTab() {
               <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: GOLD, borderRadius: 100, padding: "2px 10px", textTransform: "uppercase" }}>{post.category}</span>
               {post.isPinned   && <span style={{ fontSize: 10, fontWeight: 700, color: GOLD, background: "rgba(196,122,46,0.1)", borderRadius: 100, padding: "2px 10px" }}>📌 Pinned</span>}
               {post.isFeatured && <span style={{ fontSize: 10, fontWeight: 700, color: "#7c3aed", background: "rgba(124,58,237,0.08)", borderRadius: 100, padding: "2px 10px" }}>✨ Featured</span>}
-              <span style={{ fontSize: 11, color: "#9B7450", marginLeft: "auto" }}>by {post.isAnonymous ? "Anonymous" : post.authorName} · {new Date(post.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+              <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginLeft: "auto" }}>by {post.isAnonymous ? "Anonymous" : post.authorName} · {new Date(post.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
             </div>
             <h3 style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px" }}>{post.title}</h3>
             <p style={{ fontSize: 13, color: "#5A3E2B", margin: "0 0 14px", lineHeight: 1.55, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" }}>{post.body}</p>
-            <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 14 }}>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 14 }}>
               ❤️ {post.likes || 0} likes · 💬 {post.comments?.length || 0} comments
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -218,7 +218,7 @@ function CalendarTab() {
         ].map(s => (
           <div key={s.label} style={{ background: "#fff", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.12)", padding: "14px 22px", display: "flex", flexDirection: "column", gap: 2 }}>
             <span style={{ fontSize: 22, fontWeight: 900, color: s.color }}>{s.value}</span>
-            <span style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{s.label}</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{s.label}</span>
           </div>
         ))}
         <div style={{ background: "rgba(196,122,46,0.06)", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.15)", padding: "12px 18px", fontSize: 12, color: "#6B3A1F", lineHeight: 1.6, display: "flex", alignItems: "center" }}>
@@ -226,7 +226,7 @@ function CalendarTab() {
         </div>
       </div>
 
-      {loading && <div style={{ textAlign: "center", padding: "48px 0", color: "#9B7450", fontSize: 14 }}>Loading calendar…</div>}
+      {loading && <div style={{ textAlign: "center", padding: "48px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading calendar…</div>}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {posts.map(post => {
@@ -239,9 +239,9 @@ function CalendarTab() {
 
               {/* Row: day + category + date + status */}
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: isEditing ? 14 : 8, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 11, fontWeight: 900, color: "#9B7450", minWidth: 44 }}>Day {post.dayNumber}</span>
+                <span style={{ fontSize: 11, fontWeight: 900, color: "rgba(107, 58, 31, 0.7)", minWidth: 44 }}>Day {post.dayNumber}</span>
                 <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 10px", borderRadius: 100, background: cat.bg, color: cat.color }}>{cat.label}</span>
-                <span style={{ fontSize: 11, color: "#9B7450" }}>{post.scheduledDate} · {post.scheduledTime || "12:00"} IST</span>
+                <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{post.scheduledDate} · {post.scheduledTime || "12:00"} IST</span>
                 <span style={{ marginLeft: "auto", fontSize: 10, fontWeight: 700, padding: "2px 10px", borderRadius: 100, background: isPublished ? "rgba(22,163,74,0.1)" : "rgba(217,119,6,0.1)", color: isPublished ? "#16a34a" : "#d97706" }}>
                   {isPublished ? "✓ Published" : "⏳ Scheduled"}
                 </span>
@@ -252,17 +252,17 @@ function CalendarTab() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10 }}>
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Date</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Date</label>
                       <input type="date" value={editForm.scheduledDate} onChange={e => setEditForm(p => ({ ...p, scheduledDate: e.target.value }))}
                         style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 12, boxSizing: "border-box" }} />
                     </div>
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Time (IST)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Time (IST)</label>
                       <input type="time" value={editForm.scheduledTime} onChange={e => setEditForm(p => ({ ...p, scheduledTime: e.target.value }))}
                         style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 12, boxSizing: "border-box" }} />
                     </div>
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Category</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Category</label>
                       <select value={editForm.category} onChange={e => setEditForm(p => ({ ...p, category: e.target.value }))}
                         style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 12, boxSizing: "border-box" }}>
                         {["ask", "polls", "ideas", "story"].map(c => <option key={c} value={c}>{c}</option>)}
@@ -270,20 +270,20 @@ function CalendarTab() {
                     </div>
                   </div>
                   <div>
-                    <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Title</label>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Title</label>
                     <input type="text" value={editForm.title} onChange={e => setEditForm(p => ({ ...p, title: e.target.value }))}
                       style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, boxSizing: "border-box" }} />
                   </div>
                   {editForm.category !== "polls" && (
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Body</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Body</label>
                       <textarea rows={4} value={editForm.body} onChange={e => setEditForm(p => ({ ...p, body: e.target.value }))}
                         style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, boxSizing: "border-box", resize: "vertical", lineHeight: 1.6 }} />
                     </div>
                   )}
                   {editForm.category === "polls" && (
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", display: "block", marginBottom: 4 }}>Poll Options (one per line)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", display: "block", marginBottom: 4 }}>Poll Options (one per line)</label>
                       <textarea rows={4} value={editForm.pollOptions} onChange={e => setEditForm(p => ({ ...p, pollOptions: e.target.value }))}
                         style={{ width: "100%", padding: "8px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, boxSizing: "border-box", resize: "vertical" }} />
                     </div>
@@ -303,7 +303,7 @@ function CalendarTab() {
                 <>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 4, lineHeight: 1.35 }}>{post.title}</div>
                   {post.body && (
-                    <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5, marginBottom: 8, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{post.body}</div>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, marginBottom: 8, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{post.body}</div>
                   )}
                   {post.pollOptions?.length > 0 && (
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
@@ -352,14 +352,14 @@ export default function CommunityModerationTab() {
     <div style={{ padding: "28px 32px", fontFamily: font, maxWidth: 920, minHeight: "100vh", background: "#F8F4EF" }}>
       <div style={{ marginBottom: 24 }}>
         <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Community</h2>
-        <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Moderate posts and manage the automated content calendar.</p>
+        <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Moderate posts and manage the automated content calendar.</p>
       </div>
 
       {/* Top-level tabs */}
       <div style={{ display: "flex", gap: 6, marginBottom: 28, borderBottom: "1.5px solid rgba(196,122,46,0.15)", paddingBottom: 0 }}>
         {TABS.map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-            style={{ padding: "10px 22px", borderRadius: "10px 10px 0 0", border: "none", background: activeTab === tab.id ? "#fff" : "transparent", color: activeTab === tab.id ? "#2C1A0E" : "#9B7450", fontSize: 13, fontWeight: activeTab === tab.id ? 800 : 600, cursor: "pointer", fontFamily: font, borderBottom: activeTab === tab.id ? "2px solid #C47A2E" : "2px solid transparent", marginBottom: -1.5 }}>
+            style={{ padding: "10px 22px", borderRadius: "10px 10px 0 0", border: "none", background: activeTab === tab.id ? "#fff" : "transparent", color: activeTab === tab.id ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: activeTab === tab.id ? 800 : 600, cursor: "pointer", fontFamily: font, borderBottom: activeTab === tab.id ? "2px solid #C47A2E" : "2px solid transparent", marginBottom: -1.5 }}>
             {tab.label}
           </button>
         ))}

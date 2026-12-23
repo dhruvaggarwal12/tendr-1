@@ -22,13 +22,13 @@ export default function StylePanel({ template, styleOverride, onChange, bare = f
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
         {!bare && <h3 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Style</h3>}
         {!isDefault && (
-          <button onClick={() => onChange(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 11.5, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 2, fontFamily: font, marginLeft: bare ? "auto" : 0 }}>
+          <button onClick={() => onChange(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 11.5, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 2, fontFamily: font, marginLeft: bare ? "auto" : 0 }}>
             Reset to default
           </button>
         )}
       </div>
 
-      <p style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Color palette</p>
+      <p style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Color palette</p>
       <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
         {paletteOptions.map(pid => {
           const pal = PALETTES[pid];
@@ -40,7 +40,7 @@ export default function StylePanel({ template, styleOverride, onChange, bare = f
         })}
       </div>
 
-      <p style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Typography</p>
+      <p style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Typography</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
         {fontOptions.map(fid => {
           const fp = FONT_PAIRS[fid];
@@ -56,7 +56,7 @@ export default function StylePanel({ template, styleOverride, onChange, bare = f
 
       {template.layoutId !== "splitRibbon" && (
         <>
-          <p style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Text alignment</p>
+          <p style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Text alignment</p>
           <div style={{ display: "flex", gap: 6 }}>
             {["center", "left"].map(a => (
               <button key={a} onClick={() => set({ align: a })}

@@ -6,7 +6,7 @@ const goldLt = "#CCAB4A";
 const ink    = "#1C0A04";
 const cream  = "#FAF7F2";
 const parch  = "#F0E8DC";
-const muted  = "#9B7450";
+const muted  = "rgba(107, 58, 31, 0.7)";
 const font   = "'Outfit', sans-serif";
 const serif  = "'Cormorant Garamond', Georgia, serif";
 const dance  = "'Dancing Script', cursive";
@@ -2071,9 +2071,9 @@ export default function VendorDemo() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        .vd-type-pill { padding: 8px 18px; border-radius: 100px; border: 1.5px solid rgba(196,122,46,0.22); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; background: #fff; color: #9B7450; white-space: nowrap; }
+        .vd-type-pill { padding: 8px 18px; border-radius: 100px; border: 1.5px solid rgba(196,122,46,0.22); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; background: #fff; color: rgba(107, 58, 31, 0.7); white-space: nowrap; }
         .vd-type-pill.active { background: ${ink}; color: ${goldLt}; border-color: ${ink}; }
-        .vd-tab { padding: 10px 20px; font-size: 14px; font-weight: 600; border: none; background: none; cursor: pointer; color: #9B7450; border-bottom: 2.5px solid transparent; transition: all 0.15s; font-family: ${font}; white-space: nowrap; }
+        .vd-tab { padding: 10px 20px; font-size: 14px; font-weight: 600; border: none; background: none; cursor: pointer; color: rgba(107, 58, 31, 0.7); border-bottom: 2.5px solid transparent; transition: all 0.15s; font-family: ${font}; white-space: nowrap; }
         .vd-tab.active { color: ${ink}; border-color: ${gold}; }
         .gp-content-grid > div { min-width: 0; }
         @media (max-width: 900px) {

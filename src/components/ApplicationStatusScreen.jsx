@@ -4,7 +4,7 @@ const font = "'Outfit', sans-serif";
 const gold = "#C47A2E";
 const ink = "#2C1A0E";
 const cream = "#FFFCF5";
-const muted = "#9B7450";
+const muted = "rgba(107, 58, 31, 0.7)";
 
 const STATUS_INFO = {
   pending: {

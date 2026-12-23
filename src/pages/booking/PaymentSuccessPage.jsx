@@ -272,7 +272,7 @@ const PaymentSuccessPage = () => {
           <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2rem,5vw,2.8rem)", fontWeight: 400, color: "#2C1A0E", margin: "0 0 8px", letterSpacing: "0.01em" }}>
             Booking Confirmed!
           </h1>
-          <p style={{ fontSize: 15, color: "#9B7450", margin: 0 }}>Payment received · Your celebration is on its way</p>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Payment received · Your celebration is on its way</p>
         </div>
 
         {/* ── Countdown pill ── */}
@@ -315,7 +315,7 @@ const PaymentSuccessPage = () => {
                   </div>
                   <div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{name}</div>
-                    <div style={{ fontSize: 11, color: "#9B7450" }}>{serviceType}</div>
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{serviceType}</div>
                   </div>
                   <span style={{ marginLeft: "auto", fontSize: 11, fontWeight: 700, color: "#15803d", background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "2px 9px", borderRadius: 20 }}>✓ Confirmed</span>
                 </div>
@@ -335,7 +335,7 @@ const PaymentSuccessPage = () => {
             ].map(({ icon, text }) => (
               <div key={text} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ fontSize: 18, flexShrink: 0 }}>{icon}</span>
-                <span style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.6 }}>{text}</span>
+                <span style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.6 }}>{text}</span>
               </div>
             ))}
           </div>
@@ -364,7 +364,7 @@ const PaymentSuccessPage = () => {
         {/* ── Download documents ── */}
         <div style={{ background: "#FFFCF7", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.15)", padding: "18px 22px", marginBottom: 20 }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Download Documents</div>
-          <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>All your event documents, ready to save or share.</p>
+          <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>All your event documents, ready to save or share.</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {/* Invoice */}
             <button
@@ -438,7 +438,7 @@ const PaymentSuccessPage = () => {
             </button>
           </div>
           {pdfGenerating && (
-            <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "10px 0 0" }}>Generating PDF…</p>
+            <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "10px 0 0" }}>Generating PDF…</p>
           )}
         </div>
 

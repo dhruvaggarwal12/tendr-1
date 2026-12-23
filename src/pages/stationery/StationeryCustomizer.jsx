@@ -103,7 +103,7 @@ function ShareButton({ data, templateName }) {
         onClick={handleCopy}
         style={{
           flex: 1, padding: "11px 0", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.4)",
-          background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600,
+          background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600,
           fontFamily: font, cursor: "pointer", transition: "all 0.18s",
         }}
       >
@@ -191,7 +191,7 @@ export default function StationeryCustomizer() {
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#F8F4EF", fontFamily: font }}>
         <div style={{ textAlign: "center" }}>
-          <p style={{ color: "#9B7450", marginBottom: 12 }}>Template not found.</p>
+          <p style={{ color: "rgba(107, 58, 31, 0.7)", marginBottom: 12 }}>Template not found.</p>
           <button onClick={() => navigate("/stationery")} style={{ color: "#C9A84C", background: "none", border: "none", cursor: "pointer", fontFamily: font, fontSize: 14 }}>← Back to Gallery</button>
         </div>
       </div>
@@ -212,7 +212,7 @@ export default function StationeryCustomizer() {
       <div style={{ background: "#FFF", borderBottom: "1px solid rgba(201,168,76,0.18)", padding: "12px 28px", display: "flex", alignItems: "center", gap: 14, position: "sticky", top: 0, zIndex: 20 }}>
         <button
           onClick={() => navigate("/stationery")}
-          style={{ fontSize: 13, color: "#9B7450", background: "none", border: "none", cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", gap: 5, padding: "4px 0" }}
+          style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", gap: 5, padding: "4px 0" }}
         >
           ← Gallery
         </button>
@@ -241,7 +241,7 @@ export default function StationeryCustomizer() {
             {[["text","✏️ Text"], ["style","🎨 Style"]].map(([t, label]) => (
               <button key={t} onClick={() => setDesignTab(t)}
                 style={{ flex: 1, padding: "14px 0", border: "none", background: "transparent", fontSize: 13, fontWeight: 700, fontFamily: font, cursor: "pointer",
-                  color: designTab === t ? "#C9A84C" : "#9B7450",
+                  color: designTab === t ? "#C9A84C" : "rgba(107, 58, 31, 0.7)",
                   borderBottom: designTab === t ? "2.5px solid #C9A84C" : "2.5px solid transparent" }}>
                 {label}
               </button>
@@ -257,7 +257,7 @@ export default function StationeryCustomizer() {
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {FIELDS.map(({ key, label, placeholder }) => (
                   <label key={key} style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9B7450" }}>{label}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)" }}>{label}</span>
                     <input
                       type="text"
                       value={data[key]}
@@ -277,7 +277,7 @@ export default function StationeryCustomizer() {
 
               {/* Tip */}
               <div style={{ background: "#FEF9EC", borderRadius: 10, padding: "14px 16px", border: "1px solid rgba(201,168,76,0.2)", marginTop: 8 }}>
-                <p style={{ fontSize: 12.5, color: "#9B7450", margin: 0, lineHeight: 1.55 }}>
+                <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.55 }}>
                   <strong style={{ color: "#C9A84C" }}>Tip:</strong> Click any field in the preview to edit it directly.
                 </p>
               </div>
@@ -290,7 +290,7 @@ export default function StationeryCustomizer() {
 
               {/* Colour palette */}
               <div>
-                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9B7450", margin: "0 0 14px" }}>Colour Palette</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px" }}>Colour Palette</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8 }}>
                   {COLOR_PALETTES.map((p, i) => (
                     <button key={i} onClick={() => setPalette(i)}
@@ -299,9 +299,9 @@ export default function StationeryCustomizer() {
                       <div style={{ height: 36, background: p.bg || "#F8F4EF", display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
                         {p.accent && <div style={{ width: 12, height: 12, borderRadius: "50%", background: p.accent }} />}
                         {p.text   && <div style={{ width: 8,  height: 8,  borderRadius: "50%", background: p.text }} />}
-                        {!p.accent && <span style={{ fontSize: 9, color: "#9B7450", fontFamily: font }}>Original</span>}
+                        {!p.accent && <span style={{ fontSize: 9, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>Original</span>}
                       </div>
-                      <div style={{ fontSize: 9, fontWeight: 700, color: palette === i ? "#C9A84C" : "#9B7450", padding: "4px 2px", background: "#FFFCF8", textAlign: "center", fontFamily: font }}>{p.label}</div>
+                      <div style={{ fontSize: 9, fontWeight: 700, color: palette === i ? "#C9A84C" : "rgba(107, 58, 31, 0.7)", padding: "4px 2px", background: "#FFFCF8", textAlign: "center", fontFamily: font }}>{p.label}</div>
                     </button>
                   ))}
                 </div>
@@ -309,13 +309,13 @@ export default function StationeryCustomizer() {
 
               {/* Font pair */}
               <div>
-                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9B7450", margin: "0 0 14px" }}>Font Style</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px" }}>Font Style</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {FONT_PAIRS.map((fp, i) => (
                     <button key={i} onClick={() => setFontIdx(i)}
                       style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", borderRadius: 10, border: fontIdx === i ? "2px solid #C9A84C" : "1.5px solid rgba(201,168,76,0.2)", background: fontIdx === i ? "rgba(201,168,76,0.06)" : "transparent", cursor: "pointer", fontFamily: font }}>
                       <span style={{ fontSize: 14, fontFamily: fp.script, color: "#2C1A0E" }}>Aa</span>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: fontIdx === i ? "#C9A84C" : "#9B7450" }}>{fp.label}</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: fontIdx === i ? "#C9A84C" : "rgba(107, 58, 31, 0.7)" }}>{fp.label}</span>
                       {fontIdx === i && <span style={{ fontSize: 10, color: "#C9A84C" }}>✓</span>}
                     </button>
                   ))}
@@ -324,11 +324,11 @@ export default function StationeryCustomizer() {
 
               {/* Text size */}
               <div>
-                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9B7450", margin: "0 0 14px" }}>Text Size</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px" }}>Text Size</h3>
                 <div style={{ display: "flex", gap: 8 }}>
                   {TEXT_SIZES.map((sz, i) => (
                     <button key={i} onClick={() => setSizeIdx(i)}
-                      style={{ flex: 1, padding: "11px 0", borderRadius: 10, border: sizeIdx === i ? "2px solid #C9A84C" : "1.5px solid rgba(201,168,76,0.2)", background: sizeIdx === i ? "rgba(201,168,76,0.08)" : "transparent", fontSize: sizeIdx === i ? 16 : 13, fontWeight: 700, color: sizeIdx === i ? "#C9A84C" : "#9B7450", cursor: "pointer", fontFamily: font }}>
+                      style={{ flex: 1, padding: "11px 0", borderRadius: 10, border: sizeIdx === i ? "2px solid #C9A84C" : "1.5px solid rgba(201,168,76,0.2)", background: sizeIdx === i ? "rgba(201,168,76,0.08)" : "transparent", fontSize: sizeIdx === i ? 16 : 13, fontWeight: 700, color: sizeIdx === i ? "#C9A84C" : "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontFamily: font }}>
                       {sz.label}
                     </button>
                   ))}
@@ -338,7 +338,7 @@ export default function StationeryCustomizer() {
               {/* Reset style */}
               <button
                 onClick={() => { setPalette(0); setFontIdx(0); setSizeIdx(1); }}
-                style={{ padding: "10px 0", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.2)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}
+                style={{ padding: "10px 0", borderRadius: 10, border: "1.5px solid rgba(201,168,76,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer" }}
               >
                 Reset to Default Style
               </button>
@@ -347,7 +347,7 @@ export default function StationeryCustomizer() {
 
           {/* ── Save & Share (always visible) ── */}
           <div style={{ borderTop: "1px solid rgba(201,168,76,0.12)", paddingTop: 20, display: "flex", flexDirection: "column", gap: 10 }}>
-            <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9B7450", margin: 0 }}>Save & Share</h3>
+            <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Save & Share</h3>
             <DownloadButton cardRef={cardRef} filename={`${template.id}-stationery`} />
             <ShareButton data={data} templateName={template.name} />
           </div>

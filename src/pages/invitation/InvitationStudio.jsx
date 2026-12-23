@@ -50,7 +50,7 @@ export default function InvitationStudio() {
         <div style={{ textAlign: "center", marginBottom: 36 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>Tendr Invitation Studio</p>
           <h1 style={{ fontSize: "clamp(1.9rem,4vw,2.7rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.02em", margin: "0 0 12px" }}>Create Your Invitation</h1>
-          <p style={{ fontSize: 15, color: "#9B7450" }}>95 designs, 5 for every occasion — matched to yours, Tendr-branded, ready to share.</p>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)" }}>95 designs, 5 for every occasion — matched to yours, Tendr-branded, ready to share.</p>
           <div style={{ width: 48, height: 3, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, margin: "16px auto 26px" }} />
           <input value={query} onChange={e => { setQuery(e.target.value); setOccasionId(null); }} placeholder="Search templates — e.g. 'royal', 'floral', 'minimal'…"
             style={{ width: "100%", maxWidth: 440, padding: "11px 16px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.25)", fontSize: 14, fontFamily: font, outline: "none" }} />
@@ -62,7 +62,7 @@ export default function InvitationStudio() {
           <>
             <button onClick={() => setOccasionId(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "#C47A2E", fontSize: 13, fontWeight: 700, marginBottom: 18, fontFamily: font }}>← All occasions</button>
             <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>{activeOccasion.icon} {activeOccasion.name}</h2>
-            <p style={{ fontSize: 13.5, color: "#9B7450", marginBottom: 24 }}>5 designs for this occasion</p>
+            <p style={{ fontSize: 13.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 24 }}>5 designs for this occasion</p>
             <TemplateGrid templates={activeTemplates} onPick={openTemplate} />
           </>
         ) : (
@@ -92,7 +92,7 @@ export default function InvitationStudio() {
 }
 
 function TemplateGrid({ templates, onPick, showOccasion }) {
-  if (!templates.length) return <p style={{ textAlign: "center", color: "#9B7450", padding: 40 }}>No templates matched — try a different search.</p>;
+  if (!templates.length) return <p style={{ textAlign: "center", color: "rgba(107, 58, 31, 0.7)", padding: 40 }}>No templates matched — try a different search.</p>;
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "center" }}>
       {templates.map(t => {
@@ -103,7 +103,7 @@ function TemplateGrid({ templates, onPick, showOccasion }) {
             <Thumb template={t} fieldSchema={getOccasionFields(t.occasionId)} />
             <span style={{ fontSize: 12.5, fontWeight: 700, color: "#2C1A0E", textAlign: "center" }}>{t.name}</span>
             {occ && <span style={{ fontSize: 10.5, color: "#C47A2E" }}>{occ.icon} {occ.name}</span>}
-            <span style={{ fontSize: 10.5, color: "#9B7450", textAlign: "center", lineHeight: 1.3 }}>{t.tagline}</span>
+            <span style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", lineHeight: 1.3 }}>{t.tagline}</span>
           </button>
         );
       })}

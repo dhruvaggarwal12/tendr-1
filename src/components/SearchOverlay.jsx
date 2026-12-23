@@ -177,9 +177,9 @@ export default function SearchOverlay({ isOpen, onClose }) {
             style={{ flex: 1, border: "none", outline: "none", fontSize: 16, fontFamily: font, color: "#2C1A0E", background: "transparent" }}
           />
           {q ? (
-            <button onClick={() => setQ("")} style={{ background: "none", border: "none", color: "#9B7450", fontSize: 18, cursor: "pointer", padding: 0, lineHeight: 1 }}>✕</button>
+            <button onClick={() => setQ("")} style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, cursor: "pointer", padding: 0, lineHeight: 1 }}>✕</button>
           ) : (
-            <button onClick={onClose} style={{ background: "none", border: "none", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font, padding: "2px 8px" }}>Cancel</button>
+            <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font, padding: "2px 8px" }}>Cancel</button>
           )}
         </div>
 
@@ -199,12 +199,12 @@ export default function SearchOverlay({ isOpen, onClose }) {
               style={{ width: "100%", textAlign: "left", padding: "14px 20px", border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(196,122,46,0.07)", fontFamily: font }}>
               <span style={{ fontSize: 16, color: "#C47A2E" }}>🔍</span>
               <span style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E" }}>{q}</span>
-              <span style={{ marginLeft: "auto", fontSize: 12, color: "#9B7450" }}>Search →</span>
+              <span style={{ marginLeft: "auto", fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Search →</span>
             </button>
             {/* Matching pages */}
             {filteredPages.length > 0 && (
               <div style={{ padding: "10px 20px 0" }}>
-                <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Pages</p>
+                <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Pages</p>
                 {filteredPages.map((p, i) => (
                   <button key={i}
                     onMouseDown={e => e.preventDefault()}
@@ -220,40 +220,40 @@ export default function SearchOverlay({ isOpen, onClose }) {
             {/* Matching vendor searches */}
             {filteredSuggestions.length > 0 && (
               <div style={{ padding: "10px 20px 0" }}>
-                <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Vendors</p>
+                <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Vendors</p>
                 {filteredSuggestions.map((s, i) => (
                   <button key={i}
                     onMouseDown={e => e.preventDefault()}
                     onClick={() => handleSuggestionClick(s.text)}
                     style={{ width: "100%", textAlign: "left", padding: "10px 0", border: "none", borderBottom: "1px solid rgba(196,122,46,0.05)", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, fontFamily: font }}>
-                    <span style={{ fontSize: 14, color: "#9B7450", width: 24, textAlign: "center" }}>↗</span>
+                    <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", width: 24, textAlign: "center" }}>↗</span>
                     <span style={{ fontSize: 14, color: "#3B2F2F" }}>{s.text}</span>
                   </button>
                 ))}
               </div>
             )}
             {filteredPages.length === 0 && filteredSuggestions.length === 0 && (
-              <div style={{ padding: "12px 20px", fontSize: 13, color: "#9B7450", fontFamily: font }}>Press Search to find vendors</div>
+              <div style={{ padding: "12px 20px", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>Press Search to find vendors</div>
             )}
           </div>
         ) : (
           <div>
             {/* Popular vendor searches */}
             <div style={{ padding: "16px 20px 0" }}>
-              <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Popular searches</p>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>Popular searches</p>
               {POPULAR_SEARCHES.map((s, i) => (
                 <button key={i}
                   onMouseDown={e => e.preventDefault()}
                   onClick={() => handleSuggestionClick(s.text)}
                   style={{ width: "100%", textAlign: "left", padding: "11px 0", border: "none", borderBottom: "1px solid rgba(196,122,46,0.06)", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, fontFamily: font }}>
-                  <span style={{ fontSize: 14, color: "#9B7450", width: 24, textAlign: "center" }}>↗</span>
+                  <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", width: 24, textAlign: "center" }}>↗</span>
                   <span style={{ fontSize: 14, color: "#3B2F2F" }}>{s.text}</span>
                 </button>
               ))}
             </div>
             {/* All pages */}
             <div style={{ padding: "16px 20px 0" }}>
-              <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>All Pages</p>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>All Pages</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                 {ALL_PAGES.map((p, i) => (
                   <button key={i}

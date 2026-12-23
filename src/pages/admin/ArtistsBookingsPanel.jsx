@@ -4,7 +4,7 @@ import { DOC_MARKER, DocComposer } from "../../utils/chatDocs";
 const F = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
 const INK = "#2C1A0E";
-const MUTED = "#9B7450";
+const MUTED = "rgba(107, 58, 31, 0.7)";
 
 function inr(n) { return `₹${Number(n || 0).toLocaleString("en-IN")}`; }
 

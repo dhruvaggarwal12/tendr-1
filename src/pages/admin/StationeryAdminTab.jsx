@@ -242,10 +242,10 @@ export default function StationeryAdminTab() {
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
         <div>
           <h2 style={{ fontSize: 22, fontWeight: 900, color: "#2C1A0E", margin: "0 0 4px" }}>💍 Wedding Stationery</h2>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Manage catalogue — edits save to database and reflect live on the stationery page.</p>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Manage catalogue — edits save to database and reflect live on the stationery page.</p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button onClick={handleReset} disabled={saving} style={{ padding: "8px 16px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", fontFamily: font }}>
+          <button onClick={handleReset} disabled={saving} style={{ padding: "8px 16px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", fontFamily: font }}>
             Reset to defaults
           </button>
           <button onClick={openAdd} style={{ padding: "8px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
@@ -257,9 +257,9 @@ export default function StationeryAdminTab() {
       {error && <div style={{ marginBottom: 16, padding: "10px 14px", background: "#fff5f5", border: "1px solid #fca5a5", borderRadius: 8, color: "#c0392b", fontSize: 13 }}>{error}</div>}
 
       {loading ? (
-        <div style={{ textAlign: "center", padding: "60px 20px", color: "#9B7450", fontSize: 14 }}>Loading catalogue…</div>
+        <div style={{ textAlign: "center", padding: "60px 20px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading catalogue…</div>
       ) : items.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "60px 20px", color: "#9B7450", background: "#FFFCF5", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.2)" }}>
+        <div style={{ textAlign: "center", padding: "60px 20px", color: "rgba(107, 58, 31, 0.7)", background: "#FFFCF5", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.2)" }}>
           <div style={{ fontSize: 36, marginBottom: 12 }}>💍</div>
           <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>No stationery items yet</div>
           <div style={{ fontSize: 13, marginBottom: 16 }}>Add items or click "Reset to defaults" to load the catalogue.</div>
@@ -348,12 +348,12 @@ export default function StationeryAdminTab() {
 
           {/* Pricing */}
           <div style={{ background: "rgba(196,122,46,0.04)", border: "1.5px solid rgba(196,122,46,0.12)", borderRadius: 10, padding: "12px 14px" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", marginBottom: 10 }}>Pricing</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 10 }}>Pricing</div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <div onClick={() => set("priceOnRequest", !form.priceOnRequest)} style={{ width: 36, height: 20, borderRadius: 100, background: form.priceOnRequest ? "#C47A2E" : "#e5e7eb", cursor: "pointer", position: "relative", flexShrink: 0, transition: "background 0.2s" }}>
                 <div style={{ position: "absolute", top: 2, left: form.priceOnRequest ? 18 : 2, width: 16, height: 16, borderRadius: "50%", background: "#fff", transition: "left 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.2)" }} />
               </div>
-              <span style={{ fontSize: 12, color: "#5a3a1a", fontWeight: 600 }}>Price on request (no fixed price)</span>
+              <span style={{ fontSize: 12, color: "#6B3A1F", fontWeight: 600 }}>Price on request (no fixed price)</span>
             </div>
             {!form.priceOnRequest && (
               <div className="stn-admin-price-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -402,7 +402,7 @@ export default function StationeryAdminTab() {
             >
               <div style={{ fontSize: 22, marginBottom: 4 }}>📷</div>
               <div style={{ fontSize: 12, fontWeight: 600, color: "#C47A2E" }}>{uploadingImg ? "Uploading…" : "Click to upload images"}</div>
-              <div style={{ fontSize: 10, color: "#9B7450" }}>JPG, PNG, WEBP — up to 6 images, 6MB each</div>
+              <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>JPG, PNG, WEBP — up to 6 images, 6MB each</div>
             </div>
             <input ref={fileInputRef} type="file" accept="image/*" multiple style={{ display: "none" }} onChange={handleFileSelect} />
             {formImages.length > 0 && (
@@ -425,11 +425,11 @@ export default function StationeryAdminTab() {
             <div onClick={() => set("available", !form.available)} style={{ width: 40, height: 22, borderRadius: 100, background: form.available ? "#C47A2E" : "#e5e7eb", cursor: "pointer", position: "relative", transition: "background 0.2s", flexShrink: 0 }}>
               <div style={{ position: "absolute", top: 3, left: form.available ? 21 : 3, width: 16, height: 16, borderRadius: "50%", background: "#fff", transition: "left 0.2s", boxShadow: "0 1px 4px rgba(0,0,0,0.2)" }} />
             </div>
-            <span style={{ fontSize: 13, color: "#5a3a1a", fontWeight: 600 }}>{form.available ? "Visible on Stationery page" : "Hidden from customers"}</span>
+            <span style={{ fontSize: 13, color: "#6B3A1F", fontWeight: 600 }}>{form.available ? "Visible on Stationery page" : "Hidden from customers"}</span>
           </div>
 
           <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
-            <button onClick={() => setMode("list")} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Cancel</button>
+            <button onClick={() => setMode("list")} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Cancel</button>
             <button onClick={handleSave} disabled={saving} style={{ flex: 2, padding: "11px", borderRadius: 10, border: "none", background: saving ? "#ccc" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: saving ? "not-allowed" : "pointer", fontFamily: font }}>
               {saving ? "Saving…" : editing ? "Save Changes" : "Add Item"}
             </button>
@@ -448,11 +448,11 @@ export default function StationeryAdminTab() {
             <div style={{ padding: "14px 16px 16px" }}>
               <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{form.category}</div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#1C1208", fontFamily: "'Cormorant Garamond', Georgia, serif", marginBottom: 4 }}>{form.name || "Item Name"}</div>
-              <div style={{ fontSize: 11, color: "#9B7450", marginBottom: 12, lineHeight: 1.4 }}>{form.tagline || "Tagline goes here"}</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginBottom: 12, lineHeight: 1.4 }}>{form.tagline || "Tagline goes here"}</div>
               <div style={{ fontSize: 11, fontWeight: 800, color: "#C9A84C", marginBottom: 2 }}>
                 {form.priceOnRequest ? "Price on request" : form.priceRange || (form.startingPrice ? `₹${Number(form.startingPrice).toLocaleString("en-IN")}` : "—")}
               </div>
-              <div style={{ fontSize: 9, color: "#9B7450" }}>+ printing & delivery charges</div>
+              <div style={{ fontSize: 9, color: "rgba(107, 58, 31, 0.7)" }}>+ printing & delivery charges</div>
             </div>
           </div>
         </div>
@@ -474,7 +474,7 @@ export default function StationeryAdminTab() {
 function Field({ label, children }) {
   return (
     <div>
-      <label style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", display: "block", marginBottom: 5 }}>{label}</label>
+      <label style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", display: "block", marginBottom: 5 }}>{label}</label>
       {children}
     </div>
   );

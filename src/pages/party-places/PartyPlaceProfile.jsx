@@ -198,11 +198,11 @@ export default function PartyPlaceProfile() {
                 </span>
                 <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <Stars rating={place.rating || 4.8} showNum />
-                  <span style={{ fontSize: 12, color: "#9B7450" }}>· {place.reviewCount || reviews.length} reviews</span>
+                  <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>· {place.reviewCount || reviews.length} reviews</span>
                 </span>
               </div>
               <h1 style={{ fontSize: "clamp(1.6rem,3.5vw,2.2rem)", fontWeight: 900, color: ink, margin: "0 0 6px", lineHeight: 1.1, letterSpacing: "-0.01em" }}>{place.name}</h1>
-              <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 14, color: "#7A5535" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 14, color: "#6B3A1F" }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 {place.location}
               </div>
@@ -217,7 +217,7 @@ export default function PartyPlaceProfile() {
                 place.checkOut && { icon: "🕙", v: `Check-out ${place.checkOut}` },
                 place.parking?.available && { icon: "🚗", v: `Parking (${place.parking.spots} spots)` },
               ].filter(Boolean).map(({ icon, v }) => (
-                <div key={v} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "#5a3a1a", background: "#fff", borderRadius: 100, padding: "7px 14px", border: "1.5px solid rgba(196,122,46,0.12)", fontWeight: 600 }}>
+                <div key={v} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "#6B3A1F", background: "#fff", borderRadius: 100, padding: "7px 14px", border: "1.5px solid rgba(196,122,46,0.12)", fontWeight: 600 }}>
                   <span>{icon}</span> {v}
                 </div>
               ))}
@@ -250,10 +250,10 @@ export default function PartyPlaceProfile() {
             {/* About */}
             <div style={{ background: "#fff", borderRadius: 18, padding: "20px 22px", border: "1.5px solid rgba(196,122,46,0.1)", marginBottom: 18 }}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: gold, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 10px" }}>About this place</h2>
-              <p style={{ fontSize: 14, color: "#5a3a1a", lineHeight: 1.75, margin: "0 0 16px" }}>{place.tagline}. A perfect setting for birthdays, anniversaries, corporate gatherings, and intimate celebrations across Delhi NCR.</p>
+              <p style={{ fontSize: 14, color: "#6B3A1F", lineHeight: 1.75, margin: "0 0 16px" }}>{place.tagline}. A perfect setting for birthdays, anniversaries, corporate gatherings, and intimate celebrations across Delhi NCR.</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                 {place.amenities?.map(a => (
-                  <div key={a} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#5a3a1a" }}>
+                  <div key={a} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#6B3A1F" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     {a}
                   </div>
@@ -278,7 +278,7 @@ export default function PartyPlaceProfile() {
                     <div key={label} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                       <span style={{ fontSize: 16, flexShrink: 0 }}>{icon}</span>
                       <div>
-                        <div style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>{label}</div>
+                        <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>{label}</div>
                         <div style={{ fontSize: 12.5, fontWeight: 700, color: pos === true ? "#16a34a" : pos === false ? "#dc2626" : ink, marginTop: 1 }}>{v}</div>
                       </div>
                     </div>
@@ -291,7 +291,7 @@ export default function PartyPlaceProfile() {
             <div style={{ marginBottom: 18 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
                 <h2 style={{ fontSize: 18, fontWeight: 900, color: ink, margin: 0 }}>Build your event</h2>
-                <span style={{ fontSize: 12, color: selectedCount === 0 ? "#9B7450" : "#16a34a", fontWeight: 700, background: selectedCount === 0 ? "rgba(155,116,80,0.1)" : "rgba(22,163,74,0.1)", borderRadius: 100, padding: "4px 12px" }}>
+                <span style={{ fontSize: 12, color: selectedCount === 0 ? "rgba(107, 58, 31, 0.7)" : "#16a34a", fontWeight: 700, background: selectedCount === 0 ? "rgba(155,116,80,0.1)" : "rgba(22,163,74,0.1)", borderRadius: 100, padding: "4px 12px" }}>
                   {selectedCount === 0 ? "Select at least 1 package" : `${selectedCount} package${selectedCount > 1 ? "s" : ""} selected`}
                 </span>
               </div>
@@ -309,7 +309,7 @@ export default function PartyPlaceProfile() {
                         <div style={{ width: 38, height: 38, borderRadius: 11, background: cfg.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 20 }}>{cfg.icon}</div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 14, fontWeight: 800, color: ink }}>{cat}</div>
-                          <div style={{ fontSize: 11.5, color: "#9B7450", marginTop: 1 }}>{cfg.desc}</div>
+                          <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 1 }}>{cfg.desc}</div>
                         </div>
                         {selPkg && (
                           <span style={{ fontSize: 11, fontWeight: 700, color: "#15803d", background: "rgba(21,128,61,0.1)", borderRadius: 100, padding: "3px 10px", flexShrink: 0 }}>✓ {selPkg.name}</span>
@@ -336,7 +336,7 @@ export default function PartyPlaceProfile() {
                                   </div>
                                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                                     {pkg.includes.map((item, i) => (
-                                      <span key={i} style={{ fontSize: 11, color: "#7A5535", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "2px 9px" }}>{item}</span>
+                                      <span key={i} style={{ fontSize: 11, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 100, padding: "2px 9px" }}>{item}</span>
                                     ))}
                                   </div>
                                 </div>
@@ -355,7 +355,7 @@ export default function PartyPlaceProfile() {
               <h2 style={{ fontSize: 15, fontWeight: 800, color: gold, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 12px" }}>Rules & Regulations</h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                 {place.rules?.map((rule, i) => (
-                  <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13, color: "#5a3a1a" }}>
+                  <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13, color: "#6B3A1F" }}>
                     <span style={{ color: "#D97706", fontWeight: 700, flexShrink: 0, marginTop: 1 }}>⚠</span> {rule}
                   </div>
                 ))}
@@ -369,7 +369,7 @@ export default function PartyPlaceProfile() {
                   <h2 style={{ fontSize: 20, fontWeight: 900, color: ink, margin: "0 0 6px" }}>Guest Reviews</h2>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <Stars rating={place.rating || 4.8} size={16} showNum />
-                    <span style={{ fontSize: 13, color: "#9B7450" }}>· {reviews.length} reviews</span>
+                    <span style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>· {reviews.length} reviews</span>
                   </div>
                 </div>
                 <button onClick={() => setShowReviewForm(v => !v)}
@@ -412,11 +412,11 @@ export default function PartyPlaceProfile() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 800, color: ink }}>{r.name}</div>
-                        <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2 }}>{r.date}</div>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{r.date}</div>
                       </div>
                       <Stars rating={r.rating} size={13} />
                     </div>
-                    <p style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.65, margin: 0 }}>{r.text}</p>
+                    <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.65, margin: 0 }}>{r.text}</p>
                   </div>
                 ))}
               </div>
@@ -436,10 +436,10 @@ export default function PartyPlaceProfile() {
               {/* Price breakdown */}
               <div style={{ padding: "16px 20px 0" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5a3a1a" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F" }}>
                     <span>Venue / Room</span><span style={{ fontWeight: 700 }}>{fmt(place.roomPrice)}</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5a3a1a" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F" }}>
                     <span>Service charges</span><span style={{ fontWeight: 700 }}>{fmt(place.serviceCharge)}</span>
                   </div>
                   {Object.entries(selectedPkgs).map(([cat, pkgId]) => {
@@ -447,7 +447,7 @@ export default function PartyPlaceProfile() {
                     const pkg = place.packages[cat]?.find(p => p.id === pkgId);
                     if (!pkg) return null;
                     return (
-                      <div key={cat} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5a3a1a" }}>
+                      <div key={cat} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F" }}>
                         <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
                           <span>{SVC_CONFIG[cat]?.icon}</span> {pkg.name}
                         </span>
@@ -462,7 +462,7 @@ export default function PartyPlaceProfile() {
                 </div>
 
                 {selectedCount === 0 && (
-                  <div style={{ fontSize: 11.5, color: "#9B7450", background: "rgba(196,122,46,0.07)", borderRadius: 10, padding: "9px 12px", marginBottom: 14, textAlign: "center" }}>
+                  <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", background: "rgba(196,122,46,0.07)", borderRadius: 10, padding: "9px 12px", marginBottom: 14, textAlign: "center" }}>
                     ↑ Add at least 1 service package above
                   </div>
                 )}
@@ -484,7 +484,7 @@ export default function PartyPlaceProfile() {
             {/* Trust chips */}
             <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
               {["Free cancellation (7 days)", "Instant response", "Verified space"].map(t => (
-                <div key={t} style={{ fontSize: 11, color: "#5a3a1a", background: "#fff", border: "1.5px solid rgba(196,122,46,0.12)", borderRadius: 100, padding: "4px 11px", fontWeight: 600 }}>✓ {t}</div>
+                <div key={t} style={{ fontSize: 11, color: "#6B3A1F", background: "#fff", border: "1.5px solid rgba(196,122,46,0.12)", borderRadius: 100, padding: "4px 11px", fontWeight: 600 }}>✓ {t}</div>
               ))}
             </div>
           </div>
@@ -494,7 +494,7 @@ export default function PartyPlaceProfile() {
       {/* ── Mobile sticky bottom bar ── */}
       <div className="ppp-mob-book" style={{ position: "fixed", bottom: "calc(60px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, background: "#fff", borderTop: "1.5px solid rgba(196,122,46,0.12)", padding: "12px 20px", zIndex: 100000, alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <div>
-          <div style={{ fontSize: 11, color: "#9B7450" }}>Total</div>
+          <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Total</div>
           <div style={{ fontSize: 18, fontWeight: 900, color: gold }}>{fmt(grandTotal)}</div>
         </div>
         <button onClick={() => setShowBookForm(true)}
@@ -525,9 +525,9 @@ export default function PartyPlaceProfile() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
               <div>
                 <h2 style={{ fontSize: 17, fontWeight: 900, color: ink, margin: "0 0 2px" }}>Almost there!</h2>
-                <p style={{ fontSize: 11.5, color: "#9B7450", margin: 0 }}>{place.name} · {fmt(grandTotal)} total</p>
+                <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>{place.name} · {fmt(grandTotal)} total</p>
               </div>
-              <button onClick={() => setShowBookForm(false)} style={{ background: "none", border: "none", fontSize: 22, cursor: "pointer", color: "#9B7450", lineHeight: 1 }}>✕</button>
+              <button onClick={() => setShowBookForm(false)} style={{ background: "none", border: "none", fontSize: 22, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", lineHeight: 1 }}>✕</button>
             </div>
             <form onSubmit={openBookWA} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[

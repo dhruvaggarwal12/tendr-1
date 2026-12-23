@@ -67,7 +67,7 @@ export default function PerformerSuggestions({ wrapStyle = {} }) {
           <div style={{ fontSize: 13.5, fontWeight: 800, color: '#2C1A0E', marginBottom: 2 }}>
             Want live performance at your event?
           </div>
-          <div style={{ fontSize: 12, color: '#9B7450' }}>
+          <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>
             Singers, bands, anchors, choreographers &amp; more
           </div>
         </div>

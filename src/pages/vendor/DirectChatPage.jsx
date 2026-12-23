@@ -55,7 +55,7 @@ function ConfirmOrderModal({ onConfirm, onClose }) {
     <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }} onClick={onClose}>
       <div onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, width: "100%", maxWidth: 360, padding: 20, fontFamily: font }}>
         <div style={{ fontSize: 16, fontWeight: 800, color: INK, marginBottom: 4 }}>Confirm Order</div>
-        <div style={{ fontSize: 12.5, color: "#9B7450", marginBottom: 16 }}>Logs this straight into your Work tab as a confirmed job.</div>
+        <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>Logs this straight into your Work tab as a confirmed job.</div>
         <div style={{ marginBottom: 10 }}>
           <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Price (₹) *</label>
           <input type="number" min="0" style={inp} value={amount} onChange={e => setAmount(e.target.value)} placeholder="e.g. 25000" autoFocus />
@@ -197,7 +197,7 @@ export default function VendorDirectChatPage() {
   };
 
   if (error) {
-    return <div style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, color: "#9B7450" }}>{error}</div>;
+    return <div style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, color: "rgba(107, 58, 31, 0.7)" }}>{error}</div>;
   }
 
   return (
@@ -207,9 +207,9 @@ export default function VendorDirectChatPage() {
         <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(196,122,46,0.14)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: GOLD }}>{visitorName.charAt(0).toUpperCase()}</div>
         <div>
           <div style={{ fontWeight: 700, color: INK, fontSize: 14.5 }}>{visitorName}</div>
-          <div style={{ fontSize: 11, color: connected ? "#16A34A" : "#9B7450" }}>{connected ? "● Connected" : "○ Connecting…"}</div>
+          <div style={{ fontSize: 11, color: connected ? "#16A34A" : "rgba(107, 58, 31, 0.7)" }}>{connected ? "● Connected" : "○ Connecting…"}</div>
         </div>
-        <div style={{ fontSize: 10.5, color: "#9B7450", textAlign: "right" }}>Direct Chat<br/>Profile Share</div>
+        <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", textAlign: "right" }}>Direct Chat<br/>Profile Share</div>
         <ChatSafetyMenu conversationId={conversationId} token={token} otherPartyName={visitorName} blocked={myBlocked} accent={GOLD}
           onBlockChange={(v) => setConvo((c) => (c ? { ...c, blockedByVendor: v } : c))} />
       </div>
@@ -221,7 +221,7 @@ export default function VendorDirectChatPage() {
       )}
 
       <div style={{ flex: 1, overflowY: "auto", padding: "16px", display: "flex", flexDirection: "column", gap: 10 }}>
-        {messages.length === 0 && <div style={{ textAlign: "center", color: "#9B7450", fontSize: 13, marginTop: 40 }}>No messages yet. Say hello, or send a quote to get started.</div>}
+        {messages.length === 0 && <div style={{ textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, marginTop: 40 }}>No messages yet. Say hello, or send a quote to get started.</div>}
         {messages.map((msg, i) => {
           const isVendor = msg.sender === "vendor";
           const doc = parseDocMessage(msg.content);

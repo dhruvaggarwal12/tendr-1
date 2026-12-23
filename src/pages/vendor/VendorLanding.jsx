@@ -153,7 +153,7 @@ export default function VendorLanding() {
     : `Find verified ${parsed.serviceType.toLowerCase()}s in ${parsed.city} on Tendr. Real photos, transparent pricing, and customer reviews.`;
 
   return (
-    <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, color: "#9B7450", fontSize: 14 }}>
+    <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>
       <SEO title={title} description={description} path={`/${slug}`} />
       Taking you there…
     </div>

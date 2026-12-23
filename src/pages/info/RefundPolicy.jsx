@@ -54,7 +54,7 @@ export default function RefundPolicy() {
           <h1 className="rp-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 300, color: "#2C1A0E", margin: "0 0 16px", lineHeight: 1.15 }}>
             Refund <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Policy</em>
           </h1>
-          <p className="rp-in-2" style={{ fontSize: 17, color: "#7A5535", maxWidth: 520, margin: "0 auto", lineHeight: 1.65 }}>
+          <p className="rp-in-2" style={{ fontSize: 17, color: "#6B3A1F", maxWidth: 520, margin: "0 auto", lineHeight: 1.65 }}>
             We strive to be fair to both our customers and vendors. Here's exactly how our refund process works.
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function RefundPolicy() {
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {REFUND_TIERS.map(({ timing, refund, color, bg, border }) => (
               <div key={timing} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: 14, padding: "16px 20px", border: "1.5px solid rgba(139,69,19,0.08)", boxShadow: "0 2px 10px rgba(139,69,19,0.05)", gap: 16 }}>
-                <span style={{ fontSize: 15, color: "#5a3a1a", fontWeight: 500 }}>{timing}</span>
+                <span style={{ fontSize: 15, color: "#6B3A1F", fontWeight: 500 }}>{timing}</span>
                 <span style={{ fontSize: 14, fontWeight: 700, color, background: bg, border: `1px solid ${border}`, borderRadius: 100, padding: "4px 14px", whiteSpace: "nowrap", flexShrink: 0 }}>{refund}</span>
               </div>
             ))}
@@ -91,7 +91,7 @@ export default function RefundPolicy() {
         {/* Processing */}
         <section style={{ background: "linear-gradient(135deg, #FFF8F2, #F5E6CC)", borderRadius: 18, padding: "28px 28px", border: "1.5px solid rgba(196,122,46,0.2)" }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 12px" }}>Processing</h2>
-          <p style={{ fontSize: 15, color: "#5a3a1a", lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: 15, color: "#6B3A1F", lineHeight: 1.7, margin: 0 }}>
             All refunds are processed within <strong>5–7 business days</strong> and issued to the original payment method. Processing fees are non-refundable. For any queries, contact us at{" "}
             <a href="mailto:contact@tendr.co.in" style={{ color: "#C47A2E", fontWeight: 600, textDecoration: "none" }}>contact@tendr.co.in</a>.
           </p>

@@ -18,7 +18,7 @@
   --color-gold: #C47A2E;
   --color-gold-light: #CCAB4A;
   --color-text-dark: #2C1A0E;
-  --color-text-muted: #6B3A1F; /* canonical — legacy near-duplicates still in use: #9B7450, #7A5535, #5a3a1a */
+  --color-text-muted: #6B3A1F; /* canonical — the 3 near-duplicate browns formerly scattered across the codebase were merged into this */
   --color-surface: #FFFCF5;
   --color-bg-start: #FAF5EE;
   --color-bg-mid: #FDF8F1;
@@ -528,7 +528,7 @@ h2:not([data-ui-heading]) {
 .adm-section-title {
   font-size: 13px;
   font-weight: 800;
-  color: #7A5535;
+  color: #6B3A1F;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-family: 'Outfit', sans-serif;

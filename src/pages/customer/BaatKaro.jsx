@@ -165,7 +165,7 @@ export default function BaatKaro() {
           padding: 7px 16px; border-radius: 100px;
           border: 1.5px solid rgba(196,122,46,0.28);
           background: rgba(196,122,46,0.05);
-          color: #7A5535; font-size: 12.5px; font-weight: 600;
+          color: #6B3A1F; font-size: 12.5px; font-weight: 600;
           cursor: pointer; white-space: nowrap; flex-shrink: 0;
           transition: background 0.15s, border-color 0.15s;
           font-family: inherit;
@@ -200,7 +200,7 @@ export default function BaatKaro() {
             Baat <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Karo</em>
           </h1>
 
-          <p className="bk-in-2" style={{ fontSize: 15, color: "#7A5535", margin: "0 auto", lineHeight: 1.65, maxWidth: 400 }}>
+          <p className="bk-in-2" style={{ fontSize: 15, color: "#6B3A1F", margin: "0 auto", lineHeight: 1.65, maxWidth: 400 }}>
             {fromBookVendors ? (
               <>Koi form nahi, koi listing scroll nahi — seedha bata do kya chahiye.<br />Hum sahi vendor tak pahuncha denge.</>
             ) : (
@@ -246,7 +246,7 @@ export default function BaatKaro() {
                 </span>
                 <button
                   onClick={() => { setRefPhotos([]); try { sessionStorage.removeItem("gh_chat_photos"); } catch {} }}
-                  style={{ fontSize: 11, color: "#9B7450", background: "none", border: "none", cursor: "pointer", padding: "0 2px" }}
+                  style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", padding: "0 2px" }}
                 >
                   Clear all
                 </button>
@@ -261,10 +261,10 @@ export default function BaatKaro() {
                     />
                     <button
                       onClick={() => setRefPhotos(prev => prev.filter((_, idx) => idx !== i))}
-                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "#9B7450", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
+                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
                     >✕</button>
                     {p.name && (
-                      <div style={{ fontSize: 9, color: "#7A5535", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
+                      <div style={{ fontSize: 9, color: "#6B3A1F", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
                     )}
                   </div>
                 ))}
@@ -297,7 +297,7 @@ export default function BaatKaro() {
               onFocus={e => e.target.style.borderColor = "#C47A2E"}
               onBlur={e => e.target.style.borderColor = "rgba(196,122,46,0.3)"}
             />
-            <span style={{ position: "absolute", bottom: 10, right: 12, fontSize: 11, color: "#9B7450" }}>
+            <span style={{ position: "absolute", bottom: 10, right: 12, fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>
               {charCount} chars
             </span>
           </div>
@@ -305,7 +305,7 @@ export default function BaatKaro() {
 
         {/* Suggestion chips — horizontal scrollable */}
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 10px" }}>
+          <p style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 10px" }}>
             {fromBookVendors ? "Message like you'd send a vendor" : "Try an example"}
           </p>
           <div style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none", paddingBottom: 4 }}>
@@ -327,7 +327,7 @@ export default function BaatKaro() {
             borderRadius: 14,
             border: "none",
             background: text.trim() && !sending ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "rgba(196,122,46,0.12)",
-            color: text.trim() && !sending ? "#fff" : "#9B7450",
+            color: text.trim() && !sending ? "#fff" : "rgba(107, 58, 31, 0.7)",
             fontSize: 16,
             fontWeight: 800,
             fontFamily: font,
@@ -343,7 +343,7 @@ export default function BaatKaro() {
           {sending ? "Sending…" : !token ? "Sign in & Send →" : "Send →"}
         </button>
 
-        <p style={{ textAlign: "center", fontSize: 12, color: "#9B7450", marginTop: 10 }}>
+        <p style={{ textAlign: "center", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 10 }}>
           Tendr Team is reviewing your message — track it under My Chats.
         </p>
       </div>

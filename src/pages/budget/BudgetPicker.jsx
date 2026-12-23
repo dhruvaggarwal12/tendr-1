@@ -73,7 +73,7 @@ export default function BudgetPicker() {
         <div style={{ textAlign: "center", marginBottom: 44 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>Planning Tool</p>
           <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.02em", margin: "0 0 12px" }}>What are you planning?</h1>
-          <p style={{ fontSize: 15, color: "#9B7450" }}>Select your event type and we'll help you allocate your budget smartly.</p>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)" }}>Select your event type and we'll help you allocate your budget smartly.</p>
           <div style={{ width: 48, height: 3, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, margin: "16px auto 0" }} />
         </div>
 
@@ -88,7 +88,7 @@ export default function BudgetPicker() {
               <span style={{ fontSize: 34 }}>{icon}</span>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>{label}</div>
-                <div style={{ fontSize: 12, color: "#9B7450" }}>{desc}</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{desc}</div>
               </div>
             </button>
           ))}
@@ -98,7 +98,7 @@ export default function BudgetPicker() {
         <div style={{ marginTop: 48, background: "#FFFCF5", borderRadius: 20, padding: "28px 28px 24px", border: "1.5px solid rgba(196,122,46,0.15)", boxShadow: "0 4px 20px rgba(139,69,19,0.07)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
             <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C47A2E", margin: 0 }}>Sample Output</p>
-            <span style={{ fontSize: 11, color: "#9B7450", background: "rgba(196,122,46,0.08)", padding: "3px 10px", borderRadius: 20 }}>Birthday · ₹1,00,000</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "rgba(196,122,46,0.08)", padding: "3px 10px", borderRadius: 20 }}>Birthday · ₹1,00,000</span>
           </div>
           <p style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", margin: "6px 0 20px" }}>Here's how your budget gets split</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -113,7 +113,7 @@ export default function BudgetPicker() {
               <div key={label}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
                   <span style={{ fontSize: 13, color: "#2C1A0E", fontWeight: 600 }}>{label}</span>
-                  <span style={{ fontSize: 13, color: "#9B7450", fontVariantNumeric: "tabular-nums" }}>{amount} <span style={{ color: "#C47A2E", fontWeight: 700 }}>({pct}%)</span></span>
+                  <span style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontVariantNumeric: "tabular-nums" }}>{amount} <span style={{ color: "#C47A2E", fontWeight: 700 }}>({pct}%)</span></span>
                 </div>
                 <div style={{ height: 6, background: "rgba(196,122,46,0.12)", borderRadius: 100, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: `${pct * (100 / 28)}%`, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100 }} />
@@ -121,26 +121,26 @@ export default function BudgetPicker() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: "#9B7450", marginTop: 16, marginBottom: 0 }}>Select your event type above to get a personalised split →</p>
+          <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 16, marginBottom: 0 }}>Select your event type above to get a personalised split →</p>
         </div>
 
         {/* Static content for SEO */}
         <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }} className="seo-content-grid">
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "24px 22px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>Planning an event in Delhi NCR?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Event costs in Delhi NCR vary widely by venue zone, season, and service tier. Venues in South Delhi and Gurugram typically cost 20–40% more than equivalent spaces in Noida or East Delhi. Use our budget tool to plan realistic splits before you start talking to vendors.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Event costs in Delhi NCR vary widely by venue zone, season, and service tier. Venues in South Delhi and Gurugram typically cost 20–40% more than equivalent spaces in Noida or East Delhi. Use our budget tool to plan realistic splits before you start talking to vendors.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "24px 22px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>Why budget before booking?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Most overspending happens in the first 3 vendor meetings — before a budget is set. Knowing your decoration limit before calling a decorator prevents upselling. Our tool gives you a category-wise cap so every conversation starts from a position of clarity.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Most overspending happens in the first 3 vendor meetings — before a budget is set. Knowing your decoration limit before calling a decorator prevents upselling. Our tool gives you a category-wise cap so every conversation starts from a position of clarity.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "24px 22px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>How much does a birthday party cost?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>A home birthday for 30–50 guests in Delhi typically runs ₹25,000–₹55,000. A banquet hall birthday for 100 guests with basic catering and balloon decor runs ₹75,000–₹1,20,000. Premium themes, live entertainment, or photobooth add-ons push costs to ₹1,50,000+.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>A home birthday for 30–50 guests in Delhi typically runs ₹25,000–₹55,000. A banquet hall birthday for 100 guests with basic catering and balloon decor runs ₹75,000–₹1,20,000. Premium themes, live entertainment, or photobooth add-ons push costs to ₹1,50,000+.</p>
           </div>
           <div style={{ background: "#FFFCF5", borderRadius: 16, padding: "24px 22px", border: "1.5px solid rgba(196,122,46,0.1)" }}>
             <h2 style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>What's a good contingency buffer?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Always keep 8–12% of your total budget unallocated. Last-minute additions — an extra catering tray, a power backup generator, an urgent costume — are almost inevitable. Events rarely run exactly to plan; budgets that leave no room get blown on the day.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Always keep 8–12% of your total budget unallocated. Last-minute additions — an extra catering tray, a power backup generator, an urgent costume — are almost inevitable. Events rarely run exactly to plan; budgets that leave no room get blown on the day.</p>
           </div>
         </div>
       </div>

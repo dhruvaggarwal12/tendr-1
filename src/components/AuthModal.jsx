@@ -57,7 +57,7 @@ const inputStyle = {
   transition: "border-color 0.18s",
 };
 const labelStyle = {
-  display: "block", fontSize: 11.5, fontWeight: 700, color: "#7A5535",
+  display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F",
   marginBottom: 5, fontFamily: font, textTransform: "uppercase", letterSpacing: "0.04em",
 };
 
@@ -304,7 +304,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
           {/* Close */}
           <button
             onClick={() => { if (!isBusy) onClose?.(); }}
-            style={{ position: "absolute", top: 8, right: 8, width: 40, height: 40, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
+            style={{ position: "absolute", top: 8, right: 8, width: 40, height: 40, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
           >✕</button>
 
           {/* Logo */}
@@ -322,7 +322,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
                   flex: 1, padding: "7px 0", borderRadius: 9, border: "none", cursor: "pointer", fontFamily: font,
                   fontSize: 12.5, fontWeight: 700, transition: "all 0.18s",
                   background: (mode === "signup") === isSignup ? "#FFFCF5" : "transparent",
-                  color: (mode === "signup") === isSignup ? BROWN : "#9B7450",
+                  color: (mode === "signup") === isSignup ? BROWN : "rgba(107, 58, 31, 0.7)",
                   boxShadow: (mode === "signup") === isSignup ? "0 1px 6px rgba(44,26,14,0.12)" : "none",
                 }}
               >
@@ -355,7 +355,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
                 {isBusy ? "Creating account…" : "Complete Sign Up"}
               </button>
               <button type="button" onClick={() => { setSocialPhoneStep(null); setSocialPhone(""); setLocalError(""); }}
-                style={{ background: "none", border: "none", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center", padding: "4px 0" }}>
+                style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center", padding: "4px 0" }}>
                 ← Back
               </button>
             </div>
@@ -399,7 +399,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
             {/* Divider */}
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
               <div style={{ flex: 1, height: 1, background: "rgba(139,69,19,0.12)" }} />
-              <span style={{ fontSize: 11.5, color: "#9B7450", fontWeight: 600 }}>or</span>
+              <span style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>or</span>
               <div style={{ flex: 1, height: 1, background: "rgba(139,69,19,0.12)" }} />
             </div>
 
@@ -423,7 +423,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
                       style={{ ...inputStyle, paddingRight: 40, borderColor: passwordError ? "#C0392B" : focused === "password" ? GOLD : "rgba(139,69,19,0.22)" }}
                       placeholder="Enter your password" disabled={isBusy} required />
                     <button type="button" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}
-                      style={{ position: "absolute", right: 11, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9B7450", display: "flex", padding: 0 }}>
+                      style={{ position: "absolute", right: 11, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", display: "flex", padding: 0 }}>
                       <EyeIcon open={showPassword} />
                     </button>
                   </div>
@@ -468,7 +468,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
                     style={{ ...inputStyle, paddingRight: 40, borderColor: passwordError ? "#C0392B" : focused === "password" ? GOLD : "rgba(139,69,19,0.22)" }}
                     placeholder="Minimum 8 characters" disabled={isBusy} required />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} tabIndex={-1}
-                    style={{ position: "absolute", right: 11, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9B7450", display: "flex", padding: 0 }}>
+                    style={{ position: "absolute", right: 11, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", display: "flex", padding: 0 }}>
                     <EyeIcon open={showPassword} />
                   </button>
                 </div>
@@ -499,13 +499,13 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
             <button
               type="button"
               onClick={() => { if (!isBusy) onClose?.(); }}
-              style={{ display: "block", width: "100%", marginTop: 12, padding: "9px", background: "none", border: "none", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center" }}
+              style={{ display: "block", width: "100%", marginTop: 12, padding: "9px", background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, textAlign: "center" }}
             >
               Skip for now
             </button>
           )}
           {!socialPhoneStep && (
-            <p style={{ marginTop: 12, fontSize: 12, color: "#9B7450", textAlign: "center" }}>
+            <p style={{ marginTop: 12, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", textAlign: "center" }}>
               Serving Delhi · Noida · Greater Noida · Ghaziabad
             </p>
           )}

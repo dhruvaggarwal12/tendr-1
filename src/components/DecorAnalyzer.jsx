@@ -135,7 +135,7 @@ function ZoneCard({ zone, index }) {
         </div>
         <div style={{ display: "flex", gap: 5, flexShrink: 0, alignItems: "center" }}>
           <span style={{ fontSize: 10.5, fontWeight: 700, padding: "2px 8px", borderRadius: 20, background: imp.bg, color: imp.color }}>{zone.impact}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </div>
@@ -145,7 +145,7 @@ function ZoneCard({ zone, index }) {
           <div style={{ fontSize: 12.5, color: "#4A2810", lineHeight: 1.6, marginBottom: 10 }}>{zone.details}</div>
           {zone.betterThan && (
             <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.5, padding: "8px 10px", borderRadius: 8, background: "rgba(28,9,0,0.03)", borderLeft: "2px solid rgba(196,122,46,0.25)", marginBottom: 10 }}>
-              <span style={{ fontWeight: 700, color: "#9B7450" }}>vs. alternatives: </span>{zone.betterThan}
+              <span style={{ fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>vs. alternatives: </span>{zone.betterThan}
             </div>
           )}
           <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
@@ -735,7 +735,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
           <button onClick={() => toggleSection("zones")}
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "none", border: "none", cursor: "pointer", padding: "0 0 10px", fontFamily: F }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.12em" }}>{isMatch ? `Where it goes in your venue (${a.decorZones.length})` : `Decoration zones (${a.decorZones.length})`}</div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.zones ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.zones ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           {expandSection.zones && (
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
@@ -751,7 +751,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
           <button onClick={() => toggleSection("lighting")}
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "none", border: "none", cursor: "pointer", padding: "0 0 10px", fontFamily: F }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.12em" }}>Lighting suggestions</div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.lighting ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.lighting ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           {expandSection.lighting && (
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
@@ -772,7 +772,7 @@ export default function DecorAnalyzer({ onClose, initialEventType = "", compact 
           <button onClick={() => toggleSection("tips")}
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "none", border: "none", cursor: "pointer", padding: "0 0 10px", fontFamily: F }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.12em" }}>Pro tips</div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.tips ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ transform: expandSection.tips ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           {expandSection.tips && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>

@@ -381,7 +381,7 @@ const VendorDetailsPage = () => {
         <div style={{ textAlign: "center", maxWidth: 400 }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Couldn't load vendor</h2>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 24px", lineHeight: 1.6 }}>{error}</p>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.6 }}>{error}</p>
           <button onClick={() => navigate("/listings")}
             style={{ padding: "11px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
             Back to Listings
@@ -397,7 +397,7 @@ const VendorDetailsPage = () => {
         <div style={{ textAlign: "center", maxWidth: 400 }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Vendor not found</h2>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 24px", lineHeight: 1.6 }}>This vendor may have been removed or the link is incorrect.</p>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.6 }}>This vendor may have been removed or the link is incorrect.</p>
           <button onClick={() => navigate("/listings")}
             style={{ padding: "11px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
             Browse Vendors
@@ -678,14 +678,14 @@ const VendorDetailsPage = () => {
 
   // Category field icons — inline SVG helpers, stroke="currentColor" → coloured by parent
   const fic = (children) => (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5535" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B3A1F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
   );
   const FIELD_ICONS = {
     cuisine:              fic(<><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></>),
     serviceStyle:         fic(<><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></>),
     menuType:             fic(<><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></>),
     beveragesIncluded:    fic(<><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></>),
-    typesOfDecoration:    fic(<><circle cx="13.5" cy="6.5" r=".5" fill="#7A5535"/><circle cx="17.5" cy="10.5" r=".5" fill="#7A5535"/><circle cx="8.5" cy="7.5" r=".5" fill="#7A5535"/><circle cx="6.5" cy="12.5" r=".5" fill="#7A5535"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.47-1.125-.29-.289-.47-.688-.47-1.125A1.64 1.64 0 0 1 14.828 17h1.93C19.858 17 22 14.858 22 12 22 6.477 17.523 2 12 2z"/></>),
+    typesOfDecoration:    fic(<><circle cx="13.5" cy="6.5" r=".5" fill="#6B3A1F"/><circle cx="17.5" cy="10.5" r=".5" fill="#6B3A1F"/><circle cx="8.5" cy="7.5" r=".5" fill="#6B3A1F"/><circle cx="6.5" cy="12.5" r=".5" fill="#6B3A1F"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.47-1.125-.29-.289-.47-.688-.47-1.125A1.64 1.64 0 0 1 14.828 17h1.93C19.858 17 22 14.858 22 12 22 6.477 17.523 2 12 2z"/></>),
     venueCoverage:        fic(<><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 3l8 6H4l8-6z"/></>),
     themes:               fic(<><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></>),
     setup:                fic(<><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></>),
@@ -917,14 +917,14 @@ const VendorDetailsPage = () => {
             </button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 14, color: "#7A5535" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 14, color: "#6B3A1F" }}>
               <MapPin size={14} color="#C47A2E" /> {primaryCity}{stateName ? ", " + stateName : ""}
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, fontWeight: 700, color: "#15803d", background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 100, padding: "3px 10px" }}>
               ✓ Verified
             </span>
             {yearsOfExperience != null && (
-              <span style={{ fontSize: 14, color: "#7A5535" }}>🗓️ {yearsOfExperience} yrs in business</span>
+              <span style={{ fontSize: 14, color: "#6B3A1F" }}>🗓️ {yearsOfExperience} yrs in business</span>
             )}
           </div>
         </div>
@@ -1064,13 +1064,13 @@ const VendorDetailsPage = () => {
                     );
                   })()}
               </div>
-              {!isDirectLink && <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
+              {!isDirectLink && <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
               {/* Contact directly — only on direct link visits */}
               {isDirectLink && vendor?.phoneNumber && (
                 <div style={{ marginBottom: 10 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                     <div style={{ flex: 1, height: 1, background: "rgba(196,122,46,0.12)" }} />
-                    <span style={{ fontSize: 10, color: "#9B7450", fontWeight: 500, whiteSpace: "nowrap" }}>or contact directly</span>
+                    <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500, whiteSpace: "nowrap" }}>or contact directly</span>
                     <div style={{ flex: 1, height: 1, background: "rgba(196,122,46,0.12)" }} />
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>
@@ -1089,9 +1089,9 @@ const VendorDetailsPage = () => {
                 </div>
               )}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
-                {totalEventsCompleted > 0 && <span style={{ fontSize: 11, color: "#7A5535", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{totalEventsCompleted} events done</span>}
-                {maxConcurrentEvents && <span style={{ fontSize: 11, color: "#7A5535", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Up to {maxConcurrentEvents} events/month</span>}
-                {vendor?.createdAt && <span style={{ fontSize: 11, color: "#7A5535", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>On Tendr since {new Date(vendor.createdAt).getFullYear()}</span>}
+                {totalEventsCompleted > 0 && <span style={{ fontSize: 11, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{totalEventsCompleted} events done</span>}
+                {maxConcurrentEvents && <span style={{ fontSize: 11, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Up to {maxConcurrentEvents} events/month</span>}
+                {vendor?.createdAt && <span style={{ fontSize: 11, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>On Tendr since {new Date(vendor.createdAt).getFullYear()}</span>}
               </div>
             </div>
           </div>
@@ -1114,7 +1114,7 @@ const VendorDetailsPage = () => {
                 <div key={label} style={{ background: isVerified ? "#f0fdf4" : "#FFFCF5", borderRadius: 16, border: `1.5px solid ${isVerified ? "#bbf7d0" : "rgba(196,122,46,0.16)"}`, padding: "18px 10px", textAlign: "center", boxShadow: "0 2px 10px rgba(44,26,14,0.04)" }}>
                   <div style={{ fontSize: isVerified ? 22 : 22, marginBottom: 6, color: isVerified ? "#15803d" : undefined, fontWeight: isVerified ? 900 : undefined }}>{icon}</div>
                   <div style={{ fontSize: isVerified ? 16 : 24, fontWeight: 900, color: isVerified ? "#15803d" : "#2C1A0E", lineHeight: 1 }}>{value}</div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: isVerified ? "#16a34a" : "#7A5535", marginTop: 4 }}>{label}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: isVerified ? "#16a34a" : "#6B3A1F", marginTop: 4 }}>{label}</div>
                   <div style={{ fontSize: 10, color: "#bbb", marginTop: 1 }}>{sub}</div>
                 </div>
               ))}
@@ -1140,11 +1140,11 @@ const VendorDetailsPage = () => {
                 <div style={{ height: 1, background: "rgba(196,122,46,0.1)", marginBottom: 24 }} />
                 <div style={{ marginBottom: 28 }}>
                   <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 12px" }}>About</h2>
-                  <p style={{ fontSize: 14.5, color: "#5a3a1a", lineHeight: 1.75, margin: 0 }}>{vendor.bio}</p>
+                  <p style={{ fontSize: 14.5, color: "#6B3A1F", lineHeight: 1.75, margin: 0 }}>{vendor.bio}</p>
                   {vendor?.duration && (
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14, padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.08)", border: "1.5px solid rgba(196,122,46,0.18)" }}>
                       <span style={{ fontSize: 14 }}>⏱</span>
-                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#5a3a1a", fontFamily: font }}>Performance: {vendor.duration}</span>
+                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#6B3A1F", fontFamily: font }}>Performance: {vendor.duration}</span>
                     </div>
                   )}
                 </div>
@@ -1154,7 +1154,7 @@ const VendorDetailsPage = () => {
                 <div style={{ height: 1, background: "rgba(196,122,46,0.1)", marginBottom: 24 }} />
                 <div style={{ marginBottom: vendor?.duration ? 14 : 28, background: "#FFFCF5", borderRadius: 14, padding: "18px 20px", border: "1.5px solid rgba(196,122,46,0.14)" }}>
                   <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>About {vendor.name}</h2>
-                  <p style={{ fontSize: 14, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>
+                  <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>
                     {vendor.name} is a {serviceType.toLowerCase()} service provider based in {primaryCity}{stateName ? ", " + stateName : ""}.
                     With {yearsOfExperience ?? "several"} years of experience and {totalEventsCompleted ?? "many"} events completed,
                     they bring expertise and professionalism to every event.
@@ -1164,7 +1164,7 @@ const VendorDetailsPage = () => {
                   <div style={{ marginBottom: 28 }}>
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.08)", border: "1.5px solid rgba(196,122,46,0.18)" }}>
                       <span style={{ fontSize: 14 }}>⏱</span>
-                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#5a3a1a", fontFamily: font }}>Performance: {vendor.duration}</span>
+                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#6B3A1F", fontFamily: font }}>Performance: {vendor.duration}</span>
                     </div>
                   </div>
                 )}
@@ -1209,7 +1209,7 @@ const VendorDetailsPage = () => {
                       ) : (
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                           {(Array.isArray(raw) ? raw : [raw]).map((item, idx) => (
-                            <span key={idx} style={{ fontSize: 12, fontWeight: 500, padding: "3px 12px", borderRadius: 100, background: "#FFFCF5", border: "1.5px solid rgba(196,122,46,0.22)", color: "#5a3a1a" }}>{item}</span>
+                            <span key={idx} style={{ fontSize: 12, fontWeight: 500, padding: "3px 12px", borderRadius: 100, background: "#FFFCF5", border: "1.5px solid rgba(196,122,46,0.22)", color: "#6B3A1F" }}>{item}</span>
                           ))}
                         </div>
                       )}
@@ -1291,12 +1291,12 @@ const VendorDetailsPage = () => {
                 <div style={{ height: 1, background: "rgba(196,122,46,0.1)", marginBottom: 24 }} />
                 <div style={{ marginBottom: 28 }}>
                   <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Service Areas</h2>
-                  <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 16px" }}>
+                  <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>
                     {vendor.name} serves {vendor.locations.length} {vendor.locations.length === 1 ? "city" : "cities"} — all locations are pinned on the map below.
                   </p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
                     {(vendor.locations || []).map((loc, i) => (
-                      <span key={i} style={{ fontSize: 13, fontWeight: 600, padding: "6px 14px", borderRadius: 100, background: "#FFFCF5", border: "1.5px solid rgba(196,122,46,0.28)", color: "#5a3a1a", display: "flex", alignItems: "center", gap: 5 }}>
+                      <span key={i} style={{ fontSize: 13, fontWeight: 600, padding: "6px 14px", borderRadius: 100, background: "#FFFCF5", border: "1.5px solid rgba(196,122,46,0.28)", color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}>
                         <MapPin size={11} color="#C47A2E" /> {loc}
                       </span>
                     ))}
@@ -1309,7 +1309,7 @@ const VendorDetailsPage = () => {
             <div style={{ marginBottom: 28 }}>
               <div style={{ height: 1, background: "rgba(196,122,46,0.1)", marginBottom: 24 }} />
               <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px", fontFamily: font }}>📅 Availability</h2>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 16px" }}>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>
                 2 slots per day — Morning (10AM–2PM) and Evening (4PM–9PM)
               </p>
               <VendorAvailabilityCalendar vendorId={vendor._id} isVendorView={false} token={token} />
@@ -1345,7 +1345,7 @@ const VendorDetailsPage = () => {
                     <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px" }}>
                       Questions to Ask This {serviceType}
                     </h2>
-                    <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 18px", lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 18px", lineHeight: 1.5 }}>
                       Copy these into your chat to get the information you need before committing.
                     </p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -1412,14 +1412,14 @@ const VendorDetailsPage = () => {
                     );
                   })()}
                 </div>
-                {!isDirectLink && <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
+                {!isDirectLink && <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "0 0 10px", lineHeight: 1.5 }}>Our team reviews and connects you within a few hours</p>}
 
                 {/* Contact directly — only on direct link visits */}
                 {isDirectLink && vendor?.phoneNumber && (
                   <div style={{ marginBottom: 6 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                       <div style={{ flex: 1, height: 1, background: "rgba(196,122,46,0.12)" }} />
-                      <span style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 500, whiteSpace: "nowrap" }}>or contact directly</span>
+                      <span style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500, whiteSpace: "nowrap" }}>or contact directly</span>
                       <div style={{ flex: 1, height: 1, background: "rgba(196,122,46,0.12)" }} />
                     </div>
                     <div style={{ display: "flex", gap: 8 }}>
@@ -1448,7 +1448,7 @@ const VendorDetailsPage = () => {
                     maxConcurrentEvents && { icon: "📅", text: `Takes up to ${maxConcurrentEvents} events at once` },
                     vendor?.createdAt && { icon: "🗓️", text: `On Tendr since ${new Date(vendor.createdAt).getFullYear()}` },
                   ].filter(Boolean).map((fact, i) => (
-                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#7A5535", padding: "4px 0" }}>
+                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#6B3A1F", padding: "4px 0" }}>
                       <span>{fact.icon}</span> {fact.text}
                     </div>
                   ))}
@@ -1479,7 +1479,7 @@ const VendorDetailsPage = () => {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #f0e8dc" }}>
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>
                 Selected Vendors
-                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "#9B7450" }}>
+                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>
                   ({compareSelected.length} total)
                 </span>
               </h3>
@@ -1492,7 +1492,7 @@ const VendorDetailsPage = () => {
             </div>
 
             {compareSelected.length === 0 ? (
-              <div style={{ padding: "40px 24px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>
+              <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>
                 No vendors selected yet. Use the Add to Compare button on vendor cards.
               </div>
             ) : (
@@ -1564,7 +1564,7 @@ const VendorDetailsPage = () => {
                           <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 15, marginBottom: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                             {v.name || v.businessName || "Verified Vendor"}
                           </div>
-                          <div style={{ fontSize: 13, color: "#7A5535" }}>
+                          <div style={{ fontSize: 13, color: "#6B3A1F" }}>
                             {v.primaryService || activeModalCategory}
                             {v.city ? " - " + v.city : ""}
                           </div>
@@ -1674,7 +1674,7 @@ const VendorDetailsPage = () => {
                   </div>
                   <div style={{ padding: "12px 14px" }}>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: "#2C1A0E", marginBottom: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sv.name}</div>
-                    <div style={{ fontSize: 11, color: "#9B7450", marginBottom: 5 }}>
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginBottom: 5 }}>
                       📍 {sv.address?.city || sv.locations?.[0] || ""}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -1709,9 +1709,9 @@ const VendorDetailsPage = () => {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18 }}>
               <div>
                 <h2 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Your Event Details</h2>
-                <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>This goes to {vendor.name} — wizard questions follow after</p>
+                <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>This goes to {vendor.name} — wizard questions follow after</p>
               </div>
-              <button onClick={() => setChatFormOpen(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9B7450", padding: 0 }}>✕</button>
+              <button onClick={() => setChatFormOpen(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", padding: 0 }}>✕</button>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
@@ -1731,7 +1731,7 @@ const VendorDetailsPage = () => {
                 <div>
                   <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#C47A2E", marginBottom: 4 }}>
                     {{"Birthday":"Whose birthday is it?","1st Birthday":"Whose birthday is it?","Anniversary":"Whose anniversary?","Baby Shower":"Baby's name (if decided)","Newborn Welcome":"Baby's name","Graduation":"Who's graduating?"}[chatEventForm.eventType]}
-                    <span style={{ fontWeight: 400, color: "#9B7450" }}> — for invitation flyer</span>
+                    <span style={{ fontWeight: 400, color: "rgba(107, 58, 31, 0.7)" }}> — for invitation flyer</span>
                   </label>
                   <input type="text" value={invitePersonName}
                     onChange={e => { setInvitePersonName(e.target.value); try { localStorage.setItem('tendr_person_name', e.target.value); } catch {} }}
@@ -1742,11 +1742,11 @@ const VendorDetailsPage = () => {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <div>
                   <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#6B3A1F", marginBottom: 4 }}>
-                    Start time <span style={{ fontWeight: 400, color: "#9B7450" }}>(flyer)</span>
+                    Start time <span style={{ fontWeight: 400, color: "rgba(107, 58, 31, 0.7)" }}>(flyer)</span>
                   </label>
                   <input type="time" value={chatEventForm.eventTime}
                     onChange={e => { setChatEventForm(p => ({ ...p, eventTime: e.target.value })); try { localStorage.setItem('tendr_event_time', e.target.value); } catch {} }}
-                    style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: "'Outfit', sans-serif", fontSize: 13, color: chatEventForm.eventTime ? "#2C1A0E" : "#9B7450", outline: "none", boxSizing: "border-box" }} />
+                    style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: "'Outfit', sans-serif", fontSize: 13, color: chatEventForm.eventTime ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)", outline: "none", boxSizing: "border-box" }} />
                 </div>
               </div>
             </div>
@@ -1820,7 +1820,7 @@ const VendorDetailsPage = () => {
             <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", textAlign: "center", margin: "0 0 8px" }}>
               {vendor?.name} is unavailable
             </h2>
-            <p style={{ fontSize: 13, color: "#9B7450", textAlign: "center", margin: "0 0 20px", lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "0 0 20px", lineHeight: 1.6 }}>
               This vendor is booked on <strong>{unavailModal.date}</strong>. Here are vendors available on that date:
             </p>
             {unavailModal.alternatives.length > 0 ? (
@@ -1837,14 +1837,14 @@ const VendorDetailsPage = () => {
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13.5, fontWeight: 700, color: "#2C1A0E", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{alt.name}</div>
-                      <div style={{ fontSize: 12, color: "#9B7450" }}>{alt.location || alt.city || ""}</div>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{alt.location || alt.city || ""}</div>
                     </div>
                     <div style={{ fontSize: 12, color: "#C47A2E", fontWeight: 700, flexShrink: 0 }}>View →</div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p style={{ textAlign: "center", color: "#9B7450", fontSize: 13 }}>No alternatives found for this date. Try a different date.</p>
+              <p style={{ textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>No alternatives found for this date. Try a different date.</p>
             )}
             <button onClick={() => setUnavailModal(null)}
               style={{ width: "100%", marginTop: 18, padding: "11px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
@@ -1864,40 +1864,40 @@ const VendorDetailsPage = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
               <div>
                 <div style={{ fontSize: 17, fontWeight: 800, color: '#2C1A0E' }}>Send Enquiry</div>
-                <div style={{ fontSize: 12, color: '#9B7450', marginTop: 2 }}>Tell us a bit about your event before you chat with {vendor?.name}</div>
+                <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2 }}>Tell us a bit about your event before you chat with {vendor?.name}</div>
               </div>
-              <button onClick={() => setEnquiryOpen(false)} style={{ width: 40, height: 40, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: '#9B7450', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+              <button onClick={() => setEnquiryOpen(false)} style={{ width: 40, height: 40, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', display: 'block', marginBottom: 5 }}>Your Name *</label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', display: 'block', marginBottom: 5 }}>Your Name *</label>
                   <input value={enquiryForm.name} onChange={e => setEnquiryForm(f => ({ ...f, name: e.target.value }))}
                     placeholder="Full name"
                     style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: '#2C1A0E', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none' }} />
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', display: 'block', marginBottom: 5 }}>Phone Number *</label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', display: 'block', marginBottom: 5 }}>Phone Number *</label>
                   <input value={enquiryForm.phone} onChange={e => setEnquiryForm(f => ({ ...f, phone: e.target.value }))}
                     placeholder="10-digit mobile number" type="tel"
                     style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: '#2C1A0E', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none' }} />
                 </div>
                 <div style={{ display: 'flex', gap: 10 }}>
                   <div style={{ flex: 1 }}>
-                    <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', display: 'block', marginBottom: 5 }}>Event Type</label>
+                    <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', display: 'block', marginBottom: 5 }}>Event Type</label>
                     <select value={enquiryForm.eventType} onChange={e => setEnquiryForm(f => ({ ...f, eventType: e.target.value }))}
-                      style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: enquiryForm.eventType ? '#2C1A0E' : '#9B7450', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none', cursor: 'pointer' }}>
+                      style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: enquiryForm.eventType ? '#2C1A0E' : 'rgba(107, 58, 31, 0.7)', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none', cursor: 'pointer' }}>
                       <option value="">Select type</option>
                       {['Birthday', '1st Birthday', 'Baby Shower', 'Anniversary', 'Wedding', 'Engagement', 'Housewarming', 'Graduation', 'Puja/Religious', 'Corporate', 'Office Party', 'Get-together', 'Other'].map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </div>
                   <div style={{ flex: 1 }}>
-                    <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', display: 'block', marginBottom: 5 }}>Event Date</label>
+                    <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', display: 'block', marginBottom: 5 }}>Event Date</label>
                     <input type="date" value={enquiryForm.eventDate} onChange={e => setEnquiryForm(f => ({ ...f, eventDate: e.target.value }))}
-                      style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: enquiryForm.eventDate ? '#2C1A0E' : '#9B7450', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none' }} />
+                      style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: enquiryForm.eventDate ? '#2C1A0E' : 'rgba(107, 58, 31, 0.7)', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none' }} />
                   </div>
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', display: 'block', marginBottom: 5 }}>Message (optional)</label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', display: 'block', marginBottom: 5 }}>Message (optional)</label>
                   <textarea value={enquiryForm.message} onChange={e => setEnquiryForm(f => ({ ...f, message: e.target.value }))}
                     placeholder="Any details about your event…" rows={3}
                     style={{ width: '100%', padding: '11px 13px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', fontSize: 14, color: '#2C1A0E', fontFamily: "'Outfit',sans-serif", boxSizing: 'border-box', outline: 'none', resize: 'vertical' }} />
@@ -1907,7 +1907,7 @@ const VendorDetailsPage = () => {
                   style={{ padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: '#fff', fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", boxShadow: '0 4px 16px rgba(196,122,46,0.3)' }}>
                   Start Chat →
                 </button>
-                <p style={{ fontSize: 11, color: '#9B7450', textAlign: 'center', margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', textAlign: 'center', margin: 0, lineHeight: 1.5 }}>
                   This opens a chat with {vendor?.name} on Tendr.
                 </p>
             </div>

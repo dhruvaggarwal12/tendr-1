@@ -88,7 +88,7 @@ export default function TimelinePopup({ onClose }) {
               {isSaved ? "✓ Saved" : "Save"}
             </button>
             <button onClick={onClose}
-              style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(44,26,14,0.15)", background: "transparent", color: "#9B7450", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0 }}>
+              style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(44,26,14,0.15)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0 }}>
               ×
             </button>
           </div>
@@ -115,7 +115,7 @@ export default function TimelinePopup({ onClose }) {
                     {allDone ? "✓" : pi + 1}
                   </div>
                   <span style={{ fontSize: 12, fontWeight: 800, color: phase.color, flex: 1 }}>{phase.label}</span>
-                  <span style={{ fontSize: 10, color: "#9B7450" }}>{pDone}/{pTotal}</span>
+                  <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{pDone}/{pTotal}</span>
                 </div>
                 <div style={{ background: "#fff", borderRadius: 10, border: `1px solid ${phase.color}22`, overflow: "hidden" }}>
                   {phase.tasks.map((task, ti) => (

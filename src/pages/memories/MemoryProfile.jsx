@@ -69,7 +69,7 @@ export default function MemoryProfile() {
           <h1 style={{ fontSize: 24, fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", lineHeight: 1.2 }}>
             {product.name}
           </h1>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.6 }}>
             {product.tagline}
           </p>
         </div>
@@ -83,7 +83,7 @@ export default function MemoryProfile() {
             {product.perfectFor?.map((tag) => (
               <span
                 key={tag}
-                style={{ fontSize: 12, color: "#5a3a1a", background: "rgba(196,122,46,0.07)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 100, padding: "4px 12px", fontWeight: 500 }}
+                style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 100, padding: "4px 12px", fontWeight: 500 }}
               >
                 {tag}
               </span>
@@ -215,7 +215,7 @@ function BookingModal({ product, onClose }) {
             <div style={{ textAlign: "center", padding: "30px 16px" }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
               <div style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", marginBottom: 8 }}>Request received!</div>
-              <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7 }}>
+              <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7 }}>
                 We'll call you on <strong>{form.phone}</strong> within 2 hours to confirm your order.
               </div>
               <button onClick={onClose} style={{ marginTop: 20, padding: "10px 28px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
@@ -226,7 +226,7 @@ function BookingModal({ product, onClose }) {
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {product.bookingFields?.map((field) => (
                 <div key={field.key}>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: "#5a3a1a", display: "block", marginBottom: 5 }}>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: "#6B3A1F", display: "block", marginBottom: 5 }}>
                     {field.label}{field.required && <span style={{ color: "#e53e3e" }}> *</span>}
                   </label>
                   {field.type === "textarea" ? (

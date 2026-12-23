@@ -14,7 +14,7 @@ const filled = {
 const outline = {
   flex: 1, padding: "7px 6px", borderRadius: 20,
   border: "1.5px solid rgba(196,122,46,0.35)", background: "transparent",
-  color: "#7A5535", fontSize: 11.5, fontWeight: 600, cursor: "pointer",
+  color: "#6B3A1F", fontSize: 11.5, fontWeight: 600, cursor: "pointer",
   fontFamily: "'Outfit', sans-serif", letterSpacing: "0.01em",
   whiteSpace: "nowrap", transition: "opacity 0.15s",
 };

@@ -44,7 +44,7 @@ const DASHBOARD_SECTIONS = [
           <div key={s.label} style={{ background: "#FFFCF5", borderRadius: 12, padding: "12px 14px", border: "1px solid rgba(196,122,46,0.12)" }}>
             <div style={{ fontSize: 22, fontWeight: 800, color: s.color, lineHeight: 1 }}>{s.value}</div>
             <div style={{ fontSize: 11, fontWeight: 700, color: "#2C1A0E", marginTop: 4 }}>{s.label}</div>
-            <div style={{ fontSize: 10, color: "#9B7450", marginTop: 2 }}>{s.sub}</div>
+            <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{s.sub}</div>
           </div>
         ))}
       </div>
@@ -66,7 +66,7 @@ const DASHBOARD_SECTIONS = [
             <div style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 800, fontSize: 14, flexShrink: 0 }}>{r.name[0]}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{r.name}</div>
-              <div style={{ fontSize: 11, color: "#9B7450", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.event} · {r.date}</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.event} · {r.date}</div>
             </div>
             <span style={{ fontSize: 10, fontWeight: 700, background: r.statusColor + "18", color: r.statusColor, borderRadius: 100, padding: "3px 9px", flexShrink: 0 }}>{r.status}</span>
           </div>
@@ -141,7 +141,7 @@ const DASHBOARD_SECTIONS = [
           <div key={e.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 12px", background: "#FFFCF5", borderRadius: 10, border: "1px solid rgba(196,122,46,0.1)" }}>
             <div>
               <div style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{e.name}</div>
-              <div style={{ fontSize: 10, color: "#9B7450" }}>{e.date}</div>
+              <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{e.date}</div>
             </div>
             <div style={{ fontSize: 13, fontWeight: 800, color: "#16A34A" }}>{e.amt}</div>
           </div>
@@ -173,7 +173,7 @@ export default function ForVendors() {
           ← Back
         </button>
         <span style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", letterSpacing: "0.1em", textTransform: "uppercase" }}>For Vendors</span>
-        <button onClick={() => navigate("/vendor/login")} style={{ fontSize: 12, fontWeight: 600, color: "#7A5535", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>Log in</button>
+        <button onClick={() => navigate("/vendor/login")} style={{ fontSize: 12, fontWeight: 600, color: "#6B3A1F", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>Log in</button>
       </div>
 
       {/* Hero */}
@@ -224,7 +224,7 @@ export default function ForVendors() {
       <div style={{ background: "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)", padding: "14px 24px", overflowX: "auto" }}>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", maxWidth: 900, margin: "0 auto" }}>
           {["DJ", "Emcee", "Photographer", "Decorator", "Caterer", "Band", "Videographer", "Florist", "Anchor", "Mehendi Artist", "Makeup Artist"].map(t => (
-            <span key={t} style={{ display: "inline-block", fontSize: 11.5, fontWeight: 600, color: "#7A5535", background: "#F9F6F1", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 100, padding: "5px 13px", whiteSpace: "nowrap" }}>{t}</span>
+            <span key={t} style={{ display: "inline-block", fontSize: 11.5, fontWeight: 600, color: "#6B3A1F", background: "#F9F6F1", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 100, padding: "5px 13px", whiteSpace: "nowrap" }}>{t}</span>
           ))}
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function ForVendors() {
               <div style={{ width: 44, height: 44, background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.18)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>{b.icon}</div>
               <div style={{ fontFamily: serif, fontSize: "1.8rem", fontWeight: 600, color: "#C47A2E", lineHeight: 1, marginBottom: 4 }}>{b.stat}</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#1C0E04", marginBottom: 6 }}>{b.title}</div>
-              <div style={{ fontSize: 12, color: "#7A5535", lineHeight: 1.55 }}>{b.desc}</div>
+              <div style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.55 }}>{b.desc}</div>
             </div>
           ))}
         </div>
@@ -261,7 +261,7 @@ export default function ForVendors() {
               <div key={s.step} style={{ flex: 1, minWidth: 160, paddingRight: i < arr.length - 1 ? 24 : 0, marginRight: i < arr.length - 1 ? 24 : 0, borderRight: i < arr.length - 1 ? "1px solid rgba(196,122,46,0.1)" : "none" }}>
                 <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, color: "#fff", fontWeight: 900, marginBottom: 10 }}>{s.step}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: "#1C0E04", marginBottom: 4 }}>{s.title}</div>
-                <div style={{ fontSize: 11.5, color: "#7A5535", lineHeight: 1.55 }}>{s.desc}</div>
+                <div style={{ fontSize: 11.5, color: "#6B3A1F", lineHeight: 1.55 }}>{s.desc}</div>
               </div>
             ))}
           </div>
@@ -385,7 +385,7 @@ export default function ForVendors() {
             {[{ n: "100+", l: "Verified vendors" }, { n: "10%", l: "Platform fee" }, { n: "24h", l: "Approval" }].map(s => (
               <div key={s.l} style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: serif, fontSize: "2rem", fontWeight: 600, color: "#C47A2E", lineHeight: 1 }}>{s.n}</div>
-                <div style={{ fontSize: 11.5, fontWeight: 600, color: "#9B7450", marginTop: 6, letterSpacing: "0.02em" }}>{s.l}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", marginTop: 6, letterSpacing: "0.02em" }}>{s.l}</div>
               </div>
             ))}
           </div>

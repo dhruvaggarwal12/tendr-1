@@ -54,12 +54,12 @@ export default function DeleteAccountModal({ onClose }) {
           <div style={{ textAlign: "center", padding: "10px 0" }}>
             <div style={{ fontSize: 34, marginBottom: 10 }}>✓</div>
             <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px" }}>Your account has been deleted</h3>
-            <p style={{ fontSize: 13, color: "#7A5535", margin: 0 }}>Signing you out…</p>
+            <p style={{ fontSize: 13, color: "#6B3A1F", margin: 0 }}>Signing you out…</p>
           </div>
         ) : (
           <>
             <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Delete your account?</h3>
-            <p style={{ fontSize: 13, color: "#7A5535", lineHeight: 1.55, margin: "0 0 14px" }}>
+            <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.55, margin: "0 0 14px" }}>
               This permanently removes your name, email, phone number and photo from Tendr and signs you out everywhere. This can't be undone.
             </p>
 
@@ -69,7 +69,7 @@ export default function DeleteAccountModal({ onClose }) {
               </div>
             )}
 
-            <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#7A5535", marginBottom: 6 }}>
+            <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#6B3A1F", marginBottom: 6 }}>
               Type DELETE to confirm
             </label>
             <input

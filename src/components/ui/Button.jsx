@@ -18,7 +18,7 @@ const VARIANTS = {
   },
   ghost: {
     background: "transparent",
-    color: "#9B7450",
+    color: "rgba(107, 58, 31, 0.7)",
     border: "none",
   },
   success: {

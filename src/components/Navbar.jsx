@@ -117,7 +117,7 @@ function SavedVendorsInline({ asStrip = false }) {
           <div style={{ width: "92%", maxWidth: 560, background: "#fff", borderRadius: 20, boxShadow: "0 20px 60px rgba(0,0,0,0.18)", maxHeight: "80vh", display: "flex", flexDirection: "column", fontFamily: "'Outfit', sans-serif" }}
             onClick={(e) => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderBottom: "1px solid #f0e8dc" }}>
-              <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>Compare Vendors <span style={{ fontSize: 13, fontWeight: 500, color: "#9B7450" }}>({compareSelected.length})</span></h3>
+              <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>Compare Vendors <span style={{ fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>({compareSelected.length})</span></h3>
               <button onClick={() => setOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18 }}>×</button>
             </div>
             <div style={{ overflowY: "auto", padding: "12px 24px", flex: 1 }}>
@@ -126,7 +126,7 @@ function SavedVendorsInline({ asStrip = false }) {
                   <img src={v.image || FALLBACK} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 14, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name || "Vendor"}</div>
-                    {(v.serviceType || v.city) && <div style={{ fontSize: 12, color: "#9B7450" }}>{v.serviceType || v.city}</div>}
+                    {(v.serviceType || v.city) && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType || v.city}</div>}
                   </div>
                   <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                     <button onClick={() => { setOpen(false); navigate("/vendor/" + v._id); }}
@@ -658,8 +658,8 @@ const Navbar = ({
             onClick={() => setSearchOverlay(true)}
             style={{ flex: 1, minWidth: 0, margin: "0 10px", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(196,122,46,0.05)", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "7px 12px", cursor: "pointer" }}
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span style={{ fontSize: 12, fontFamily: font, color: "#9B7450", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span style={{ fontSize: 12, fontFamily: font, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
           </button>
 
           {/* ── Right action cluster (desktop) ── */}
@@ -711,7 +711,7 @@ const Navbar = ({
                     )}
                   </div>
                   <span style={{ fontSize: 13, fontWeight: 600, color: "#3B2F2F", maxWidth: 90, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.name}</span>
-                  <FaChevronDown size={9} style={{ color: "#9B7450", transform: showProfileMenu ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
+                  <FaChevronDown size={9} style={{ color: "rgba(107, 58, 31, 0.7)", transform: showProfileMenu ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
                 </button>
 
                 </div>{/* end flex column */}
@@ -723,7 +723,7 @@ const Navbar = ({
                       {/* Name + email */}
                       <div style={{ padding: "8px 14px 10px", borderBottom: "1px solid rgba(139,69,19,0.08)", marginBottom: 4 }}>
                         <p style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>{user.name}</p>
-                        {user.email && <p style={{ fontSize: 11.5, color: "#9B7450", margin: "2px 0 0" }}>{user.email}</p>}
+                        {user.email && <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: "2px 0 0" }}>{user.email}</p>}
                       </div>
 
                       {user.isAdmin ? (
@@ -963,7 +963,7 @@ const Navbar = ({
                 {group.items.map((item) =>
                   item.subItems ? (
                     <div key={item.label} style={{ padding: "6px 0" }}>
-                      <div style={{ padding: "8px 14px 4px", color: "#9B7450", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: font }}>
+                      <div style={{ padding: "8px 14px 4px", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: font }}>
                         {item.label}
                       </div>
                       {item.subItems.map((sub) => (
@@ -998,12 +998,12 @@ const Navbar = ({
                       ))}
                     </div>
                   ) : item.comingSoon ? (
-                    <div key={item.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 14px", color: "#9B7450", fontSize: 14.5, opacity: 0.55, fontFamily: font }}>
+                    <div key={item.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 14px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14.5, opacity: 0.55, fontFamily: font }}>
                       <span>{item.label}</span>
                       <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.1)", color: "#C47A2E", padding: "2px 7px", borderRadius: 20 }}>Coming Soon</span>
                     </div>
                   ) : item.disabled ? (
-                    <div key={item.label} title="Fill your event details first" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 14px", color: "#9B7450", fontSize: 14.5, opacity: 0.45, cursor: "not-allowed", fontFamily: font }}>
+                    <div key={item.label} title="Fill your event details first" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 14px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14.5, opacity: 0.45, cursor: "not-allowed", fontFamily: font }}>
                       <span>{item.label}</span>
                       <span style={{ fontSize: 9, fontWeight: 700, color: "#C47A2E" }}>fill form first</span>
                     </div>

@@ -11,7 +11,7 @@ export default function TalkToTendrStrip({ onTalk, serviceType }) {
           <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>
             Can't find the right {label}?
           </div>
-          <div style={{ fontSize: 13, color: "#7A5535", lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5 }}>
             Tell us what you need — our team will personally find the best match for your event.
           </div>
         </div>

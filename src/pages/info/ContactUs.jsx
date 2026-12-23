@@ -105,7 +105,7 @@ export default function ContactUs() {
           <h1 className="cu-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 300, color: "#2C1A0E", margin: "0 0 16px", lineHeight: 1.15 }}>
             Contact <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Us</em>
           </h1>
-          <p className="cu-in-2" style={{ fontSize: 17, color: "#7A5535", maxWidth: 500, margin: "0 auto", lineHeight: 1.65 }}>
+          <p className="cu-in-2" style={{ fontSize: 17, color: "#6B3A1F", maxWidth: 500, margin: "0 auto", lineHeight: 1.65 }}>
             We're here to help. Reach out and we'll get back to you within a few hours.
           </p>
         </div>
@@ -148,7 +148,7 @@ export default function ContactUs() {
             <div style={{ textAlign: "center", padding: "32px 0" }}>
               <div style={{ fontSize: 40, marginBottom: 16 }}>✓</div>
               <h3 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>Message Sent!</h3>
-              <p style={{ fontSize: 14, color: "#9B7450" }}>We'll get back to you within a few hours.</p>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>We'll get back to you within a few hours.</p>
             </div>
           ) : (
             <>
@@ -163,7 +163,7 @@ export default function ContactUs() {
                   <input name="email" type="email" placeholder="rahul@example.com" value={form.email} onChange={handleChange} onFocus={() => setFocused("email")} onBlur={() => setFocused("")} style={inputStyle("email")} required />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#6B3A1F", marginBottom: 6 }}>Phone Number <span style={{ fontWeight: 400, color: "#9B7450" }}>(optional)</span></label>
+                  <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#6B3A1F", marginBottom: 6 }}>Phone Number <span style={{ fontWeight: 400, color: "rgba(107, 58, 31, 0.7)" }}>(optional)</span></label>
                   <input name="phone" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={handleChange} onFocus={() => setFocused("phone")} onBlur={() => setFocused("")} style={inputStyle("phone")} />
                 </div>
                 <div>

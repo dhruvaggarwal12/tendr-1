@@ -37,13 +37,13 @@ function ActivityModal({ activity, onClose, onAddToCart }) {
         <div style={{ padding: isMob ? "14px 16px calc(20px + env(safe-area-inset-bottom, 16px))" : "20px 24px calc(24px + env(safe-area-inset-bottom, 20px))" }}>
           {/* Info pills */}
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: isMob ? 10 : 14 }}>
-            <span style={{ fontSize: isMob ? 11 : 12, color: "#9B7450", background: "#F9F5F0", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>⏱ {activity.duration}</span>
-            <span style={{ fontSize: isMob ? 11 : 12, color: "#9B7450", background: "#F9F5F0", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>👥 {activity.guests}</span>
+            <span style={{ fontSize: isMob ? 11 : 12, color: "rgba(107, 58, 31, 0.7)", background: "#F9F5F0", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>⏱ {activity.duration}</span>
+            <span style={{ fontSize: isMob ? 11 : 12, color: "rgba(107, 58, 31, 0.7)", background: "#F9F5F0", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>👥 {activity.guests}</span>
             <span style={{ fontSize: isMob ? 11 : 12, color: GOLD, background: `${GOLD}12`, padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontWeight: 700, fontFamily: F }}>🎭 Fun Activity</span>
           </div>
 
           {/* Description */}
-          <p style={{ fontSize: isMob ? 12 : 14, color: "#5a3a1a", lineHeight: 1.6, margin: `0 0 ${isMob ? 10 : 16}px`, fontFamily: F }}>{activity.desc}</p>
+          <p style={{ fontSize: isMob ? 12 : 14, color: "#6B3A1F", lineHeight: 1.6, margin: `0 0 ${isMob ? 10 : 16}px`, fontFamily: F }}>{activity.desc}</p>
 
           {/* What's included */}
           <div style={{ background: "rgba(196,122,46,0.04)", borderRadius: 12, padding: isMob ? "10px 12px" : "14px 16px", marginBottom: isMob ? 10 : 16, border: `1px solid ${GOLD}18` }}>
@@ -61,7 +61,7 @@ function ActivityModal({ activity, onClose, onAddToCart }) {
             <p style={{ fontSize: 11, fontWeight: 800, color: BROWN, textTransform: "uppercase", letterSpacing: "0.08em", margin: `0 0 ${isMob ? 6 : 8}px`, fontFamily: F }}>Perfect For</p>
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
               {activity.perfectFor.map(p => (
-                <span key={p} style={{ fontSize: isMob ? 11 : 12, color: "#7A5535", background: "rgba(196,122,46,0.08)", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>✨ {p}</span>
+                <span key={p} style={{ fontSize: isMob ? 11 : 12, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", padding: isMob ? "4px 10px" : "5px 12px", borderRadius: 100, fontFamily: F }}>✨ {p}</span>
               ))}
             </div>
           </div>
@@ -78,7 +78,7 @@ function ActivityModal({ activity, onClose, onAddToCart }) {
             style={{ width: "100%", padding: isMob ? "12px" : "13px", borderRadius: 11, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: isMob ? 14 : 15, fontWeight: 800, cursor: "pointer", fontFamily: F, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}>
             🛒 Save to Cart
           </button>
-          <p style={{ fontSize: 10, color: "#9B7450", textAlign: "center", margin: "7px 0 0", fontFamily: F }}>
+          <p style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "7px 0 0", fontFamily: F }}>
             Fixed price · Confirmed within 2 hrs · WhatsApp updates
           </p>
         </div>
@@ -166,7 +166,7 @@ export default function FunActivitiesSection({ heading, subheading, activities =
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 18, flexWrap: "wrap", gap: 10 }}>
             <div>
               {heading    && <h2 style={{ fontSize: "clamp(1.3rem,3vw,1.8rem)", fontWeight: 900, color: BROWN, margin: "0 0 5px", letterSpacing: "-0.01em", fontFamily: F }}>{heading}</h2>}
-              {subheading && <p style={{ fontSize: 14, color: "#9B7450", margin: 0, fontFamily: F }}>{subheading}</p>}
+              {subheading && <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, fontFamily: F }}>{subheading}</p>}
             </div>
           </div>
         )}
@@ -183,7 +183,7 @@ export default function FunActivitiesSection({ heading, subheading, activities =
             </div>
             {otherActivities.length > 0 && (
               <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "18px 0 12px" }}>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", fontFamily: F }}>All activities</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>All activities</span>
                 <div style={{ height: 1, flex: 1, background: "rgba(0,0,0,0.08)" }} />
               </div>
             )}

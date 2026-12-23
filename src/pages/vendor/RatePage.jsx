@@ -52,7 +52,7 @@ export default function RatePage() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#FAF7F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font }}>
-      <div style={{ color: '#9B7450', fontSize: 14 }}>Loading…</div>
+      <div style={{ color: 'rgba(107, 58, 31, 0.7)', fontSize: 14 }}>Loading…</div>
     </div>
   );
 
@@ -74,7 +74,7 @@ export default function RatePage() {
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: gold, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 6 }}>Tendr · Rate Your Experience</div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: 0 }}>{data.vendorName}</h1>
-          <div style={{ fontSize: 13, color: '#9B7450', marginTop: 4 }}>{data.serviceType}</div>
+          <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4 }}>{data.serviceType}</div>
         </div>
 
         {/* Event context */}
@@ -82,7 +82,7 @@ export default function RatePage() {
           <div style={{ fontSize: 22 }}>🎉</div>
           <div>
             {data.eventType && <div style={{ fontSize: 13.5, fontWeight: 700, color: ink }}>{data.eventType}</div>}
-            {data.eventDate && <div style={{ fontSize: 12, color: '#9B7450' }}>{fmtDate(data.eventDate)}</div>}
+            {data.eventDate && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>{fmtDate(data.eventDate)}</div>}
           </div>
         </div>
 
@@ -90,13 +90,13 @@ export default function RatePage() {
           <div style={{ textAlign: 'center', padding: '32px 24px', background: '#fff', borderRadius: 20, border: '1px solid rgba(196,122,46,0.12)' }}>
             <div style={{ fontSize: 48, marginBottom: 8 }}>{'⭐'.repeat(rating)}</div>
             <div style={{ fontSize: 18, fontWeight: 800, color: ink, marginBottom: 6 }}>Thank you for your review!</div>
-            <div style={{ fontSize: 13, color: '#9B7450' }}>Your feedback helps {data.vendorName} grow.</div>
+            <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>Your feedback helps {data.vendorName} grow.</div>
           </div>
         ) : (
           <div style={{ background: '#fff', borderRadius: 20, border: '1px solid rgba(196,122,46,0.12)', padding: '24px 20px' }}>
             {/* Star picker */}
             <div style={{ textAlign: 'center', marginBottom: 8 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#9B7450', marginBottom: 16 }}>How was your experience?</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 16 }}>How was your experience?</div>
               <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 8 }}>
                 {[1,2,3,4,5].map(s => (
                   <button key={s}

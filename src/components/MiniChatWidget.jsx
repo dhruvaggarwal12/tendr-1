@@ -311,7 +311,7 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
           }}>
             <div style={{
               background: msg.sender === "user" ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : msg.sender === "system" ? "transparent" : "#f3f4f6",
-              color: msg.sender === "user" ? "#fff" : msg.sender === "system" ? "#9B7450" : "#1f2937",
+              color: msg.sender === "user" ? "#fff" : msg.sender === "system" ? "rgba(107, 58, 31, 0.7)" : "#1f2937",
               padding: msg.sender === "system" ? "0" : "9px 13px",
               borderRadius: msg.sender === "user" ? "14px 14px 4px 14px" : msg.sender === "system" ? 0 : "14px 14px 14px 4px",
               fontSize: msg.sender === "system" ? 11 : 13,

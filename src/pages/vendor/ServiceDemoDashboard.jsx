@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-const gold="#C47A2E",goldLt="#CCAB4A",ink="#1C0A04",cream="#FAF7F2",muted="#9B7450";
+const gold="#C47A2E",goldLt="#CCAB4A",ink="#1C0A04",cream="#FAF7F2",muted="rgba(107, 58, 31, 0.7)";
 const font="'Outfit',sans-serif",serif="'Cormorant Garamond',Georgia,serif";
 
 // ── Public sync key (customer VendorDemo reads this) ─────────────────────────

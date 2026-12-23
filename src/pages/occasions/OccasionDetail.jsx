@@ -2454,7 +2454,7 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
     {label:"Décor & Setup",  color:"#C47A2E", cats:["Decorator","Florist","Lighting Setup","Balloon Artist"],           priorW:28},
     {label:"Catering",       color:"#D4A848", cats:["Caterer"],                                                         priorW:32},
     {label:"Photography",    color:"#B8956A", cats:["Photographer","Videographer"],                                    priorW:14},
-    {label:"Entertainment",  color:"#9B7450", cats:["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host","Sound System"], priorW:12},
+    {label:"Entertainment",  color:"rgba(107, 58, 31, 0.7)", cats:["DJ","Live Band","Entertainer","Photo Booth","Emcee / Host","Sound System"], priorW:12},
     {label:"Cake & Sweets",  color:"#8B6545", cats:["Cake Artist"],                                                     priorW:8},
   ];
   const weighted=BUCKETS.map(b=>{
@@ -2483,7 +2483,7 @@ function buildBudgetSplit(total, vendors=[], vendorPackages={}, opts={}) {
     const unit=g?(approxCost(g.price,guests||20)||0):0;
     return sum+unit*(giftQuantities[name]||1);
   },0);
-  weighted.push({label:"Miscellaneous",color:"#7A5535",cost: giftSpend>0 ? giftSpend : n*6/100});
+  weighted.push({label:"Miscellaneous",color:"#6B3A1F",cost: giftSpend>0 ? giftSpend : n*6/100});
   const costSum=weighted.reduce((s,c)=>s+c.cost,0);
   if(!costSum) return null;
   return weighted.map(c=>({...c,pct:Math.round(c.cost*100/costSum),amt:Math.round(n*c.cost/costSum)}));
@@ -5001,7 +5001,7 @@ export default function OccasionDetail(){
                       <div style={{fontSize:18,fontWeight:800,color:ink,marginTop:2}}>Venue Decor Analyser</div>
                     </div>
                     <button onClick={()=>setDecorAnalyserOpen(false)}
-                      style={{width:32,height:32,borderRadius:"50%",border:"1.5px solid rgba(196,122,46,0.25)",background:"#fff",cursor:"pointer",fontSize:16,color:"#9B7450",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:font}}>×</button>
+                      style={{width:32,height:32,borderRadius:"50%",border:"1.5px solid rgba(196,122,46,0.25)",background:"#fff",cursor:"pointer",fontSize:16,color:"rgba(107, 58, 31, 0.7)",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:font}}>×</button>
                   </div>
                   <DecorAnalyzer onClose={()=>setDecorAnalyserOpen(false)} initialEventType={occasion?.name||""} compact onAnalysisComplete={handleVenueAnalysisDone} />
                 </div>
@@ -5694,7 +5694,7 @@ export default function OccasionDetail(){
                                   </div>
                                   {itemsToShow.length>0&&!(sel&&editedPackageItems!==null)&&(
                                     <button onClick={e=>{e.stopPropagation();setExpandedStyleIdx(isExpanded?null:oi);}}
-                                      style={{alignSelf:"flex-start",fontSize:11.5,fontWeight:700,color:sel?gold:"#9B7450",background:"none",border:"none",padding:0,cursor:"pointer",fontFamily:font,textDecoration:"underline",textUnderlineOffset:2}}>
+                                      style={{alignSelf:"flex-start",fontSize:11.5,fontWeight:700,color:sel?gold:"rgba(107, 58, 31, 0.7)",background:"none",border:"none",padding:0,cursor:"pointer",fontFamily:font,textDecoration:"underline",textUnderlineOffset:2}}>
                                       {isExpanded?"Hide items":"See items"}
                                     </button>
                                   )}

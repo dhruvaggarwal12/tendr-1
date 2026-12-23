@@ -427,7 +427,7 @@ const GiftHampersCakes = () => {
             <span style={{ flexShrink:0, lineHeight:0 }}>{v.icon}</span>
             <div>
               <div style={{ fontSize:12.5, fontWeight:700, color:"#2C1A0E", letterSpacing:"0.01em" }}>{v.title}</div>
-              <div style={{ fontSize:11, color:"#9B7450", lineHeight:1.4 }}>{v.sub}</div>
+              <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", lineHeight:1.4 }}>{v.sub}</div>
             </div>
           </div>
         ))}
@@ -443,7 +443,7 @@ const GiftHampersCakes = () => {
               <h2 style={{ fontFamily:serif, fontSize:"clamp(1.3rem,4vw,1.8rem)", fontWeight:400, color:"#2C1A0E", margin:"0 0 6px", lineHeight:1.2 }}>
                 Real hampers, <em style={{ fontStyle:"italic", color:"#C47A2E" }}>real occasions.</em>
               </h2>
-              <p style={{ fontSize:13, color:"#9B7450", margin:0, fontFamily:font }}>Click any photo to preview · select favourites · share with our team</p>
+              <p style={{ fontSize:13, color:"rgba(107, 58, 31, 0.7)", margin:0, fontFamily:font }}>Click any photo to preview · select favourites · share with our team</p>
             </div>
             {/* Category scroll cards */}
             <div style={{ flex:"1 1 0", minWidth:0 }}>
@@ -489,14 +489,14 @@ const GiftHampersCakes = () => {
             <button
               className={`gh-chip${activeFilterCount === 0 ? " active" : ""}`}
               onClick={clearAll}
-              style={{ fontFamily:font, fontSize:12.5, fontWeight:600, padding:"7px 16px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.25)", background:"#fff", color:"#9B7450", cursor:"pointer", transition:"all 0.15s" }}
+              style={{ fontFamily:font, fontSize:12.5, fontWeight:600, padding:"7px 16px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.25)", background:"#fff", color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", transition:"all 0.15s" }}
             >All</button>
             {availableGiftTypes.map(cat => (
               <button
                 key={cat}
                 className={`gh-chip${selectedCategories.includes(cat) ? " active" : ""}`}
                 onClick={() => toggleCategory(cat)}
-                style={{ fontFamily:font, fontSize:12.5, fontWeight:600, padding:"7px 16px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.25)", background:"#fff", color:"#9B7450", cursor:"pointer", transition:"all 0.15s" }}
+                style={{ fontFamily:font, fontSize:12.5, fontWeight:600, padding:"7px 16px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.25)", background:"#fff", color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", transition:"all 0.15s" }}
               >{cat}</button>
             ))}
           </div>
@@ -507,7 +507,7 @@ const GiftHampersCakes = () => {
                   key={o}
                   className={`gh-chip${occasionFilter.includes(o) ? " active" : ""}`}
                   onClick={() => toggleOccasion(o)}
-                  style={{ fontFamily:font, fontSize:11.5, fontWeight:600, padding:"5px 13px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.2)", background:"#fff", color:"#9B7450", cursor:"pointer", transition:"all 0.15s" }}
+                  style={{ fontFamily:font, fontSize:11.5, fontWeight:600, padding:"5px 13px", borderRadius:100, border:"1.5px solid rgba(196,122,46,0.2)", background:"#fff", color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", transition:"all 0.15s" }}
                 >{o}</button>
               ))}
             </div>
@@ -524,7 +524,7 @@ const GiftHampersCakes = () => {
             </div>
           ) : filteredSamples.length === 0 ? (
             <div style={{ textAlign:"center", padding:"64px 24px" }}>
-              <p style={{ fontSize:14, color:"#9B7450", margin:0, fontFamily:font }}>
+              <p style={{ fontSize:14, color:"rgba(107, 58, 31, 0.7)", margin:0, fontFamily:font }}>
                 {activeFilterCount === 0 ? "Sample photos coming soon. Talk to our team for options." : "No hampers match these filters. Try adjusting your selection."}
               </p>
               {activeFilterCount > 0 && <button onClick={clearAll} style={{ marginTop:12, fontFamily:font, fontSize:13, fontWeight:600, color:"#C47A2E", background:"none", border:"none", cursor:"pointer", textDecoration:"underline", textUnderlineOffset:3 }}>Clear filters</button>}
@@ -590,7 +590,7 @@ const GiftHampersCakes = () => {
               <div key={step.n} className="gh-process-step" style={{ textAlign:"center", padding:"0 clamp(12px,3vw,32px)" }}>
                 <div className="gh-process-num" style={{ width:44, height:44, borderRadius:"50%", background:"#FAF7F2", border:"1.5px solid rgba(196,122,46,0.2)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 18px", fontFamily:serif, fontSize:17, fontWeight:500, color:"#C47A2E", position:"relative", zIndex:1 }}>{step.n}</div>
                 <h4 style={{ fontFamily:serif, fontSize:"1.2rem", fontWeight:500, color:"#2C1A0E", margin:"0 0 8px" }}>{step.title}</h4>
-                <p style={{ fontSize:13.5, color:"#9B7450", lineHeight:1.65, margin:0, fontFamily:font }}>{step.body}</p>
+                <p style={{ fontSize:13.5, color:"rgba(107, 58, 31, 0.7)", lineHeight:1.65, margin:0, fontFamily:font }}>{step.body}</p>
               </div>
             ))}
           </div>
@@ -747,10 +747,10 @@ const GiftHampersCakes = () => {
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:16 }}>
                 <div>
                   <div style={{ fontSize:17, fontWeight:700, color:"#2C1A0E", fontFamily:"'Cormorant Garamond',Georgia,serif", letterSpacing:"-0.01em" }}>Similar Hampers</div>
-                  <div style={{ fontSize:12, color:"#9B7450", marginTop:3, fontFamily:font }}>Visually matched from our collection</div>
+                  <div style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", marginTop:3, fontFamily:font }}>Visually matched from our collection</div>
                 </div>
                 <button onClick={() => setSimilarSheetOpen(false)} style={{ width:40, height:40, borderRadius:"50%", background:"rgba(44,26,14,0.07)", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#7A5535" strokeWidth="2.2" strokeLinecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#6B3A1F" strokeWidth="2.2" strokeLinecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>
                 </button>
               </div>
 
@@ -760,13 +760,13 @@ const GiftHampersCakes = () => {
                 <div>
                   <div style={{ fontSize:10, fontWeight:700, color:"#C47A2E", marginBottom:3, textTransform:"uppercase", letterSpacing:"0.12em", fontFamily:font }}>Reference photo</div>
                   {similarTo.name && <div style={{ fontSize:13, fontWeight:700, color:"#2C1A0E", fontFamily:"'Cormorant Garamond',Georgia,serif" }}>{similarTo.name}</div>}
-                  {similarTo.priceRange && <div style={{ fontSize:12, color:"#9B7450", fontFamily:font }}>{similarTo.priceRange}</div>}
+                  {similarTo.priceRange && <div style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", fontFamily:font }}>{similarTo.priceRange}</div>}
                 </div>
               </div>
             </div>
 
             {similarPhotos.length === 0 ? (
-              <div style={{ textAlign:"center", padding:"40px 24px", color:"#9B7450", flex:1 }}>
+              <div style={{ textAlign:"center", padding:"40px 24px", color:"rgba(107, 58, 31, 0.7)", flex:1 }}>
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity:0.38, marginBottom:14, display:"block", margin:"0 auto 14px" }}>
                   <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
                 </svg>
@@ -830,7 +830,7 @@ const GiftHampersCakes = () => {
         <div onClick={() => setCreateListOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9500, background: "rgba(20,10,0,0.55)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }}>
           <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 380, background: "#FFFCF5", borderRadius: 20, padding: "26px 24px", boxShadow: "0 24px 70px rgba(0,0,0,0.4)" }}>
             <div style={{ fontSize: 17, fontWeight: 900, color: "#2C1A0E", marginBottom: 6 }}>🎁 Start a Shared List</div>
-            <p style={{ fontSize: 12.5, color: "#9B7450", margin: "0 0 16px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px", lineHeight: 1.5 }}>
               Give it a name, share the link, and anyone who opens it can add items. Only you can finalize and pay.
             </p>
             <input autoFocus value={newListName} onChange={e => setNewListName(e.target.value)} placeholder="e.g. Priya's Farewell Hamper"

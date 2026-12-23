@@ -19,7 +19,7 @@ const CAT_META = {
   "Envelopes":           { icon: "✉",  grad: "linear-gradient(135deg,#5D4037,#8D6E63)", color: "#5D4037", light: "rgba(93,64,55,0.08)" },
   "Coffee Table Booklet":{ icon: "📖", grad: "linear-gradient(135deg,#3E2723,#6D4C41)", color: "#3E2723", light: "rgba(62,39,35,0.08)" },
   "Cards":               { icon: "🃏", grad: "linear-gradient(135deg,#6A1B4D,#9C3B7A)", color: "#6A1B4D", light: "rgba(106,27,77,0.08)" },
-  "Other":               { icon: "✨", grad: "linear-gradient(135deg,#7A5535,#9B7450)", color: "#7A5535", light: "rgba(122,85,53,0.08)" },
+  "Other":               { icon: "✨", grad: "linear-gradient(135deg,#6B3A1F,rgba(107, 58, 31, 0.7))", color: "#6B3A1F", light: "rgba(122,85,53,0.08)" },
 };
 
 function getPriceDisplay(item) {
@@ -103,7 +103,7 @@ export default function WeddingStationery() {
         <h1 className="page-main-h1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.1rem,5.5vw,3.2rem)", fontWeight: 300, color: "#1C1208", margin: "0 0 8px", letterSpacing: "0.02em", fontStyle: "italic", lineHeight: 1.1 }}>
           Wedding Stationeries
         </h1>
-        <p style={{ fontSize: 13, color: "#7A5535", maxWidth: 440, margin: "0 auto 6px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13, color: "#6B3A1F", maxWidth: 440, margin: "0 auto 6px", lineHeight: 1.5 }}>
           Beautifully designed, fully personalised — no templates, no shortcuts.
         </p>
         <p style={{ fontSize: 11, color: "#B89060", margin: 0, fontStyle: "italic" }}>
@@ -116,7 +116,7 @@ export default function WeddingStationery() {
         <div style={{ background: "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)", position: "sticky", top: 0, zIndex: 20 }}>
           <div className="cat-pill-row" style={{ display: "flex", padding: "0 16px", maxWidth: 1100, margin: "0 auto", overflowX: "auto" }}>
             {categories.map((cat) => (
-              <button key={cat} onClick={() => scrollToCategory(cat)} style={{ padding: "14px 16px", background: "none", border: "none", borderBottom: activeCategory === cat ? "2.5px solid #C47A2E" : "2.5px solid transparent", color: activeCategory === cat ? "#C47A2E" : "#9B7450", fontSize: 12, fontWeight: activeCategory === cat ? 800 : 600, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "color 0.15s", flexShrink: 0 }}>
+              <button key={cat} onClick={() => scrollToCategory(cat)} style={{ padding: "14px 16px", background: "none", border: "none", borderBottom: activeCategory === cat ? "2.5px solid #C47A2E" : "2.5px solid transparent", color: activeCategory === cat ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: activeCategory === cat ? 800 : 600, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "color 0.15s", flexShrink: 0 }}>
                 {cat}
               </button>
             ))}
@@ -130,7 +130,7 @@ export default function WeddingStationery() {
           <div style={{ textAlign: "center", padding: "80px 24px" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>💍</div>
             <div style={{ fontSize: 16, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>Catalogue coming soon</div>
-            <div style={{ fontSize: 14, color: "#9B7450" }}>Our stationery collection will be available here shortly.</div>
+            <div style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>Our stationery collection will be available here shortly.</div>
           </div>
         )}
 
@@ -180,19 +180,19 @@ export default function WeddingStationery() {
                         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
                           <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", color: meta.color, background: meta.light, borderRadius: 100, padding: "3px 9px", border: `1px solid ${meta.color}22` }}>{cat}</span>
                           {(item.description || "").toLowerCase().includes("custom") && (
-                            <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5a3a1a", background: "rgba(44,26,14,0.06)", borderRadius: 100, padding: "3px 9px", border: "1px solid rgba(44,26,14,0.12)" }}>✏ Customisable</span>
+                            <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6B3A1F", background: "rgba(44,26,14,0.06)", borderRadius: 100, padding: "3px 9px", border: "1px solid rgba(44,26,14,0.12)" }}>✏ Customisable</span>
                           )}
                         </div>
                         <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 19, fontWeight: 700, color: "#1C1208", margin: "0 0 6px", lineHeight: 1.25 }}>{item.name}</h3>
-                        {item.tagline && <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 12px", lineHeight: 1.45 }}>{item.tagline}</p>}
+                        {item.tagline && <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px", lineHeight: 1.45 }}>{item.tagline}</p>}
 
                         {/* Price row */}
                         <div style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid rgba(196,122,46,0.1)" }}>
                           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 10 }}>
                             <div>
                               <div style={{ fontSize: 17, fontWeight: 900, color: "#C9A84C", letterSpacing: "-0.01em" }}>{price.main}</div>
-                              {item.unit && <div style={{ fontSize: 10, color: "#9B7450", fontWeight: 600, marginTop: 2 }}>{item.unit}</div>}
-                              {price.note && !item.unit && <div style={{ fontSize: 9, color: "#9B7450", fontStyle: "italic", marginTop: 1 }}>{price.note}</div>}
+                              {item.unit && <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, marginTop: 2 }}>{item.unit}</div>}
+                              {price.note && !item.unit && <div style={{ fontSize: 9, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic", marginTop: 1 }}>{price.note}</div>}
                             </div>
                             <div style={{ background: isHov ? meta.grad : "transparent", color: isHov ? "#fff" : meta.color, border: `1.5px solid ${meta.color}50`, borderRadius: 100, padding: "5px 13px", fontSize: 11, fontWeight: 700, transition: "all 0.22s", whiteSpace: "nowrap" }}>
                               View →
@@ -245,7 +245,7 @@ export default function WeddingStationery() {
         <div style={{ position: "fixed", inset: 0, zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
           <div onClick={() => setQtyPicker(null)} style={{ position: "absolute", inset: 0, background: "rgba(28,10,0,0.6)", backdropFilter: "blur(4px)" }} />
           <div style={{ position: "relative", background: "#FFFCF7", borderRadius: 24, padding: "28px 28px 24px", width: "100%", maxWidth: 380, boxShadow: "0 24px 80px rgba(44,26,14,0.35)", animation: "ws-fadeIn 0.2s ease" }}>
-            <button onClick={() => setQtyPicker(null)} style={{ position: "absolute", top: 14, right: 14, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#5a3a1a" }}>×</button>
+            <button onClick={() => setQtyPicker(null)} style={{ position: "absolute", top: 14, right: 14, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#6B3A1F" }}>×</button>
 
             {(() => {
               const m = CAT_META[qtyPicker.category] || CAT_META["Other"];
@@ -256,7 +256,7 @@ export default function WeddingStationery() {
                   <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 22, fontWeight: 700, color: "#1C1208", margin: "0 0 4px" }}>{qtyPicker.name}</h3>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#C9A84C", marginBottom: 20 }}>{pr.main}</div>
 
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 8 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: 8 }}>
                     How many {qtyPicker.unit || "pieces"}?
                   </label>
                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
@@ -273,12 +273,12 @@ export default function WeddingStationery() {
 
                   {!qtyPicker.priceOnRequest && qtyPicker.startingPrice > 0 && (
                     <div style={{ background: "rgba(196,122,46,0.06)", borderRadius: 10, padding: "10px 14px", marginBottom: 16, fontSize: 13, color: "#6B3A1F" }}>
-                      Estimated: <strong>₹{(qtyPicker.startingPrice * qty).toLocaleString("en-IN")}</strong> <span style={{ fontSize: 10, color: "#9B7450" }}>+ printing & delivery</span>
+                      Estimated: <strong>₹{(qtyPicker.startingPrice * qty).toLocaleString("en-IN")}</strong> <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>+ printing & delivery</span>
                     </div>
                   )}
 
                   <div style={{ display: "flex", gap: 10 }}>
-                    <button onClick={() => setQtyPicker(null)} style={{ flex: 1, padding: "11px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Cancel</button>
+                    <button onClick={() => setQtyPicker(null)} style={{ flex: 1, padding: "11px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Cancel</button>
                     <button onClick={confirmAddToCart} style={{ flex: 2, padding: "11px", borderRadius: 12, border: "none", background: m.grad, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
                       Add to Cart 🛒
                     </button>
@@ -295,7 +295,7 @@ export default function WeddingStationery() {
         <div style={{ position: "fixed", inset: 0, zIndex: 100000, fontFamily: font }}>
           <div onClick={() => setSelectedItem(null)} style={{ position: "absolute", inset: 0, background: "rgba(28,10,0,0.55)", backdropFilter: "blur(3px)", animation: "ws-fadeIn 0.25s ease" }} />
           <div className="ws-panel" style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "min(52vw,540px)", background: "#FFFCF7", overflowY: "auto", boxShadow: "-20px 0 80px rgba(44,26,14,0.28)", animation: "ws-slideRight 0.35s cubic-bezier(0.4,0,0.2,1)" }}>
-            <button onClick={() => setSelectedItem(null)} style={{ position: "absolute", top: 16, right: 16, width: 36, height: 36, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", cursor: "pointer", fontSize: 18, color: "#5a3a1a", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
+            <button onClick={() => setSelectedItem(null)} style={{ position: "absolute", top: 16, right: 16, width: 36, height: 36, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", cursor: "pointer", fontSize: 18, color: "#6B3A1F", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
 
             {selectedItem.images?.length > 0 ? (
               <div>
@@ -342,24 +342,24 @@ export default function WeddingStationery() {
                   <>
                     <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", color: m.color, background: m.light, borderRadius: 100, padding: "4px 12px", border: `1px solid ${m.color}22` }}>{selectedItem.category}</span>
                     <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.6rem,4vw,2rem)", fontWeight: 700, color: "#1C1208", margin: "14px 0 8px", lineHeight: 1.2 }}>{selectedItem.name}</h2>
-                    {selectedItem.tagline && <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 20px", lineHeight: 1.5, fontStyle: "italic" }}>{selectedItem.tagline}</p>}
+                    {selectedItem.tagline && <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px", lineHeight: 1.5, fontStyle: "italic" }}>{selectedItem.tagline}</p>}
 
                     <div style={{ background: "linear-gradient(135deg,#FFF8EC,#FFF3DC)", borderRadius: 14, padding: "16px 20px", marginBottom: 24, border: "1px solid rgba(204,171,74,0.2)" }}>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Price</div>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Price</div>
                       <div style={{ fontSize: 26, fontWeight: 900, color: "#C9A84C", letterSpacing: "-0.02em" }}>{pr.main}</div>
-                      {pr.note && <div style={{ fontSize: 11, color: "#9B7450", marginTop: 4, fontStyle: "italic" }}>{pr.note}</div>}
+                      {pr.note && <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 4, fontStyle: "italic" }}>{pr.note}</div>}
                     </div>
 
                     {selectedItem.description && (
                       <div style={{ marginBottom: 24 }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>About</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>About</div>
                         <p style={{ fontSize: 14, color: "#6B4226", lineHeight: 1.65, margin: 0 }}>{selectedItem.description}</p>
                       </div>
                     )}
 
                     {selectedItem.features?.length > 0 && (
                       <div style={{ marginBottom: 24 }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10 }}>What's included</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10 }}>What's included</div>
                         {selectedItem.features.map((f, i) => (
                           <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "9px 0", borderBottom: i < selectedItem.features.length - 1 ? "1px solid rgba(196,122,46,0.08)" : "none" }}>
                             <div style={{ width: 18, height: 18, borderRadius: "50%", background: m.light, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }}><span style={{ fontSize: 7, color: m.color }}>✦</span></div>
@@ -384,7 +384,7 @@ export default function WeddingStationery() {
                         Review Cart ({cartCount} items) →
                       </button>
                     )}
-                    <p style={{ textAlign: "center", fontSize: 11, color: "#9B7450", margin: "10px 0 0", fontStyle: "italic" }}>Add to cart, then review and send it to chat to place your order</p>
+                    <p style={{ textAlign: "center", fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: "10px 0 0", fontStyle: "italic" }}>Add to cart, then review and send it to chat to place your order</p>
                   </>
                 );
               })()}

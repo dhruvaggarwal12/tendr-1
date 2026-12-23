@@ -106,7 +106,7 @@ export default function SharedGiftList() {
               </button>
             )}
           </div>
-          <div style={{ fontSize: 12, color: "#9B7450", marginTop: 4 }}>
+          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 4 }}>
             Started by {list.creatorName}{list.isCreator ? " (you)" : ""} · anyone with the link can add or remove items
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function SharedGiftList() {
             {list.isCreator ? (
               <FinalizeBlock token={token} shareToken={shareToken} disabled={list.items.length === 0} onFinalized={load} />
             ) : (
-              <div style={{ textAlign: "center", fontSize: 12.5, color: "#9B7450", padding: "12px", background: "#fff", borderRadius: 12, border: "1px dashed rgba(196,122,46,0.25)" }}>
+              <div style={{ textAlign: "center", fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", padding: "12px", background: "#fff", borderRadius: 12, border: "1px dashed rgba(196,122,46,0.25)" }}>
                 Only <strong>{list.creatorName}</strong> can finalize and pay for this order.
               </div>
             )}
@@ -151,15 +151,15 @@ export default function SharedGiftList() {
 
         {/* Activity log */}
         <div style={{ marginTop: 28 }}>
-          <button onClick={() => setShowActivity(v => !v)} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 12, fontWeight: 700, fontFamily: F, padding: 0 }}>
+          <button onClick={() => setShowActivity(v => !v)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 700, fontFamily: F, padding: 0 }}>
             {showActivity ? "▲" : "▼"} Activity ({list.activityLog.length})
           </button>
           {showActivity && (
             <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
               {list.activityLog.map((a, i) => (
-                <div key={i} style={{ fontSize: 12, color: "#5a3a1a", display: "flex", justifyContent: "space-between", padding: "6px 10px", background: "#fff", borderRadius: 8, border: "1px solid rgba(196,122,46,0.1)" }}>
+                <div key={i} style={{ fontSize: 12, color: "#6B3A1F", display: "flex", justifyContent: "space-between", padding: "6px 10px", background: "#fff", borderRadius: 8, border: "1px solid rgba(196,122,46,0.1)" }}>
                   <span>{(ACTION_COPY[a.action] || (() => a.action))(a)}</span>
-                  <span style={{ color: "#9B7450", flexShrink: 0, marginLeft: 10 }}>{new Date(a.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</span>
+                  <span style={{ color: "rgba(107, 58, 31, 0.7)", flexShrink: 0, marginLeft: 10 }}>{new Date(a.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</span>
                 </div>
               ))}
             </div>
@@ -192,7 +192,7 @@ function ItemRow({ item, list, token, shareToken, onChanged }) {
       {item.imageUrl && <img src={item.imageUrl} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{item.productName}</div>
-        <div style={{ fontSize: 11, color: "#9B7450" }}>Added by {item.addedByName} · ₹{item.pricePerUnit.toLocaleString("en-IN")} each</div>
+        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Added by {item.addedByName} · ₹{item.pricePerUnit.toLocaleString("en-IN")} each</div>
       </div>
       {canEdit ? (
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -253,7 +253,7 @@ function AddItemPicker({ token, shareToken, onAdded }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
         <input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search hampers, cakes, gifts…"
           style={{ flex: 1, padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.2)", fontFamily: F, fontSize: 13, outline: "none" }} />
-        <button onClick={() => setOpen(false)} style={{ marginLeft: 8, background: "none", border: "none", color: "#9B7450", fontSize: 18, cursor: "pointer" }}>✕</button>
+        <button onClick={() => setOpen(false)} style={{ marginLeft: 8, background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, cursor: "pointer" }}>✕</button>
       </div>
       <div style={{ maxHeight: 320, overflowY: "auto", display: "flex", flexDirection: "column", gap: 6 }}>
         {filtered.map(p => (
@@ -262,12 +262,12 @@ function AddItemPicker({ token, shareToken, onAdded }) {
             {p.images?.[0] && <img src={p.images[0]} alt="" style={{ width: 36, height: 36, borderRadius: 7, objectFit: "cover", flexShrink: 0 }} />}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 12.5, fontWeight: 700, color: INK }}>{p.name}</div>
-              <div style={{ fontSize: 11, color: "#9B7450" }}>₹{p.pricePerUnit.toLocaleString("en-IN")}</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>₹{p.pricePerUnit.toLocaleString("en-IN")}</div>
             </div>
             <span style={{ fontSize: 11, fontWeight: 700, color: GOLD, flexShrink: 0 }}>{adding === p._id ? "Adding…" : "+ Add"}</span>
           </button>
         ))}
-        {filtered.length === 0 && <div style={{ fontSize: 12.5, color: "#9B7450", textAlign: "center", padding: "16px 0" }}>No matches.</div>}
+        {filtered.length === 0 && <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", padding: "16px 0" }}>No matches.</div>}
       </div>
     </div>
   );

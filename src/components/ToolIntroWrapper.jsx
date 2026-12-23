@@ -85,7 +85,7 @@ export default function ToolIntroWrapper({ toolId, icon, title, tagline, descrip
           <div className="ti-in-1" style={{ flex: 1, minWidth: 0 }}>
             <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 300, color: "#2C1A0E", margin: "0 0 8px", lineHeight: 1.1 }}>{title}</h1>
             <p style={{ fontSize: 16, fontWeight: 700, color: "#C47A2E", margin: "0 0 10px" }}>{tagline}</p>
-            <p style={{ fontSize: 14.5, color: "#7A5535", lineHeight: 1.7, margin: "0 0 20px", maxWidth: 500 }}>{description}</p>
+            <p style={{ fontSize: 14.5, color: "#6B3A1F", lineHeight: 1.7, margin: "0 0 20px", maxWidth: 500 }}>{description}</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <button onClick={handleStart}
                 style={{ padding: "14px 36px", borderRadius: 14, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, fontFamily: font, cursor: "pointer", boxShadow: "0 6px 22px rgba(196,122,46,0.4)", transition: "all 0.2s" }}
@@ -104,7 +104,7 @@ export default function ToolIntroWrapper({ toolId, icon, title, tagline, descrip
           {/* How it works */}
           {steps.length > 0 && (
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9B7450", margin: "0 0 18px" }}>How it works</p>
+              <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: "0 0 18px" }}>How it works</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {steps.map((step, i) => (
                   <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "16px 18px", background: "#FFFCF5", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.1)" }}>
@@ -113,7 +113,7 @@ export default function ToolIntroWrapper({ toolId, icon, title, tagline, descrip
                     </div>
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>{step.title}</div>
-                      {step.desc && <div style={{ fontSize: 12.5, color: "#9B7450", lineHeight: 1.5 }}>{step.desc}</div>}
+                      {step.desc && <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>{step.desc}</div>}
                     </div>
                   </div>
                 ))}
@@ -124,7 +124,7 @@ export default function ToolIntroWrapper({ toolId, icon, title, tagline, descrip
           {/* What's included */}
           {features.length > 0 && (
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9B7450", margin: "0 0 18px" }}>What's included</p>
+              <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", margin: "0 0 18px" }}>What's included</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {features.map((f, i) => (
                   <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: "13px 16px", background: "#FFFCF5", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.1)" }}>
@@ -140,7 +140,7 @@ export default function ToolIntroWrapper({ toolId, icon, title, tagline, descrip
                   style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${dontShowAgain ? "#C47A2E" : "rgba(139,69,19,0.3)"}`, background: dontShowAgain ? "#C47A2E" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.18s", flexShrink: 0 }}>
                   {dontShowAgain && <span style={{ color: "#fff", fontSize: 12, lineHeight: 1 }}>✓</span>}
                 </div>
-                <span style={{ fontSize: 13, color: "#9B7450", fontWeight: 500 }}>Don't show this intro again</span>
+                <span style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500 }}>Don't show this intro again</span>
               </label>
             </div>
           )}

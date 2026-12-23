@@ -40,7 +40,7 @@ export default function ContractPage() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#FAF7F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font }}>
-      <div style={{ color: '#9B7450', fontSize: 14 }}>Loading contract…</div>
+      <div style={{ color: 'rgba(107, 58, 31, 0.7)', fontSize: 14 }}>Loading contract…</div>
     </div>
   );
 
@@ -60,12 +60,12 @@ export default function ContractPage() {
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: gold, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 6 }}>Tendr · Service Agreement</div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: 0 }}>{data.vendorName}</h1>
-          <div style={{ fontSize: 13, color: '#9B7450', marginTop: 4 }}>{data.serviceType}</div>
+          <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4 }}>{data.serviceType}</div>
         </div>
 
         {/* Event summary */}
         <div style={{ background: '#fff', borderRadius: 16, border: '1px solid rgba(196,122,46,0.15)', padding: '16px 20px', marginBottom: 16 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Booking Summary</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Booking Summary</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
             <Row label="Client"      value={data.clientName} />
             {data.eventType && <Row label="Event"  value={data.eventType} />}
@@ -77,11 +77,11 @@ export default function ContractPage() {
         {/* Terms */}
         {data.terms ? (
           <div style={{ background: '#fff', borderRadius: 16, border: '1px solid rgba(196,122,46,0.15)', padding: '16px 20px', marginBottom: 20 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Terms & Conditions</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>Terms & Conditions</div>
             <div style={{ fontSize: 13.5, color: ink, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{data.terms}</div>
           </div>
         ) : (
-          <div style={{ background: 'rgba(196,122,46,0.05)', borderRadius: 14, border: '1px dashed rgba(196,122,46,0.3)', padding: '14px 18px', marginBottom: 20, fontSize: 13, color: '#9B7450' }}>
+          <div style={{ background: 'rgba(196,122,46,0.05)', borderRadius: 14, border: '1px dashed rgba(196,122,46,0.3)', padding: '14px 18px', marginBottom: 20, fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>
             No specific terms added. This confirms the booking details above.
           </div>
         )}
@@ -97,7 +97,7 @@ export default function ContractPage() {
           </div>
         ) : (
           <div>
-            <div style={{ fontSize: 12, color: '#9B7450', textAlign: 'center', marginBottom: 14, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', textAlign: 'center', marginBottom: 14, lineHeight: 1.6 }}>
               By tapping "I Agree", you confirm the booking details above and agree to proceed.
             </div>
             <button onClick={handleSign} disabled={signing}
@@ -118,7 +118,7 @@ export default function ContractPage() {
 function Row({ label, value }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-      <span style={{ fontSize: 13, color: '#9B7450' }}>{label}</span>
+      <span style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>{label}</span>
       <span style={{ fontSize: 13, fontWeight: 700, color: '#2C1A0E', textAlign: 'right' }}>{value}</span>
     </div>
   );

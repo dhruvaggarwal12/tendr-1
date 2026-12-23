@@ -5,7 +5,7 @@ import SiteTour from "./SiteTour";
 const GOLD = "#C47A2E";
 const GOLD_LIGHT = "#CCAB4A";
 const INK = "#2C1A0E";
-const MUTED = "#9B7450";
+const MUTED = "rgba(107, 58, 31, 0.7)";
 const CREAM = "#FFFCF5";
 const SERIF = "'Cormorant Garamond', Georgia, serif";
 const SANS = "'Outfit', sans-serif";

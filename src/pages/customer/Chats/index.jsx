@@ -80,13 +80,13 @@ export default function CustomerChatList() {
         <h1 style={{ fontSize: 22, fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.01em" }}>
           Your Chats
         </h1>
-        <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 24px" }}>
+        <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px" }}>
           Support · Vendor conversations · Booking updates
         </p>
 
         {/* ── Tendr Support ── */}
         <div style={{ marginBottom: 24 }}>
-          <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
+          <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
             Tendr Support
           </p>
           <button
@@ -109,7 +109,7 @@ export default function CustomerChatList() {
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>Tendr Support</div>
-              <div style={{ fontSize: 12, color: "#9B7450" }}>FAQs, booking help, account issues</div>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>FAQs, booking help, account issues</div>
             </div>
             <span style={{ fontSize: 18, color: "#C47A2E", flexShrink: 0 }}>›</span>
           </button>
@@ -118,7 +118,7 @@ export default function CustomerChatList() {
         {/* ── Smart Plan / Tendr Concierge Chats ── */}
         {token && !loading && conciergeChats.length > 0 && (
           <div style={{ marginBottom: 24 }}>
-            <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
+            <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
               Smart Plan
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -158,7 +158,7 @@ export default function CustomerChatList() {
                           {isPending ? "Under Review" : "Active"}
                         </span>
                       </div>
-                      <div style={{ fontSize: 12, color: "#9B7450", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {convo.lastMessage || (isPending ? "Your plan is being reviewed…" : "Tap to continue")}
                       </div>
                     </div>
@@ -172,7 +172,7 @@ export default function CustomerChatList() {
 
         {/* ── Active Vendor Chats ── */}
         <div>
-          <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
+          <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 10px" }}>
             Active Chats
           </p>
 
@@ -180,7 +180,7 @@ export default function CustomerChatList() {
             <div style={{ textAlign: "center", padding: "40px 24px", background: "#fff", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.1)" }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>🔒</div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>Sign in to see your chats</div>
-              <div style={{ fontSize: 13, color: "#9B7450", marginBottom: 16 }}>Your vendor conversations appear here after you sign in.</div>
+              <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>Your vendor conversations appear here after you sign in.</div>
               <button onClick={() => navigate("/login")}
                 style={{ padding: "10px 24px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
                 Sign In →
@@ -202,7 +202,7 @@ export default function CustomerChatList() {
             }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>No active chats yet</div>
-              <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.55 }}>
+              <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.55 }}>
                 Once a vendor approves your chat request, they'll appear here.
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function CustomerChatList() {
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: 12, color: "#9B7450", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {convo.lastMessage || (isPending ? "Waiting for vendor approval..." : "Tap to open chat")}
                       </div>
                     </div>

@@ -208,7 +208,7 @@ export default function TimelineBuilder() {
           <div style={{ display: "flex", gap: 8, borderBottom: "2px solid rgba(196,122,46,0.12)", paddingBottom: 0 }}>
             {[["planning", "📋 Planning Timeline"], ["dayof", "🌅 Day Of Schedule"]].map(([key, label]) => (
               <button key={key} onClick={() => setActiveTab(key)}
-                style={{ padding: "10px 20px", border: "none", background: "transparent", fontSize: 13.5, fontWeight: 700, fontFamily: font, cursor: "pointer", color: activeTab === key ? "#C47A2E" : "#9B7450",
+                style={{ padding: "10px 20px", border: "none", background: "transparent", fontSize: 13.5, fontWeight: 700, fontFamily: font, cursor: "pointer", color: activeTab === key ? "#C47A2E" : "rgba(107, 58, 31, 0.7)",
                   borderBottom: activeTab === key ? "2.5px solid #C47A2E" : "2.5px solid transparent", marginBottom: -2, transition: "all 0.15s" }}>
                 {label}
               </button>
@@ -222,7 +222,7 @@ export default function TimelineBuilder() {
             {/* Event date input + countdown / event-day banner */}
             <div style={{ marginBottom: 18 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
-                <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>Event Date</label>
+                <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>Event Date</label>
                 <input
                   type="date"
                   value={(() => {
@@ -268,7 +268,7 @@ export default function TimelineBuilder() {
                   <span style={{ fontSize: 22 }}>⏳</span>
                   <div>
                     <span style={{ fontSize: 20, fontWeight: 900, color: "#C47A2E" }}>{daysToEvent}</span>
-                    <span style={{ fontSize: 13, color: "#9B7450", marginLeft: 6 }}>day{daysToEvent !== 1 ? "s" : ""} until your event</span>
+                    <span style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginLeft: 6 }}>day{daysToEvent !== 1 ? "s" : ""} until your event</span>
                   </div>
                 </div>
               )}
@@ -283,7 +283,7 @@ export default function TimelineBuilder() {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
               <div>
-                <p style={{ fontSize: 14, color: "#9B7450", margin: 0 }}>Map out every moment of your event day — vendor arrivals, ceremonies, meals, speeches.</p>
+                <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Map out every moment of your event day — vendor arrivals, ceremonies, meals, speeches.</p>
               </div>
               <button onClick={addSlot} style={{ padding: "10px 20px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 3px 10px rgba(196,122,46,0.3)", whiteSpace: "nowrap" }}>
                 + Add Time Slot
@@ -294,7 +294,7 @@ export default function TimelineBuilder() {
               <div style={{ textAlign: "center", padding: "60px 24px", background: "#FFFCF7", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.25)" }}>
                 <div style={{ fontSize: 40, marginBottom: 12 }}>🌅</div>
                 <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>No slots yet</h3>
-                <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 16px", maxWidth: 300, marginLeft: "auto", marginRight: "auto" }}>
+                <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px", maxWidth: 300, marginLeft: "auto", marginRight: "auto" }}>
                   Add time slots for each part of your event day — photographer arrival, ceremony start, dinner, etc.
                 </p>
                 <button onClick={addSlot} style={{ padding: "10px 22px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
@@ -334,7 +334,7 @@ export default function TimelineBuilder() {
                             <input
                               value={slot.who} placeholder="Who's responsible? (optional)"
                               onChange={e => updateSlot(slot.id, "who", e.target.value)}
-                              style={{ border: "none", outline: "none", fontSize: 12, color: "#9B7450", fontFamily: font, background: "transparent" }}
+                              style={{ border: "none", outline: "none", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, background: "transparent" }}
                             />
                           </div>
                           <button onClick={() => deleteSlot(slot.id)}
@@ -406,7 +406,7 @@ export default function TimelineBuilder() {
                           {event.title || "Untitled milestone"}
                         </div>
                         {event.description && (
-                          <div style={{ fontSize: 13, color: "#9B7450", marginTop: 3 }}>{event.description}</div>
+                          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>{event.description}</div>
                         )}
                         {/* Show vendor suggestions for service-related milestones */}
                         {!event.checked && (() => {
@@ -420,7 +420,7 @@ export default function TimelineBuilder() {
               ))}
             </div>
             {events.length === 0 && (
-              <div style={{ textAlign: "center", padding: "48px 20px", color: "#9B7450", fontSize: 14 }}>No milestones yet — switch to Edit mode to add some.</div>
+              <div style={{ textAlign: "center", padding: "48px 20px", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No milestones yet — switch to Edit mode to add some.</div>
             )}
           </div>
         ) : (
@@ -463,7 +463,7 @@ export default function TimelineBuilder() {
                               <input
                                 type="text" placeholder="Description or notes (optional)…" value={event.description}
                                 onChange={e => updateEvent(event.id, "description", e.target.value)}
-                                style={{ ...inputStyle, fontSize: 13, color: "#9B7450" }}
+                                style={{ ...inputStyle, fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}
                                 onFocus={e => (e.target.style.borderColor = "#C9A84C")}
                                 onBlur={e => (e.target.style.borderColor = "rgba(196,122,46,0.22)")}
                               />
@@ -489,7 +489,7 @@ export default function TimelineBuilder() {
           <div style={{ textAlign: "center", padding: "56px 24px", background: "#FFFCF7", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.25)", marginTop: 10 }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🗓️</div>
             <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>No milestones yet</h3>
-            <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 16px" }}>Add your first milestone to start building your timeline.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>Add your first milestone to start building your timeline.</p>
             <button onClick={addEvent} style={{ padding: "10px 22px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
               + Add Milestone
             </button>
@@ -521,7 +521,7 @@ export default function TimelineBuilder() {
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 6 }}>Tendr — Planning Tool</div>
           <div style={{ fontSize: 26, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>Event Timeline</div>
           {total > 0 && (
-            <div style={{ fontSize: 13, color: "#9B7450" }}>{done} of {total} milestones completed · {pct}% done</div>
+            <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>{done} of {total} milestones completed · {pct}% done</div>
           )}
           <div style={{ marginTop: 12, height: 6, background: "#EDE6D8", borderRadius: 100, overflow: "hidden" }}>
             <div style={{ height: "100%", width: `${pct}%`, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100 }} />
@@ -543,7 +543,7 @@ export default function TimelineBuilder() {
                     <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", textDecoration: ev.checked ? "line-through" : "none", opacity: ev.checked ? 0.6 : 1 }}>
                       {ev.title || "Untitled milestone"}
                     </div>
-                    {ev.description && <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{ev.description}</div>}
+                    {ev.description && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{ev.description}</div>}
                   </div>
                 </div>
               </div>

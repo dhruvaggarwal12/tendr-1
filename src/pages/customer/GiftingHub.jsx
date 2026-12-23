@@ -87,12 +87,12 @@ function CollectionCard({ col, onGet, isStretch }) {
             {fmt(col.priceRange[0])}–{fmt(col.priceRange[1])}
           </div>
         </div>
-        <div style={{ fontSize: 12, color: "#9B7450" }}>{col.tagline}</div>
+        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{col.tagline}</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 2 }}>
           {col.items.slice(0, 4).map((item, i) => (
             <span key={i} style={{ fontSize: 10, background: "rgba(196,122,46,0.08)", color: "#7A5020", padding: "3px 8px", borderRadius: 20 }}>{item}</span>
           ))}
-          {col.items.length > 4 && <span style={{ fontSize: 10, color: "#9B7450", padding: "3px 0" }}>+{col.items.length - 4} more</span>}
+          {col.items.length > 4 && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", padding: "3px 0" }}>+{col.items.length - 4} more</span>}
         </div>
         {isStretch && (
           <div style={{ fontSize: 11, color: "#7C3AED", fontStyle: "italic" }}>Slightly above your budget — but a great fit!</div>
@@ -159,7 +159,7 @@ function HomeView({ setView, setBulk }) {
           Gift Something{" "}
           <em style={{ fontStyle: "italic", color: GOLD }}>Special</em>
         </h1>
-        <p className="gh-in-2" style={{ position: "relative", fontSize: 14, color: "#9B7450", margin: "0 auto 24px", lineHeight: 1.65, maxWidth: 380 }}>
+        <p className="gh-in-2" style={{ position: "relative", fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 auto 24px", lineHeight: 1.65, maxWidth: 380 }}>
           No in-house stock — vendor confirms price in 2–4 hrs
         </p>
 
@@ -170,7 +170,7 @@ function HomeView({ setView, setBulk }) {
               "🎂 Birthday", "💍 Wedding", "🏠 Housewarming", "🍫 Chocolates", "🕯️ Candles", "🧴 Skincare", "📦 Corporate", "🌸 Anniversary"].map((item, i) => (
               <span key={i} style={{
                 display: "inline-flex", alignItems: "center",
-                fontSize: 12, fontWeight: 600, color: "#9B7450",
+                fontSize: 12, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)",
                 background: "rgba(196,122,46,0.07)",
                 border: "1px solid rgba(196,122,46,0.14)",
                 borderRadius: 100, padding: "6px 16px", margin: "0 5px",
@@ -236,7 +236,7 @@ function HomeView({ setView, setBulk }) {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: 11, fontWeight: 800, color: GOLD,
                 }}>{i + 1}</div>
-                <div style={{ fontSize: 13, color: "#5A3A1A", lineHeight: 1.55, paddingTop: 3 }}>{text}</div>
+                <div style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.55, paddingTop: 3 }}>{text}</div>
               </div>
             ))}
           </div>
@@ -293,7 +293,7 @@ function FlowCard({ emoji, label, sub, badge, badgeColor, hovered, onHover, onLe
             </span>
           )}
         </div>
-        <div style={{ fontSize: 12.5, color: "#9B7450", marginTop: 3, lineHeight: 1.5 }}>{sub}</div>
+        <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 3, lineHeight: 1.5 }}>{sub}</div>
       </div>
     </div>
   );
@@ -339,7 +339,7 @@ function AIView({ setView, onSubmit }) {
           <div style={{ fontSize: 20, fontWeight: 900, color: DARK, fontFamily: font }}>
             🤖 AI's Top Picks For You
           </div>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginTop: 4 }}>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginTop: 4 }}>
             Based on: {OCCASIONS.find(o => o.id === form.occasion)?.label} ·
             Budget {fmt(form.budget)} · {form.interests.length ? form.interests.map(i => INTERESTS.find(x => x.id === i)?.label).join(", ") : "General"}
           </div>
@@ -388,7 +388,7 @@ function AIView({ setView, onSubmit }) {
       {step === 1 && (
         <>
           <div style={{ fontSize: 19, fontWeight: 800, color: DARK, fontFamily: font, marginBottom: 6 }}>What's the occasion?</div>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginBottom: 18 }}>We'll match hampers made for this moment</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 18 }}>We'll match hampers made for this moment</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {OCCASIONS.map(o => (
               <Chip key={o.id} label={o.label} active={form.occasion === o.id}
@@ -401,7 +401,7 @@ function AIView({ setView, onSubmit }) {
       {step === 2 && (
         <>
           <div style={{ fontSize: 19, fontWeight: 800, color: DARK, fontFamily: font, marginBottom: 6 }}>Who's it for?</div>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginBottom: 18 }}>Helps us tailor the pick</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 18 }}>Helps us tailor the pick</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {RECIPIENTS.map(r => (
               <Chip key={r.id} label={r.label} active={form.recipient === r.id}
@@ -414,7 +414,7 @@ function AIView({ setView, onSubmit }) {
       {step === 3 && (
         <>
           <div style={{ fontSize: 19, fontWeight: 800, color: DARK, fontFamily: font, marginBottom: 6 }}>What are their interests?</div>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginBottom: 18 }}>Pick all that apply (or skip)</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 18 }}>Pick all that apply (or skip)</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {INTERESTS.map(i => (
               <Chip key={i.id} label={i.label} active={form.interests.includes(i.id)}
@@ -423,7 +423,7 @@ function AIView({ setView, onSubmit }) {
           </div>
           {form.interests.length > 0 && (
             <button onClick={() => setForm(f => ({ ...f, interests: [] }))}
-              style={{ marginTop: 12, fontSize: 12, color: "#9B7450", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>
+              style={{ marginTop: 12, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>
               Clear selection
             </button>
           )}
@@ -433,7 +433,7 @@ function AIView({ setView, onSubmit }) {
       {step === 4 && (
         <>
           <div style={{ fontSize: 19, fontWeight: 800, color: DARK, fontFamily: font, marginBottom: 6 }}>What's your budget?</div>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginBottom: 20 }}>Approximate is fine — vendor confirms the exact price</div>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 20 }}>Approximate is fine — vendor confirms the exact price</div>
 
           {/* Budget display */}
           <div style={{
@@ -442,7 +442,7 @@ function AIView({ setView, onSubmit }) {
             borderRadius: 14, marginBottom: 18,
           }}>
             <div style={{ fontSize: 34, fontWeight: 900, color: GOLD, fontFamily: font }}>{fmt(form.budget)}</div>
-            <div style={{ fontSize: 12, color: "#9B7450", fontFamily: font, marginTop: 2 }}>approximate budget</div>
+            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginTop: 2 }}>approximate budget</div>
           </div>
 
           <input type="range" min={500} max={10000} step={100} value={form.budget}
@@ -450,8 +450,8 @@ function AIView({ setView, onSubmit }) {
             style={{ width: "100%", accentColor: GOLD, marginBottom: 16, cursor: "pointer" }} />
 
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
-            <span style={{ fontSize: 11, color: "#9B7450", fontFamily: font }}>₹500</span>
-            <span style={{ fontSize: 11, color: "#9B7450", fontFamily: font }}>₹10,000</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>₹500</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>₹10,000</span>
           </div>
 
           {/* Quick presets */}
@@ -471,7 +471,7 @@ function AIView({ setView, onSubmit }) {
             style={{
               width: "100%", padding: "14px", borderRadius: 14, border: "none",
               background: canNext ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "rgba(196,122,46,0.2)",
-              color: canNext ? "#fff" : "#9B7450", fontSize: 15, fontWeight: 800,
+              color: canNext ? "#fff" : "rgba(107, 58, 31, 0.7)", fontSize: 15, fontWeight: 800,
               cursor: canNext ? "pointer" : "not-allowed", fontFamily: font,
             }}>
             {step === 3 ? (form.interests.length === 0 ? "Skip →" : "Next →") : "Next →"}
@@ -537,7 +537,7 @@ function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
             <button key={String(t.val)} onClick={() => setBulk(t.val)} style={{
               flex: 1, padding: "10px", borderRadius: 11, border: "none",
               background: isBulk === t.val ? "#fff" : "transparent",
-              color: isBulk === t.val ? DARK : "#9B7450",
+              color: isBulk === t.val ? DARK : "rgba(107, 58, 31, 0.7)",
               fontSize: 13, fontWeight: isBulk === t.val ? 800 : 500, cursor: "pointer",
               fontFamily: font, boxShadow: isBulk === t.val ? "0 2px 8px rgba(44,26,14,0.1)" : "none",
               transition: "all 0.18s",
@@ -563,7 +563,7 @@ function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
           </div>
 
           {filtered.length === 0 && (
-            <div style={{ textAlign: "center", padding: "32px 16px", color: "#9B7450", fontFamily: font, fontSize: 14 }}>
+            <div style={{ textAlign: "center", padding: "32px 16px", color: "rgba(107, 58, 31, 0.7)", fontFamily: font, fontSize: 14 }}>
               No hampers found for this filter. Try "All"!
             </div>
           )}
@@ -571,7 +571,7 @@ function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
       ) : (
         /* Bulk collections */
         <div style={{ padding: "0 16px", maxWidth: 560, margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginBottom: 4 }}>
+          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 4 }}>
             Minimum 30–50 pieces per order · Customizable labels · Pan-India delivery
           </div>
           {BULK_COLLECTIONS.map(col => (
@@ -603,10 +603,10 @@ function BulkCard({ col, onGet }) {
           <div style={{ fontSize: 15, fontWeight: 800, color: DARK, fontFamily: font }}>{col.name}</div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: GOLD, fontFamily: font }}>{fmt(col.pricePerUnit[0])}–{fmt(col.pricePerUnit[1])}/pc</div>
-            <div style={{ fontSize: 10, color: "#9B7450", fontFamily: font }}>min {col.minQty} pcs</div>
+            <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>min {col.minQty} pcs</div>
           </div>
         </div>
-        <div style={{ fontSize: 11.5, color: "#9B7450", fontFamily: font, margin: "4px 0 8px" }}>{col.tagline}</div>
+        <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, margin: "4px 0 8px" }}>{col.tagline}</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 10 }}>
           {col.items.map((item, i) => (
             <span key={i} style={{ fontSize: 10, background: "rgba(196,122,46,0.09)", color: "#7A5020", padding: "2px 7px", borderRadius: 20, fontFamily: font }}>
@@ -665,7 +665,7 @@ function BuilderView({ setView, onSubmit }) {
       <div style={{ padding: "0 16px", maxWidth: 560, margin: "0 auto 12px" }}>
         <BackBtn onClick={() => setView("home")} />
         <div style={{ fontSize: 20, fontWeight: 900, color: DARK, fontFamily: font, marginTop: 10 }}>🎨 Build Your Hamper</div>
-        <div style={{ fontSize: 13, color: "#9B7450", fontFamily: font, marginTop: 4 }}>Pick items, we box them beautifully</div>
+        <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginTop: 4 }}>Pick items, we box them beautifully</div>
       </div>
 
       {/* Category tabs */}
@@ -728,7 +728,7 @@ function BuilderView({ setView, onSubmit }) {
           <div style={{ maxWidth: 560, margin: "0 auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <div>
-                <div style={{ fontSize: 12, color: "#9B7450", fontFamily: font }}>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>
                   {box.reduce((s, x) => s + x.qty, 0)} item{box.reduce((s, x) => s + x.qty, 0) !== 1 ? "s" : ""} in your box
                 </div>
                 <div style={{ fontSize: 16, fontWeight: 900, color: DARK, fontFamily: font }}>
@@ -736,7 +736,7 @@ function BuilderView({ setView, onSubmit }) {
                 </div>
               </div>
               <button onClick={() => setBox([])} style={{
-                fontSize: 11, color: "#9B7450", background: "none", border: "1px solid rgba(155,116,80,0.3)",
+                fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "1px solid rgba(155,116,80,0.3)",
                 padding: "5px 10px", borderRadius: 8, cursor: "pointer", fontFamily: font,
               }}>Clear</button>
             </div>
@@ -846,7 +846,7 @@ export default function GiftingHub() {
               {view === "builder"     && "🎨 Build From Scratch"}
             </div>
             <button onClick={() => setView("home")} style={{
-              marginLeft: "auto", fontSize: 11, color: "#9B7450",
+              marginLeft: "auto", fontSize: 11, color: "rgba(107, 58, 31, 0.7)",
               background: "rgba(155,116,80,0.08)",
               border: "1px solid rgba(155,116,80,0.22)",
               padding: "5px 12px", borderRadius: 100, cursor: "pointer", fontFamily: font, fontWeight: 600,

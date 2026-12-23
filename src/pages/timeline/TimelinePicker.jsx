@@ -224,11 +224,11 @@ export default function TimelinePicker() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <p style={{ margin: 0, fontSize: 18, fontWeight: 900, color: "#C47A2E" }}>{daysLeft} days</p>
-                      <p style={{ margin: "2px 0 0", fontSize: 11, color: "#9B7450" }}>until your event</p>
+                      <p style={{ margin: "2px 0 0", fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>until your event</p>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "#2C1A0E" }}>{planLabel}</p>
-                      <p style={{ margin: "2px 0 0", fontSize: 10, color: "#9B7450" }}>recommended for you</p>
+                      <p style={{ margin: "2px 0 0", fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>recommended for you</p>
                     </div>
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export default function TimelinePicker() {
         {step === 4 && (
           <StepWrapper label="Step 4 of 4" title="What have you already booked?" sub="We'll mark those tasks as done — so your timeline shows only what's left.">
             {services.length === 0 ? (
-              <p style={{ textAlign: "center", color: "#9B7450", fontSize: 14, padding: "20px 0" }}>You didn't select any services — your timeline will show core planning tasks.</p>
+              <p style={{ textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, padding: "20px 0" }}>You didn't select any services — your timeline will show core planning tasks.</p>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10, marginBottom: 12 }}>
                 {services.map(sid => {
@@ -278,7 +278,7 @@ export default function TimelinePicker() {
                 })}
               </div>
             )}
-            <p style={{ fontSize: 12, color: "#9B7450", textAlign: "center", marginBottom: 20 }}>Skip if nothing is booked yet.</p>
+            <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", marginBottom: 20 }}>Skip if nothing is booked yet.</p>
 
             <div style={{ display: "flex", justifyContent: "center" }}>
               <button onClick={startLoading}
@@ -311,7 +311,7 @@ export default function TimelinePicker() {
               <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C47A2E", margin: "0 0 4px" }}>Sample Output</p>
               <p style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Birthday · 45 days away</p>
             </div>
-            <span style={{ fontSize: 11, color: "#9B7450", background: "rgba(196,122,46,0.08)", padding: "4px 12px", borderRadius: 20 }}>30-Day Plan</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", background: "rgba(196,122,46,0.08)", padding: "4px 12px", borderRadius: 20 }}>30-Day Plan</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
@@ -330,33 +330,33 @@ export default function TimelinePicker() {
                   {tasks.map(t => (
                     <div key={t} style={{ display: "flex", gap: 8, marginBottom: 4 }}>
                       <span style={{ color: "#C47A2E", fontSize: 12, marginTop: 1, flexShrink: 0 }}>○</span>
-                      <span style={{ fontSize: 13, color: "#5a3a1a" }}>{t}</span>
+                      <span style={{ fontSize: 13, color: "#6B3A1F" }}>{t}</span>
                     </div>
                   ))}
                 </div>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: "#9B7450", margin: "14px 0 0" }}>Fill in the 4 steps above and get your personalised version →</p>
+          <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "14px 0 0" }}>Fill in the 4 steps above and get your personalised version →</p>
         </ToolWindow>
 
         {/* Static content for SEO */}
         <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }} className="timeline-seo-grid">
           <ToolWindow accent={BLUE} style={{ padding: "22px 20px" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>90-day, 30-day or 7-day plan?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>The planning window is set by your event date. If you have 90+ days, the tool builds a full milestone plan. 30–60 days gets a condensed critical-path plan. Under 30 days focuses only on must-do tasks. The timeline adjusts automatically based on what's still possible given your timeline.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>The planning window is set by your event date. If you have 90+ days, the tool builds a full milestone plan. 30–60 days gets a condensed critical-path plan. Under 30 days focuses only on must-do tasks. The timeline adjusts automatically based on what's still possible given your timeline.</p>
           </ToolWindow>
           <ToolWindow accent={BLUE} style={{ padding: "22px 20px" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Why do services matter for the timeline?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Different services have different lead times. Photography requires sharing a shot list 1–2 weeks before. Mehendi needs a separate appointment. DJ needs a music brief and sound-check slot. If you don't select a service, its tasks won't appear — keeping your timeline focused and relevant.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Different services have different lead times. Photography requires sharing a shot list 1–2 weeks before. Mehendi needs a separate appointment. DJ needs a music brief and sound-check slot. If you don't select a service, its tasks won't appear — keeping your timeline focused and relevant.</p>
           </ToolWindow>
           <ToolWindow accent={BLUE} style={{ padding: "22px 20px" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>When should you book vendors in Delhi?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>Venues and photographers in Delhi NCR typically get booked 4–8 weeks in advance for weekends. November to February (wedding season) requires 3–6 months lead time. If your event is on a weekday, you often have more flexibility — but popular decorators and caterers still fill up 3–4 weeks ahead.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>Venues and photographers in Delhi NCR typically get booked 4–8 weeks in advance for weekends. November to February (wedding season) requires 3–6 months lead time. If your event is on a weekday, you often have more flexibility — but popular decorators and caterers still fill up 3–4 weeks ahead.</p>
           </ToolWindow>
           <ToolWindow accent={BLUE} style={{ padding: "22px 20px" }}>
             <h2 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>What happens on the event day itself?</h2>
-            <p style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.7, margin: 0 }}>The event day phase in the timeline includes: sending vendor arrival reminders in the morning, a venue-open checklist, coordinating vendor setup order so decoration doesn't clash with catering setup, and a final payments + tips list. The day-of section is often the most overlooked part of event planning.</p>
+            <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: 0 }}>The event day phase in the timeline includes: sending vendor arrival reminders in the morning, a venue-open checklist, coordinating vendor setup order so decoration doesn't clash with catering setup, and a final payments + tips list. The day-of section is often the most overlooked part of event planning.</p>
           </ToolWindow>
         </div>
         <style>{`@media(max-width:600px){.timeline-seo-grid{grid-template-columns:1fr !important;}}`}</style>
@@ -370,7 +370,7 @@ function StepWrapper({ label, title, sub, children }) {
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>{label}</p>
         <h2 style={{ fontSize: "clamp(1.4rem,3.5vw,2rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.015em", margin: "0 0 8px" }}>{title}</h2>
-        <p style={{ fontSize: 14, color: "#9B7450" }}>{sub}</p>
+        <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>{sub}</p>
         <div style={{ width: 40, height: 3, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, margin: "14px auto 0" }} />
       </div>
       {children}

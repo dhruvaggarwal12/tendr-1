@@ -9,7 +9,7 @@ const F = "'Outfit', sans-serif";
 const GOLD = '#C47A2E';
 const INK = '#2C1A0E';
 const CREAM = '#FFFCF5';
-const MUTED = '#9B7450';
+const MUTED = 'rgba(107, 58, 31, 0.7)';
 
 const SPECIALIZATION_OPTIONS = [
   'Weddings', 'Corporate Events', 'Birthday Parties', 'Social Gatherings',

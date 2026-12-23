@@ -30,7 +30,7 @@ export default function NotificationPermissionPrompt({ show, onEnable, onDismiss
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", marginBottom: 2 }}>Get notified of new messages</div>
-        <div style={{ fontSize: 12, color: "#7A5535", marginBottom: 10, lineHeight: 1.4 }}>Turn on notifications so you don't miss a reply when this tab isn't open.</div>
+        <div style={{ fontSize: 12, color: "#6B3A1F", marginBottom: 10, lineHeight: 1.4 }}>Turn on notifications so you don't miss a reply when this tab isn't open.</div>
         <div style={{ display: "flex", gap: 8 }}>
           <button
             onClick={onEnable}
@@ -38,14 +38,14 @@ export default function NotificationPermissionPrompt({ show, onEnable, onDismiss
           >Enable</button>
           <button
             onClick={onDismiss}
-            style={{ padding: "7px 14px", borderRadius: 9, border: "1px solid rgba(196,122,46,0.25)", background: "transparent", color: "#7A5535", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}
+            style={{ padding: "7px 14px", borderRadius: 9, border: "1px solid rgba(196,122,46,0.25)", background: "transparent", color: "#6B3A1F", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}
           >Not now</button>
         </div>
       </div>
       <button
         onClick={onDismiss}
         aria-label="Dismiss"
-        style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", border: "none", background: "rgba(44,26,14,0.06)", color: "#9B7450", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+        style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", border: "none", background: "rgba(44,26,14,0.06)", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
       >✕</button>
     </div>
   );

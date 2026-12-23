@@ -553,7 +553,7 @@ const GALLERY_FALLBACKS = {
 const INTRO_TOTAL = 3;
 const IB  = "#FFFCF5";
 const IT  = "#2C1A0E";
-const IM  = "#9B7450";
+const IM  = "rgba(107, 58, 31, 0.7)";
 const IG  = "#C47A2E";
 const IGL = "#CCAB4A";
 const IB2 = "rgba(196,122,46,0.16)";
@@ -1629,15 +1629,15 @@ const Home = () => {
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20 }}>
                   <div>
                     <div style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E" }}>Artists & Performers</div>
-                    <div style={{ fontSize: 13, color: "#9B7450", marginTop: 3 }}>Book a live artist for your event</div>
+                    <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Book a live artist for your event</div>
                   </div>
                   <button onClick={() => setShowPerformerModal(false)}
-                    style={{ background: "rgba(28,14,4,0.06)", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 18, lineHeight: 1, width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
+                    style={{ background: "rgba(28,14,4,0.06)", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, lineHeight: 1, width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
                 </div>
                 {availablePerformers === null ? (
                   <div style={{ textAlign: "center", padding: "28px 0", color: "#C47A2E", fontSize: 13 }}>Loading…</div>
                 ) : availablePerformers.length === 0 ? (
-                  <div style={{ textAlign: "center", padding: "28px 0", color: "#9B7450", fontSize: 13 }}>No artists available yet — check back soon.</div>
+                  <div style={{ textAlign: "center", padding: "28px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>No artists available yet — check back soon.</div>
                 ) : (
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                     {PERFORMER_TYPES.filter(p => availablePerformers.includes(p.type)).map(p => (
@@ -2028,7 +2028,7 @@ const Home = () => {
                       >
                         <span style={{ fontSize: 9.5, fontWeight: 700, color: activePath === i ? "#C47A2E" : "#B8956A", textTransform: "uppercase", letterSpacing: "0.16em", display: "block", marginBottom: 6 }}>{p.tag}</span>
                         <span style={{ fontSize: 15, fontWeight: 700, color: activePath === i ? "#1C0E04" : "#4A2C0E", display: "block", lineHeight: 1.15, marginBottom: 4 }}>{p.title}</span>
-                        <span style={{ fontSize: 12, color: activePath === i ? "#7A5535" : "rgba(107,69,40,0.52)", display: "block", lineHeight: 1.45 }}>{p.hook}</span>
+                        <span style={{ fontSize: 12, color: activePath === i ? "#6B3A1F" : "rgba(107,69,40,0.52)", display: "block", lineHeight: 1.45 }}>{p.hook}</span>
                       </button>
                     ))}
                   </div>
@@ -2164,7 +2164,7 @@ const Home = () => {
                 </div>
 
                 {/* Description */}
-                <span style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5, display: "block" }}>{desc}</span>
+                <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, display: "block" }}>{desc}</span>
 
                 {/* Wide tile: subtle warm wash at bottom-right */}
                 {span > 1 && (
@@ -2611,7 +2611,7 @@ const Home = () => {
                 Real work.<br />Real vendors.
               </h2>
             </div>
-            <p style={{ fontSize: 15, color: "#7A5535", maxWidth: 400, lineHeight: 1.72, margin: 0 }}>
+            <p style={{ fontSize: 15, color: "#6B3A1F", maxWidth: 400, lineHeight: 1.72, margin: 0 }}>
               Every photo here is from a verified Tendr vendor's actual portfolio — showing exactly what they've delivered for clients across Delhi NCR.
             </p>
           </div>
@@ -2721,7 +2721,7 @@ const Home = () => {
               <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.9rem,3.5vw,2.8rem)", fontWeight: 600, color: "#1C0E04", letterSpacing: "-0.01em", lineHeight: 1.1, margin: "0 0 10px" }}>
                 Private venues for<br/>your next celebration
               </h2>
-              <p style={{ fontSize: 14, color: "#9B7450", margin: 0, lineHeight: 1.7, maxWidth: 400 }}>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.7, maxWidth: 400 }}>
                 Villas, farmhouses &amp; terraces across Delhi NCR — bookable with your Tendr vendors included.
               </p>
             </div>
@@ -2804,7 +2804,7 @@ const Home = () => {
                 </div>
                 <div style={{ padding: "14px 16px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
                   <div style={{ fontSize: 14.5, fontWeight: 800, color: "#1C0E04", marginBottom: 4, lineHeight: 1.25 }}>{place.name}</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
                     <span>{place.location}</span>
                     <span style={{ width: 2, height: 2, borderRadius: "50%", background: "#C4B09A" }} />
                     <span>≤ {place.maxGuests} guests</span>
@@ -2932,8 +2932,8 @@ const Home = () => {
               <h3 style={{ fontSize: 20, fontWeight: 900, color: "#2C1A0E", margin: "0 0 4px", lineHeight: 1.2 }}>{faModal.name}</h3>
               <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 15, fontWeight: 800, color: "#C47A2E" }}>₹{faModal.price.toLocaleString()}{faModal.perUnit ? <span style={{ fontSize: 11, fontWeight: 500 }}> /{faModal.unitLabel}</span> : ""}</span>
-                {faModal.duration && <span style={{ fontSize: 12, color: "#9B7450", alignSelf: "center" }}>· {faModal.duration}</span>}
-                {faModal.guests && <span style={{ fontSize: 12, color: "#9B7450", alignSelf: "center" }}>· {faModal.guests}</span>}
+                {faModal.duration && <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center" }}>· {faModal.duration}</span>}
+                {faModal.guests && <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center" }}>· {faModal.guests}</span>}
               </div>
               <button onClick={() => setFaModal(null)} style={{ position: "absolute", top: 12, right: 14, width: 30, height: 30, borderRadius: "50%", background: "rgba(44,26,14,0.12)", border: "none", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#2C1A0E" }}>✕</button>
             </div>
@@ -3130,7 +3130,7 @@ const Home = () => {
                     <span style={{ fontSize: 24, flexShrink: 0 }}>{draftOcc.icon || "📋"}</span>
                     <div style={{ flex: 1, minWidth: 160 }}>
                       <div style={{ fontSize: 13.5, fontWeight: 800, color: "#2C1A0E", fontFamily: f }}>You have a plan in progress</div>
-                      <div style={{ fontSize: 12, color: "#9B7450", fontFamily: f }}>{draftOcc.name} — pick up where you left off, or start something new below.</div>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: f }}>{draftOcc.name} — pick up where you left off, or start something new below.</div>
                     </div>
                     <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
                       <button
@@ -3147,7 +3147,7 @@ const Home = () => {
 
                 {/* Search */}
                 <div className="occ-flow-search-bar" style={{ display: "flex", alignItems: "center", gap: 10, background: "#F8F5F0", border: "1.5px solid rgba(0,0,0,0.1)", borderRadius: 100, padding: "0 20px" }}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input
                     className="occ-flow-search-input"
                     value={occasionSearch}

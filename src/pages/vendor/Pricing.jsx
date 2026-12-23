@@ -256,18 +256,18 @@ export default function VendorPricing() {
                       <span style={{ fontSize: 32, fontWeight: 800, color: plan.highlight ? "#fff" : ink }}>Free</span>
                     ) : (
                       <>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: plan.highlight ? "rgba(255,255,255,0.5)" : "#9B7450", alignSelf: "flex-start", marginTop: 6 }}>₹</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: plan.highlight ? "rgba(255,255,255,0.5)" : "rgba(107, 58, 31, 0.7)", alignSelf: "flex-start", marginTop: 6 }}>₹</span>
                         <span style={{ fontSize: 32, fontWeight: 800, color: plan.highlight ? "#fff" : ink }}>{monthlyEquiv.toLocaleString("en-IN")}</span>
-                        <span style={{ fontSize: 12, color: plan.highlight ? "rgba(255,255,255,0.45)" : "#9B7450" }}>/mo</span>
+                        <span style={{ fontSize: 12, color: plan.highlight ? "rgba(255,255,255,0.45)" : "rgba(107, 58, 31, 0.7)" }}>/mo</span>
                       </>
                     )}
                   </div>
                   {billing === "annual" && price > 0 && (
-                    <div style={{ fontSize: 11.5, color: plan.highlight ? "rgba(255,255,255,0.45)" : "#9B7450" }}>
+                    <div style={{ fontSize: 11.5, color: plan.highlight ? "rgba(255,255,255,0.45)" : "rgba(107, 58, 31, 0.7)" }}>
                       ₹{price.toLocaleString("en-IN")} billed annually
                     </div>
                   )}
-                  <p style={{ fontSize: 12.5, color: plan.highlight ? "rgba(255,255,255,0.55)" : "#9B7450", margin: "10px 0 0", lineHeight: 1.5 }}>{plan.tagline}</p>
+                  <p style={{ fontSize: 12.5, color: plan.highlight ? "rgba(255,255,255,0.55)" : "rgba(107, 58, 31, 0.7)", margin: "10px 0 0", lineHeight: 1.5 }}>{plan.tagline}</p>
                 </div>
 
                 <button
@@ -277,7 +277,7 @@ export default function VendorPricing() {
                     width: "100%", padding: "11px", borderRadius: 11, border: "none", cursor: (plan.ctaDisabled || isCurrent) ? "default" : "pointer",
                     fontFamily: font, fontSize: 13.5, fontWeight: 700, marginBottom: 20, transition: "all 0.18s",
                     background: isCurrent ? "rgba(22,163,74,0.1)" : plan.highlight ? `linear-gradient(135deg, ${gold}, ${goldLt})` : plan.ctaDisabled ? "rgba(0,0,0,0.05)" : `rgba(196,122,46,0.08)`,
-                    color: isCurrent ? "#16A34A" : plan.highlight ? "#fff" : plan.ctaDisabled ? "#9B7450" : gold,
+                    color: isCurrent ? "#16A34A" : plan.highlight ? "#fff" : plan.ctaDisabled ? "rgba(107, 58, 31, 0.7)" : gold,
                     boxShadow: plan.highlight && !isCurrent ? "0 4px 16px rgba(196,122,46,0.35)" : "none",
                   }}
                 >
@@ -308,7 +308,7 @@ export default function VendorPricing() {
           ].map((item, i) => (
             <div key={i} style={{ background: "#fff", border: "1px solid rgba(139,69,19,0.1)", borderRadius: 16, padding: "20px 20px" }}>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: ink, marginBottom: 8 }}>{item.q}</div>
-              <div style={{ fontSize: 13, color: "#7A5535", lineHeight: 1.6 }}>{item.a}</div>
+              <div style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.6 }}>{item.a}</div>
             </div>
           ))}
         </div>

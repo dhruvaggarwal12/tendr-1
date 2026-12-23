@@ -50,68 +50,68 @@ const NAV_COLORS = {
 
 const NAV_ICONS = {
   Home: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? color : "none"} stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? color : "none"} stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/>
       <polyline points="9 21 9 12 15 12 15 21"/>
     </svg>
   ),
   Browse: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2.2" strokeLinecap="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2.2" strokeLinecap="round">
       <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
     </svg>
   ),
   "Book Vendors": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/>
     </svg>
   ),
   "Plan an Occasion": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   Plan: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   "My Event": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   Chats: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
     </svg>
   ),
   Profile: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
       <circle cx="12" cy="7" r="4"/>
     </svg>
   ),
   Menu: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <line x1="4" y1="6" x2="20" y2="6"/>
       <line x1="4" y1="12" x2="20" y2="12"/>
       <line x1="4" y1="18" x2="20" y2="18"/>
     </svg>
   ),
   Tools: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="3" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/>
       <rect x="2" y="11" width="6" height="6" rx="1"/><rect x="9" y="11" width="6" height="6" rx="1"/><rect x="16" y="11" width="6" height="6" rx="1"/>
     </svg>
   ),
   Tips: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "#9B7450"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 2a7 7 0 015.29 11.56l-.01.01A4.98 4.98 0 0015 17v1H9v-1a4.98 4.98 0 00-2.28-3.43A7 7 0 0112 2z"/>
       <line x1="9" y1="21" x2="15" y2="21"/>
     </svg>
@@ -299,7 +299,7 @@ function BottomNavInner() {
               <div style={{width:40,height:40,borderRadius:12,background:'linear-gradient(135deg,#B45309,#C47A2E)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,flexShrink:0}}>📋</div>
               <div>
                 <div style={{fontSize:14,fontWeight:700,color:'#2C1A0E'}}>Planning in progress</div>
-                <div style={{fontSize:12,color:'#9B7450'}}>{activePlan.eventDetails?.eventType || activePlan.eventType || 'Your event'}</div>
+                <div style={{fontSize:12,color:'rgba(107, 58, 31, 0.7)'}}>{activePlan.eventDetails?.eventType || activePlan.eventType || 'Your event'}</div>
               </div>
             </div>
             <button
@@ -375,7 +375,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 12px" }}>What would you like to book?</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 12px" }}>What would you like to book?</p>
 
             {/* Top-level category grid — picking "Vendors" opens the existing
                 browse/build-a-package/get-a-package/baat-karo chooser; the
@@ -383,7 +383,7 @@ function BottomNavInner() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8, marginBottom: 10 }}>
               {[
                 { icon: ic(<><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></>), label: "Artists", path: "/artists" },
-                { icon: NAV_ICONS["Book Vendors"](true, "#7A5535"), label: "Vendors", action: () => openBookVendors() },
+                { icon: NAV_ICONS["Book Vendors"](true, "#6B3A1F"), label: "Vendors", action: () => openBookVendors() },
                 { icon: CATEGORIES[4].icon, label: "Gift Hampers", path: "/gift-hampers-cakes" },
                 { icon: CATEGORIES[5].icon, label: "Wedding Stationeries", path: "/stationery" },
                 { icon: ic(<><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></>), label: "Fun Activities", path: "/fun-activities" },
@@ -394,7 +394,7 @@ function BottomNavInner() {
                   onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.06)"}
                   onTouchEnd={e => e.currentTarget.style.background = "#fff"}
                 >
-                  <span style={{ color: "#7A5535", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transform: "scale(0.73)" }}>{icon}</span>
+                  <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transform: "scale(0.73)" }}>{icon}</span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: "#2C1A0E", textAlign: "center", lineHeight: 1.25 }}>{label}</span>
                 </button>
               ))}
@@ -416,7 +416,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>How do you want to plan?</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>How do you want to plan?</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {[
                 { icon: ic(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>), title: "Build a Package", desc: "Pick one vendor per category yourself", path: null, active: bookingType === "you-do-it" && location.pathname.startsWith("/plan-event"), action: () => { setPlanOpen(false); dispatch(clearVendorCompare()); dispatch(setBookingType("you-do-it")); navigate("/plan-event/form?bookingType=you-do-it"); } },
@@ -429,13 +429,13 @@ function BottomNavInner() {
                   style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 14, border: `1.5px solid ${active ? (green ? "rgba(37,211,102,0.5)" : "rgba(196,122,46,0.5)") : "rgba(196,122,46,0.15)"}`, background: active ? (green ? "rgba(37,211,102,0.06)" : "rgba(196,122,46,0.06)") : "#fff", cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.08)", textAlign: "left" }}
                   onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                   onTouchEnd={e => e.currentTarget.style.background = active ? (green ? "rgba(37,211,102,0.06)" : "rgba(196,122,46,0.06)") : "#fff"}>
-                  <span style={{ color: green ? "#25D366" : "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{icon}</span>
+                  <span style={{ color: green ? "#25D366" : "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{icon}</span>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", display: "flex", alignItems: "center", gap: 6 }}>
                       {title}
                       {active && <span style={{ fontSize: 9, fontWeight: 800, color: green ? "#25D366" : "#C47A2E", background: green ? "rgba(37,211,102,0.12)" : "rgba(196,122,46,0.1)", borderRadius: 100, padding: "2px 7px" }}>Active</span>}
                     </div>
-                    <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{desc}</div>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{desc}</div>
                   </div>
                 </button>
               ))}
@@ -457,7 +457,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Our Tools</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Our Tools</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: 10 }}>
               {PRODUCTS.map(({ icon, label, href, newTab, path }) => {
                 const savedKey = label === "Timeline" ? "tendr_timeline_v2" : label === "Budget Allocator" ? "tendr_budget_v2" : null;
@@ -478,7 +478,7 @@ function BottomNavInner() {
                     onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.06)"}
                     onTouchEnd={e => e.currentTarget.style.background = isSaved ? "rgba(34,197,94,0.04)" : "#fff"}
                   >
-                    <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{icon}</span>
+                    <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{icon}</span>
                     <span style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E", textAlign: "left", lineHeight: 1.3, flex: 1 }}>{label}</span>
                     {isSaved && <span style={{ fontSize: 9, fontWeight: 800, color: "#22c55e", background: "rgba(34,197,94,0.12)", borderRadius: 100, padding: "2px 7px", flexShrink: 0 }}>✓ Saved</span>}
                   </button>
@@ -502,7 +502,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 16px" }}>Tips by Tendr</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 16px" }}>Tips by Tendr</p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {/* Guide Store */}
@@ -517,7 +517,7 @@ function BottomNavInner() {
                 </span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Guide Store</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Free event planning guides — unlock with WhatsApp</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Free event planning guides — unlock with WhatsApp</div>
                 </div>
               </button>
               {/* Community Wall */}
@@ -532,7 +532,7 @@ function BottomNavInner() {
                 </span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Community Wall</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>See real events shared by customers — photos, setups, ideas</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>See real events shared by customers — photos, setups, ideas</div>
                 </div>
               </button>
             </div>
@@ -553,7 +553,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Your account</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Your account</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <button
                 onClick={() => { setProfileOpen(false); dispatch(restorePersonalAccount()); navigate("/dashboard"); }}
@@ -561,10 +561,10 @@ function BottomNavInner() {
                 onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                 onTouchEnd={e => e.currentTarget.style.background = "#fff"}
               >
-                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>)}</span>
+                <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>)}</span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Personal</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Your customer account</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Your customer account</div>
                 </div>
               </button>
               <button
@@ -573,10 +573,10 @@ function BottomNavInner() {
                 onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                 onTouchEnd={e => e.currentTarget.style.background = "#fff"}
               >
-                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></>)}</span>
+                <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></>)}</span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Professional</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Your vendor / coordinator dashboard</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Your vendor / coordinator dashboard</div>
                 </div>
               </button>
               <button
@@ -606,7 +606,7 @@ function BottomNavInner() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Menu</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", margin: "0 0 14px" }}>Menu</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <button
                 onClick={() => {
@@ -618,10 +618,10 @@ function BottomNavInner() {
                 onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                 onTouchEnd={e => e.currentTarget.style.background = "#fff"}
               >
-                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></>)}</span>
+                <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></>)}</span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Refer & Earn</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Invite friends, earn rewards</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Invite friends, earn rewards</div>
                 </div>
               </button>
               <button
@@ -630,10 +630,10 @@ function BottomNavInner() {
                 onTouchStart={e => e.currentTarget.style.background = "rgba(196,122,46,0.08)"}
                 onTouchEnd={e => e.currentTarget.style.background = "#fff"}
               >
-                <span style={{ color: "#7A5535", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>)}</span>
+                <span style={{ color: "#6B3A1F", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>)}</span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{token ? "My Account" : "Sign Up / Sign In"}</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{token ? "View your dashboard" : "Create an account or log in"}</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{token ? "View your dashboard" : "Create an account or log in"}</div>
                 </div>
               </button>
               <button
@@ -645,7 +645,7 @@ function BottomNavInner() {
                 <span style={{ color: "#C47A2E", display: "flex", alignItems: "center", flexShrink: 0 }}>{ic(<><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></>)}</span>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#7A4A1E" }}>List Your Service</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Register as a vendor on Tendr</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Register as a vendor on Tendr</div>
                 </div>
               </button>
             </div>
@@ -692,7 +692,7 @@ function BottomNavInner() {
             cursor: "pointer", pointerEvents: "auto", WebkitTapHighlightColor: "transparent",
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         {items.map(({ label, paths, onTap }) => {
           const active = isActive(paths, label);
@@ -752,7 +752,7 @@ function BottomNavInner() {
               </div>
               <span style={{
                 fontSize: 9.5, fontWeight: isOn ? 700 : 500,
-                color: isOn ? navColor.active : "#9B7450",
+                color: isOn ? navColor.active : "rgba(107, 58, 31, 0.7)",
                 lineHeight: 1.15, letterSpacing: "0.01em",
                 transition: "color 0.18s, font-weight 0.18s",
                 minHeight: 18, display: "flex", alignItems: "center", justifyContent: "center",
@@ -792,7 +792,7 @@ function BottomNavInner() {
             touchAction: "manipulation",
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
         </button>
       )}
 

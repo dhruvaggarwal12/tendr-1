@@ -44,7 +44,7 @@ export default function PartyRecap() {
       .finally(() => setLoading(false));
   }, [token, partyId]);
 
-  if (loading) return <Screen><p style={{ color: "#9B7450", textAlign: "center", padding: 60 }}>Loading…</p></Screen>;
+  if (loading) return <Screen><p style={{ color: "rgba(107, 58, 31, 0.7)", textAlign: "center", padding: 60 }}>Loading…</p></Screen>;
   if (error) return <Screen><p style={{ color: "#c0392b", textAlign: "center", padding: 60 }}>{error}</p></Screen>;
 
   const { party, invite, photoWall, gameHistory } = data;
@@ -119,7 +119,7 @@ export default function PartyRecap() {
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div style={{ fontSize: 40, marginBottom: 8 }}>🎉</div>
           <h1 style={{ fontSize: "clamp(1.5rem,3vw,2rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px" }}>{party.eventName || "My House Party"}</h1>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
             {[party.eventDate, party.venue].filter(Boolean).join(" · ") || "No date or venue saved"}
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function PartyRecap() {
                 </a>
               ))}
             </div>
-            <p style={{ fontSize: 11.5, color: "#9B7450", margin: "10px 0 0", textAlign: "center" }}>Tap any photo to save it — uploaded by {[...new Set(photos.map(p => p.uploadedBy))].join(", ")}</p>
+            <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: "10px 0 0", textAlign: "center" }}>Tap any photo to save it — uploaded by {[...new Set(photos.map(p => p.uploadedBy))].join(", ")}</p>
           </Section>
         )}
 
@@ -206,7 +206,7 @@ export default function PartyRecap() {
               {gameHistory.map((g, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", background: "#fff", borderRadius: 10, border: "1px solid rgba(196,122,46,0.12)" }}>
                   <span style={{ fontSize: 13.5, fontWeight: 600, color: "#2C1A0E" }}>{g.gameName}</span>
-                  <span style={{ fontSize: 11.5, color: "#9B7450" }}>{g.players?.length || 0} players</span>
+                  <span style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{g.players?.length || 0} players</span>
                 </div>
               ))}
             </div>
@@ -216,7 +216,7 @@ export default function PartyRecap() {
         {/* Thank-you composer */}
         {yes.length > 0 && (
           <Section title="Say thank you" emoji="💌">
-            <p style={{ fontSize: 12.5, color: "#9B7450", margin: "0 0 12px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px", lineHeight: 1.5 }}>
               One message for everyone who came — includes the photo link if you have one.
             </p>
             <a href={`https://wa.me/?text=${waText}`} target="_blank" rel="noopener noreferrer"
@@ -227,7 +227,7 @@ export default function PartyRecap() {
         )}
 
         {rsvps.length === 0 && photos.length === 0 && !gameHistory?.length && !reportSubmitted && (
-          <div style={{ textAlign: "center", padding: "40px 20px", color: "#9B7450" }}>
+          <div style={{ textAlign: "center", padding: "40px 20px", color: "rgba(107, 58, 31, 0.7)" }}>
             <div style={{ fontSize: 36, marginBottom: 10 }}>🕊️</div>
             <p style={{ fontSize: 13.5, lineHeight: 1.6 }}>Nothing to show yet — once guests RSVP, upload photos, or you play a game in the live room, it'll all land here.</p>
           </div>
@@ -252,7 +252,7 @@ function StatChip({ label, count, color }) {
   return (
     <div style={{ flex: 1, background: `${color}14`, borderRadius: 12, padding: "10px 8px", textAlign: "center", border: `1px solid ${color}33` }}>
       <div style={{ fontSize: 20, fontWeight: 800, color }}>{count}</div>
-      <div style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{label}</div>
     </div>
   );
 }

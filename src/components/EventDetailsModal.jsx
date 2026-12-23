@@ -11,7 +11,7 @@ const inputStyle = {
   background: "#fff", color: BROWN, outline: "none", boxSizing: "border-box",
 };
 const labelStyle = {
-  display: "block", fontSize: 11, fontWeight: 700, color: "#7A5535",
+  display: "block", fontSize: 11, fontWeight: 700, color: "#6B3A1F",
   marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em",
 };
 
@@ -56,17 +56,17 @@ export default function EventDetailsModal({ open, onClose, onSubmit, messagePrev
         <button
           onClick={() => !submitting && onClose()}
           aria-label="Close"
-          style={{ position: "absolute", top: 14, right: 14, width: 40, height: 40, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: submitting ? "not-allowed" : "pointer", fontSize: 17, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center" }}
+          style={{ position: "absolute", top: 14, right: 14, width: 40, height: 40, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: submitting ? "not-allowed" : "pointer", fontSize: 17, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center" }}
         >×</button>
 
         <div style={{ marginBottom: 18, paddingRight: 24 }}>
           <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: GOLD, marginBottom: 6 }}>Almost there</div>
           <h3 style={{ fontSize: 19, fontWeight: 800, color: BROWN, margin: "0 0 6px" }}>A few quick details</h3>
-          <p style={{ fontSize: 12.5, color: "#7A5535", margin: 0, lineHeight: 1.5 }}>So the Tendr Team can get back to you with the right vendors.</p>
+          <p style={{ fontSize: 12.5, color: "#6B3A1F", margin: 0, lineHeight: 1.5 }}>So the Tendr Team can get back to you with the right vendors.</p>
         </div>
 
         {messagePreview && (
-          <div style={{ background: "rgba(196,122,46,0.06)", border: "1px dashed rgba(196,122,46,0.3)", borderRadius: 12, padding: "10px 12px", marginBottom: 18, fontSize: 12.5, color: "#5A3A1A", lineHeight: 1.5 }}>
+          <div style={{ background: "rgba(196,122,46,0.06)", border: "1px dashed rgba(196,122,46,0.3)", borderRadius: 12, padding: "10px 12px", marginBottom: 18, fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.5 }}>
             &ldquo;{messagePreview.length > 140 ? messagePreview.slice(0, 140) + "…" : messagePreview}&rdquo;
           </div>
         )}

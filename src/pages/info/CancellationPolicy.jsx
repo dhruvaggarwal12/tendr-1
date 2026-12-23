@@ -46,7 +46,7 @@ export default function CancellationPolicy() {
           <h1 className="cp-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 300, color: "#2C1A0E", margin: "0 0 16px", lineHeight: 1.15 }}>
             Cancellation <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Policy</em>
           </h1>
-          <p className="cp-in-2" style={{ fontSize: 17, color: "#7A5535", maxWidth: 540, margin: "0 auto", lineHeight: 1.65 }}>
+          <p className="cp-in-2" style={{ fontSize: 17, color: "#6B3A1F", maxWidth: 540, margin: "0 auto", lineHeight: 1.65 }}>
             We value reliability and fairness. Repeated cancellations by vendors affect customer trust and are penalised as outlined below.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function CancellationPolicy() {
                   <span style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>{title}</span>
                   <span style={{ fontSize: 12, fontWeight: 600, color, background: bg, border: `1px solid ${border}`, borderRadius: 100, padding: "2px 10px" }}>{count}</span>
                 </div>
-                <p style={{ fontSize: 14, color: "#7A5535", margin: 0, lineHeight: 1.6 }}>{desc}</p>
+                <p style={{ fontSize: 14, color: "#6B3A1F", margin: 0, lineHeight: 1.6 }}>{desc}</p>
               </div>
             </div>
           ))}
@@ -73,7 +73,7 @@ export default function CancellationPolicy() {
 
         {/* Note */}
         <div style={{ background: "linear-gradient(135deg, #FFF8F2, #F5E6CC)", borderRadius: 16, padding: "24px 24px", marginTop: 36, border: "1.5px solid rgba(196,122,46,0.2)" }}>
-          <p style={{ fontSize: 15, color: "#5a3a1a", lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: 15, color: "#6B3A1F", lineHeight: 1.7, margin: 0 }}>
             These measures ensure accountability and maintain high standards for both vendors and customers on the Tendr platform. For any disputes or queries, reach us at{" "}
             <a href="mailto:contact@tendr.co.in" style={{ color: "#C47A2E", fontWeight: 600, textDecoration: "none" }}>contact@tendr.co.in</a>.
           </p>

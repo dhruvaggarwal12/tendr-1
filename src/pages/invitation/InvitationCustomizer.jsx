@@ -179,7 +179,7 @@ export default function InvitationCustomizer() {
       <div style={{ maxWidth: 1140, margin: "0 auto", padding: "32px 24px 80px" }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <h1 style={{ fontSize: "clamp(1.4rem,2.5vw,2rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.01em" }}>Customise Your Invitation</h1>
-          <p style={{ fontSize: 13.5, color: "#7A5535", margin: 0 }}>Click any text on the flyer to edit it directly</p>
+          <p style={{ fontSize: 13.5, color: "#6B3A1F", margin: 0 }}>Click any text on the flyer to edit it directly</p>
           {eventType ? (
             <Link to={`/invitation/templates/${eventType}`} style={{ fontSize: 12.5, color: "#C47A2E", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Change template</Link>
           ) : (
@@ -215,7 +215,7 @@ export default function InvitationCustomizer() {
                 { key: "rsvp",       label: "Note (optional)",    placeholder: "Dress code, parking, etc." },
               ].map(({ key, label, placeholder }) => (
                 <div key={key} style={{ marginBottom: 11 }}>
-                  <label style={{ fontSize: 10.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 4 }}>{label}</label>
+                  <label style={{ fontSize: 10.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 4 }}>{label}</label>
                   <input value={data[key]} onChange={e => change(key, e.target.value)} placeholder={placeholder}
                     style={{ width: "100%", padding: "7px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.22)", fontSize: 13, fontFamily: font, outline: "none", boxSizing: "border-box" }} />
                 </div>
@@ -225,7 +225,7 @@ export default function InvitationCustomizer() {
             {/* Create invite & RSVP link */}
             <div style={{ background: "#FFFCF5", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)", padding: "20px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Invite & RSVP</h3>
-              <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.5 }}>Get a link guests can open to RSVP — no account needed, responses update live.</p>
+              <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.5 }}>Get a link guests can open to RSVP — no account needed, responses update live.</p>
 
               {!allFilled && <p style={{ fontSize: 11, color: "#b45309", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, padding: "6px 10px", margin: "0 0 10px" }}>Fill your name, Date, Time & Venue to continue</p>}
               {createError && <p style={{ fontSize: 11, color: "#991B1B", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, padding: "6px 10px", margin: "0 0 10px" }}>{createError}</p>}
@@ -235,7 +235,7 @@ export default function InvitationCustomizer() {
                   <div style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 10, padding: "12px", textAlign: "center", marginBottom: 10 }}>
                     <div style={{ fontSize: 22, marginBottom: 4 }}>🎉</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#15803d" }}>Invite created!</div>
-                    <div style={{ fontSize: 11, color: "#9B7450", marginTop: 3 }}>Share this link — guests RSVP instantly.</div>
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Share this link — guests RSVP instantly.</div>
                   </div>
                   <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
                     <input readOnly value={createdInvite.link} onFocus={e => e.target.select()}

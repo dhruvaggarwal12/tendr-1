@@ -73,7 +73,7 @@ export default function UpcomingEventNudge() {
               <div style={{ fontSize:12.5, fontWeight:800, color:ink, lineHeight:1.25, marginBottom:3 }}>
                 Got an event coming up?
               </div>
-              <div style={{ fontSize:11, color:'#9B7450', lineHeight:1.4 }}>
+              <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', lineHeight:1.4 }}>
                 Save it once — get vendor suggestions and reminders before your date.
               </div>
             </div>

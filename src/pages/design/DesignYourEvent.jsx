@@ -142,7 +142,7 @@ export default function DesignYourEvent() {
   const StepOccasion = () => (
     <div>
       <h2 style={{ fontFamily: font, fontSize: "clamp(1.3rem,4vw,1.8rem)", fontWeight: 700, color: ink, marginBottom: 6 }}>What's the occasion?</h2>
-      <p style={{ fontFamily: font, fontSize: 14, color: "#7A5535", marginBottom: 24 }}>Pick what you're planning for</p>
+      <p style={{ fontFamily: font, fontSize: 14, color: "#6B3A1F", marginBottom: 24 }}>Pick what you're planning for</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
         {OCCASIONS.map(o => (
           <button key={o.id}
@@ -159,7 +159,7 @@ export default function DesignYourEvent() {
           >
             <span style={{ fontSize: 32 }}>{o.icon}</span>
             <span style={{ fontSize: 14, fontWeight: 700, color: ink }}>{o.label}</span>
-            <span style={{ fontSize: 11, color: "#9B7450", textAlign: "center", lineHeight: 1.3 }}>{o.desc}</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", lineHeight: 1.3 }}>{o.desc}</span>
           </button>
         ))}
       </div>
@@ -170,7 +170,7 @@ export default function DesignYourEvent() {
   const StepLook = () => (
     <div>
       <h2 style={{ fontFamily: font, fontSize: "clamp(1.3rem,4vw,1.8rem)", fontWeight: 700, color: ink, marginBottom: 6 }}>How do you want it to look?</h2>
-      <p style={{ fontFamily: font, fontSize: 14, color: "#7A5535", marginBottom: 24 }}>Choose the feel of your event</p>
+      <p style={{ fontFamily: font, fontSize: 14, color: "#6B3A1F", marginBottom: 24 }}>Choose the feel of your event</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(155px, 1fr))", gap: 12 }}>
         {LOOKS.map(l => (
           <button key={l.id}
@@ -193,7 +193,7 @@ export default function DesignYourEvent() {
             </div>
             <div>
               <div style={{ fontSize: 15, fontWeight: 700, color: ink, marginBottom: 3 }}>{l.icon} {l.label}</div>
-              <div style={{ fontSize: 11, color: "#9B7450", lineHeight: 1.4 }}>{l.desc}</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.4 }}>{l.desc}</div>
             </div>
           </button>
         ))}
@@ -205,7 +205,7 @@ export default function DesignYourEvent() {
   const StepGuests = () => (
     <div>
       <h2 style={{ fontFamily: font, fontSize: "clamp(1.3rem,4vw,1.8rem)", fontWeight: 700, color: ink, marginBottom: 6 }}>How many guests?</h2>
-      <p style={{ fontFamily: font, fontSize: 14, color: "#7A5535", marginBottom: 24 }}>This helps us estimate the budget</p>
+      <p style={{ fontFamily: font, fontSize: 14, color: "#6B3A1F", marginBottom: 24 }}>This helps us estimate the budget</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
         {GUESTS.map(g => (
           <button key={g.id}
@@ -222,7 +222,7 @@ export default function DesignYourEvent() {
           >
             <span style={{ fontSize: 32 }}>{g.icon}</span>
             <span style={{ fontSize: 18, fontWeight: 800, color: ink }}>{g.label}</span>
-            <span style={{ fontSize: 11, color: "#9B7450" }}>{g.desc}</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{g.desc}</span>
           </button>
         ))}
       </div>
@@ -254,13 +254,13 @@ export default function DesignYourEvent() {
             <span style={{ fontSize: 20 }}>{lookData?.icon}</span>
             <span style={{ fontFamily: font, fontSize: 16, fontWeight: 800, color: ink }}>{mood?.title}</span>
           </div>
-          <p style={{ fontFamily: font, fontSize: 13, color: "#7A5535", lineHeight: 1.6, margin: 0 }}>{mood?.desc}</p>
+          <p style={{ fontFamily: font, fontSize: 13, color: "#6B3A1F", lineHeight: 1.6, margin: 0 }}>{mood?.desc}</p>
           {/* Color hex chips */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
             {lookData?.colors.map((c, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 5, background: "#F9F4EE", border: "1px solid rgba(196,122,46,0.12)", borderRadius: 100, padding: "3px 10px 3px 6px" }}>
                 <div style={{ width: 10, height: 10, borderRadius: "50%", background: c, border: "1px solid rgba(0,0,0,0.08)", flexShrink: 0 }} />
-                <span style={{ fontFamily: "'Courier New', monospace", fontSize: 10, color: "#7A5535" }}>{c}</span>
+                <span style={{ fontFamily: "'Courier New', monospace", fontSize: 10, color: "#6B3A1F" }}>{c}</span>
               </div>
             ))}
           </div>
@@ -269,7 +269,7 @@ export default function DesignYourEvent() {
 
       {/* Vendors needed */}
       <div style={{ background: "#fff", border: "1.5px solid rgba(196,122,46,0.15)", borderRadius: 20, padding: "16px 20px", marginBottom: 16, boxShadow: "0 4px 20px rgba(196,122,46,0.08)" }}>
-        <p style={{ fontFamily: font, fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 12px" }}>Vendors you'll need</p>
+        <p style={{ fontFamily: font, fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 12px" }}>Vendors you'll need</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {vendors.map((v, i) => (
             <button key={i}
@@ -288,9 +288,9 @@ export default function DesignYourEvent() {
 
       {/* Budget estimate */}
       <div style={{ background: "linear-gradient(135deg, rgba(196,122,46,0.08), rgba(204,171,74,0.06))", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 20, padding: "16px 20px", marginBottom: 24, boxShadow: "0 4px 20px rgba(196,122,46,0.06)" }}>
-        <p style={{ fontFamily: font, fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 6px" }}>Estimated budget range</p>
+        <p style={{ fontFamily: font, fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 6px" }}>Estimated budget range</p>
         <div style={{ fontFamily: font, fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800, color: gold, letterSpacing: "-0.01em" }}>{budget}</div>
-        <p style={{ fontFamily: font, fontSize: 11, color: "#9B7450", margin: "4px 0 0", lineHeight: 1.5 }}>Rough estimate based on your choices. Actual cost depends on vendors selected.</p>
+        <p style={{ fontFamily: font, fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: "4px 0 0", lineHeight: 1.5 }}>Rough estimate based on your choices. Actual cost depends on vendors selected.</p>
       </div>
 
       {/* CTAs */}
@@ -313,7 +313,7 @@ export default function DesignYourEvent() {
         </button>
         <button
           onClick={restart}
-          style={{ width: "100%", padding: "10px", border: "none", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}
+          style={{ width: "100%", padding: "10px", border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}
         >
           ← Start over
         </button>
@@ -328,7 +328,7 @@ export default function DesignYourEvent() {
       <div style={{ position: "sticky", top: 0, zIndex: 100, background: "#FFF8EC", borderBottom: "1px solid rgba(196,122,46,0.12)", padding: "14px 20px", display: "flex", alignItems: "center", gap: 12 }}>
         <button onClick={() => step > 0 && step < 3 ? goBack() : navigate(-1)} style={{ background: "none", border: "none", cursor: "pointer", color: gold, fontSize: 18, padding: "4px 8px 4px 0", lineHeight: 1 }}>←</button>
         <span style={{ fontFamily: font, fontSize: 15, fontWeight: 700, color: ink }}>Design Your Event</span>
-        {step < 3 && <span style={{ marginLeft: "auto", fontFamily: font, fontSize: 12, color: "#9B7450" }}>Step {step + 1} of 3</span>}
+        {step < 3 && <span style={{ marginLeft: "auto", fontFamily: font, fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Step {step + 1} of 3</span>}
       </div>
 
       {/* Content */}

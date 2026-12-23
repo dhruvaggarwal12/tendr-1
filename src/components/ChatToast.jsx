@@ -33,11 +33,11 @@ export default function ChatToast({ toast, onDismiss, onView }) {
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", marginBottom: 2 }}>{toast.title}</div>
-        <div style={{ fontSize: 12.5, color: "#7A5535", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{toast.body}</div>
+        <div style={{ fontSize: 12.5, color: "#6B3A1F", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{toast.body}</div>
       </div>
       <button
         onClick={(e) => { e.stopPropagation(); onDismiss(); }}
-        style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", border: "none", background: "rgba(44,26,14,0.06)", color: "#9B7450", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+        style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", border: "none", background: "rgba(44,26,14,0.06)", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
       >✕</button>
     </div>
   );

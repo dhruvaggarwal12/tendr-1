@@ -77,7 +77,7 @@ export function EventIdeasPanel({ eventType, style = {} }) {
       <div style={{ fontSize: 12, color: "#3D2210", marginBottom: 5, lineHeight: 1.6 }}>
         <span style={{ fontWeight: 700 }}>Must-have — </span>{ideas.mustHave.join(", ")}
       </div>
-      <div style={{ fontSize: 11.5, color: "#9B7450", fontStyle: "italic" }}>💡 {ideas.tip}</div>
+      <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic" }}>💡 {ideas.tip}</div>
     </div>
   );
 }

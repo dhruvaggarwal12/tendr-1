@@ -538,7 +538,7 @@ export function PriceEstimatorWizard({ initialOccasion, initialGuestCount, initi
               </div>
             </Field>
             <div style={{ marginTop: 6, paddingTop: 16, borderTop: "1px solid rgba(196,122,46,0.12)" }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Add extras (optional)</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Add extras (optional)</div>
               <ItemChecklist
                 rows={(allServices.Catering || [])
                   .map((item, idx) => ({ rawCat: "Catering", idx, item }))
@@ -654,7 +654,7 @@ export function PriceEstimatorWizard({ initialOccasion, initialGuestCount, initi
               )}
               {otherEquipmentList.length > 0 && (
                 <div style={{ marginTop: 18 }}>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Other requirements</div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Other requirements</div>
                   {otherEquipmentList.map((e) => (
                     <div key={e} style={{ fontSize: 12, color: "#5A3520", padding: "2px 0" }}>• {e}</div>
                   ))}
@@ -767,7 +767,7 @@ export function PriceEstimatorWizard({ initialOccasion, initialGuestCount, initi
                 </div>
                 {simpleCategories.some((c) => !chosenCategories.includes(c.key)) && (
                   <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Add another category</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Add another category</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {simpleCategories.filter((c) => !chosenCategories.includes(c.key)).map((c) => (
                         <button key={c.key} onClick={() => { toggleCategory(c.key); setEditingCategory(c.key); }}
@@ -924,7 +924,7 @@ export function PriceEstimatorWizard({ initialOccasion, initialGuestCount, initi
                 <div style={{ fontSize: 18, fontWeight: 800, color: "#1C0900", marginTop: 2 }}>Venue Decor Analyser</div>
               </div>
               <button onClick={() => setDecorAnalyserOpen(false)}
-                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
             </div>
             <DecorAnalyzer onClose={() => setDecorAnalyserOpen(false)} initialEventType={occasion || ""} compact
               onAnalysisComplete={(a) => { setVenueAnalysis(a); setDecorAnalyserOpen(false); }} />
@@ -942,7 +942,7 @@ export function PriceEstimatorWizard({ initialOccasion, initialGuestCount, initi
                 <div style={{ fontSize: 12, color: "#8a6a4a", marginTop: 2 }}>We'll send your estimate to the Tendr team to find the right vendors.</div>
               </div>
               <button onClick={() => setBookingFormOpen(false)}
-                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0, marginLeft: 10 }}>×</button>
+                style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0, marginLeft: 10 }}>×</button>
             </div>
             <Field label="Your name">
               <input value={bookingForm.name} onChange={(e) => setBookingForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Priya Sharma" style={selectStyle} />
@@ -1020,7 +1020,7 @@ function StepCard({ title, subtitle, children }) {
 function Field({ label, children }) {
   return (
     <div style={{ marginBottom: 16 }}>
-      <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>{label}</div>
       {children}
     </div>
   );

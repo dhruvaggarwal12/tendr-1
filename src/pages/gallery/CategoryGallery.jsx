@@ -67,7 +67,7 @@ export default function CategoryGallery() {
             <div>
               <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: meta.color, margin: "0 0 4px" }}>Gallery</p>
               <h1 style={{ fontSize: "clamp(1.6rem,4vw,2.4rem)", fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px", letterSpacing: "-0.02em" }}>{category}</h1>
-              <p style={{ fontSize: 14, color: "#9B7450", margin: 0, maxWidth: 480 }}>{meta.desc}</p>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, maxWidth: 480 }}>{meta.desc}</p>
             </div>
             {/* Decor Finder button disabled
             {category === "Decoration" && (
@@ -88,7 +88,7 @@ export default function CategoryGallery() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 28 }}>
             {themes.map(t => (
               <button key={t} onClick={() => setActiveTheme(t)}
-                style={{ padding: "7px 18px", borderRadius: 100, border: `1.5px solid ${activeTheme === t ? meta.color : "rgba(196,122,46,0.25)"}`, background: activeTheme === t ? meta.color : "#fff", color: activeTheme === t ? "#fff" : "#7A5535", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
+                style={{ padding: "7px 18px", borderRadius: 100, border: `1.5px solid ${activeTheme === t ? meta.color : "rgba(196,122,46,0.25)"}`, background: activeTheme === t ? meta.color : "#fff", color: activeTheme === t ? "#fff" : "#6B3A1F", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}>
                 {t}
               </button>
             ))}
@@ -101,7 +101,7 @@ export default function CategoryGallery() {
         ) : visible.length === 0 ? (
           <div style={{ padding: 80, textAlign: "center" }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>{meta.emoji}</div>
-            <p style={{ fontSize: 15, color: "#9B7450" }}>No photos yet in this category.</p>
+            <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)" }}>No photos yet in this category.</p>
           </div>
         ) : (
           <div style={{ columns: "3 280px", gap: 14 }} className="gallery-masonry">
@@ -123,7 +123,7 @@ export default function CategoryGallery() {
                 {(p.theme || p.caption) && (
                   <div style={{ padding: "8px 12px", background: "#FFFCF5" }}>
                     {p.theme && <span style={{ fontSize: 11, fontWeight: 700, color: meta.color, marginRight: 8 }}>{p.theme}</span>}
-                    {p.caption && <span style={{ fontSize: 11, color: "#9B7450" }}>{p.caption}</span>}
+                    {p.caption && <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{p.caption}</span>}
                   </div>
                 )}
               </div>

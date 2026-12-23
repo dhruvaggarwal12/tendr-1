@@ -85,7 +85,7 @@ export default function ApplicationStatus() {
           <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.2rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.02em", margin: "0 0 10px" }}>
             Check Application Status
           </h1>
-          <p style={{ fontSize: 15, color: "#9B7450", margin: 0 }}>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
             Enter your registered phone number to see your application status.
           </p>
           <div style={{ width: 48, height: 3, background: "linear-gradient(90deg, #C47A2E, #CCAB4A)", borderRadius: 100, margin: "16px auto 0" }} />
@@ -151,15 +151,15 @@ export default function ApplicationStatus() {
                 <span style={{ fontSize: 32, flexShrink: 0 }}>{statusInfo.icon}</span>
                 <div>
                   <h3 style={{ fontSize: 17, fontWeight: 800, color: statusInfo.color, margin: "0 0 8px" }}>{statusInfo.title}</h3>
-                  <p style={{ fontSize: 14, color: "#5a3a1a", margin: "0 0 10px", lineHeight: 1.6 }}>{statusInfo.message}</p>
-                  <p style={{ fontSize: 12, color: "#9B7450", margin: 0 }}>Application by: <strong>{result.name}</strong></p>
+                  <p style={{ fontSize: 14, color: "#6B3A1F", margin: "0 0 10px", lineHeight: 1.6 }}>{statusInfo.message}</p>
+                  <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Application by: <strong>{result.name}</strong></p>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "#9B7450" }}>
+        <div style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>
           <span>Haven't applied yet? </span>
           <span onClick={() => navigate("/vendor/register")} style={{ color: "#C47A2E", fontWeight: 600, cursor: "pointer" }}>
             List Your Service

@@ -11,7 +11,7 @@ export function escapeHtml(s) {
 
 // ── Document template themes — 5 selectable looks, shared by Quote/Invoice/Contract PDFs ──
 export const DOC_THEMES = [
-  { id:'classic', name:'Classic Gold',  swatch:'#C47A2E', pageBg:'#ffffff', accent:'#C47A2E', ink:'#2C1A0E', muted:'#9B7450', font:"'Outfit',Arial,sans-serif", rule:'2px solid #C47A2E', totalBox:'outline', cards:false, frame:false },
+  { id:'classic', name:'Classic Gold',  swatch:'#C47A2E', pageBg:'#ffffff', accent:'#C47A2E', ink:'#2C1A0E', muted:'rgba(107, 58, 31, 0.7)', font:"'Outfit',Arial,sans-serif", rule:'2px solid #C47A2E', totalBox:'outline', cards:false, frame:false },
   { id:'mono',    name:'Minimal Mono',  swatch:'#111111', pageBg:'#ffffff', accent:'#111111', ink:'#111111', muted:'#6B6B6B', font:"'Outfit',Arial,sans-serif", rule:'1px solid #111111', totalBox:'plain',   cards:false, frame:false },
   { id:'bold',    name:'Midnight Bold', swatch:'#1E293B', pageBg:'#ffffff', accent:'#1E293B', ink:'#1E293B', muted:'#64748B', font:"'Outfit',Arial,sans-serif", rule:'3px solid #1E293B', totalBox:'solid',   cards:false, frame:false },
   { id:'elegant', name:'Elegant Ivory', swatch:'#8B6F3E', pageBg:'#FBF7EE', accent:'#8B6F3E', ink:'#3A2E1A', muted:'#8B6F3E', font:"Georgia,'Times New Roman',serif", rule:'4px double #8B6F3E', totalBox:'outline', cards:false, frame:true },

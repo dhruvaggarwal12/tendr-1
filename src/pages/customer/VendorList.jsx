@@ -418,7 +418,7 @@ const VendorList = () => {
               return (
                 <div className="vendor-budget-strip" style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                   <div style={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: 10, padding: "8px 16px", borderRadius: 100, background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.18)", fontFamily: "'Outfit',sans-serif", maxWidth: "100%", boxSizing: "border-box" }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: "#5a3a1a", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#6B3A1F", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5 }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                       {serviceType}
                     </span>
@@ -426,7 +426,7 @@ const VendorList = () => {
                       <span style={{ fontSize: 14, fontWeight: 900, color: "#C47A2E" }}>{fmtBudget(val)}</span>
                     ) : (
                       <>
-                        <span style={{ fontSize: 11, color: "#9B7450", flexShrink: 0 }}>{fmtBudget(range.min)}</span>
+                        <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>{fmtBudget(range.min)}</span>
                         <div style={{ flex: 1, minWidth: 80 }}>
                           <style>{`.budget-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#C47A2E;cursor:pointer;box-shadow:0 1px 4px rgba(196,122,46,0.4)}.budget-sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#C47A2E;cursor:pointer;border:none}.budget-sl{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;outline:none;border:none}`}</style>
                           <input type="range" min={range.min} max={range.max} step={range.step} value={val}
@@ -501,7 +501,7 @@ const VendorList = () => {
             <div className="listings-sort-sticky vendor-sort-row" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
               {/* Sort controls — left */}
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span className="vendor-sort-label" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "#9B7450" }}>Sort:</span>
+                <span className="vendor-sort-label" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)" }}>Sort:</span>
                 <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}
                   style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, padding: "9px 12px", borderRadius: 100, border: "1px solid rgba(204,171,74,0.6)", background: "#fff", color: "#4a2c0e", cursor: "pointer", outline: "none", minHeight: 40 }}>
                   <option value="rankingScore">Best Match</option>
@@ -540,12 +540,12 @@ const VendorList = () => {
                     padding: "18px 20px", fontFamily: "'Outfit', sans-serif",
                   }}>
                     <div style={{ marginBottom: 18 }}>
-                      <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 12px" }}>Service & Location</p>
+                      <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 12px" }}>Service & Location</p>
                       <PrimaryFilters_ListingPage onSearch={(params) => { handleSearch(params); setFiltersOpen(false); }} allowedServiceTypes={selectedCategories} />
                     </div>
                     {serviceType && (
                       <div style={{ borderTop: "1px solid rgba(196,122,46,0.1)", paddingTop: 16 }}>
-                        <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 14px" }}>{serviceType} Filters</p>
+                        <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 14px" }}>{serviceType} Filters</p>
                         <SecondaryFilters_ListingPage serviceType={serviceType} onFiltersChange={(f) => setPendingSecondaryFilters(f)} />
                       </div>
                     )}
@@ -577,18 +577,18 @@ const VendorList = () => {
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 20px 10px" }}>
                           <span style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>Filters</span>
-                          <button onClick={() => setFiltersOpen(false)} style={{ background: "none", border: "none", fontSize: 20, color: "#9B7450", cursor: "pointer", padding: 0 }}>✕</button>
+                          <button onClick={() => setFiltersOpen(false)} style={{ background: "none", border: "none", fontSize: 20, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", padding: 0 }}>✕</button>
                         </div>
                       </div>
                       {/* Scrollable filter content */}
                       <div style={{ flex: 1, overflowY: "auto", padding: "0 20px 8px", display: "flex", flexDirection: "column", gap: 14 }}>
                         <div>
-                          <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 10px" }}>Service & Location</p>
+                          <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 10px" }}>Service & Location</p>
                           <PrimaryFilters_ListingPage onSearch={handleSearch} allowedServiceTypes={selectedCategories} hideButton />
                         </div>
                         {serviceType && (
                           <div style={{ borderTop: "1px solid rgba(196,122,46,0.1)", paddingTop: 12 }}>
-                            <p style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 10px" }}>{serviceType} Filters</p>
+                            <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.09em", margin: "0 0 10px" }}>{serviceType} Filters</p>
                             <SecondaryFilters_ListingPage serviceType={serviceType} onFiltersChange={(f) => setPendingSecondaryFilters(f)} />
                           </div>
                         )}
@@ -623,7 +623,7 @@ const VendorList = () => {
             <div className="vendor-hint-strip" style={{ background: "linear-gradient(135deg,rgba(196,122,46,0.12),rgba(204,171,74,0.08))", border: "1.5px solid rgba(196,122,46,0.22)", borderRadius: 12, padding: "10px 14px", marginBottom: 12, fontFamily: "'Outfit', sans-serif" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-6-6 6 6 0 0 0-6 6 4.65 4.65 0 0 0 1.5 3.5c.75.76 1.23 1.52 1.41 2.5"/></svg><span style={{ fontSize: 12, color: "#7A4A1A", fontWeight: 700 }}>How to book:</span></span>
-                <button onClick={() => setShowHint(false)} style={{ background: "rgba(196,122,46,0.1)", border: "none", borderRadius: "50%", color: "#9B7450", cursor: "pointer", fontSize: 12, width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+                <button onClick={() => setShowHint(false)} style={{ background: "rgba(196,122,46,0.1)", border: "none", borderRadius: "50%", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 12, width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
               </div>
               <div style={{ display: "flex", gap: 5, overflowX: "auto", scrollbarWidth: "none" }}>
                 {[{ step: "1", label: "Quick View" }, { step: "→" }, { step: "2", label: "Request to Chat" }, { step: "→" }, { step: "3", label: "Finalise Vendor" }, { step: "→" }, { step: "4", label: "Review & Pay" }].map((item, i) =>
@@ -640,16 +640,16 @@ const VendorList = () => {
           {/* 20-sec tip popup */}
           {showTip && (
             <div style={{ position: "fixed", bottom: "calc(61px + env(safe-area-inset-bottom,0px))", left: "50%", transform: "translateX(-50%)", zIndex: 100010, background: "#FFFCF5", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(44,26,14,0.2)", border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: "'Outfit',sans-serif", maxWidth: 320, width: "90%" }}>
-              <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 14, lineHeight: 1 }}>✕</button>
+              <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, lineHeight: 1 }}>✕</button>
               {isNormalFlow ? (
                 <>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-6-6 6 6 0 0 0-6 6 4.65 4.65 0 0 0 1.5 3.5c.75.76 1.23 1.52 1.41 2.5"/></svg>Compare vendors side by side</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5 }}>Tap the <strong>♡ heart icon</strong> on any vendor card to add them to compare. Then tap Compare in the bottom bar.</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Tap the <strong>♡ heart icon</strong> on any vendor card to add them to compare. Then tap Compare in the bottom bar.</div>
                 </>
               ) : (
                 <>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Don't lose a great vendor</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
                 </>
               )}
             </div>
@@ -734,7 +734,7 @@ const VendorList = () => {
                 <span style={{ color: "#C47A2E", display: "flex", alignItems: "center" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
                 <div style={{ flex: 1, minWidth: 180 }}>
                   <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>Comparing vendors?</div>
-                  <div style={{ fontSize: 12, color: "#9B7450" }}>Add vendors to Compare to see their profiles side by side before deciding.</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Add vendors to Compare to see their profiles side by side before deciding.</div>
                 </div>
                 <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                   style={{ padding: "8px 16px", borderRadius: 9, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
@@ -819,7 +819,7 @@ const VendorList = () => {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #f0e8dc" }}>
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>
                 Compare Vendors
-                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "#9B7450" }}>
+                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>
                   ({compareSelected.length} total)
                 </span>
               </h3>
@@ -832,7 +832,7 @@ const VendorList = () => {
             </div>
 
             {compareSelected.length === 0 ? (
-              <div style={{ padding: "40px 24px", textAlign: "center", color: "#9B7450", fontSize: 14 }}>
+              <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>
                 No vendors selected yet. Use the Select button on vendor cards.
               </div>
             ) : (
@@ -904,7 +904,7 @@ const VendorList = () => {
                           <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 15, marginBottom: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                             {v.name || v.businessName || "Verified Vendor"}
                           </div>
-                          <div style={{ fontSize: 13, color: "#7A5535" }}>
+                          <div style={{ fontSize: 13, color: "#6B3A1F" }}>
                             {v.primaryService || activeModalCategory}
                             {v.city ? " - " + v.city : ""}
                           </div>
@@ -1002,9 +1002,9 @@ const VendorList = () => {
             </div>
             <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
               {galleryLoading ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>Loading photos…</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>Loading photos…</div>
               ) : galleryPhotos.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontSize: 14 }}>No decoration photos yet.</div>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No decoration photos yet.</div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
                   {galleryPhotos.map((url, i) => (

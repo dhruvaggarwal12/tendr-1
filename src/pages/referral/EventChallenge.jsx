@@ -40,7 +40,7 @@ function BonusLadder({ tier }) {
               {i < idx ? (
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
               ) : (
-                <span style={{ fontSize: 9.5, fontWeight: 800, color: i <= idx ? "#fff" : "#9B7450" }}>{i + 1}</span>
+                <span style={{ fontSize: 9.5, fontWeight: 800, color: i <= idx ? "#fff" : "rgba(107, 58, 31, 0.7)" }}>{i + 1}</span>
               )}
             </div>
             <span style={{ fontSize: 9.5, fontWeight: 700, color: i <= idx ? GOLD : "#B08968" }}>₹{amt}</span>
@@ -304,17 +304,17 @@ export default function EventChallenge() {
             <div style={{ fontSize: 11, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>How much you'll actually earn — sharing just once</div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
               <div style={{ flex: 1, textAlign: "center" }}>
-                <div style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 700, marginBottom: 4 }}>Your tier sets a ceiling</div>
+                <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700, marginBottom: 4 }}>Your tier sets a ceiling</div>
                 <div style={{ fontSize: 15, fontWeight: 900, color: INK }}>₹200 → ₹1,000</div>
               </div>
               <div style={{ fontSize: 16, color: "#D9B47E", fontWeight: 800, flexShrink: 0 }}>+</div>
               <div style={{ flex: 1, textAlign: "center" }}>
-                <div style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 700, marginBottom: 4 }}>Their booking size</div>
+                <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700, marginBottom: 4 }}>Their booking size</div>
                 <div style={{ fontSize: 15, fontWeight: 900, color: INK }}>bigger = more</div>
               </div>
               <div style={{ fontSize: 16, color: "#D9B47E", fontWeight: 800, flexShrink: 0 }}>=</div>
               <div style={{ flex: 1, textAlign: "center" }}>
-                <div style={{ fontSize: 10.5, color: "#9B7450", fontWeight: 700, marginBottom: 4 }}>You get</div>
+                <div style={{ fontSize: 10.5, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700, marginBottom: 4 }}>You get</div>
                 <div style={{ fontSize: 15, fontWeight: 900, color: GOLD }}>the smaller one</div>
               </div>
             </div>
@@ -330,11 +330,11 @@ export default function EventChallenge() {
                     height: `${8 + (earn / 1000) * 44}px`,
                     transformOrigin: "bottom", animation: `ec-bar-grow 0.5s ease ${i * 0.08}s both`,
                   }} />
-                  <span style={{ fontSize: 9, color: "#9B7450", fontWeight: 600 }}>{amt}</span>
+                  <span style={{ fontSize: 9, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{amt}</span>
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 11.5, color: "#9B7450", lineHeight: 1.55, margin: 0, paddingTop: 6, borderTop: "1px dashed rgba(196,122,46,0.18)" }}>
+            <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.55, margin: 0, paddingTop: 6, borderTop: "1px dashed rgba(196,122,46,0.18)" }}>
               Example: at <strong style={{ color: INK }}>Starter</strong> (₹400 ceiling), a friend's ₹25,000 booking earns you the <strong style={{ color: GOLD }}>full ₹400</strong> — but a ₹2,000 booking only earns ₹25, even at Champion tier. The booking has to be real and paid for; your tier just raises the roof.
             </p>
           </div>
@@ -360,7 +360,7 @@ export default function EventChallenge() {
                 <span style={{ fontSize: 20, flexShrink: 0 }}>{emoji}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{title}</div>
-                  <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{desc}</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{desc}</div>
                 </div>
                 <div style={{ textAlign: "right", flexShrink: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 900, color: GOLD }}>{amt}</div>
@@ -374,7 +374,7 @@ export default function EventChallenge() {
           <button onClick={startChallenge} style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", background: GOLD, color: "#fff", fontFamily: F, fontWeight: 800, fontSize: 15, cursor: "pointer", boxShadow: "0 4px 16px rgba(196,122,46,0.35)" }}>
             Let's go →
           </button>
-          <button onClick={() => navigate("/dashboard")} style={{ width: "100%", padding: "11px", marginTop: 8, borderRadius: 12, border: "none", background: "none", color: "#9B7450", fontFamily: F, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
+          <button onClick={() => navigate("/dashboard")} style={{ width: "100%", padding: "11px", marginTop: 8, borderRadius: 12, border: "none", background: "none", color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
             Maybe later
           </button>
         </div>
@@ -409,7 +409,7 @@ export default function EventChallenge() {
           {/* Just a fresh submit's ceiling + how to raise it — never pass/fail or why
               (results of individual sections are never shown to the customer). */}
           {result?.reopenDeadline && new Date(result.reopenDeadline) > new Date() && (
-            <p style={{ fontSize: 11.5, color: "#9B7450", marginBottom: 16, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16, lineHeight: 1.5 }}>
               You can still add to this until{" "}
               <strong style={{ color: INK }}>
                 {new Date(result.reopenDeadline).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}
@@ -467,7 +467,7 @@ export default function EventChallenge() {
         <div style={{ maxWidth: 560, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <div style={{ fontSize: 14, fontWeight: 800, color: INK }}>Event Intelligence Challenge</div>
-            <div style={{ fontSize: 11.5, color: "#9B7450" }}>{answeredCount}/{totalQuestions} answered</div>
+            <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{answeredCount}/{totalQuestions} answered</div>
           </div>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <div style={{ width: "100%", maxWidth: 420 }}>
@@ -509,7 +509,7 @@ export default function EventChallenge() {
               <div style={{ fontSize: 16, fontWeight: 700, color: INK, lineHeight: 1.4, marginBottom: 14 }}>{q.question}</div>
               <textarea rows={7} style={inp} value={opinionText[q.id] || ""} onChange={e => setOpinion(q.id, e.target.value)}
                 placeholder="Share your honest reasoning — Hindi or English, both are fine." />
-              <div style={{ fontSize: 11, color: "#9B7450", marginTop: 6, textAlign: "right" }}>{words} words</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 6, textAlign: "right" }}>{words} words</div>
             </div>
           );
         })()}
@@ -520,17 +520,17 @@ export default function EventChallenge() {
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#0EA5E9", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Photo task</div>
               <div style={{ fontSize: 16, fontWeight: 700, color: INK, lineHeight: 1.4, marginBottom: 6 }}>{t.prompt}</div>
-              <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 16, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16, lineHeight: 1.5 }}>
                 A real photo, a sketch, or a clearly labelled mock-up all work. No need for professional equipment or venues — and please don't upload identifiable photos of other people without their permission.
               </div>
               <label style={{ display: "block", border: `1.5px dashed ${photoImage ? GOLD : "rgba(196,122,46,0.3)"}`, borderRadius: 14, padding: "20px", textAlign: "center", cursor: uploadingPhoto ? "default" : "pointer", marginBottom: 14, background: photoImage ? "rgba(196,122,46,0.04)" : "#fff" }}>
                 <input type="file" accept="image/*" disabled={uploadingPhoto} style={{ display: "none" }} onChange={e => onPhotoFile(e.target.files?.[0])} />
                 {uploadingPhoto ? (
-                  <div style={{ color: "#9B7450", fontSize: 13 }}>Uploading…</div>
+                  <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>Uploading…</div>
                 ) : photoImage ? (
                   <img src={photoImage} alt="Your submission" style={{ maxWidth: "100%", maxHeight: 220, borderRadius: 10, display: "block", margin: "0 auto" }} />
                 ) : (
-                  <div style={{ color: "#9B7450", fontSize: 13 }}>📷 Tap to upload an image</div>
+                  <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>📷 Tap to upload an image</div>
                 )}
               </label>
               {imgError && <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 10 }}>{imgError}</div>}

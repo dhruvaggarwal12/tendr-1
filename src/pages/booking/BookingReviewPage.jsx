@@ -65,7 +65,7 @@ const ChevronIcon = ({ open }) => (
     width="18" height="18" viewBox="0 0 18 18" fill="none"
     style={{ transition: "transform 0.22s ease", transform: open ? "rotate(180deg)" : "rotate(0deg)", flexShrink: 0 }}
   >
-    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#9B7450" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -152,9 +152,9 @@ function TnCModal({ onClose, vendorTypes }) {
         <div style={{ padding: "18px 22px 14px", borderBottom: "1px solid rgba(201,135,58,0.12)", display: "flex", justifyContent: "space-between", alignItems: "center", flexShrink: 0 }}>
           <div>
             <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E" }}>Terms & Conditions</div>
-            <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2 }}>Please read before confirming your booking</div>
+            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Please read before confirming your booking</div>
           </div>
-          <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(201,135,58,0.2)", background: "transparent", color: "#9B7450", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+          <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(201,135,58,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         </div>
 
         {/* Scrollable content */}
@@ -172,7 +172,7 @@ function TnCModal({ onClose, vendorTypes }) {
                   {section.points.map((pt, i) => (
                     <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                       <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#C9873A", flexShrink: 0, marginTop: 7 }} />
-                      <span style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.6 }}>{pt}</span>
+                      <span style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.6 }}>{pt}</span>
                     </div>
                   ))}
                 </div>
@@ -232,7 +232,7 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
       </div>
 
       {/* Fun Activities row */}
-      <p style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 10px" }}>Fun Activities</p>
+      <p style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 10px" }}>Fun Activities</p>
       <div className="pag-scroll" style={{ display: "flex", gap: 12, overflowX: "auto", paddingBottom: 4, marginBottom: 20 }}>
         {activityCards.map(act => {
           const alreadyAdded = faItems.some(i => i.id === act.id);
@@ -256,7 +256,7 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
       </div>
 
       {/* Gift Hampers & Cakes row */}
-      <p style={{ fontSize: 11, fontWeight: 700, color: "#5a3a1a", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 10px" }}>Gift Hampers &amp; Cakes</p>
+      <p style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 10px" }}>Gift Hampers &amp; Cakes</p>
       <div className="pag-scroll" style={{ display: "flex", gap: 12, overflowX: "auto", paddingBottom: 4 }}>
         {GIFT_HAMPER_CARDS.map(g => (
           <div key={g.id} className="pag-card" onClick={() => setPaxModal({ type: "hamper", item: g })}
@@ -303,12 +303,12 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
                   <div style={{ display: "flex", gap: 12, marginBottom: 14 }}>
                     {[{ label: "Duration", val: paxModal.item.duration }, { label: "Guests", val: paxModal.item.guests }].map(({ label, val }) => (
                       <div key={label} style={{ flex: 1, background: "rgba(201,135,58,0.07)", borderRadius: 10, padding: "8px 10px" }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>{label}</div>
+                        <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>{label}</div>
                         <div style={{ fontSize: 12, fontWeight: 700, color: "#1C0A04" }}>{val}</div>
                       </div>
                     ))}
                   </div>
-                  <p style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.65, margin: "0 0 14px" }}>{paxModal.item.desc}</p>
+                  <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.65, margin: "0 0 14px" }}>{paxModal.item.desc}</p>
                   {paxModal.item.includes?.length > 0 && (
                     <div style={{ marginBottom: 14 }}>
                       <p style={{ fontSize: 10, fontWeight: 700, color: "#C9873A", textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>What's included</p>
@@ -329,8 +329,8 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
                     {paxModal.item.tags.map(t => <span key={t} style={{ fontSize: 10, fontWeight: 700, color: "#C9873A", background: "rgba(201,135,58,0.1)", borderRadius: 100, padding: "3px 10px", border: "1px solid rgba(201,135,58,0.2)" }}>{t}</span>)}
                   </div>
-                  <p style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.65, margin: "0 0 8px" }}>{paxModal.item.desc}</p>
-                  <p style={{ fontSize: 12, color: "#9B7450", margin: 0 }}>Customisation available. Delivery across Delhi NCR.</p>
+                  <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.65, margin: "0 0 8px" }}>{paxModal.item.desc}</p>
+                  <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Customisation available. Delivery across Delhi NCR.</p>
                 </>
               )}
             </div>
@@ -790,7 +790,7 @@ const BookingReviewPage = () => {
       <div style={{ minHeight: "100vh", background: "#F9F6F1", fontFamily: "'Outfit', sans-serif", display: "flex", flexDirection: "column" }}>
         <BasicSpeedDial />
         <HamburgerNav title="Review & Pay" active="Pay" />
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, color: "#9B7450" }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, color: "rgba(107, 58, 31, 0.7)" }}>
           <div style={{ fontSize: 48 }}>📋</div>
           <h2 style={{ fontSize: 22, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>Nothing to review yet</h2>
           <p style={{ fontSize: 15, margin: 0 }}>Finalise a vendor, add gift hampers or fun activities to your cart.</p>
@@ -845,12 +845,12 @@ const BookingReviewPage = () => {
           <div>
             <button
               onClick={() => navigate(-1)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", padding: "0 0 8px", fontFamily: "'Outfit', sans-serif" }}
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", padding: "0 0 8px", fontFamily: "'Outfit', sans-serif" }}
             >
               ← Back
             </button>
             <h1 style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 600, color: "#2C1A0E", margin: "0 0 4px" }}>Review & Book</h1>
-            <p style={{ fontSize: 14, color: "#9B7450", margin: 0 }}>Review your event details and finalised vendors before confirming.</p>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Review your event details and finalised vendors before confirming.</p>
           </div>
           {vendorEntries.length > 0 && (
             <button
@@ -899,14 +899,14 @@ const BookingReviewPage = () => {
                     if (!val && val !== 0) return null;
                     return (
                       <div key={key}>
-                        <div style={{ fontSize: 11, fontWeight: 600, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>{label}</div>
+                        <div style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>{label}</div>
                         <div style={{ fontSize: 14, color: "#2C1A0E", fontWeight: 500 }}>{val}</div>
                       </div>
                     );
                   })}
                   {Object.keys(categoryBudgets).length > 0 && (
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 600, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>Budgets</div>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>Budgets</div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                         {Object.entries(categoryBudgets).map(([cat, amt]) => (
                           <div key={cat} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#2C1A0E" }}>
@@ -935,7 +935,7 @@ const BookingReviewPage = () => {
                       {item.totalPrice > 0 && <span style={{ fontSize: 13, fontWeight: 800, color: "#C9873A", flexShrink: 0, marginLeft: 6 }}>₹{Number(item.totalPrice).toLocaleString("en-IN")}</span>}
                     </div>
                     {item.form ? (
-                      <div style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 12, color: "#9B7450", background: "#F9F6F1", borderRadius: 8, padding: "8px 10px", lineHeight: 1.55 }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#F9F6F1", borderRadius: 8, padding: "8px 10px", lineHeight: 1.55 }}>
                         {item.form.eventType && <span>🎉 {item.form.eventType}</span>}
                         {item.form.date && <span>📅 {item.form.date}</span>}
                         {item.form.time && <span>⏰ {item.form.time}</span>}
@@ -974,7 +974,7 @@ const BookingReviewPage = () => {
                   <span style={{ fontSize: 16, flexShrink: 0, lineHeight: 1.3 }}>⏳</span>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 700, color: "#C9873A", margin: "0 0 2px" }}>Pricing in progress — sit tight!</p>
-                    <p style={{ fontSize: 12, color: "#9B7450", margin: 0, lineHeight: 1.45 }}>We're confirming prices with your vendors and will notify you once ready.</p>
+                    <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.45 }}>We're confirming prices with your vendors and will notify you once ready.</p>
                   </div>
                 </div>
               )}
@@ -992,7 +992,7 @@ const BookingReviewPage = () => {
                     <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 18px", borderBottom: i < smartPlanSlots.length - 1 ? "1px solid rgba(201,135,58,0.08)" : "none" }}>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{slot.category}</div>
-                        {slot.vendorName && <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>{slot.vendorName}</div>}
+                        {slot.vendorName && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>{slot.vendorName}</div>}
                       </div>
                       <div style={{ fontSize: 15, fontWeight: 800, color: slot.priceFinalized ? "#15803d" : "#C9873A", fontStyle: slot.priceFinalized ? "normal" : "italic" }}>
                         {slot.priceFinalized
@@ -1001,13 +1001,13 @@ const BookingReviewPage = () => {
                       </div>
                     </div>
                   )) : (
-                    <div style={{ padding: "20px 18px", fontSize: 13, color: "#9B7450" }}>
+                    <div style={{ padding: "20px 18px", fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>
                       Your Smart Plan is being finalized. Vendor costs will appear here.
                     </div>
                   )}
                   {/* Pricing note */}
                   <div style={{ background: "rgba(201,135,58,0.04)", padding: "10px 18px", borderTop: "1px solid rgba(201,135,58,0.08)" }}>
-                    <p style={{ fontSize: 11, color: "#9B7450", margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.5 }}>
                       💡 {smartPlanAnyFinalized ? "Prices marked ✓ are locked in. The rest are still estimates." : "These are estimated costs. Final prices will be confirmed by the Tendr team before payment."}
                     </p>
                   </div>
@@ -1033,7 +1033,7 @@ const BookingReviewPage = () => {
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
                     <span style={{ fontSize: 20 }}>{SERVICE_ICONS[serviceType] || "🛎️"}</span>
                     <h3 style={{ fontSize: 16, fontWeight: 900, color: "#2C1A0E", margin: 0, letterSpacing: "-0.01em" }}>{serviceType}</h3>
-                    <span style={{ fontSize: 12, color: "#9B7450", fontWeight: 500 }}>
+                    <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500 }}>
                       {candidateArr.length} vendor{candidateArr.length > 1 ? "s" : ""} finalised
                     </span>
                   </div>
@@ -1055,7 +1055,7 @@ const BookingReviewPage = () => {
                         <span style={{ fontSize: 11, fontWeight: 700, color: "#C9873A", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                           Select 1 {serviceType}
                         </span>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: "#9B7450" }}>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)" }}>
                           1 of {candidateArr.length} selected
                         </span>
                       </div>
@@ -1081,13 +1081,13 @@ const BookingReviewPage = () => {
                                   {vPrice ? (
                                     <span style={{ fontSize: 13, fontWeight: 800, color: "#15803d" }}>{formatINR(vPrice)}</span>
                                   ) : (
-                                    <span style={{ fontSize: 11, color: "#9B7450" }}>Price pending</span>
+                                    <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Price pending</span>
                                   )}
                                 </div>
                                 {vPins.length > 0 && (
                                   <div style={{ marginTop: 4 }}>
                                     {vPins.slice(0, 2).map((p, pi) => (
-                                      <div key={pi} style={{ fontSize: 11, color: "#9B7450", display: "flex", gap: 4, lineHeight: 1.4 }}>
+                                      <div key={pi} style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", display: "flex", gap: 4, lineHeight: 1.4 }}>
                                         <span>📌</span><span>{p}</span>
                                       </div>
                                     ))}
@@ -1138,13 +1138,13 @@ const BookingReviewPage = () => {
                         <span style={{ fontSize: 12, fontWeight: 600, color: "#C9873A", background: "rgba(201,135,58,0.1)", borderRadius: 100, padding: "3px 10px" }}>
                           {isLetUsDoIt ? "Concierge Planning" : serviceType}
                         </span>
-                        {!isLetUsDoIt && vendor.city && <span style={{ fontSize: 12, color: "#9B7450" }}>{vendor.city}</span>}
+                        {!isLetUsDoIt && vendor.city && <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{vendor.city}</span>}
                       </div>
                       {/* Pinned messages — always visible */}
                       {(pinnedMap[priceKey(vendor)] || []).length > 0 && (
                         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                           {(pinnedMap[priceKey(vendor)] || []).map((msg, i) => (
-                            <div key={i} style={{ fontSize: 12, color: "#5a3a1a", background: "#fffaf3", border: "1.5px solid rgba(201,135,58,0.22)", borderRadius: 8, padding: "6px 10px", whiteSpace: "pre-wrap", wordBreak: "break-word", lineHeight: 1.5, display: "flex", gap: 5, alignItems: "flex-start" }}>
+                            <div key={i} style={{ fontSize: 12, color: "#6B3A1F", background: "#fffaf3", border: "1.5px solid rgba(201,135,58,0.22)", borderRadius: 8, padding: "6px 10px", whiteSpace: "pre-wrap", wordBreak: "break-word", lineHeight: 1.5, display: "flex", gap: 5, alignItems: "flex-start" }}>
                               <span style={{ flexShrink: 0 }}>📌</span><span>{msg}</span>
                             </div>
                           ))}
@@ -1166,7 +1166,7 @@ const BookingReviewPage = () => {
                     {isCorporate && (
                       <button
                         onClick={(e) => { e.stopPropagation(); setGstReceived(p => ({ ...p, [serviceType]: !p[serviceType] })); }}
-                        style={{ flexShrink: 0, padding: "4px 10px", borderRadius: 8, border: `1.5px solid ${gstReceived[serviceType] ? "rgba(21,128,61,0.4)" : "rgba(201,135,58,0.25)"}`, background: gstReceived[serviceType] ? "rgba(21,128,61,0.08)" : "transparent", color: gstReceived[serviceType] ? "#15803d" : "#9B7450", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}
+                        style={{ flexShrink: 0, padding: "4px 10px", borderRadius: 8, border: `1.5px solid ${gstReceived[serviceType] ? "rgba(21,128,61,0.4)" : "rgba(201,135,58,0.25)"}`, background: gstReceived[serviceType] ? "rgba(21,128,61,0.08)" : "transparent", color: gstReceived[serviceType] ? "#15803d" : "rgba(107, 58, 31, 0.7)", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}
                         title="Toggle GST Invoice received">
                         {gstReceived[serviceType] ? "✓ GST" : "GST?"}
                       </button>
@@ -1200,7 +1200,7 @@ const BookingReviewPage = () => {
                       {/* Event details from form — always shown */}
                       {Object.entries(LABEL_MAP).some(([k]) => formData[k]) && (
                         <div style={{ padding: "12px 20px 4px" }}>
-                          <div style={{ fontSize: 12, fontWeight: 600, color: "#9B7450", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                          <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
                             <span>📋</span> Your Event Details
                           </div>
                           <div style={{ background: "#F9F6F1", border: "1.5px solid rgba(201,135,58,0.15)", borderRadius: 10, padding: "10px 14px", display: "flex", flexDirection: "column", gap: 5 }}>
@@ -1209,7 +1209,7 @@ const BookingReviewPage = () => {
                               if (!val && val !== 0) return null;
                               return (
                                 <div key={key} style={{ display: "flex", gap: 8, fontSize: 12.5, color: "#2C1A0E" }}>
-                                  <span style={{ fontWeight: 600, color: "#9B7450", minWidth: 64 }}>{label}:</span>
+                                  <span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", minWidth: 64 }}>{label}:</span>
                                   <span>{val}</span>
                                 </div>
                               );
@@ -1221,7 +1221,7 @@ const BookingReviewPage = () => {
 
                       {/* Additional requirements textarea */}
                       <div style={{ padding: "10px 20px 16px" }}>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: "#9B7450", marginBottom: 6 }}>Additional Requirements</div>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", marginBottom: 6 }}>Additional Requirements</div>
                         <textarea
                           placeholder={"Any special requests for " + (vendor.name || "this vendor") + "?"}
                           value={notes[serviceType] || ""}
@@ -1262,7 +1262,7 @@ const BookingReviewPage = () => {
                   <span style={{ background: "rgba(201,135,58,0.1)", borderRadius: 8, width: 26, height: 26, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13 }}>📌</span>
                   Additional Requirements
                 </div>
-                <p style={{ fontSize: 14, color: "#5a3a1a", margin: 0, lineHeight: 1.6 }}>{formData.additionalInfo}</p>
+                <p style={{ fontSize: 14, color: "#6B3A1F", margin: 0, lineHeight: 1.6 }}>{formData.additionalInfo}</p>
               </div>
             )}
 
@@ -1282,14 +1282,14 @@ const BookingReviewPage = () => {
                       </span>
                     </div>
                     {item.form ? (
-                      <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5, color: "#5a3a1a", lineHeight: 1.5 }}>
-                        {item.form.eventType && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Event:</span>{item.form.eventType}</div>}
-                        {item.form.date && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Date:</span>{item.form.date}</div>}
-                        {item.form.time && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Time:</span>{item.form.time}</div>}
-                        {item.form.address && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Venue:</span>{item.form.address}</div>}
-                        {item.form.guests && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Guests:</span>{item.form.guests}</div>}
-                        {item.form.name && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Contact:</span>{item.form.name}{item.form.phone ? ` · ${item.form.phone}` : ""}</div>}
-                        {item.form.notes && <div><span style={{ fontWeight: 600, color: "#9B7450", display: "inline-block", minWidth: 62 }}>Notes:</span>{item.form.notes}</div>}
+                      <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.5 }}>
+                        {item.form.eventType && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Event:</span>{item.form.eventType}</div>}
+                        {item.form.date && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Date:</span>{item.form.date}</div>}
+                        {item.form.time && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Time:</span>{item.form.time}</div>}
+                        {item.form.address && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Venue:</span>{item.form.address}</div>}
+                        {item.form.guests && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Guests:</span>{item.form.guests}</div>}
+                        {item.form.name && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Contact:</span>{item.form.name}{item.form.phone ? ` · ${item.form.phone}` : ""}</div>}
+                        {item.form.notes && <div><span style={{ fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", display: "inline-block", minWidth: 62 }}>Notes:</span>{item.form.notes}</div>}
                       </div>
                     ) : (
                       <div style={{ fontSize: 12, color: "#c0392b" }}>⚠ Event details not filled — go back to add details</div>
@@ -1320,14 +1320,14 @@ const BookingReviewPage = () => {
                         <span style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>
                           {plan.vendorName || BOOKING_LABELS[plan.bookingType] || plan.bookingType}
                         </span>
-                        <span style={{ fontSize: 14, fontWeight: 800, color: plan.priceFinalized ? "#15803d" : "#9B7450", fontStyle: plan.priceFinalized ? "normal" : "italic" }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: plan.priceFinalized ? "#15803d" : "rgba(107, 58, 31, 0.7)", fontStyle: plan.priceFinalized ? "normal" : "italic" }}>
                           {plan.priceFinalized ? `✓ ₹${plan.quotedPrice.toLocaleString("en-IN")}` : plan.quotedPrice > 0 ? `₹${plan.quotedPrice.toLocaleString("en-IN")} (not yet finalized)` : "Price pending"}
                         </span>
                       </div>
                       {Array.isArray(plan.items) && plan.items.length > 0 && (
                         <div style={{ marginTop: 6, paddingLeft: 2, display: "flex", flexDirection: "column", gap: 3 }}>
                           {plan.items.map((it, ii) => (
-                            <div key={ii} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#9B7450" }}>
+                            <div key={ii} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                               <span>{it.name}{it.qty > 1 ? ` ×${it.qty}` : ""}</span>
                               {it.price > 0 && <span>₹{it.price.toLocaleString("en-IN")}</span>}
                             </div>
@@ -1339,10 +1339,10 @@ const BookingReviewPage = () => {
                 })()}
                 {(pinnedMap["__svc__My Order"] || []).length > 0 && (
                   <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid rgba(201,135,58,0.1)" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Pinned Messages</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Pinned Messages</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       {(pinnedMap["__svc__My Order"] || []).map((msg, mi) => (
-                        <div key={mi} style={{ display: "flex", gap: 6, alignItems: "flex-start", fontSize: 12.5, color: "#5a3a1a", lineHeight: 1.5 }}>
+                        <div key={mi} style={{ display: "flex", gap: 6, alignItems: "flex-start", fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.5 }}>
                           <span style={{ flexShrink: 0 }}>📌</span>
                           <span>{msg}</span>
                         </div>
@@ -1378,7 +1378,7 @@ const BookingReviewPage = () => {
               <h3 style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 600, color: "#2C1A0E", margin: "0 0 18px" }}>Almost ready!</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 9, marginBottom: 16 }}>
                 {vendorEntries.map(([serviceType, vendor]) => (
-                  <div key={serviceType} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "#5a3a1a" }}>
+                  <div key={serviceType} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "#6B3A1F" }}>
                     <span style={{ fontWeight: 500 }}>{isLetUsDoIt ? "Tendr" : (vendor.name || serviceType)}</span>
                     <span style={{ fontWeight: 600, color: prices[serviceType] !== null ? "#2C1A0E" : "#bbb", fontStyle: prices[serviceType] === null ? "italic" : "normal" }}>
                       {prices[serviceType] !== null ? formatINR(prices[serviceType]) : "Pending"}
@@ -1389,7 +1389,7 @@ const BookingReviewPage = () => {
                   const BOOKING_LABELS = { 'occasions': 'Occasions', 'fun-activities': 'Fun Activities', 'stationery': 'Stationery', 'gift-hampers': 'Gift Hampers', 'you-do-it': 'You Do It', 'let-us-do-it': 'Let Us Do It', 'vendor-enquiry': 'Vendor' };
                   const planLabel = plan.vendorName || BOOKING_LABELS[plan.bookingType] || plan.bookingType;
                   return (
-                    <div key={plan._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "#5a3a1a" }}>
+                    <div key={plan._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "#6B3A1F" }}>
                       <span style={{ fontWeight: 500 }}>{planLabel}</span>
                       <span style={{ fontWeight: 600, color: plan.priceFinalized ? "#2C1A0E" : "#bbb", fontStyle: plan.priceFinalized ? "normal" : "italic" }}>
                         {plan.priceFinalized ? formatINR(plan.quotedPrice) : "Pending"}
@@ -1411,7 +1411,7 @@ const BookingReviewPage = () => {
 
                 {/* Vendor subtotal */}
                 {confirmedTotal > 0 && faTotal > 0 && (
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#9B7450", marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 4 }}>
                     <span>Vendors subtotal</span>
                     <span style={{ fontWeight: 600 }}>{formatINR(confirmedTotal)}</span>
                   </div>
@@ -1419,7 +1419,7 @@ const BookingReviewPage = () => {
 
                 {/* Fun Activities subtotal */}
                 {faTotal > 0 && (
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#9B7450", marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 4 }}>
                     <span>Fun Activities subtotal</span>
                     <span style={{ fontWeight: 600 }}>₹{faTotal.toLocaleString("en-IN")}</span>
                   </div>
@@ -1427,7 +1427,7 @@ const BookingReviewPage = () => {
 
                 {/* My Order subtotal */}
                 {myOrderFinalizedTotal > 0 && (confirmedTotal > 0 || faTotal > 0) && (
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#9B7450", marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 4 }}>
                     <span>My Order subtotal</span>
                     <span style={{ fontWeight: 600 }}>₹{myOrderFinalizedTotal.toLocaleString("en-IN")}</span>
                   </div>
@@ -1444,20 +1444,20 @@ const BookingReviewPage = () => {
                     <>
                       <div style={{ borderTop: "1px dashed rgba(139,69,19,0.15)", paddingTop: 10, marginTop: 4 }}>
                         {/* Subtotal */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#5a3a1a", marginBottom: 7 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#6B3A1F", marginBottom: 7 }}>
                           <span style={{ fontWeight: 600 }}>Subtotal</span>
                           <span style={{ fontWeight: 600 }}>{formatINR(discountedSum)}</span>
                         </div>
                         {/* GST */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#5a3a1a", marginBottom: 7 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#6B3A1F", marginBottom: 7 }}>
                           <span style={{ fontWeight: 600 }}>GST (18%)</span>
                           <span style={{ fontWeight: 600 }}>+ {formatINR(gstAmount)}</span>
                         </div>
                         {/* Platform fee */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#5a3a1a", marginBottom: 10 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#6B3A1F", marginBottom: 10 }}>
                           <span style={{ fontWeight: 600 }}>Platform Fee</span>
                           {appliedCode
-                            ? <span style={{ fontWeight: 700, color: "#15803d", display: "flex", alignItems: "center", gap: 4 }}><s style={{ color: "#9B7450", fontWeight: 400 }}>₹{platformFee}</s> FREE</span>
+                            ? <span style={{ fontWeight: 700, color: "#15803d", display: "flex", alignItems: "center", gap: 4 }}><s style={{ color: "rgba(107, 58, 31, 0.7)", fontWeight: 400 }}>₹{platformFee}</s> FREE</span>
                             : <span style={{ fontWeight: 600 }}>+ ₹{platformFee}</span>
                           }
                         </div>
@@ -1469,7 +1469,7 @@ const BookingReviewPage = () => {
                           {formatINR(grandTotal)}
                         </span>
                       </div>
-                      <p style={{ fontSize: 11, color: "#9B7450", margin: "6px 0 0" }}>
+                      <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: "6px 0 0" }}>
                         {allConfirmed
                           ? "✓ All prices confirmed by Tendr team. Includes 18% GST."
                           : anyPriceUnset
@@ -1485,7 +1485,7 @@ const BookingReviewPage = () => {
                   <div style={{ marginTop: 10, padding: "10px 14px", background: "rgba(124,58,237,0.06)", borderRadius: 10, border: "1px solid rgba(124,58,237,0.18)" }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#7c3aed" }}>
                       💼 Cost per Employee: <span style={{ fontSize: 15, fontWeight: 900 }}>{formatINR(Math.round(confirmedTotal / headcount))}</span>
-                      <span style={{ fontSize: 11, fontWeight: 500, color: "#9B7450", marginLeft: 6 }}>({headcount} employees)</span>
+                      <span style={{ fontSize: 11, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)", marginLeft: 6 }}>({headcount} employees)</span>
                     </div>
                     {formData.companyName && <div style={{ fontSize: 11, color: "#7c3aed", marginTop: 2, opacity: 0.8 }}>🏢 {formData.companyName}</div>}
                   </div>
@@ -1532,14 +1532,14 @@ const BookingReviewPage = () => {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 10, padding: "10px 14px" }}>
                     <div>
                       <span style={{ fontSize: 12, fontWeight: 700, color: "#15803d" }}>✓ Referral code applied — {DISCOUNT_PERCENT}% off!</span>
-                      <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2, fontFamily: "'Courier New', monospace" }}>{appliedCode}</div>
+                      <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2, fontFamily: "'Courier New', monospace" }}>{appliedCode}</div>
                     </div>
-                    <button onClick={removeReferral} style={{ border: "none", background: "none", color: "#9B7450", fontSize: 13, cursor: "pointer", padding: "4px 8px" }}>✕ Remove</button>
+                    <button onClick={removeReferral} style={{ border: "none", background: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", padding: "4px 8px" }}>✕ Remove</button>
                   </div>
                 ) : !referralExpanded ? (
                   <button onClick={() => setReferralExpanded(true)}
                     style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "1px solid rgba(201,135,58,0.18)", borderRadius: 10, padding: "9px 14px", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
-                    <span style={{ fontSize: 12.5, fontWeight: 600, color: "#9B7450" }}>Have a referral code?</span>
+                    <span style={{ fontSize: 12.5, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)" }}>Have a referral code?</span>
                     <span style={{ fontSize: 12, fontWeight: 700, color: "#C9873A" }}>Enter code ›</span>
                   </button>
                 ) : (
@@ -1573,7 +1573,7 @@ const BookingReviewPage = () => {
                   { icon: "🔄", text: "Easy Cancellation" },
                   { icon: "📞", text: "Support Available" },
                 ].map(({ icon, text }) => (
-                  <div key={text} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: "#9B7450", background: "rgba(201,135,58,0.07)", borderRadius: 100, padding: "5px 12px", border: "1px solid rgba(201,135,58,0.15)" }}>
+                  <div key={text} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", background: "rgba(201,135,58,0.07)", borderRadius: 100, padding: "5px 12px", border: "1px solid rgba(201,135,58,0.15)" }}>
                     <span style={{ fontSize: 13 }}>{icon}</span> {text}
                   </div>
                 ))}
@@ -1589,7 +1589,7 @@ const BookingReviewPage = () => {
                   onClick={e => e.stopPropagation()}
                   style={{ marginTop: 1, width: 20, height: 20, accentColor: "#C9873A", flexShrink: 0, cursor: "pointer" }}
                 />
-                <label htmlFor="tc-agree" onClick={e => e.stopPropagation()} style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.5, cursor: "pointer" }}>
+                <label htmlFor="tc-agree" onClick={e => e.stopPropagation()} style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5, cursor: "pointer" }}>
                   I have read and agree to the{" "}
                   <span
                     onClick={e => { e.preventDefault(); e.stopPropagation(); setShowTcModal(true); }}
@@ -1614,7 +1614,7 @@ const BookingReviewPage = () => {
                 </button>
               )}
               {!tcAgreed && !anyPriceUnset && (
-                <p style={{ fontSize: 11, color: "#9B7450", textAlign: "center", margin: "6px 0 0" }}>Please agree to the terms to continue</p>
+                <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", margin: "6px 0 0" }}>Please agree to the terms to continue</p>
               )}
 
             </div>
@@ -1631,7 +1631,7 @@ const BookingReviewPage = () => {
               <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", marginBottom: 3 }}>
                 {selectedPerformer.label} requested
               </div>
-              <div style={{ fontSize: 12, color: "#9B7450", lineHeight: 1.4 }}>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.4 }}>
                 We'll recommend the best {selectedPerformer.label.toLowerCase()} for your event and include it in your booking request.
               </div>
             </div>
@@ -1673,15 +1673,15 @@ const BookingReviewPage = () => {
                 ].map(({ label, val }, i, arr) => (
                   <div key={label} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                     <div style={{ textAlign: "center", paddingRight: 8, paddingLeft: i === 0 ? 0 : 8, borderLeft: i === 0 ? "none" : "1px solid rgba(201,135,58,0.15)" }}>
-                      <div style={{ fontSize: 10, fontWeight: 600, color: "#9B7450", whiteSpace: "nowrap", marginBottom: 1 }}>{label}</div>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: val.startsWith("+") ? "#5a3a1a" : "#2C1A0E", whiteSpace: "nowrap" }}>{val}</div>
+                      <div style={{ fontSize: 10, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap", marginBottom: 1 }}>{label}</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: val.startsWith("+") ? "#6B3A1F" : "#2C1A0E", whiteSpace: "nowrap" }}>{val}</div>
                     </div>
                   </div>
                 ))}
               </div>
               {/* Grand total row */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 11, fontWeight: 600, color: "#9B7450", letterSpacing: "0.04em", textTransform: "uppercase" }}>Grand Total</span>
+                <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", letterSpacing: "0.04em", textTransform: "uppercase" }}>Grand Total</span>
                 <span style={{ fontSize: 18, fontWeight: 900, color: allConfirmed ? "#15803d" : "#C9873A", fontVariantNumeric: "tabular-nums" }}>{formatINR(total)}</span>
               </div>
             </div>
@@ -1693,7 +1693,7 @@ const BookingReviewPage = () => {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <input type="checkbox" id="tc-agree-mob" checked={tcAgreed} onChange={e => setTcAgreed(e.target.checked)}
               style={{ width: 15, height: 15, accentColor: "#C9873A", flexShrink: 0, cursor: "pointer" }} />
-            <label htmlFor="tc-agree-mob" style={{ fontSize: 12, color: "#5a3a1a", lineHeight: 1.4, cursor: "pointer" }}>
+            <label htmlFor="tc-agree-mob" style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.4, cursor: "pointer" }}>
               I agree to the{" "}
               <span onClick={() => setShowTcModal(true)} style={{ color: "#C9873A", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}>
                 Terms & Conditions
@@ -1853,7 +1853,7 @@ const BookingReviewPage = () => {
                 Add More Vendors
               </button>
               <button onClick={() => { setShowConfirmPopup(false); navigate("/"); }}
-                style={{ width: "100%", padding: "9px", borderRadius: 12, border: "none", background: "transparent", color: "#9B7450", fontSize: 13, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+                style={{ width: "100%", padding: "9px", borderRadius: 12, border: "none", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
                 Return to Home
               </button>
             </div>
@@ -1882,7 +1882,7 @@ const BookingReviewPage = () => {
                 <h2 style={{ fontSize: 18, fontWeight: 800, color: "#1C0A04", margin: "0 0 4px" }}>Scan to pay</h2>
                 <p style={{ fontSize: 13, color: "#7A5A3A", margin: "0 0 16px" }}>₹{Number(payQrModal.amount).toLocaleString("en-IN")} to {payQrModal.vendorName}</p>
                 <img src={payQrModal.dataUri} alt="UPI payment QR" style={{ width: 220, height: 220, borderRadius: 10, border: "1px solid rgba(201,135,58,0.25)", margin: "0 auto 16px", display: "block" }} />
-                <p style={{ fontSize: 11.5, color: "#9B7450", lineHeight: 1.6, margin: "0 0 18px" }}>
+                <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6, margin: "0 0 18px" }}>
                   Scan with any UPI app to pay. Payment is confirmed manually once received — no need to upload a screenshot.
                 </p>
               </>

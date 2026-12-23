@@ -82,7 +82,7 @@ export default function VendorLogin() {
       <img src={logo} alt="Tendr" style={{ height: 38, marginBottom: 32 }} />
       <div style={{ background: '#fff', borderRadius: 20, padding: '36px 32px', maxWidth: 400, width: '100%', boxShadow: '0 4px 32px rgba(44,26,14,0.09)', border: '1px solid rgba(196,122,46,0.15)' }}>
         <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: '0 0 4px' }}>Vendor Login</h1>
-        <p style={{ fontSize: 13, color: '#9B7450', marginBottom: 28 }}>Access your business dashboard</p>
+        <p style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 28 }}>Access your business dashboard</p>
 
         {error && (
           <div style={{ background: '#FEE2E2', color: '#991B1B', padding: '10px 14px', borderRadius: 10, fontSize: 13, marginBottom: 20 }}>
@@ -91,14 +91,14 @@ export default function VendorLogin() {
         )}
 
         <form onSubmit={handleLogin}>
-          <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Phone Number</label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Phone Number</label>
           <input
             type="tel" value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
             placeholder="10-digit mobile number"
             style={{ display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 6, marginBottom: 20, padding: '12px 14px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', fontSize: 15, fontFamily: font, outline: 'none', color: ink }}
           />
 
-          <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Password</label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Password</label>
           <div style={{ position: 'relative', marginTop: 6, marginBottom: 28 }}>
             <input
               type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)}
@@ -106,7 +106,7 @@ export default function VendorLogin() {
               style={{ display: 'block', width: '100%', boxSizing: 'border-box', padding: '12px 44px 12px 14px', borderRadius: 10, border: '1.5px solid rgba(196,122,46,0.25)', fontSize: 15, fontFamily: font, outline: 'none', color: ink }}
             />
             <button type="button" onClick={() => setShowPw(v => !v)}
-              style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9B7450', fontSize: 13 }}>
+              style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
               {showPw ? 'Hide' : 'Show'}
             </button>
           </div>
@@ -117,7 +117,7 @@ export default function VendorLogin() {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: 20, fontSize: 12, color: '#9B7450' }}>
+        <p style={{ textAlign: 'center', marginTop: 20, fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>
           Not a vendor?{' '}
           <span onClick={() => navigate('/login')} style={{ color: gold, fontWeight: 700, cursor: 'pointer' }}>Consumer login</span>
         </p>

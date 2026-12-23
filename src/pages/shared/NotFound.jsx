@@ -46,7 +46,7 @@ export default function NotFound() {
 
       <motion.p
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}
-        style={{ fontSize: 16, color: "#9B7450", maxWidth: 420, lineHeight: 1.7, margin: "0 auto 36px" }}
+        style={{ fontSize: 16, color: "rgba(107, 58, 31, 0.7)", maxWidth: 420, lineHeight: 1.7, margin: "0 auto 36px" }}
       >
         The page you're looking for doesn't exist. It may have been moved, deleted, or the link might be wrong.
       </motion.p>

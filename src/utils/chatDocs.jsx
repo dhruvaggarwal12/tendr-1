@@ -240,7 +240,7 @@ export function DocComposer({
           ))}
         </div>
 
-        {loadingExisting && <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 10 }}>Checking for an existing {kind}…</div>}
+        {loadingExisting && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>Checking for an existing {kind}…</div>}
         {!loadingExisting && existingIsSent && (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: "rgba(124,58,237,0.08)", border: "1.5px solid rgba(124,58,237,0.2)", borderRadius: 10, padding: "9px 12px", marginBottom: 14 }}>
             <span style={{ fontSize: 12, color: "#5B21B6" }}>A {kind} was already sent in this chat. Editing and sending again replaces it everywhere.</span>
@@ -248,7 +248,7 @@ export function DocComposer({
           </div>
         )}
         {!loadingExisting && existingDoc && !existingIsSent && (
-          <div style={{ fontSize: 11.5, color: "#9B7450", marginBottom: 10 }}>Resumed your unsent draft.</div>
+          <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>Resumed your unsent draft.</div>
         )}
 
         <div style={{ marginBottom: 12 }}>
@@ -288,7 +288,7 @@ export function DocComposer({
                 <div style={{ flex: 1 }}><div style={lbl}>Discount (₹)</div><input type="number" style={inp} value={discount} onChange={e => { setTouched(true); setDiscount(e.target.value); }} /></div>
               )}
               <div style={{ flex: 1, textAlign: "right", padding: "8px 12px", background: "rgba(196,122,46,0.06)", borderRadius: 9 }}>
-                <div style={{ fontSize: 10, color: "#9B7450", textTransform: "uppercase" }}>Total</div>
+                <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase" }}>Total</div>
                 <div style={{ fontSize: 17, fontWeight: 800, color: GOLD }}>₹{total.toLocaleString("en-IN")}</div>
               </div>
             </div>

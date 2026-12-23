@@ -461,7 +461,7 @@ function EventDayTab({ token, BASE_URL }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28, flexWrap: 'wrap' }}>
         <div>
           <h2 style={{ fontSize: 28, fontWeight: 900, color: '#2C1A0E', margin: 0 }}>🎉 Event Day Messages</h2>
-          <p style={{ fontSize: 13, color: '#9B7450', margin: '4px 0 0' }}>Send WhatsApp wishes to customers whose event is today.</p>
+          <p style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', margin: '4px 0 0' }}>Send WhatsApp wishes to customers whose event is today.</p>
         </div>
         <input
           type="date"
@@ -471,12 +471,12 @@ function EventDayTab({ token, BASE_URL }) {
         />
       </div>
 
-      {loading && <div style={{ textAlign: 'center', padding: '48px 0', color: '#9B7450' }}>Loading…</div>}
+      {loading && <div style={{ textAlign: 'center', padding: '48px 0', color: 'rgba(107, 58, 31, 0.7)' }}>Loading…</div>}
 
       {!loading && plans.length === 0 && (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <div style={{ fontSize: 40, marginBottom: 12 }}>🗓</div>
-          <p style={{ fontSize: 15, color: '#9B7450', fontWeight: 600 }}>No events scheduled for {date}.</p>
+          <p style={{ fontSize: 15, color: 'rgba(107, 58, 31, 0.7)', fontWeight: 600 }}>No events scheduled for {date}.</p>
         </div>
       )}
 
@@ -490,11 +490,11 @@ function EventDayTab({ token, BASE_URL }) {
                   🎊 {plan.eventType}
                 </span>
                 {plan.eventName && (
-                  <span style={{ fontSize: 12, color: '#9B7450' }}>"{plan.eventName}"</span>
+                  <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>"{plan.eventName}"</span>
                 )}
-                <span style={{ fontSize: 12, color: '#9B7450' }}>📅 {plan.date}</span>
+                <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>📅 {plan.date}</span>
                 {plan.phone && (
-                  <span style={{ fontSize: 12, color: '#9B7450' }}>📞 {plan.phone}</span>
+                  <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>📞 {plan.phone}</span>
                 )}
               </div>
             </div>
@@ -599,11 +599,11 @@ function CoordinatorsTab({ token, BASE_URL }) {
   return (
     <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-6 overflow-y-auto">
       <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", fontFamily: F, marginBottom: 4 }}>🎯 Event Coordinators</h2>
-      <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>Manage coordinator applications, capability tags, and earnings.</p>
+      <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>Manage coordinator applications, capability tags, and earnings.</p>
 
       <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1.5px solid rgba(196,122,46,0.2)" }}>
         {[["applications", "Applications"], ["earnings", "💰 Earnings"]].map(([val, label]) => (
-          <button key={val} onClick={() => setCoordSubTab(val)} style={{ padding: "10px 20px", fontFamily: F, fontSize: 13, fontWeight: 700, background: "none", border: "none", cursor: "pointer", color: coordSubTab === val ? "#C47A2E" : "#9B7450", borderBottom: coordSubTab === val ? "2.5px solid #C47A2E" : "2.5px solid transparent", marginBottom: -1.5 }}>{label}</button>
+          <button key={val} onClick={() => setCoordSubTab(val)} style={{ padding: "10px 20px", fontFamily: F, fontSize: 13, fontWeight: 700, background: "none", border: "none", cursor: "pointer", color: coordSubTab === val ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", borderBottom: coordSubTab === val ? "2.5px solid #C47A2E" : "2.5px solid transparent", marginBottom: -1.5 }}>{label}</button>
         ))}
       </div>
 
@@ -613,15 +613,15 @@ function CoordinatorsTab({ token, BASE_URL }) {
             {[["pending", "⏳ Pending"], ["approved", "✅ Approved"], ["rejected", "❌ Rejected"], ["all", "All"]].map(([val, label]) => {
               const count = val === "all" ? coords.length : coords.filter(c => c.status === val).length;
               return (
-                <button key={val} onClick={() => setCoordFilter(val)} style={{ padding: "7px 16px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? "#C47A2E" : "#fff", color: coordFilter === val ? "#fff" : "#9B7450", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0" }}>
+                <button key={val} onClick={() => setCoordFilter(val)} style={{ padding: "7px 16px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? "#C47A2E" : "#fff", color: coordFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0" }}>
                   {label} <span style={{ marginLeft: 4, fontSize: 11, background: coordFilter === val ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: coordFilter === val ? "#fff" : "#C47A2E", borderRadius: 100, padding: "1px 7px" }}>{count}</span>
                 </button>
               );
             })}
           </div>
-          {!coordsLoaded && <p style={{ color: "#9B7450", fontFamily: F, fontSize: 13 }}>Loading…</p>}
+          {!coordsLoaded && <p style={{ color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontSize: 13 }}>Loading…</p>}
           {coordsLoaded && filtered.length === 0 && (
-            <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No {coordFilter === "all" ? "" : coordFilter} applications</p>
             </div>
@@ -639,7 +639,7 @@ function CoordinatorsTab({ token, BASE_URL }) {
                       <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#C47A2E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 800, color: "#fff", flexShrink: 0 }}>{c.name?.[0]?.toUpperCase()}</div>
                       <div>
                         <p style={{ margin: 0, fontWeight: 800, color: "#2C1A0E", fontSize: 16 }}>{c.name}</p>
-                        <p style={{ margin: "2px 0 0", fontSize: 12, color: "#9B7450" }}>{c.city} · {c.experience} yrs exp · {c.eventsPerMonth} events/mo</p>
+                        <p style={{ margin: "2px 0 0", fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{c.city} · {c.experience} yrs exp · {c.eventsPerMonth} events/mo</p>
                       </div>
                     </div>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -652,7 +652,7 @@ function CoordinatorsTab({ token, BASE_URL }) {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 8, marginBottom: 12 }}>
                     {[["📞 Phone", c.phoneNumber], ["📧 Email", c.email], ["📅 Applied", c.createdAt ? new Date(c.createdAt).toLocaleDateString("en-IN") : "—"]].map(([k, v]) => (
                       <div key={k} style={{ background: "#F8F4EF", borderRadius: 8, padding: "7px 10px" }}>
-                        <p style={{ margin: 0, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                        <p style={{ margin: 0, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                         <p style={{ margin: "2px 0 0", fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{v || "—"}</p>
                       </div>
                     ))}
@@ -662,18 +662,18 @@ function CoordinatorsTab({ token, BASE_URL }) {
                       {c.specializations.map(s => <span key={s} style={{ background: "#FFF8EE", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "3px 10px", fontSize: 11, fontWeight: 600, color: "#C47A2E" }}>{s}</span>)}
                     </div>
                   )}
-                  {c.bio && <p style={{ fontSize: 13, color: "#5A3A1A", lineHeight: 1.6, margin: "0 0 12px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #C47A2E" }}>{c.bio}</p>}
-                  {c.referralCode && <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 12px" }}>Referral Code: <strong style={{ color: "#C47A2E", letterSpacing: "0.05em" }}>{c.referralCode}</strong></p>}
+                  {c.bio && <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.6, margin: "0 0 12px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #C47A2E" }}>{c.bio}</p>}
+                  {c.referralCode && <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px" }}>Referral Code: <strong style={{ color: "#C47A2E", letterSpacing: "0.05em" }}>{c.referralCode}</strong></p>}
                   {c.status === "approved" && (
                     <div style={{ marginBottom: 12 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#5A3A1A" }}>Capability Tags:</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F" }}>Capability Tags:</span>
                         {!isEditingTags ? (
                           <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: true, tags: [...(c.capabilityTags || [])] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>Edit</button>
                         ) : (
                           <div style={{ display: "flex", gap: 5 }}>
                             <button onClick={() => saveTags(c._id)} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "none", background: "#C47A2E", color: "#fff", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>Save</button>
-                            <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: false, tags: c.capabilityTags || [] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid #E5D5C0", background: "transparent", color: "#9B7450", cursor: "pointer", fontFamily: F }}>Cancel</button>
+                            <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: false, tags: c.capabilityTags || [] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid #E5D5C0", background: "transparent", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontFamily: F }}>Cancel</button>
                           </div>
                         )}
                       </div>
@@ -686,17 +686,17 @@ function CoordinatorsTab({ token, BASE_URL }) {
                               const cur = tagEditState[c._id]?.tags || [];
                               const next = cur.includes(tag) ? cur.filter(t => t !== tag) : [...cur, tag];
                               setTagEditState(prev => ({ ...prev, [c._id]: { ...prev[c._id], tags: next } }));
-                            }} style={{ padding: "3px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: isEditingTags ? "pointer" : "default", background: on ? "#C47A2E" : "#F8F4EF", color: on ? "#fff" : "#9B7450", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: F }}>{tag}</button>
+                            }} style={{ padding: "3px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: isEditingTags ? "pointer" : "default", background: on ? "#C47A2E" : "#F8F4EF", color: on ? "#fff" : "rgba(107, 58, 31, 0.7)", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: F }}>{tag}</button>
                           );
                         })}
-                        {!tags.length && !isEditingTags && <span style={{ fontSize: 11, color: "#9B7450", fontStyle: "italic" }}>No tags set</span>}
+                        {!tags.length && !isEditingTags && <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic" }}>No tags set</span>}
                       </div>
                     </div>
                   )}
                   {c.status === "approved" && (
                     <div style={{ marginBottom: 12 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#5A3A1A" }}>Wallet: <strong style={{ color: "#C47A2E" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</strong></span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F" }}>Wallet: <strong style={{ color: "#C47A2E" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</strong></span>
                         <button onClick={() => loadEarningEntries(c._id)} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>
                           {earningsExp?.open ? "Hide History" : "View History"}
                         </button>
@@ -712,15 +712,15 @@ function CoordinatorsTab({ token, BASE_URL }) {
                       </div>
                       {earningsExp?.open && earningsExp?.entries && (
                         <div style={{ background: "#F8F4EF", borderRadius: 8, padding: "8px 10px", maxHeight: 180, overflowY: "auto" }}>
-                          {earningsExp.entries.length === 0 && <p style={{ fontSize: 11, color: "#9B7450", margin: 0 }}>No earnings yet</p>}
+                          {earningsExp.entries.length === 0 && <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>No earnings yet</p>}
                           {earningsExp.entries.map(e => (
                             <div key={e._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "6px 0", borderBottom: "1px solid rgba(196,122,46,0.1)", fontSize: 11, fontFamily: F }}>
                               <div>
                                 <span style={{ fontWeight: 700, color: "#2C1A0E" }}>{e.type === 'manual' ? '🔧 Manual' : '📋 Booking'}</span>
-                                {e.type === 'booking' && e.coordinatorPct && <span style={{ color: "#9B7450", marginLeft: 5 }}>{e.coordinatorPct}% of ₹{(e.platformFee || 0).toLocaleString('en-IN')} fee</span>}
-                                {e.services?.length > 0 && <div style={{ color: "#9B7450", fontSize: 10 }}>{e.services.join(' · ')}{e.referredByCoordinator ? ' · Referred' : ''}</div>}
-                                {e.description && <div style={{ color: "#9B7450", fontSize: 10, marginTop: 1 }}>{e.description}</div>}
-                                <div style={{ color: "#9B7450", fontSize: 10 }}>{e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}</div>
+                                {e.type === 'booking' && e.coordinatorPct && <span style={{ color: "rgba(107, 58, 31, 0.7)", marginLeft: 5 }}>{e.coordinatorPct}% of ₹{(e.platformFee || 0).toLocaleString('en-IN')} fee</span>}
+                                {e.services?.length > 0 && <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10 }}>{e.services.join(' · ')}{e.referredByCoordinator ? ' · Referred' : ''}</div>}
+                                {e.description && <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10, marginTop: 1 }}>{e.description}</div>}
+                                <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10 }}>{e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}</div>
                               </div>
                               <span style={{ fontWeight: 800, color: "#15803D", whiteSpace: "nowrap", marginLeft: 8 }}>+₹{(e.amount || 0).toLocaleString('en-IN')}</span>
                             </div>
@@ -752,9 +752,9 @@ function CoordinatorsTab({ token, BASE_URL }) {
 
       {coordSubTab === "earnings" && (
         <>
-          {!earningsLoaded && <p style={{ color: "#9B7450", fontFamily: F, fontSize: 13 }}>Loading earnings…</p>}
+          {!earningsLoaded && <p style={{ color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontSize: 13 }}>Loading earnings…</p>}
           {earningsLoaded && allEarnings.length === 0 && (
-            <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontFamily: F }}>
+            <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>💸</div>
               <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No earnings recorded yet</p>
             </div>
@@ -769,7 +769,7 @@ function CoordinatorsTab({ token, BASE_URL }) {
                   ["Total Manual Credits", allEarnings.reduce((s, c) => s + (c.manualCount || 0), 0)],
                 ].map(([k, v]) => (
                   <div key={k} style={{ background: "#FFFCF5", borderRadius: 10, padding: "14px 16px", border: "1.5px solid rgba(196,122,46,0.15)", fontFamily: F }}>
-                    <p style={{ margin: 0, fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                    <p style={{ margin: 0, fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                     <p style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 800, color: "#2C1A0E" }}>{v}</p>
                   </div>
                 ))}
@@ -779,7 +779,7 @@ function CoordinatorsTab({ token, BASE_URL }) {
                   <thead>
                     <tr style={{ background: "#FFF8EE", borderBottom: "1.5px solid rgba(196,122,46,0.2)" }}>
                       {["Coordinator", "City", "Ref Code", "Wallet Balance", "Booking Credits", "Manual Credits", "Last Activity"].map(h => (
-                        <th key={h} style={{ padding: "9px 12px", textAlign: "left", fontWeight: 700, color: "#5A3A1A", whiteSpace: "nowrap" }}>{h}</th>
+                        <th key={h} style={{ padding: "9px 12px", textAlign: "left", fontWeight: 700, color: "#6B3A1F", whiteSpace: "nowrap" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -787,12 +787,12 @@ function CoordinatorsTab({ token, BASE_URL }) {
                     {allEarnings.sort((a, b) => (b.wallet || 0) - (a.wallet || 0)).map((c, i) => (
                       <tr key={c._id} style={{ background: i % 2 === 0 ? "#FFFCF5" : "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
                         <td style={{ padding: "9px 12px", fontWeight: 700, color: "#2C1A0E" }}>{c.name}</td>
-                        <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.city || "—"}</td>
+                        <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.city || "—"}</td>
                         <td style={{ padding: "9px 12px", color: "#C47A2E", fontWeight: 600, letterSpacing: "0.05em" }}>{c.referralCode || "—"}</td>
                         <td style={{ padding: "9px 12px", fontWeight: 800, color: "#15803D" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</td>
-                        <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.bookingCount || 0}</td>
-                        <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.manualCount || 0}</td>
-                        <td style={{ padding: "9px 12px", color: "#9B7450", fontSize: 11 }}>{c.lastEntry ? new Date(c.lastEntry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</td>
+                        <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.bookingCount || 0}</td>
+                        <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.manualCount || 0}</td>
+                        <td style={{ padding: "9px 12px", color: "rgba(107, 58, 31, 0.7)", fontSize: 11 }}>{c.lastEntry ? new Date(c.lastEntry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -833,7 +833,7 @@ function EbooksAdminTab() {
   return (
     <div style={{ fontFamily: "'Outfit', sans-serif", maxWidth: 900 }}>
       <h2 style={{ fontSize: 22, fontWeight: 900, color: "#2C1A0E", marginBottom: 6 }}>📚 Ebooks Access Log</h2>
-      <p style={{ fontSize: 13, color: "#9B7450", marginBottom: 24 }}>Track who accessed guides, read them, or downloaded them.</p>
+      <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 24 }}>Track who accessed guides, read them, or downloaded them.</p>
 
       {/* Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px,1fr))", gap: 12, marginBottom: 28 }}>
@@ -847,32 +847,32 @@ function EbooksAdminTab() {
           <div key={s.label} style={{ background: "#fff", borderRadius: 14, padding: "16px 18px", border: "1.5px solid rgba(196,122,46,0.18)", boxShadow: "0 2px 8px rgba(139,69,19,0.06)" }}>
             <div style={{ fontSize: 22 }}>{s.icon}</div>
             <div style={{ fontSize: 24, fontWeight: 900, color: "#2C1A0E", lineHeight: 1.1 }}>{s.value}</div>
-            <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 700 }}>{s.label}</div>
+            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Table */}
       {loading ? (
-        <div style={{ textAlign: "center", padding: 40, color: "#9B7450" }}>Loading...</div>
+        <div style={{ textAlign: "center", padding: 40, color: "rgba(107, 58, 31, 0.7)" }}>Loading...</div>
       ) : accesses.length === 0 ? (
-        <div style={{ textAlign: "center", padding: 40, color: "#9B7450" }}>No ebook access events yet.</div>
+        <div style={{ textAlign: "center", padding: 40, color: "rgba(107, 58, 31, 0.7)" }}>No ebook access events yet.</div>
       ) : (
         <div style={{ background: "#fff", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.15)", overflow: "hidden" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "rgba(196,122,46,0.06)", borderBottom: "1.5px solid rgba(196,122,46,0.12)" }}>
-                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#9B7450", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Phone</th>
-                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#9B7450", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Guide</th>
-                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#9B7450", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Action</th>
-                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "#9B7450", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Time</th>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Phone</th>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Guide</th>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Action</th>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>Time</th>
               </tr>
             </thead>
             <tbody>
               {[...accesses].reverse().map((a, i) => (
                 <tr key={i} style={{ borderBottom: "1px solid rgba(196,122,46,0.08)" }}>
                   <td style={{ padding: "11px 16px", fontWeight: 700, color: "#2C1A0E" }}>{a.phone || "—"}</td>
-                  <td style={{ padding: "11px 16px", color: "#5a3a1a" }}>{a.title || a.slug || "—"}</td>
+                  <td style={{ padding: "11px 16px", color: "#6B3A1F" }}>{a.title || a.slug || "—"}</td>
                   <td style={{ padding: "11px 16px" }}>
                     <span style={{ padding: "3px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700,
                       background: a.action === 'download' ? "rgba(21,128,61,0.1)" : a.action === 'read' ? "rgba(196,122,46,0.1)" : "rgba(59,130,246,0.1)",
@@ -881,7 +881,7 @@ function EbooksAdminTab() {
                       {a.action === 'download' ? "⬇️ Downloaded" : a.action === 'read' ? "📖 Read" : "👁️ Preview"}
                     </span>
                   </td>
-                  <td style={{ padding: "11px 16px", color: "#9B7450", fontSize: 12 }}>{a.createdAt ? new Date(a.createdAt).toLocaleString("en-IN") : "—"}</td>
+                  <td style={{ padding: "11px 16px", color: "rgba(107, 58, 31, 0.7)", fontSize: 12 }}>{a.createdAt ? new Date(a.createdAt).toLocaleString("en-IN") : "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -927,10 +927,10 @@ function QuotationBuilderTab() {
   return (
     <div style={{ padding: "28px 32px", maxWidth: 760, margin: "0 auto", fontFamily: font }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px" }}>📋 Quotation Builder</h2>
-      <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 24px" }}>Build a quote and share on WhatsApp</p>
+      <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px" }}>Build a quote and share on WhatsApp</p>
 
       <div style={{ background: "#FFFCF5", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.18)", padding: "18px 20px", marginBottom: 16 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Customer & Event</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Customer & Event</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[
             { label: "Customer Name", val: qCustomer, set: setQCustomer, ph: "e.g. Priya Sharma" },
@@ -941,7 +941,7 @@ function QuotationBuilderTab() {
             { label: "Notes", val: qNotes, set: setQNotes, ph: "Any extra info…" },
           ].map(({ label, val, set, ph }) => (
             <div key={label}>
-              <div style={{ fontSize: 11, fontWeight: 600, color: "#7A5535", marginBottom: 4 }}>{label}</div>
+              <div style={{ fontSize: 11, fontWeight: 600, color: "#6B3A1F", marginBottom: 4 }}>{label}</div>
               <input value={val} onChange={e => set(e.target.value)} placeholder={ph}
                 style={{ width: "100%", padding: "7px 10px", borderRadius: 7, border: "1.5px solid #E5D5C0", fontSize: 12, fontFamily: font, outline: "none", boxSizing: "border-box" }} />
             </div>
@@ -950,7 +950,7 @@ function QuotationBuilderTab() {
       </div>
 
       <div style={{ background: "#FFFCF5", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.18)", padding: "18px 20px", marginBottom: 16 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Services</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Services</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {qLines.map((line, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -961,7 +961,7 @@ function QuotationBuilderTab() {
               <input value={line.vendor} onChange={e => updateLine(i, 'vendor', e.target.value)} placeholder="Vendor name (optional)"
                 style={{ flex: 1, padding: "7px 10px", borderRadius: 7, border: "1.5px solid #E5D5C0", fontSize: 12, fontFamily: font, outline: "none" }} />
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: 9, top: "50%", transform: "translateY(-50%)", fontSize: 12, color: "#9B7450", fontWeight: 700 }}>₹</span>
+                <span style={{ position: "absolute", left: 9, top: "50%", transform: "translateY(-50%)", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontWeight: 700 }}>₹</span>
                 <input type="number" value={line.amount} onChange={e => updateLine(i, 'amount', e.target.value)} placeholder="0"
                   style={{ width: 110, padding: "7px 10px 7px 22px", borderRadius: 7, border: "1.5px solid #E5D5C0", fontSize: 12, fontFamily: font, outline: "none" }} />
               </div>
@@ -994,7 +994,7 @@ function QuotationBuilderTab() {
       </div>
 
       <div style={{ background: "#F8F4EF", borderRadius: 14, border: "1px solid rgba(196,122,46,0.15)", padding: "16px 20px" }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Preview</div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Preview</div>
         <pre style={{ margin: 0, fontSize: 12, color: "#2C1A0E", fontFamily: font, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>{buildMsg()}</pre>
       </div>
     </div>
@@ -1977,7 +1977,7 @@ const AdminDashboard = () => {
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit', sans-serif", background: "#F8F4EF" }}>
       <div style={{ textAlign: "center" }}>
         <p style={{ fontSize: 18, fontWeight: 600, color: "#C47A2E" }}>Access Denied</p>
-        <p style={{ color: "#9B7450", marginBottom: 20 }}>You don't have admin permissions.</p>
+        <p style={{ color: "rgba(107, 58, 31, 0.7)", marginBottom: 20 }}>You don't have admin permissions.</p>
         <button onClick={() => navigate("/login")} style={{ background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", border: "none", borderRadius: 10, padding: "10px 24px", cursor: "pointer", fontFamily: "'Outfit', sans-serif", fontWeight: 700 }}>Go to Login</button>
       </div>
     </div>
@@ -2295,7 +2295,7 @@ const AdminDashboard = () => {
                   <span style={{ fontSize: 22 }}>📲</span>
                   <div>
                     <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E" }}>WhatsApp Reminders Due Today</div>
-                    <div style={{ fontSize: 12, color: "#9B7450" }}>{remindersDue.length} customer{remindersDue.length > 1 ? "s" : ""} to message today</div>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{remindersDue.length} customer{remindersDue.length > 1 ? "s" : ""} to message today</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -2304,7 +2304,7 @@ const AdminDashboard = () => {
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
                         <div>
                           <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E" }}>{r.name}</div>
-                          <div style={{ fontSize: 12, color: "#9B7450" }}>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                             📞 {r.phone} &nbsp;·&nbsp; {r.occasion} on {new Date(r.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                           </div>
                         </div>
@@ -2595,7 +2595,7 @@ const AdminDashboard = () => {
                       <span style={{ fontSize: 19, fontWeight: 800, color: "#2C1A0E" }}>+ Add Manual Booking</span>
                       <button onClick={() => setShowManualBookingModal(false)} style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(28,9,0,0.06)", cursor: "pointer", fontSize: 15 }}>×</button>
                     </div>
-                    <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 16px" }}>For bookings taken over phone or offline. The customer must already have a Tendr account — search by name or phone below.</p>
+                    <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>For bookings taken over phone or offline. The customer must already have a Tendr account — search by name or phone below.</p>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                       {/* Customer search */}
@@ -2603,8 +2603,8 @@ const AdminDashboard = () => {
                         <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Customer *</label>
                         {selectedCustomer ? (
                           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", borderRadius: 10, background: "rgba(34,197,94,0.08)", border: "1.5px solid rgba(34,197,94,0.3)" }}>
-                            <span style={{ fontSize: 13, fontWeight: 700, color: "#15803d" }}>{selectedCustomer.name} <span style={{ color: "#9B7450", fontWeight: 500 }}>· {selectedCustomer.phoneNumber}</span></span>
-                            <button onClick={() => setField("customerId", "")} style={{ border: "none", background: "none", color: "#9B7450", cursor: "pointer", fontSize: 12 }}>Change</button>
+                            <span style={{ fontSize: 13, fontWeight: 700, color: "#15803d" }}>{selectedCustomer.name} <span style={{ color: "rgba(107, 58, 31, 0.7)", fontWeight: 500 }}>· {selectedCustomer.phoneNumber}</span></span>
+                            <button onClick={() => setField("customerId", "")} style={{ border: "none", background: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 12 }}>Change</button>
                           </div>
                         ) : (
                           <>
@@ -2615,7 +2615,7 @@ const AdminDashboard = () => {
                                 {matchingCustomers.map(u => (
                                   <button key={u._id} onClick={() => { setField("customerId", u._id); setCustomerSearchQuery(""); }}
                                     style={{ display: "block", width: "100%", textAlign: "left", padding: "8px 12px", border: "none", borderBottom: "1px solid rgba(196,122,46,0.1)", background: "#fff", cursor: "pointer", fontSize: 12.5 }}>
-                                    <span style={{ fontWeight: 700, color: "#2C1A0E" }}>{u.name}</span> <span style={{ color: "#9B7450" }}>· {u.phoneNumber}</span>
+                                    <span style={{ fontWeight: 700, color: "#2C1A0E" }}>{u.name}</span> <span style={{ color: "rgba(107, 58, 31, 0.7)" }}>· {u.phoneNumber}</span>
                                   </button>
                                 ))}
                               </div>
@@ -2731,9 +2731,9 @@ const AdminDashboard = () => {
                 <span className="adm-section-count">{smartPlans.length}</span>
               </div>
               {loadingSmartPlans ? (
-                <div style={{ textAlign: "center", padding: "24px", color: "#9B7450" }}>Loading…</div>
+                <div style={{ textAlign: "center", padding: "24px", color: "rgba(107, 58, 31, 0.7)" }}>Loading…</div>
               ) : smartPlans.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
+                <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
                   No package bookings yet.
                 </div>
               ) : (
@@ -2762,10 +2762,10 @@ const AdminDashboard = () => {
                             <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>
                               {plan.customerName || plan.customerId?.name || "Unknown customer"}
                               {(plan.customerPhone || plan.customerId?.phoneNumber) && (
-                                <span style={{ fontWeight: 500, color: "#9B7450", marginLeft: 8, fontSize: 12.5 }}>{plan.customerPhone || plan.customerId?.phoneNumber}</span>
+                                <span style={{ fontWeight: 500, color: "rgba(107, 58, 31, 0.7)", marginLeft: 8, fontSize: 12.5 }}>{plan.customerPhone || plan.customerId?.phoneNumber}</span>
                               )}
                             </div>
-                            <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                               {plan.eventDetails?.eventType || "Event"}{plan.eventDetails?.date ? ` · ${plan.eventDetails.date}` : ""}{plan.eventDetails?.location ? ` · ${plan.eventDetails.location}` : ""}
                             </div>
                           </div>
@@ -2834,7 +2834,7 @@ const AdminDashboard = () => {
                 ))}
               </div>
             ) : filteredPlans.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px", color: "#9B7450", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
+              <div style={{ textAlign: "center", padding: "48px", color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
                 No {bookingTab.toLowerCase()} event plans yet.
               </div>
             ) : (
@@ -2866,7 +2866,7 @@ const AdminDashboard = () => {
                           ...(bookingTab === "Not Completed" ? ["Reason", "Actions"] : ["Actions"]),
                           "Delete",
                         ].map((h) => (
-                          <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#7A5535", whiteSpace: "nowrap" }}>{h}</th>
+                          <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#6B3A1F", whiteSpace: "nowrap" }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -2876,14 +2876,14 @@ const AdminDashboard = () => {
                           <tr key={plan._id} style={{ borderBottom: i < filteredPlans.length - 1 ? "1px solid rgba(204,171,74,0.15)" : "none", background: i % 2 === 0 ? "#fffcf5" : "#fff" }}>
                             <td style={{ padding: "10px 14px", whiteSpace: "nowrap" }}>
                               <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{plan.customerId?.name || "—"}</div>
-                              {plan.customerId?.phoneNumber && <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2 }}>📞 {plan.customerId.phoneNumber}</div>}
+                              {plan.customerId?.phoneNumber && <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>📞 {plan.customerId.phoneNumber}</div>}
                             </td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#5a3a1a", fontWeight: 600 }}>{plan.eventName}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#5a3a1a" }}>{plan.eventType}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#5a3a1a", whiteSpace: "nowrap" }}>{plan.date}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#5a3a1a" }}>{plan.guests}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#5a3a1a", whiteSpace: "nowrap" }}>{plan.budget}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 12, color: "#5a3a1a", maxWidth: 160 }}>
+                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", fontWeight: 600 }}>{plan.eventName}</td>
+                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F" }}>{plan.eventType}</td>
+                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", whiteSpace: "nowrap" }}>{plan.date}</td>
+                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F" }}>{plan.guests}</td>
+                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", whiteSpace: "nowrap" }}>{plan.budget}</td>
+                            <td style={{ padding: "10px 14px", fontSize: 12, color: "#6B3A1F", maxWidth: 160 }}>
                               <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                                 {(plan.selectedServices || []).map((s) => (
                                   <span key={s} style={{ fontSize: 10, padding: "1px 6px", borderRadius: 100, background: "rgba(196,122,46,0.1)", color: "#C47A2E", fontWeight: 600 }}>{s}</span>
@@ -2905,7 +2905,7 @@ const AdminDashboard = () => {
                               </span>
                             </td>
                             {/* ── Quoted Price cell (read-only — set via chat panel) ── */}
-                            <td style={{ padding: "10px 14px", whiteSpace: "nowrap", fontSize: 13, fontWeight: plan.quotedPrice > 0 ? 700 : 400, color: plan.quotedPrice > 0 ? "#C47A2E" : "#9B7450" }}>
+                            <td style={{ padding: "10px 14px", whiteSpace: "nowrap", fontSize: 13, fontWeight: plan.quotedPrice > 0 ? 700 : 400, color: plan.quotedPrice > 0 ? "#C47A2E" : "rgba(107, 58, 31, 0.7)" }}>
                               {plan.quotedPrice > 0 ? `₹${plan.quotedPrice.toLocaleString('en-IN')}` : "—"}
                             </td>
                             {/* ── Referral cell — code used (if any) and what it earned once credited ── */}
@@ -2913,12 +2913,12 @@ const AdminDashboard = () => {
                               {plan.referralCodeUsed ? (
                                 <div>
                                   <div style={{ fontWeight: 700, color: "#7C3AED", fontFamily: "'Courier New', monospace" }}>{plan.referralCodeUsed}</div>
-                                  <div style={{ color: plan.referralRewardCredited ? "#15803d" : "#9B7450", marginTop: 1 }}>
+                                  <div style={{ color: plan.referralRewardCredited ? "#15803d" : "rgba(107, 58, 31, 0.7)", marginTop: 1 }}>
                                     {plan.referralRewardCredited ? `₹${(plan.referralRewardAmount || 0).toLocaleString("en-IN")} earned` : "Not yet paid"}
                                   </div>
                                 </div>
                               ) : (
-                                <span style={{ color: "#9B7450" }}>No</span>
+                                <span style={{ color: "rgba(107, 58, 31, 0.7)" }}>No</span>
                               )}
                             </td>
 
@@ -2930,7 +2930,7 @@ const AdminDashboard = () => {
                                 <td style={{ padding: "10px 14px" }}>
                                   {(() => {
                                     const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-                                    if (!phone) return <span style={{ color: "#9B7450", fontSize: 12 }}>No phone</span>;
+                                    if (!phone) return <span style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 12 }}>No phone</span>;
                                     const cName = plan.customerId?.name || "there";
                                     const feedbackUrl = `${window.location.origin}/feedback?planId=${plan._id}`;
                                     const msg = `Hi ${cName}! 👋\n\nWe noticed your booking on Tendr wasn't completed. We'd love to know what happened so we can do better!\n\nIt takes under 2 minutes:\n\n${feedbackUrl}\n\n— Team Tendr 💛`;
@@ -2987,14 +2987,14 @@ const AdminDashboard = () => {
                                           <input type="checkbox" checked={!!coordAssign.referredByCoordinator}
                                             onChange={e => setBookingCoordMap(prev => ({ ...prev, [plan._id]: { ...prev[plan._id], referredByCoordinator: e.target.checked } }))}
                                             style={{ width: 14, height: 14, accentColor: "#C47A2E" }} />
-                                          <span style={{ color: "#5A3A1A", fontWeight: 600 }}>Coordinator referred this customer</span>
+                                          <span style={{ color: "#6B3A1F", fontWeight: 600 }}>Coordinator referred this customer</span>
                                         </label>
                                         {/* Services for this booking */}
                                         <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                                           {COORD_SERVICES.map(svc => {
                                             const on = (coordAssign.services || []).includes(svc);
                                             return (
-                                              <button key={svc} onClick={() => toggleService(svc)} style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontWeight: 700, cursor: "pointer", background: on ? "#C47A2E" : "#fff", color: on ? "#fff" : "#9B7450", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: "'Outfit', sans-serif" }}>{svc}</button>
+                                              <button key={svc} onClick={() => toggleService(svc)} style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontWeight: 700, cursor: "pointer", background: on ? "#C47A2E" : "#fff", color: on ? "#fff" : "rgba(107, 58, 31, 0.7)", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: "'Outfit', sans-serif" }}>{svc}</button>
                                             );
                                           })}
                                         </div>
@@ -3105,7 +3105,7 @@ const AdminDashboard = () => {
                                               body: JSON.stringify({ isBaatKaro: next }),
                                             }).then(r => { if (r.ok) setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, isBaatKaro: next } : p)); }).catch(() => {});
                                           }}
-                                          style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
+                                          style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
                                           💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
                                         </button>
                                         {/* Customer said we can suggest a different vendor if this one
@@ -3171,7 +3171,7 @@ const AdminDashboard = () => {
                                             body: JSON.stringify({ isBaatKaro: next }),
                                           }).then(r => { if (r.ok) setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, isBaatKaro: next } : p)); }).catch(() => {});
                                         }}
-                                        style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
+                                        style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
                                         💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
                                       </button>
                                       {plan.openToAlternateVendor && (
@@ -3215,7 +3215,7 @@ const AdminDashboard = () => {
                                 {/* Pinned messages — per-vendor dropdowns, auto-loaded when bookings tab opens */}
                                 {(plan.status === "submitted" || plan.status === "draft") && (() => {
                                   const ps = pinnedByPlan[plan._id];
-                                  if (!ps || ps.loading) return <span style={{ fontSize: 11, color: "#9B7450" }}>Loading pins…</span>;
+                                  if (!ps || ps.loading) return <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Loading pins…</span>;
                                   if (!ps.messages.length) return <span style={{ fontSize: 11, color: "#bbb" }}>No pinned msgs</span>;
                                   // Group by vendor
                                   const byVendor = {};
@@ -3240,7 +3240,7 @@ const AdminDashboard = () => {
                                             {isOpen && (
                                               <div style={{ background: "#fffbeb", padding: "5px 9px 7px", display: "flex", flexDirection: "column", gap: 3 }}>
                                                 {texts.map((t, ti) => (
-                                                  <div key={ti} style={{ fontSize: 11, color: "#5a3a1a", lineHeight: 1.4 }}>• {t}</div>
+                                                  <div key={ti} style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>• {t}</div>
                                                 ))}
                                               </div>
                                             )}
@@ -3254,7 +3254,7 @@ const AdminDashboard = () => {
                                 {plan.status === "in_progress" && plan.changeRequest?.hasRequest && plan.changeRequest?.status === "pending" && (
                                   <div style={{ background: "#fff5f5", border: "1.5px solid #fca5a5", borderRadius: 9, padding: "8px 10px", fontSize: 12 }}>
                                     <div style={{ fontWeight: 700, color: "#c0392b", marginBottom: 4 }}>⚠️ Change Request</div>
-                                    {plan.changeRequest.message && <div style={{ color: "#7A5535", marginBottom: 6, fontStyle: "italic" }}>"{plan.changeRequest.message}"</div>}
+                                    {plan.changeRequest.message && <div style={{ color: "#6B3A1F", marginBottom: 6, fontStyle: "italic" }}>"{plan.changeRequest.message}"</div>}
                                     <button
                                       onClick={() => {
                                         fetch(`${BASE_URL}/admin/event-plans/${plan._id}/resolve-change-request`, {
@@ -3583,7 +3583,7 @@ const AdminDashboard = () => {
                 <div style={{ textAlign: "center", padding: "56px 24px", background: "#fff", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.25)" }}>
                   <div style={{ fontSize: 40, marginBottom: 14 }}>✅</div>
                   <h4 style={{ fontSize: 18, fontWeight: 700, color: "#2C1A0E", margin: "0 0 8px" }}>No pending change requests</h4>
-                  <p style={{ fontSize: 14, color: "#9B7450" }}>All confirmed bookings are up to date.</p>
+                  <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>All confirmed bookings are up to date.</p>
                 </div>
               );
               return (
@@ -3596,7 +3596,7 @@ const AdminDashboard = () => {
                             <span style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E" }}>{plan.eventName || plan.eventType}</span>
                             <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 10px", borderRadius: 100, background: "#fffbeb", color: "#b45309", border: "1px solid #fde68a" }}>⚠️ Pending Change</span>
                           </div>
-                          <div style={{ display: "flex", gap: 16, fontSize: 13, color: "#7A5535", flexWrap: "wrap" }}>
+                          <div style={{ display: "flex", gap: 16, fontSize: 13, color: "#6B3A1F", flexWrap: "wrap" }}>
                             <span>👤 {plan.customerId?.name || "Customer"}</span>
                             {plan.date && <span>📅 {plan.date}</span>}
                             {plan.location && <span>📍 {plan.location}</span>}
@@ -3605,7 +3605,7 @@ const AdminDashboard = () => {
                         <div style={{ fontSize: 12, color: "#bbb" }}>{plan.changeRequest?.requestedAt ? new Date(plan.changeRequest.requestedAt).toLocaleDateString("en-IN") : ""}</div>
                       </div>
                       {plan.changeRequest?.message && (
-                        <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#7A5535", fontStyle: "italic", marginBottom: 12 }}>
+                        <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#6B3A1F", fontStyle: "italic", marginBottom: 12 }}>
                           "{plan.changeRequest.message}"
                         </div>
                       )}
@@ -3843,7 +3843,7 @@ const AdminDashboard = () => {
 
             {vendorSubTab === "list" && <>
             {/* CSV format reminder */}
-            <div style={{ background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 10, padding: "10px 16px", marginBottom: 20, fontSize: 12, color: "#7A5535", fontFamily: "'Outfit', sans-serif" }}>
+            <div style={{ background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 10, padding: "10px 16px", marginBottom: 20, fontSize: 12, color: "#6B3A1F", fontFamily: "'Outfit', sans-serif" }}>
               <strong>How to import:</strong> Download the CSV template → fill it in Excel or Google Sheets → save as CSV → click "Import from CSV".
               Service types: DJ, Decorator, Photographer, Caterer. Cities: Delhi, Noida, Greater Noida, Ghaziabad.
             </div>
@@ -3896,7 +3896,7 @@ const AdminDashboard = () => {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16, padding: "12px 16px", background: "#fff", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.18)" }}>
                   {/* Name search */}
                   <div style={{ display: "flex", alignItems: "center", flex: "1 1 200px", minWidth: 160, background: "rgba(196,122,46,0.05)", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 8, padding: "0 10px", gap: 6 }}>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B7450" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input
                       type="text"
                       placeholder="Search by name..."
@@ -3904,7 +3904,7 @@ const AdminDashboard = () => {
                       onChange={e => setVendorSearch(e.target.value)}
                       style={{ flex: 1, border: "none", outline: "none", background: "transparent", fontSize: 13, fontFamily: "'Outfit',sans-serif", color: "#2C1A0E", padding: "7px 0" }}
                     />
-                    {vendorSearch && <button onClick={() => setVendorSearch("")} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 14, padding: 0, lineHeight: 1 }}>✕</button>}
+                    {vendorSearch && <button onClick={() => setVendorSearch("")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, padding: 0, lineHeight: 1 }}>✕</button>}
                   </div>
                   {/* Service type */}
                   <select value={vendorFilterType} onChange={e => setVendorFilterType(e.target.value)} style={selStyle}>
@@ -3945,7 +3945,7 @@ const AdminDashboard = () => {
                 {filteredVendors.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "40px 24px", background: "#fff", borderRadius: 14, border: "2px solid #F1E1A8" }}>
                     <div style={{ fontSize: 32, marginBottom: 10 }}>🔍</div>
-                    <p style={{ color: "#9B7450", fontSize: 14, fontWeight: 600 }}>No vendors match your filters</p>
+                    <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600 }}>No vendors match your filters</p>
                   </div>
                 ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
@@ -4071,7 +4071,7 @@ const AdminDashboard = () => {
                             { label: "Experience", val: `${v.yearsOfExperience}y` },
                           ].map(({ label, val }) => (
                             <div key={label} style={{ background: "#fffaf0", borderRadius: 8, padding: "8px 10px", textAlign: "center" }}>
-                              <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{label}</div>
+                              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{label}</div>
                               <div style={{ fontSize: 18, fontWeight: 800, color: "#CCAB4A" }}>{val}</div>
                             </div>
                           ))}
@@ -4089,7 +4089,7 @@ const AdminDashboard = () => {
                           )}
                           <span style={{ fontSize: 0 }}>
                           </span>
-                          <span style={{ fontSize: 11, color: "#9B7450" }}>Team: {v.teamSize}</span>
+                          <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Team: {v.teamSize}</span>
                         </div>
                       </div>
 
@@ -4099,7 +4099,7 @@ const AdminDashboard = () => {
                         return (
                           <div onClick={e => e.stopPropagation()} style={{ marginTop: 12, borderTop: "1px solid rgba(196,122,46,0.15)", paddingTop: 10, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                             <div>
-                              <div style={{ fontSize: 10, color: "#9B7450", fontWeight: 600, marginBottom: 2 }}>
+                              <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, marginBottom: 2 }}>
                                 REFERRAL CODE · <span style={{ color: "#C47A2E" }}>{v.vendorReferralCount || 0} uses</span>
                               </div>
                               <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", fontFamily: "'Courier New', monospace", letterSpacing: "0.05em" }}>{vCode}</div>
@@ -4146,12 +4146,12 @@ const AdminDashboard = () => {
                           { label: "Team Size", val: selectedVendor.teamSize },
                         ].map(({ label, val }) => (
                           <div key={label} style={{ background: "#fffaf0", borderRadius: 10, padding: "12px 14px", border: "1px solid rgba(204,171,74,0.3)" }}>
-                            <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 600, marginBottom: 4 }}>{label}</div>
+                            <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, marginBottom: 4 }}>{label}</div>
                             <div style={{ fontSize: 22, fontWeight: 800, color: "#C47A2E" }}>{val}</div>
                           </div>
                         ))}
                       </div>
-                      <div style={{ fontSize: 13, color: "#5a3a1a", padding: "12px 14px", background: "#fffaf0", borderRadius: 10, border: "1px solid rgba(204,171,74,0.3)", marginBottom: 16 }}>
+                      <div style={{ fontSize: 13, color: "#6B3A1F", padding: "12px 14px", background: "#fffaf0", borderRadius: 10, border: "1px solid rgba(204,171,74,0.3)", marginBottom: 16 }}>
                         <b>Status:</b> {selectedVendor.status}
                       </div>
                       <div style={{ display: "flex", gap: 10 }}>
@@ -4186,7 +4186,7 @@ const AdminDashboard = () => {
                   onClick={e => e.stopPropagation()}>
                   <p style={{ fontSize: 13, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>SMS sent ✓</p>
                   <p style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 12 }}>Also send on WhatsApp?</p>
-                  <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "12px 14px", fontSize: 13, color: "#5a3a1a", lineHeight: 1.6, marginBottom: 18, whiteSpace: "pre-wrap" }}>{vendorWaPopup.msg}</div>
+                  <div style={{ background: "#F9F6F1", borderRadius: 10, padding: "12px 14px", fontSize: 13, color: "#6B3A1F", lineHeight: 1.6, marginBottom: 18, whiteSpace: "pre-wrap" }}>{vendorWaPopup.msg}</div>
                   <div style={{ display: "flex", gap: 10 }}>
                     <a href={`https://wa.me/91${vendorWaPopup.phone}?text=${encodeURIComponent(vendorWaPopup.msg)}`}
                       target="_blank" rel="noopener noreferrer"
@@ -4195,7 +4195,7 @@ const AdminDashboard = () => {
                       Send on WhatsApp
                     </a>
                     <button type="button" onClick={() => setVendorWaPopup(null)}
-                      style={{ padding: "11px 18px", borderRadius: 10, border: "1.5px solid #E5D5C0", background: "#F9F6F1", color: "#9B7450", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
+                      style={{ padding: "11px 18px", borderRadius: 10, border: "1.5px solid #E5D5C0", background: "#F9F6F1", color: "rgba(107, 58, 31, 0.7)", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
                       Skip
                     </button>
                   </div>
@@ -4308,7 +4308,7 @@ const AdminDashboard = () => {
             ════════════════════════════════════════ */}
             {vendorSubTab === "analytics" && vendorStats.length > 0 && (() => {
               const font = "'Outfit', sans-serif";
-              const thSt = { padding: "10px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", borderBottom: "2px solid rgba(196,122,46,0.15)", background: "rgba(196,122,46,0.04)", whiteSpace: "nowrap" };
+              const thSt = { padding: "10px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", borderBottom: "2px solid rgba(196,122,46,0.15)", background: "rgba(196,122,46,0.04)", whiteSpace: "nowrap" };
               const tdSt = { padding: "10px 14px", fontSize: 13, color: "#2C1A0E", borderBottom: "1px solid rgba(196,122,46,0.08)" };
               const cardSt = { background: "#fff", border: "2px solid #CCAB4A", borderRadius: 16, overflow: "hidden" };
               const svcIcon = { Caterer: "🍽️", Decorator: "🎀", Photographer: "📸", "DJ Setup": "🎵" };
@@ -4416,7 +4416,7 @@ const AdminDashboard = () => {
                     ].map((s, i) => (
                       <div key={i} style={{ background: "#fff", border: "2px solid #CCAB4A", borderRadius: 14, padding: "14px 16px", textAlign: "center" }}>
                         <div style={{ fontSize: 20, marginBottom: 5 }}>{s.icon}</div>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>{s.label}</div>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>{s.label}</div>
                         <div style={{ fontSize: 24, fontWeight: 900, color: "#CCAB4A", lineHeight: 1 }}>{s.value}</div>
                       </div>
                     ))}
@@ -4518,7 +4518,7 @@ const AdminDashboard = () => {
                   <div style={{ ...cardSt, marginBottom: 20 }}>
                     <div style={{ padding: "13px 20px", borderBottom: "2px solid rgba(196,122,46,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                       <div style={{ fontWeight: 700, fontSize: 15, color: "#2C1A0E" }}>🏆 All Vendor Performance</div>
-                      <div style={{ fontSize: 12, color: "#9B7450" }}>Click column headers to sort</div>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Click column headers to sort</div>
                     </div>
                     <div style={{ overflowX: "auto" }}>
                       <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -4547,7 +4547,7 @@ const AdminDashboard = () => {
                             if (v.avgReviewScore > 0 && v.avgReviewScore < 3) flags.push("⚠️ Low rating");
                             return (
                               <tr key={v._id} style={{ background: i % 2 === 0 ? "#fff" : "rgba(196,122,46,0.02)" }}>
-                                <td style={{ ...tdSt, color: "#9B7450", fontWeight: 600 }}>{i + 1}</td>
+                                <td style={{ ...tdSt, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{i + 1}</td>
                                 <td style={{ ...tdSt, fontWeight: 700 }}>
                                   {v.name}
                                   {v.isTopRated && (
@@ -4642,7 +4642,7 @@ const AdminDashboard = () => {
             })()}
 
             {vendorSubTab === "analytics" && vendorStats.length === 0 && (
-              <div style={{ textAlign: "center", padding: "60px 20px", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>
+              <div style={{ textAlign: "center", padding: "60px 20px", color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>
                 <div style={{ fontSize: 36, marginBottom: 12 }}>📊</div>
                 <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 6 }}>No vendor data yet</div>
                 <div style={{ fontSize: 13 }}>Analytics will appear once vendors are added to the platform.</div>
@@ -4681,13 +4681,13 @@ const AdminDashboard = () => {
             <div className="mb-8 mt-2">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                 <div className="text-xl font-semibold text-black">All Users ({userList.length})</div>
-                <div style={{ fontSize: 12, color: "#9B7450" }}>Deleting a user removes their account — they must sign up again</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Deleting a user removes their account — they must sign up again</div>
               </div>
 
               {loadingUsers ? (
-                <div style={{ textAlign: "center", padding: "32px", color: "#9B7450" }}>Loading users...</div>
+                <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)" }}>Loading users...</div>
               ) : userList.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>No users yet.</div>
+                <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>No users yet.</div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {userList.map((u) => (
@@ -4704,7 +4704,7 @@ const AdminDashboard = () => {
                               <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 100, background: "#eff6ff", color: "#1d4ed8", border: "1px solid #bfdbfe" }}>🏢 {u.companyName}</span>
                             )}
                           </div>
-                          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                             {u.phoneNumber && <span>📞 {u.phoneNumber}</span>}
                             {u.email && <span>✉️ {u.email}</span>}
                             <span>Joined {new Date(u.createdAt).toLocaleDateString("en-IN")}</span>
@@ -4757,7 +4757,7 @@ const AdminDashboard = () => {
                       <button
                         key={t.key}
                         onClick={() => setChatServiceFilter(t.key)}
-                        style={{ padding: "5px 12px", borderRadius: 20, border: `1.5px solid ${chatServiceFilter === t.key ? "#C47A2E" : "rgba(196,122,46,0.25)"}`, background: chatServiceFilter === t.key ? "rgba(196,122,46,0.12)" : "#fff", color: chatServiceFilter === t.key ? "#C47A2E" : "#9B7450", fontSize: 12, fontWeight: chatServiceFilter === t.key ? 700 : 500, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
+                        style={{ padding: "5px 12px", borderRadius: 20, border: `1.5px solid ${chatServiceFilter === t.key ? "#C47A2E" : "rgba(196,122,46,0.25)"}`, background: chatServiceFilter === t.key ? "rgba(196,122,46,0.12)" : "#fff", color: chatServiceFilter === t.key ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: chatServiceFilter === t.key ? 700 : 500, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
                       >
                         {t.label} {count > 0 && <span style={{ fontSize: 10, marginLeft: 3, opacity: 0.7 }}>({count})</span>}
                       </button>
@@ -4945,17 +4945,17 @@ const AdminDashboard = () => {
                           <div style={{ padding: "9px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                               <span style={{ fontSize: 11.5, fontWeight: 800, color: "#C47A2E" }}>📦 Services</span>
-                              <span style={{ fontSize: 11, color: "#9B7450" }}>{confirmed}/{totalCount} priced</span>
+                              <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{confirmed}/{totalCount} priced</span>
                               {custPlans.map(p => {
                                 const name = p.bookingType === 'vendor-enquiry' ? (p.vendorName || 'Vendor') : (BK_LABELS[p.bookingType] || p.bookingType);
                                 return (
-                                  <span key={p._id} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 9px", borderRadius: 100, background: p.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.08)", color: p.quotedPrice > 0 ? "#15803d" : "#9B7450", border: `1px solid ${p.quotedPrice > 0 ? "rgba(21,128,61,0.2)" : "rgba(196,122,46,0.15)"}` }}>
+                                  <span key={p._id} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 9px", borderRadius: 100, background: p.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.08)", color: p.quotedPrice > 0 ? "#15803d" : "rgba(107, 58, 31, 0.7)", border: `1px solid ${p.quotedPrice > 0 ? "rgba(21,128,61,0.2)" : "rgba(196,122,46,0.15)"}` }}>
                                     {name}{p.quotedPrice > 0 ? ` — ₹${p.quotedPrice.toLocaleString("en-IN")}` : ""}
                                   </span>
                                 );
                               })}
                               {slotItems.map(it => (
-                                <span key={it.pid} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 9px", borderRadius: 100, background: it.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.08)", color: it.quotedPrice > 0 ? "#15803d" : "#9B7450", border: `1px solid ${it.quotedPrice > 0 ? "rgba(21,128,61,0.2)" : "rgba(196,122,46,0.15)"}` }}>
+                                <span key={it.pid} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 9px", borderRadius: 100, background: it.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.08)", color: it.quotedPrice > 0 ? "#15803d" : "rgba(107, 58, 31, 0.7)", border: `1px solid ${it.quotedPrice > 0 ? "rgba(21,128,61,0.2)" : "rgba(196,122,46,0.15)"}` }}>
                                   {it.name}{it.quotedPrice > 0 ? ` — ₹${it.quotedPrice.toLocaleString("en-IN")}` : ""}
                                 </span>
                               ))}
@@ -5005,14 +5005,14 @@ const AdminDashboard = () => {
                               return (
                                 <div key={pid} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
                                   <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{name}</span>
-                                  <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>₹</span>
+                                  <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>₹</span>
                                   <input type="number" placeholder="0" value={current} min="0"
                                     onChange={e => setMyBookingPrices(p => ({ ...p, [pid]: e.target.value }))}
                                     onBlur={savePrice} onKeyDown={e => e.key === 'Enter' && savePrice()}
                                     title={plan.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
                                     style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", background: "transparent" }}
                                   />
-                                  {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                                  {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>…</span>}
                                   {!savingBkPrice[pid] && plan.priceFinalized ? (
                                     <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
                                   ) : !savingBkPrice[pid] && current > 0 ? (
@@ -5061,14 +5061,14 @@ const AdminDashboard = () => {
                               return (
                                 <div key={pid} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
                                   <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{it.name}</span>
-                                  <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>₹</span>
+                                  <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>₹</span>
                                   <input type="number" placeholder="0" value={current} min="0"
                                     onChange={e => setMyBookingPrices(p => ({ ...p, [pid]: e.target.value }))}
                                     onBlur={savePrice} onKeyDown={e => e.key === 'Enter' && savePrice()}
                                     title={it.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
                                     style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", background: "transparent" }}
                                   />
-                                  {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                                  {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>…</span>}
                                   {!savingBkPrice[pid] && it.priceFinalized ? (
                                     <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
                                   ) : !savingBkPrice[pid] && current > 0 ? (
@@ -5131,7 +5131,7 @@ const AdminDashboard = () => {
                               if (adminSocketRef.current) adminSocketRef.current.emit('send_message', msg);
                               setCurrentConversation((prev) => [...(prev || []), { ...msg, createdAt: new Date().toISOString() }]);
                             }}
-                            style={{ padding: "4px 10px", borderRadius: 100, border: "1.5px solid rgba(204,171,74,0.4)", background: "#FFFCF0", color: "#7A5535", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
+                            style={{ padding: "4px 10px", borderRadius: 100, border: "1.5px solid rgba(204,171,74,0.4)", background: "#FFFCF0", color: "#6B3A1F", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
                           >
                             {q}
                           </button>
@@ -5196,7 +5196,7 @@ const AdminDashboard = () => {
 
                     {/* Common quick replies */}
                     <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Quick Replies</div>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Quick Replies</div>
                       {[
                         "Thank you for reaching out! We'll get back to you shortly.",
                         "Could you please share your event date and guest count?",
@@ -5210,7 +5210,7 @@ const AdminDashboard = () => {
                           adminSocketRef.current.emit('send_message', m);
                           setCurrentConversation((prev) => [...(prev || []), { ...m, createdAt: new Date().toISOString() }]);
                         }}
-                          style={{ display: "block", width: "100%", textAlign: "left", marginBottom: 4, padding: "5px 8px", borderRadius: 7, border: "1px solid rgba(196,122,46,0.15)", background: "#fff", color: "#5a3a1a", fontSize: 11, cursor: "pointer", fontFamily: "'Outfit', sans-serif", lineHeight: 1.4 }}
+                          style={{ display: "block", width: "100%", textAlign: "left", marginBottom: 4, padding: "5px 8px", borderRadius: 7, border: "1px solid rgba(196,122,46,0.15)", background: "#fff", color: "#6B3A1F", fontSize: 11, cursor: "pointer", fontFamily: "'Outfit', sans-serif", lineHeight: 1.4 }}
                           onMouseEnter={e => (e.currentTarget.style.background = "rgba(196,122,46,0.06)")}
                           onMouseLeave={e => (e.currentTarget.style.background = "#fff")}
                         >{msg}</button>
@@ -5222,7 +5222,7 @@ const AdminDashboard = () => {
                         the document itself lands in their own dashboard normally. */}
                     {selectedChat?.vendorId && GIG_PRO_TYPES.includes(selectedChat.vendorId?.serviceType) && (
                       <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Quote / Invoice (on artist's behalf)</div>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Quote / Invoice (on artist's behalf)</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                           <button onClick={() => setArtistDocComposer({ kind: "quote" })}
                             style={{ display: "block", width: "100%", textAlign: "center", padding: "9px 10px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
@@ -5268,7 +5268,7 @@ const AdminDashboard = () => {
                       if (!pkgs) return null;
                       return (
                         <div style={{ padding: "10px 12px" }}>
-                          <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Send Package</div>
+                          <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Send Package</div>
                           <button onClick={() => {
                             if (!selectedChat?._id || !adminSocketRef.current) return;
                             const lines = [
@@ -5320,7 +5320,7 @@ const AdminDashboard = () => {
                                   </button>
                                 ) : (
                                   <div style={{ border: "1.5px solid rgba(196,122,46,0.25)", borderRadius: 10, overflow: "hidden" }}>
-                                    <div style={{ padding: "7px 10px", background: "rgba(196,122,46,0.07)", fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em" }}>Select Cuisine</div>
+                                    <div style={{ padding: "7px 10px", background: "rgba(196,122,46,0.07)", fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em" }}>Select Cuisine</div>
                                     <select
                                       value={menuPickerCuisine}
                                       onChange={e => setMenuPickerCuisine(e.target.value)}
@@ -5330,7 +5330,7 @@ const AdminDashboard = () => {
                                     </select>
                                     <div style={{ display: "flex", gap: 6, padding: "7px 8px", background: "#fff" }}>
                                       <button onClick={() => setMenuPickerOpen(false)}
-                                        style={{ flex: 1, padding: "7px 0", borderRadius: 7, border: "1px solid rgba(196,122,46,0.2)", background: "transparent", color: "#9B7450", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+                                        style={{ flex: 1, padding: "7px 0", borderRadius: 7, border: "1px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
                                         Cancel
                                       </button>
                                       <button onClick={sendMenu}
@@ -5349,7 +5349,7 @@ const AdminDashboard = () => {
 
                     {/* Share Photos */}
                     <div style={{ padding: "10px 12px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Share Photos</div>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>Share Photos</div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                         <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "9px 10px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", textAlign: "center" }}>
                           📷 From Device
@@ -5407,8 +5407,8 @@ const AdminDashboard = () => {
                           <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
                             <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6 }}>📅 Event Details</div>
                             {details.map(({ label, val }) => (
-                              <div key={label} style={{ fontSize: 11.5, color: "#5a3a1a", marginBottom: 3 }}>
-                                <span style={{ fontWeight: 700, color: "#9B7450" }}>{label}: </span>{val}
+                              <div key={label} style={{ fontSize: 11.5, color: "#6B3A1F", marginBottom: 3 }}>
+                                <span style={{ fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>{label}: </span>{val}
                               </div>
                             ))}
                           </div>
@@ -5417,14 +5417,14 @@ const AdminDashboard = () => {
 
                       <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", fontWeight: 700, fontSize: 13, color: "#2C1A0E", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span>📌 Pinned</span>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: "#9B7450" }}>{currentPinned.length}</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)" }}>{currentPinned.length}</span>
                       </div>
                       <div style={{ flex: 1, overflowY: "auto", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
                         {currentPinned.length === 0 && (
                           <p style={{ fontSize: 12, color: "#bbb", fontStyle: "italic", margin: 0 }}>Click 📌 on any message to pin it here</p>
                         )}
                         {currentPinned.map((m, i) => (
-                          <div key={i} style={{ fontSize: 12.5, color: "#5a3a1a", padding: "7px 10px", background: "#fff", borderRadius: 9, border: "1px solid rgba(196,122,46,0.12)", display: "flex", gap: 6, alignItems: "flex-start" }}>
+                          <div key={i} style={{ fontSize: 12.5, color: "#6B3A1F", padding: "7px 10px", background: "#fff", borderRadius: 9, border: "1px solid rgba(196,122,46,0.12)", display: "flex", gap: 6, alignItems: "flex-start" }}>
                             <span style={{ color: "#C47A2E", flexShrink: 0, marginTop: 1 }}>•</span>
                             <span style={{ flex: 1, lineHeight: 1.45, wordBreak: "break-word" }}>{m.content}</span>
                             <button onClick={() => unpinMessage(m.content)}
@@ -5443,7 +5443,7 @@ const AdminDashboard = () => {
                         const BK_LABELS = { 'you-do-it': 'You Do It', 'let-us-do-it': 'Let Us Do It', 'fun-activities': 'Fun Activities', stationery: 'Stationery', 'gift-hampers': 'Gift Hampers', occasions: 'Occasions', 'vendor-enquiry': 'Vendor' };
                         return (
                           <div style={{ padding: "10px 12px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                            <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8 }}>💰 Set Price Per Booking</div>
+                            <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8 }}>💰 Set Price Per Booking</div>
                             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                               {custPlans.map(plan => {
                                 const pid = plan._id;
@@ -5488,7 +5488,7 @@ const AdminDashboard = () => {
                                 return (
                                   <div key={pid} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                                     <span style={{ fontSize: 11, fontWeight: 600, color: "#2C1A0E", minWidth: 90 }}>{label}</span>
-                                    <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", flexShrink: 0 }}>₹</span>
+                                    <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>₹</span>
                                     <input
                                       type="number"
                                       placeholder="0"
@@ -5500,7 +5500,7 @@ const AdminDashboard = () => {
                                       title={plan.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
                                       style={{ flex: 1, padding: "5px 8px", borderRadius: 7, border: "1.5px solid rgba(196,122,46,0.2)", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", outline: "none" }}
                                     />
-                                    {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                                    {savingBkPrice[pid] && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>…</span>}
                                     {!savingBkPrice[pid] && plan.priceFinalized ? (
                                       <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d", flexShrink: 0 }}>✓ Finalized</span>
                                     ) : !savingBkPrice[pid] && current > 0 ? (
@@ -5517,7 +5517,7 @@ const AdminDashboard = () => {
                       {/* Pricing input — single vendor chats only (not My Order) */}
                       {selectedChat.serviceType !== "My Order" && (
                       <div style={{ padding: "10px 12px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }}>💰 Agreed Price</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }}>💰 Agreed Price</div>
                         <input
                           placeholder="Vendor name"
                           value={pricingVendorName}
@@ -5525,7 +5525,7 @@ const AdminDashboard = () => {
                           style={{ width: "100%", marginBottom: 6, padding: "6px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.2)", fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", outline: "none", boxSizing: "border-box" }}
                         />
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <span style={{ fontSize: 14, fontWeight: 700, color: "#9B7450", flexShrink: 0 }}>₹</span>
+                          <span style={{ fontSize: 14, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>₹</span>
                           <input
                             type="number"
                             placeholder="0"
@@ -5566,12 +5566,12 @@ const AdminDashboard = () => {
                       {/* Per-category budget — "My Order" chats only (multi-category bookings) */}
                       {selectedChat.serviceType === "My Order" && (
                         <div style={{ padding: "10px 12px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }}>💰 Budget per Category</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }}>💰 Budget per Category</div>
                           <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 8 }}>
                             {Object.keys(categoryBudgets).map(cat => (
                               <div key={cat} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                                 <span style={{ fontSize: 12, fontWeight: 600, color: "#2C1A0E", minWidth: 80 }}>{cat}</span>
-                                <span style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", flexShrink: 0 }}>₹</span>
+                                <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>₹</span>
                                 <input
                                   type="number"
                                   placeholder="0"
@@ -5843,11 +5843,11 @@ const AdminDashboard = () => {
                     <div className="admin-chat-sidepanel" style={{ width: 230, borderLeft: "1px solid rgba(196,122,46,0.15)", display: "flex", flexDirection: "column", background: "#fffbf5", flexShrink: 0 }}>
                       <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", fontWeight: 700, fontSize: 13, color: "#2C1A0E", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <span>📋 Summary</span>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: "#9B7450" }}>{currentPinned.length} pinned</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)" }}>{currentPinned.length} pinned</span>
                       </div>
                       <div style={{ flex: 1, overflowY: "auto", padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
                         {currentPinned.map((m, i) => (
-                          <div key={i} style={{ fontSize: 12.5, color: "#5a3a1a", padding: "7px 10px", background: "#fff", borderRadius: 9, border: "1px solid rgba(196,122,46,0.12)", display: "flex", gap: 6, alignItems: "flex-start" }}>
+                          <div key={i} style={{ fontSize: 12.5, color: "#6B3A1F", padding: "7px 10px", background: "#fff", borderRadius: 9, border: "1px solid rgba(196,122,46,0.12)", display: "flex", gap: 6, alignItems: "flex-start" }}>
                             <span style={{ color: "#C47A2E", flexShrink: 0, marginTop: 1 }}>•</span>
                             <span style={{ flex: 1, lineHeight: 1.45, wordBreak: "break-word" }}>{m.content}</span>
                             <button onClick={() => unpinMessage(m.content)}
@@ -5934,18 +5934,18 @@ const AdminDashboard = () => {
                 </div>
               </div>
               {ghLoading ? (
-                <p style={{ color: "#9B7450" }}>Loading orders…</p>
+                <p style={{ color: "rgba(107, 58, 31, 0.7)" }}>Loading orders…</p>
               ) : ghOrders.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: 16, border: "2px solid #F1E1A8" }}>
                   <div style={{ fontSize: 40, marginBottom: 12 }}>🎁</div>
-                  <p style={{ color: "#9B7450", fontSize: 16 }}>No gift hamper orders yet</p>
+                  <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>No gift hamper orders yet</p>
                 </div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, alignItems: "start" }}>
 
                   {/* ── Left: Bookings ── */}
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#7A5535", marginBottom: 10, letterSpacing: 0.5 }}>📋 BOOKINGS</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#6B3A1F", marginBottom: 10, letterSpacing: 0.5 }}>📋 BOOKINGS</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                       {ghOrders.map(order => {
                         const isSelected = order._id === selectedGhId;
@@ -5958,8 +5958,8 @@ const AdminDashboard = () => {
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, marginBottom: 8 }}>
                               <div>
                                 <div style={{ fontWeight: 800, fontSize: 14, color: "#2C1A0E" }}>{order.customerName}</div>
-                                <div style={{ fontSize: 12, color: "#9B7450" }}>📞 {order.customerPhone}</div>
-                                <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2 }}>📦 {order.deliveryAddress}, {order.city}{order.pincode ? " – " + order.pincode : ""}</div>
+                                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>📞 {order.customerPhone}</div>
+                                <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>📦 {order.deliveryAddress}, {order.city}{order.pincode ? " – " + order.pincode : ""}</div>
                               </div>
                               <div style={{ textAlign: "right", flexShrink: 0 }}>
                                 <div style={{ fontSize: 16, fontWeight: 900, color: "#C47A2E" }}>₹{order.totalAmount.toLocaleString("en-IN")}</div>
@@ -5970,7 +5970,7 @@ const AdminDashboard = () => {
                               <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                                 <Badge status={order.status} />
                                 {order.status === 'cancelled' && order.paymentStatus === 'pending' && (
-                                  <span style={{ fontSize: 10, fontWeight: 600, color: "#9B7450", background: "#faf5ee", border: "1px solid #F1E1A8", borderRadius: 100, padding: "2px 8px" }}>Auto-expired (7 days)</span>
+                                  <span style={{ fontSize: 10, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", background: "#faf5ee", border: "1px solid #F1E1A8", borderRadius: 100, padding: "2px 8px" }}>Auto-expired (7 days)</span>
                                 )}
                               </div>
                               <select
@@ -6001,16 +6001,16 @@ const AdminDashboard = () => {
 
                   {/* ── Right: Vendor assignment ── */}
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#7A5535", marginBottom: 10, letterSpacing: 0.5 }}>🏪 VENDOR ASSIGNMENT</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#6B3A1F", marginBottom: 10, letterSpacing: 0.5 }}>🏪 VENDOR ASSIGNMENT</div>
                     {!selectedOrder ? (
                       <div style={{ textAlign: "center", padding: "48px 24px", background: "#fff", borderRadius: 12, border: "2px dashed #F1E1A8" }}>
                         <div style={{ fontSize: 28, marginBottom: 8 }}>👈</div>
-                        <p style={{ color: "#9B7450", fontSize: 13 }}>Select a booking to assign vendors & set quantities</p>
+                        <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>Select a booking to assign vendors & set quantities</p>
                       </div>
                     ) : (
                       <div style={{ background: "#fff", borderRadius: 12, border: "2px solid #CCAB4A", padding: "16px 18px" }}>
                         <div style={{ fontWeight: 700, fontSize: 14, color: "#2C1A0E", marginBottom: 4 }}>{selectedOrder.customerName}'s order</div>
-                        <div style={{ fontSize: 11, color: "#9B7450", marginBottom: 14 }}>{editItems.length} item{editItems.length !== 1 ? "s" : ""}</div>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginBottom: 14 }}>{editItems.length} item{editItems.length !== 1 ? "s" : ""}</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                           {editItems.map((item, idx) => (
                             <div key={idx} style={{ background: "#faf5ee", borderRadius: 10, padding: "12px 14px", border: "1.5px solid #F1E1A8" }}>
@@ -6018,7 +6018,7 @@ const AdminDashboard = () => {
                                 {item.imageUrl && <img src={item.imageUrl} alt={item.productName} style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />}
                                 <div style={{ flex: 1 }}>
                                   <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{item.productName}</div>
-                                  <div style={{ fontSize: 11, color: "#9B7450" }}>{item.productNumber && `#${item.productNumber} · `}₹{item.pricePerUnit}/pc</div>
+                                  <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{item.productNumber && `#${item.productNumber} · `}₹{item.pricePerUnit}/pc</div>
                                 </div>
                                 <div style={{ fontWeight: 700, color: "#C47A2E", fontSize: 13, flexShrink: 0 }}>
                                   ₹{((item.pricePerUnit || 0) * (Number(item.quantity) || 1)).toLocaleString("en-IN")}
@@ -6033,7 +6033,7 @@ const AdminDashboard = () => {
                                   style={{ padding: "6px 10px", borderRadius: 8, border: "1.5px solid #F1E1A8", fontSize: 12, fontFamily: "'Outfit', sans-serif", outline: "none", background: "#fff" }}
                                 />
                                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                                  <span style={{ fontSize: 11, color: "#9B7450", whiteSpace: "nowrap" }}>Qty:</span>
+                                  <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Qty:</span>
                                   <input
                                     type="number"
                                     min={1}
@@ -6047,7 +6047,7 @@ const AdminDashboard = () => {
                           ))}
                         </div>
                         <div style={{ marginTop: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <div style={{ fontSize: 12, color: "#9B7450" }}>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                             Updated total: <strong style={{ color: "#C47A2E" }}>₹{editItems.reduce((s, i) => s + (i.pricePerUnit || 0) * (Number(i.quantity) || 1), 0).toLocaleString("en-IN")}</strong>
                           </div>
                           <button
@@ -6067,7 +6067,7 @@ const AdminDashboard = () => {
               {/* ── Sample Gift Hamper Photos ── */}
               <div style={{ marginTop: 32, background: "#fff", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)", padding: "20px 22px" }}>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>🖼️ Sample Gift Hamper Photos</div>
-                <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 18 }}>These photos appear on the Gift Hampers customer page as downloadable reference images.</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 18 }}>These photos appear on the Gift Hampers customer page as downloadable reference images.</div>
 
                 {/* ── Find Sample by Photo ── */}
                 <div style={{ marginBottom: 22, padding: "16px 18px", background: "#F0F9FF", borderRadius: 12, border: "1.5px solid rgba(59,130,246,0.25)" }}>
@@ -6117,7 +6117,7 @@ const AdminDashboard = () => {
                             </div>
                             {ghFindResult.match.name && <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{ghFindResult.match.name}</div>}
                             {ghFindResult.match.vendorName && (
-                              <div style={{ fontSize: 12, color: "#7A5535", marginTop: 2 }}>Vendor: <strong>{ghFindResult.match.vendorName}</strong></div>
+                              <div style={{ fontSize: 12, color: "#6B3A1F", marginTop: 2 }}>Vendor: <strong>{ghFindResult.match.vendorName}</strong></div>
                             )}
                             <div style={{ fontSize: 10, color: "#9ca3af", marginTop: 4 }}>Similarity: {Math.round((1 - ghFindResult.distance / 64) * 100)}%</div>
                           </div>
@@ -6130,7 +6130,7 @@ const AdminDashboard = () => {
                 {/* Upload form */}
                 <div style={{ display: "flex", gap: 10, alignItems: "flex-end", flexWrap: "wrap", marginBottom: 18, padding: "14px 16px", background: "#FFFCF7", borderRadius: 12, border: "1.5px dashed rgba(196,122,46,0.3)" }}>
                   <div style={{ flex: "1 1 160px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Photo Name</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Photo Name</div>
                     <input
                       type="text"
                       placeholder="e.g. Luxury Birthday Hamper"
@@ -6140,7 +6140,7 @@ const AdminDashboard = () => {
                     />
                   </div>
                   <div style={{ flex: "1 1 160px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Vendor Name</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Vendor Name</div>
                     <input
                       type="text"
                       placeholder="e.g. Sharma Gift House"
@@ -6150,7 +6150,7 @@ const AdminDashboard = () => {
                     />
                   </div>
                   <div style={{ flex: "1 1 140px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Price Range</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Price Range</div>
                     <input
                       type="text"
                       placeholder="e.g. ₹500 – ₹1,500"
@@ -6160,7 +6160,7 @@ const AdminDashboard = () => {
                     />
                   </div>
                   <div style={{ flex: "1 1 100px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Min. Quantity</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Min. Quantity</div>
                     <input
                       type="number"
                       min="1"
@@ -6171,36 +6171,36 @@ const AdminDashboard = () => {
                     />
                   </div>
                   <div style={{ flex: "1 1 200px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Gift Type</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Gift Type</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                       {["Drinkware","Dry Fruits & Nuts","Chocolates & Sweets","Spiritual & Pooja","Decorative Boxes","Tokri & Hampers"].map(c => {
                         const checked = ghSampleCategory.includes(c);
                         return (
                           <button key={c} type="button"
                             onClick={() => setGhSampleCategory(prev => checked ? prev.filter(x => x !== c) : [...prev, c])}
-                            style={{ padding: "4px 9px", borderRadius: 20, fontSize: 11, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#7A5535", cursor: "pointer" }}
+                            style={{ padding: "4px 9px", borderRadius: 20, fontSize: 11, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#6B3A1F", cursor: "pointer" }}
                           >{c}</button>
                         );
                       })}
                     </div>
                   </div>
                   <div style={{ flex: "1 1 200px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Event Type</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Event Type</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                       {["Birthday","Diwali","Corporate","Wedding","Thank You","Anniversary","General"].map(o => {
                         const checked = ghSampleOccasion.includes(o);
                         return (
                           <button key={o} type="button"
                             onClick={() => setGhSampleOccasion(prev => checked ? prev.filter(x => x !== o) : [...prev, o])}
-                            style={{ padding: "4px 9px", borderRadius: 20, fontSize: 11, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#7A5535", cursor: "pointer" }}
+                            style={{ padding: "4px 9px", borderRadius: 20, fontSize: 11, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#6B3A1F", cursor: "pointer" }}
                           >{o}</button>
                         );
                       })}
                     </div>
                   </div>
                   <div style={{ flex: "1 1 140px" }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#7A5535", marginBottom: 5 }}>Photo File</div>
-                    <label style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 12, color: "#7A5535", fontFamily: "'Outfit',sans-serif" }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F", marginBottom: 5 }}>Photo File</div>
+                    <label style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 12, color: "#6B3A1F", fontFamily: "'Outfit',sans-serif" }}>
                       📷 {ghSampleFile ? ghSampleFile.name.slice(0, 22) + (ghSampleFile.name.length > 22 ? "…" : "") : "Choose image"}
                       <input type="file" accept="image/*" style={{ display: "none" }} onChange={async e => {
                         const raw = e.target.files?.[0];
@@ -6257,7 +6257,7 @@ const AdminDashboard = () => {
                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:14, padding:"10px 14px", borderRadius:10, background:"rgba(196,122,46,0.05)", border:"1px solid rgba(196,122,46,0.15)" }}>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:12.5, fontWeight:700, color:"#2C1A0E" }}>Auto-tag all photos with AI</div>
-                    <div style={{ fontSize:11, color:"#9B7450", marginTop:1 }}>Analyses each untagged photo and sets category, occasion & vibe — makes quiz recommendations accurate</div>
+                    <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", marginTop:1 }}>Analyses each untagged photo and sets category, occasion & vibe — makes quiz recommendations accurate</div>
                   </div>
                   <button
                     disabled={ghAutoTagging}
@@ -6281,7 +6281,7 @@ const AdminDashboard = () => {
                   const vendorFilter = ghSamplesVendorFilter || "All";
                   const visible = vendorFilter === "All" ? ghSamples : ghSamples.filter(s => s.vendorName === vendorFilter);
                   return ghSamples.length === 0 ? (
-                    <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", fontSize: 13, background: "#faf7f2", borderRadius: 10, border: "1.5px dashed rgba(196,122,46,0.2)" }}>
+                    <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, background: "#faf7f2", borderRadius: 10, border: "1.5px dashed rgba(196,122,46,0.2)" }}>
                       No sample photos uploaded yet. Add some above and they'll appear on the customer page.
                     </div>
                   ) : (
@@ -6292,12 +6292,12 @@ const AdminDashboard = () => {
                           <button
                             key={v}
                             onClick={() => setGhSamplesVendorFilter(v === "All" ? "" : v)}
-                            style={{ padding: "4px 12px", borderRadius: 100, fontSize: 11, fontWeight: 700, border: `1.5px solid ${vendorFilter === v ? "#C47A2E" : "rgba(196,122,46,0.25)"}`, background: vendorFilter === v ? "#C47A2E" : "#fff", color: vendorFilter === v ? "#fff" : "#7A5535", cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}
+                            style={{ padding: "4px 12px", borderRadius: 100, fontSize: 11, fontWeight: 700, border: `1.5px solid ${vendorFilter === v ? "#C47A2E" : "rgba(196,122,46,0.25)"}`, background: vendorFilter === v ? "#C47A2E" : "#fff", color: vendorFilter === v ? "#fff" : "#6B3A1F", cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}
                           >
                             {v}{v !== "All" && <span style={{ opacity: 0.7, marginLeft: 4 }}>({ghSamples.filter(s => s.vendorName === v).length})</span>}
                           </button>
                         ))}
-                        <span style={{ fontSize: 11, color: "#9B7450", alignSelf: "center", marginLeft: 4 }}>{visible.length} photo{visible.length !== 1 ? "s" : ""}</span>
+                        <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center", marginLeft: 4 }}>{visible.length} photo{visible.length !== 1 ? "s" : ""}</span>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10 }}>
                         {visible.map(s => {
@@ -6311,7 +6311,7 @@ const AdminDashboard = () => {
                                 <div style={{ padding: "8px 8px 10px", background: "#fffbeb" }}>
                                   {[["Name", "name", "text"], ["Vendor", "vendorName", "text"], ["Price Range", "priceRange", "text"], ["Min. Qty", "minQty", "number"]].map(([label, field, type]) => (
                                     <div key={field} style={{ marginBottom: 5 }}>
-                                      <div style={{ fontSize: 9, fontWeight: 700, color: "#7A5535", marginBottom: 2 }}>{label}</div>
+                                      <div style={{ fontSize: 9, fontWeight: 700, color: "#6B3A1F", marginBottom: 2 }}>{label}</div>
                                       <input
                                         type={type}
                                         min={type === "number" ? 1 : undefined}
@@ -6322,21 +6322,21 @@ const AdminDashboard = () => {
                                     </div>
                                   ))}
                                   <div style={{ marginBottom: 5 }}>
-                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#7A5535", marginBottom: 4 }}>Gift Type</div>
+                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Gift Type</div>
                                     <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                                       {["Drinkware","Dry Fruits & Nuts","Chocolates & Sweets","Spiritual & Pooja","Decorative Boxes","Tokri & Hampers"].map(c => {
                                         const checked = (ghEditData.category || []).includes(c);
                                         return (
                                           <button key={c} type="button"
                                             onClick={() => setGhEditData(p => { const cur = p.category || []; return { ...p, category: checked ? cur.filter(x => x !== c) : [...cur, c] }; })}
-                                            style={{ padding: "3px 7px", borderRadius: 20, fontSize: 10, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#7A5535", cursor: "pointer" }}
+                                            style={{ padding: "3px 7px", borderRadius: 20, fontSize: 10, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#6B3A1F", cursor: "pointer" }}
                                           >{c}</button>
                                         );
                                       })}
                                     </div>
                                   </div>
                                   <div style={{ marginBottom: 5 }}>
-                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#7A5535", marginBottom: 4 }}>Base / Container</div>
+                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Base / Container</div>
                                     <select
                                       value={ghEditData.base || ""}
                                       onChange={e => setGhEditData(p => ({ ...p, base: e.target.value }))}
@@ -6354,14 +6354,14 @@ const AdminDashboard = () => {
                                     </select>
                                   </div>
                                   <div style={{ marginBottom: 5 }}>
-                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#7A5535", marginBottom: 4 }}>Event Type</div>
+                                    <div style={{ fontSize: 9, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Event Type</div>
                                     <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                                       {["Birthday","Diwali","Corporate","Wedding","Thank You","Anniversary","General"].map(o => {
                                         const checked = (ghEditData.occasion || []).includes(o);
                                         return (
                                           <button key={o} type="button"
                                             onClick={() => setGhEditData(p => { const cur = p.occasion || []; return { ...p, occasion: checked ? cur.filter(x => x !== o) : [...cur, o] }; })}
-                                            style={{ padding: "3px 8px", borderRadius: 20, fontSize: 10, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#7A5535", cursor: "pointer" }}
+                                            style={{ padding: "3px 8px", borderRadius: 20, fontSize: 10, fontWeight: checked ? 700 : 500, border: `1px solid ${checked ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: checked ? "#C47A2E" : "#fff", color: checked ? "#fff" : "#6B3A1F", cursor: "pointer" }}
                                           >{o}</button>
                                         );
                                       })}
@@ -6387,7 +6387,7 @@ const AdminDashboard = () => {
                                     </button>
                                     <button
                                       onClick={() => setGhEditingId(null)}
-                                      style={{ flex: 1, padding: "5px 0", borderRadius: 7, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#7A5535", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+                                      style={{ flex: 1, padding: "5px 0", borderRadius: 7, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#6B3A1F", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
                                       Cancel
                                     </button>
                                   </div>
@@ -6403,8 +6403,8 @@ const AdminDashboard = () => {
                                     <>
                                       {s.name && <div style={{ fontSize: 11, fontWeight: 700, color: "#2C1A0E", lineHeight: 1.3 }}>{s.name}</div>}
                                       {s.priceRange && <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", marginTop: 2 }}>{s.priceRange}</div>}
-                                      {s.minQty && <div style={{ fontSize: 10, color: "#7A5535", marginTop: 1 }}>Min. {s.minQty} pcs</div>}
-                                      {s.vendorName && <div style={{ fontSize: 10, color: "#7A5535", marginTop: 1 }}>by {s.vendorName}</div>}
+                                      {s.minQty && <div style={{ fontSize: 10, color: "#6B3A1F", marginTop: 1 }}>Min. {s.minQty} pcs</div>}
+                                      {s.vendorName && <div style={{ fontSize: 10, color: "#6B3A1F", marginTop: 1 }}>by {s.vendorName}</div>}
                                     </>
                                   ) : (
                                     <button
@@ -6491,7 +6491,7 @@ const AdminDashboard = () => {
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:12, flexWrap:"wrap", marginBottom:6, marginTop:16 }}>
                 <div>
                   <h2 style={{ fontSize:28, fontWeight:900, color:GOLD, margin:"0 0 4px" }}>🧾 Invoices</h2>
-                  <p style={{ fontSize:13, color:"#9B7450", margin:0 }}>Manage, edit and send invoices to customers.</p>
+                  <p style={{ fontSize:13, color:"rgba(107, 58, 31, 0.7)", margin:0 }}>Manage, edit and send invoices to customers.</p>
                 </div>
                 <button onClick={openCreateInvoice}
                   style={{ padding:"10px 22px", borderRadius:12, border:"none", background:`linear-gradient(135deg,${GOLD},#CCAB4A)`, color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer", fontFamily:F, boxShadow:"0 4px 14px rgba(196,122,46,0.3)", whiteSpace:"nowrap" }}>
@@ -6508,7 +6508,7 @@ const AdminDashboard = () => {
               </div>
 
               {filtered.length === 0 ? (
-                <div style={{ textAlign:"center", padding:"56px 24px", color:"#9B7450", background:"#fff", borderRadius:16, border:"1.5px solid #CCAB4A" }}>
+                <div style={{ textAlign:"center", padding:"56px 24px", color:"rgba(107, 58, 31, 0.7)", background:"#fff", borderRadius:16, border:"1.5px solid #CCAB4A" }}>
                   <div style={{ fontSize:40, marginBottom:12 }}>🧾</div>
                   <p style={{ fontSize:15, fontWeight:700, margin:"0 0 6px" }}>{invoiceSearch ? "No invoices match your search." : "No invoices yet."}</p>
                   <p style={{ fontSize:13, margin:0 }}>Create your first invoice using the button above.</p>
@@ -6521,7 +6521,7 @@ const AdminDashboard = () => {
                       <thead>
                         <tr style={{ background:"#fffaf0", borderBottom:"1.5px solid #CCAB4A" }}>
                           {["Customer","Event","Date","Amount","Order ID","Status","Actions"].map(h => (
-                            <th key={h} style={{ padding:"10px 13px", textAlign:"left", fontSize:11, fontWeight:800, color:"#7A5535", whiteSpace:"nowrap", textTransform:"uppercase", letterSpacing:"0.05em" }}>{h}</th>
+                            <th key={h} style={{ padding:"10px 13px", textAlign:"left", fontSize:11, fontWeight:800, color:"#6B3A1F", whiteSpace:"nowrap", textTransform:"uppercase", letterSpacing:"0.05em" }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -6540,12 +6540,12 @@ const AdminDashboard = () => {
                             <tr key={row._id || row.orderId || i}
                               style={{ borderBottom: i < filtered.length-1 ? "1px solid rgba(204,171,74,0.12)" : "none", background: i%2===0 ? "#fffcf5" : "#fff" }}>
                               <td style={{ padding:"10px 13px", fontSize:13, fontWeight:700, color:BROWN, whiteSpace:"nowrap" }}>{name || "—"}</td>
-                              <td style={{ padding:"10px 13px", fontSize:13, color:"#5a3a1a" }}>{evType || "—"}</td>
-                              <td style={{ padding:"10px 13px", fontSize:13, color:"#5a3a1a", whiteSpace:"nowrap" }}>{date || "—"}</td>
+                              <td style={{ padding:"10px 13px", fontSize:13, color:"#6B3A1F" }}>{evType || "—"}</td>
+                              <td style={{ padding:"10px 13px", fontSize:13, color:"#6B3A1F", whiteSpace:"nowrap" }}>{date || "—"}</td>
                               <td style={{ padding:"10px 13px", fontSize:13, fontWeight:700, color:BROWN, whiteSpace:"nowrap" }}>
                                 {amount ? `₹${Number(amount).toLocaleString("en-IN")}` : "—"}
                               </td>
-                              <td style={{ padding:"10px 13px", fontSize:11, color:"#9B7450", fontFamily:"'Courier New',monospace" }}>{oid}</td>
+                              <td style={{ padding:"10px 13px", fontSize:11, color:"rgba(107, 58, 31, 0.7)", fontFamily:"'Courier New',monospace" }}>{oid}</td>
                               <td style={{ padding:"10px 13px" }}>
                                 <span style={{ fontSize:11, fontWeight:700, padding:"3px 10px", borderRadius:100, background:ss.bg, color:ss.color, border:`1px solid ${ss.border}` }}>{ss.label}</span>
                               </td>
@@ -6607,12 +6607,12 @@ const AdminDashboard = () => {
                         <h3 style={{ fontSize:17, fontWeight:900, color:BROWN, margin:0 }}>
                           {invoiceModal.mode === "create" ? "Create New Invoice" : "Edit Invoice"}
                         </h3>
-                        <p style={{ fontSize:12, color:"#9B7450", margin:"3px 0 0" }}>
+                        <p style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", margin:"3px 0 0" }}>
                           {invoiceModal.mode === "create" ? "Fill in the details to generate a downloadable invoice." : "Make changes and re-download or re-send."}
                         </p>
                       </div>
                       <button onClick={() => setInvoiceModal(null)}
-                        style={{ width:32, height:32, borderRadius:"50%", border:"1.5px solid rgba(44,26,14,0.12)", background:"#fff", color:"#9B7450", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:F }}>×</button>
+                        style={{ width:32, height:32, borderRadius:"50%", border:"1.5px solid rgba(44,26,14,0.12)", background:"#fff", color:"rgba(107, 58, 31, 0.7)", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:F }}>×</button>
                     </div>
 
                     <div style={{ padding:"20px 22px 24px" }}>
@@ -6656,7 +6656,7 @@ const AdminDashboard = () => {
                                   <button key={k} onClick={() => invFieldSet("status",k)}
                                     style={{ padding:"7px 16px", borderRadius:100, border:`1.5px solid ${invoiceForm.status===k ? c : "rgba(44,26,14,0.1)"}`,
                                       background: invoiceForm.status===k ? bg : "#fff",
-                                      color: invoiceForm.status===k ? c : "#9B7450",
+                                      color: invoiceForm.status===k ? c : "rgba(107, 58, 31, 0.7)",
                                       fontSize:12, fontWeight:700, cursor:"pointer", fontFamily:F }}>
                                     {l}
                                   </button>
@@ -6808,12 +6808,12 @@ const AdminDashboard = () => {
               <div className="heading font-semibold text-2xl sm:text-3xl md:text-4xl text-[#d08f4e] my-4">
                 📸 Gallery Photos
               </div>
-              <p style={{ fontSize: 14, color: "#9B7450", marginBottom: 28 }}>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", marginBottom: 28 }}>
                 Upload photos per category. For Decoration photos, tag a theme so they appear in the Decor Finder.
               </p>
 
               {!galleryLoaded ? (
-                <div style={{ textAlign: "center", padding: 48, color: "#9B7450" }}>Loading...</div>
+                <div style={{ textAlign: "center", padding: 48, color: "rgba(107, 58, 31, 0.7)" }}>Loading...</div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
                   {GALLERY_CATEGORIES.map(cat => (
@@ -6823,7 +6823,7 @@ const AdminDashboard = () => {
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                           <div>
                             <span style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", fontFamily: "'Outfit', sans-serif" }}>{cat}</span>
-                            <span style={{ marginLeft: 10, fontSize: 12, color: "#9B7450" }}>{grouped[cat].length} photo{grouped[cat].length !== 1 ? "s" : ""}</span>
+                            <span style={{ marginLeft: 10, fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{grouped[cat].length} photo{grouped[cat].length !== 1 ? "s" : ""}</span>
                           </div>
                         </div>
                         {/* Upload controls row */}
@@ -6832,7 +6832,7 @@ const AdminDashboard = () => {
                             <select
                               value={getMeta(cat).theme}
                               onChange={e => setMeta(cat, 'theme', e.target.value)}
-                              style={{ padding: "7px 12px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 13, color: getMeta(cat).theme ? "#2C1A0E" : "#9B7450", fontFamily: "'Outfit', sans-serif", cursor: "pointer", outline: "none" }}
+                              style={{ padding: "7px 12px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 13, color: getMeta(cat).theme ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif", cursor: "pointer", outline: "none" }}
                             >
                               <option value="">Decor theme (optional)</option>
                               {DECOR_THEMES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -6935,14 +6935,14 @@ const AdminDashboard = () => {
               </div>
 
               {!reviewsLoaded ? (
-                <div style={{ textAlign: "center", padding: "60px 24px", color: "#9B7450" }}>Loading reviews…</div>
+                <div style={{ textAlign: "center", padding: "60px 24px", color: "rgba(107, 58, 31, 0.7)" }}>Loading reviews…</div>
               ) : reviewSubTab === "upcoming" ? (
                 (() => {
                   const leads = reviews.filter(r => r.upcomingEventType || r.upcomingWhatsApp);
                   if (!leads.length) return (
                     <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
                       <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
-                      <p style={{ color: "#9B7450", fontSize: 16 }}>No upcoming event leads yet. They'll appear here when customers mention their next event in the review form.</p>
+                      <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>No upcoming event leads yet. They'll appear here when customers mention their next event in the review form.</p>
                     </div>
                   );
                   return (
@@ -6954,10 +6954,10 @@ const AdminDashboard = () => {
                           </div>
                           <div style={{ flex: 1, minWidth: 160 }}>
                             <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>{r.customerName || "Anonymous"}</div>
-                            <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 8 }}>Reviewed {r.eventType || "an event"} • {r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : ""}</div>
+                            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 8 }}>Reviewed {r.eventType || "an event"} • {r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : ""}</div>
                             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                              {r.upcomingEventType && <span style={{ fontSize: 12, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#7A5535", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>🎊 {r.upcomingEventType}</span>}
-                              {r.upcomingDate && <span style={{ fontSize: 12, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#7A5535", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>📅 {r.upcomingDate}</span>}
+                              {r.upcomingEventType && <span style={{ fontSize: 12, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>🎊 {r.upcomingEventType}</span>}
+                              {r.upcomingDate && <span style={{ fontSize: 12, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>📅 {r.upcomingDate}</span>}
                               {r.upcomingWhatsApp && (
                                 <a href={`https://wa.me/${r.upcomingWhatsApp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer"
                                   style={{ fontSize: 12, padding: "3px 10px", borderRadius: 100, background: "#dcfce7", color: "#15803d", border: "1px solid #bbf7d0", fontWeight: 600, textDecoration: "none" }}>
@@ -6974,7 +6974,7 @@ const AdminDashboard = () => {
               ) : reviews.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "60px 24px", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
                   <div style={{ fontSize: 40, marginBottom: 12 }}>🌟</div>
-                  <p style={{ color: "#9B7450", fontSize: 16 }}>No reviews yet. Share the review link with customers after their event.</p>
+                  <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>No reviews yet. Share the review link with customers after their event.</p>
                 </div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -6987,19 +6987,19 @@ const AdminDashboard = () => {
                           </div>
                           <div>
                             <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>{r.customerName || "Anonymous"}</div>
-                            {r.eventType && <div style={{ fontSize: 12, color: "#9B7450" }}>{r.eventType}</div>}
+                            {r.eventType && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{r.eventType}</div>}
                           </div>
                         </div>
                         <div style={{ textAlign: "right" }}>
                           <div style={{ fontSize: 18, color: "#CCAB4A", letterSpacing: 1 }}>{stars(r.overallRating || 0)}</div>
-                          <div style={{ fontSize: 10, color: "#9B7450", marginTop: 2 }}>
+                          <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                             {r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : ""}
                           </div>
                         </div>
                       </div>
 
                       {r.reviewText && (
-                        <p style={{ fontSize: 13.5, color: "#5a3a1a", lineHeight: 1.65, margin: "0 0 12px", fontStyle: "italic" }}>
+                        <p style={{ fontSize: 13.5, color: "#6B3A1F", lineHeight: 1.65, margin: "0 0 12px", fontStyle: "italic" }}>
                           "{r.reviewText}"
                         </p>
                       )}
@@ -7008,7 +7008,7 @@ const AdminDashboard = () => {
                       {r.vendorRatings && Object.keys(r.vendorRatings).length > 0 && (
                         <div style={{ marginBottom: 12, display: "flex", flexWrap: "wrap", gap: 8 }}>
                           {Object.entries(r.vendorRatings).map(([vendor, rating]) => (
-                            <span key={vendor} style={{ fontSize: 11, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#7A5535", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>
+                            <span key={vendor} style={{ fontSize: 11, padding: "3px 10px", borderRadius: 100, background: "rgba(196,122,46,0.08)", color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.18)", fontWeight: 600 }}>
                               {vendor}: {"★".repeat(rating)}
                             </span>
                           ))}
@@ -7137,13 +7137,13 @@ const AdminDashboard = () => {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap" }}>
                   <div>
                     <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", fontFamily: font }}>{ev.name}</div>
-                    <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                       📞 {ev.phone}&nbsp;·&nbsp;{ev.occasion}{ev.personName ? ` for ${ev.personName}` : ""}
                     </div>
-                    <div style={{ fontSize: 12, color: "#9B7450" }}>
+                    <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                       📅 {new Date(ev.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                       &nbsp;·&nbsp;
-                      <span style={{ fontWeight: 700, color: ev.isPast ? "#9B7450" : ev.daysAway <= 7 ? "#dc2626" : ev.daysAway <= 14 ? "#b45309" : "#15803d" }}>
+                      <span style={{ fontWeight: 700, color: ev.isPast ? "rgba(107, 58, 31, 0.7)" : ev.daysAway <= 7 ? "#dc2626" : ev.daysAway <= 14 ? "#b45309" : "#15803d" }}>
                         {ev.isPast ? `${Math.abs(ev.daysAway)}d ago` : `${ev.daysAway}d away`}
                       </span>
                     </div>
@@ -7155,7 +7155,7 @@ const AdminDashboard = () => {
                         <span key={r.day} style={{
                           fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 100,
                           background: r.sent ? "#f0fdf4" : r.dueToday ? "#fef9c3" : "#f5f5f5",
-                          color:      r.sent ? "#15803d" : r.dueToday ? "#92400e" : "#9B7450",
+                          color:      r.sent ? "#15803d" : r.dueToday ? "#92400e" : "rgba(107, 58, 31, 0.7)",
                           border:     `1px solid ${r.sent ? "#bbf7d0" : r.dueToday ? "#fde68a" : "#e5e7eb"}`,
                         }}>
                           {r.sent ? "✓" : r.dueToday ? "⚡" : "○"} {r.day}d
@@ -7186,7 +7186,7 @@ const AdminDashboard = () => {
             <div style={{ fontSize: 13, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>
               {urgent
                 ? <span style={{ background: "#fef9c3", border: "1px solid #fde68a", borderRadius: 100, padding: "2px 14px", color: "#b45309" }}>⚡ {label} ({count})</span>
-                : <span style={{ color: "#9B7450" }}>{label} ({count})</span>}
+                : <span style={{ color: "rgba(107, 58, 31, 0.7)" }}>{label} ({count})</span>}
             </div>
           );
 
@@ -7195,17 +7195,17 @@ const AdminDashboard = () => {
               <div style={{ maxWidth: 720 }}>
                 <div style={{ marginBottom: 24 }}>
                   <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>WhatsApp Reminders</h2>
-                  <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>⚡ send today · ○ upcoming · ✓ sent · 🔴 too close (1–6 days)</p>
+                  <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>⚡ send today · ○ upcoming · ✓ sent · 🔴 too close (1–6 days)</p>
                 </div>
 
                 {remindersLoading ? (
-                  <div style={{ color: "#9B7450", fontSize: 14, padding: "32px 0" }}>Loading…</div>
+                  <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 14, padding: "32px 0" }}>Loading…</div>
                 ) : remindersError ? (
                   <div style={{ color: "#dc2626", fontSize: 13, background: "#fef2f2", border: "1px solid #fca5a5", borderRadius: 10, padding: "14px 18px" }}>
                     <strong>Error loading reminders:</strong> {remindersError}
                   </div>
                 ) : allReminders.length === 0 ? (
-                  <div style={{ color: "#9B7450", fontSize: 14, padding: "32px 0" }}>No planned events found.</div>
+                  <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 14, padding: "32px 0" }}>No planned events found.</div>
                 ) : (
                   <>
                     {(dueTodayEvents.length > 0 || tooCloseEvents.length > 0) && (
@@ -7229,7 +7229,7 @@ const AdminDashboard = () => {
                         {bookedEvents.map(ev => (
                           <div key={ev.eventId} style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 14, padding: "14px 18px", marginBottom: 10 }}>
                             <div style={{ fontSize: 14, fontWeight: 800, color: "#15803d" }}>{ev.name}</div>
-                            <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                               {ev.occasion}{ev.personName ? ` for ${ev.personName}` : ""} · 📅 {new Date(ev.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · ✅ Vendors confirmed
                             </div>
                           </div>
@@ -7404,12 +7404,12 @@ const AdminDashboard = () => {
           return (
             <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-6 overflow-y-auto">
               <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", fontFamily: F, marginBottom: 4 }}>🎯 Event Coordinators</h2>
-              <p style={{ fontSize: 13, color: "#9B7450", fontFamily: F, marginBottom: 16 }}>Manage coordinator applications, capability tags, and earnings.</p>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: F, marginBottom: 16 }}>Manage coordinator applications, capability tags, and earnings.</p>
 
               {/* Sub-tabs */}
               <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1.5px solid rgba(196,122,46,0.2)" }}>
                 {[["applications", "Applications"], ["earnings", "💰 Earnings"]].map(([val, label]) => (
-                  <button key={val} onClick={() => setCoordSubTab(val)} style={{ padding: "10px 20px", fontFamily: F, fontSize: 13, fontWeight: 700, background: "none", border: "none", cursor: "pointer", color: coordSubTab === val ? "#C47A2E" : "#9B7450", borderBottom: coordSubTab === val ? "2.5px solid #C47A2E" : "2.5px solid transparent", marginBottom: -1.5 }}>{label}</button>
+                  <button key={val} onClick={() => setCoordSubTab(val)} style={{ padding: "10px 20px", fontFamily: F, fontSize: 13, fontWeight: 700, background: "none", border: "none", cursor: "pointer", color: coordSubTab === val ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", borderBottom: coordSubTab === val ? "2.5px solid #C47A2E" : "2.5px solid transparent", marginBottom: -1.5 }}>{label}</button>
                 ))}
               </div>
 
@@ -7421,16 +7421,16 @@ const AdminDashboard = () => {
                     {[["pending", "⏳ Pending"], ["approved", "✅ Approved"], ["rejected", "❌ Rejected"], ["all", "All"]].map(([val, label]) => {
                       const count = val === "all" ? coords.length : coords.filter(c => c.status === val).length;
                       return (
-                        <button key={val} onClick={() => setCoordFilter(val)} style={{ padding: "7px 16px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? "#C47A2E" : "#fff", color: coordFilter === val ? "#fff" : "#9B7450", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0" }}>
+                        <button key={val} onClick={() => setCoordFilter(val)} style={{ padding: "7px 16px", borderRadius: 100, fontSize: 12, fontWeight: 700, fontFamily: F, cursor: "pointer", background: coordFilter === val ? "#C47A2E" : "#fff", color: coordFilter === val ? "#fff" : "rgba(107, 58, 31, 0.7)", border: coordFilter === val ? "none" : "1.5px solid #E5D5C0" }}>
                           {label} <span style={{ marginLeft: 4, fontSize: 11, background: coordFilter === val ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: coordFilter === val ? "#fff" : "#C47A2E", borderRadius: 100, padding: "1px 7px" }}>{count}</span>
                         </button>
                       );
                     })}
                   </div>
 
-                  {!coordsLoaded && <p style={{ color: "#9B7450", fontFamily: F, fontSize: 13 }}>Loading…</p>}
+                  {!coordsLoaded && <p style={{ color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontSize: 13 }}>Loading…</p>}
                   {coordsLoaded && filtered.length === 0 && (
-                    <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontFamily: F }}>
+                    <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
                       <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
                       <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No {coordFilter === "all" ? "" : coordFilter} applications</p>
                     </div>
@@ -7449,7 +7449,7 @@ const AdminDashboard = () => {
                               <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#C47A2E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 800, color: "#fff", flexShrink: 0 }}>{c.name?.[0]?.toUpperCase()}</div>
                               <div>
                                 <p style={{ margin: 0, fontWeight: 800, color: "#2C1A0E", fontSize: 16 }}>{c.name}</p>
-                                <p style={{ margin: "2px 0 0", fontSize: 12, color: "#9B7450" }}>{c.city} · {c.experience} yrs exp · {c.eventsPerMonth} events/mo</p>
+                                <p style={{ margin: "2px 0 0", fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{c.city} · {c.experience} yrs exp · {c.eventsPerMonth} events/mo</p>
                               </div>
                             </div>
                             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -7463,7 +7463,7 @@ const AdminDashboard = () => {
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 8, marginBottom: 12 }}>
                             {[["📞 Phone", c.phoneNumber], ["📧 Email", c.email], ["📅 Applied", c.createdAt ? new Date(c.createdAt).toLocaleDateString("en-IN") : "—"]].map(([k, v]) => (
                               <div key={k} style={{ background: "#F8F4EF", borderRadius: 8, padding: "7px 10px" }}>
-                                <p style={{ margin: 0, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                                <p style={{ margin: 0, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                                 <p style={{ margin: "2px 0 0", fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{v || "—"}</p>
                               </div>
                             ))}
@@ -7474,20 +7474,20 @@ const AdminDashboard = () => {
                               {c.specializations.map(s => <span key={s} style={{ background: "#FFF8EE", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "3px 10px", fontSize: 11, fontWeight: 600, color: "#C47A2E" }}>{s}</span>)}
                             </div>
                           )}
-                          {c.bio && <p style={{ fontSize: 13, color: "#5A3A1A", lineHeight: 1.6, margin: "0 0 12px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #C47A2E" }}>{c.bio}</p>}
-                          {c.referralCode && <p style={{ fontSize: 12, color: "#9B7450", margin: "0 0 12px" }}>Referral Code: <strong style={{ color: "#C47A2E", letterSpacing: "0.05em" }}>{c.referralCode}</strong></p>}
+                          {c.bio && <p style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.6, margin: "0 0 12px", background: "#FFF8EE", borderRadius: 8, padding: "8px 12px", borderLeft: "3px solid #C47A2E" }}>{c.bio}</p>}
+                          {c.referralCode && <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 12px" }}>Referral Code: <strong style={{ color: "#C47A2E", letterSpacing: "0.05em" }}>{c.referralCode}</strong></p>}
 
                           {/* ── Capability Tags ── */}
                           {c.status === "approved" && (
                             <div style={{ marginBottom: 12 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                                <span style={{ fontSize: 11, fontWeight: 700, color: "#5A3A1A" }}>Capability Tags:</span>
+                                <span style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F" }}>Capability Tags:</span>
                                 {!isEditingTags ? (
                                   <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: true, tags: [...(c.capabilityTags || [])] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>Edit</button>
                                 ) : (
                                   <div style={{ display: "flex", gap: 5 }}>
                                     <button onClick={() => saveTags(c._id)} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "none", background: "#C47A2E", color: "#fff", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>Save</button>
-                                    <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: false, tags: c.capabilityTags || [] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid #E5D5C0", background: "transparent", color: "#9B7450", cursor: "pointer", fontFamily: F }}>Cancel</button>
+                                    <button onClick={() => setTagEditState(prev => ({ ...prev, [c._id]: { editing: false, tags: c.capabilityTags || [] } }))} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid #E5D5C0", background: "transparent", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontFamily: F }}>Cancel</button>
                                   </div>
                                 )}
                               </div>
@@ -7500,10 +7500,10 @@ const AdminDashboard = () => {
                                       const cur = tagEditState[c._id]?.tags || [];
                                       const next = cur.includes(tag) ? cur.filter(t => t !== tag) : [...cur, tag];
                                       setTagEditState(prev => ({ ...prev, [c._id]: { ...prev[c._id], tags: next } }));
-                                    }} style={{ padding: "3px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: isEditingTags ? "pointer" : "default", background: on ? "#C47A2E" : "#F8F4EF", color: on ? "#fff" : "#9B7450", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: F }}>{tag}</button>
+                                    }} style={{ padding: "3px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: isEditingTags ? "pointer" : "default", background: on ? "#C47A2E" : "#F8F4EF", color: on ? "#fff" : "rgba(107, 58, 31, 0.7)", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: F }}>{tag}</button>
                                   );
                                 })}
-                                {!tags.length && !isEditingTags && <span style={{ fontSize: 11, color: "#9B7450", fontStyle: "italic" }}>No tags set</span>}
+                                {!tags.length && !isEditingTags && <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontStyle: "italic" }}>No tags set</span>}
                               </div>
                             </div>
                           )}
@@ -7512,7 +7512,7 @@ const AdminDashboard = () => {
                           {c.status === "approved" && (
                             <div style={{ marginBottom: 12 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                                <span style={{ fontSize: 11, fontWeight: 700, color: "#5A3A1A" }}>Wallet: <strong style={{ color: "#C47A2E" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</strong></span>
+                                <span style={{ fontSize: 11, fontWeight: 700, color: "#6B3A1F" }}>Wallet: <strong style={{ color: "#C47A2E" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</strong></span>
                                 <button onClick={() => loadEarningEntries(c._id)} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 6, border: "1px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", cursor: "pointer", fontFamily: F, fontWeight: 600 }}>
                                   {earningsExp?.open ? "Hide History" : "View History"}
                                 </button>
@@ -7532,15 +7532,15 @@ const AdminDashboard = () => {
                               {/* Earning entries */}
                               {earningsExp?.open && earningsExp?.entries && (
                                 <div style={{ background: "#F8F4EF", borderRadius: 8, padding: "8px 10px", maxHeight: 180, overflowY: "auto" }}>
-                                  {earningsExp.entries.length === 0 && <p style={{ fontSize: 11, color: "#9B7450", margin: 0 }}>No earnings yet</p>}
+                                  {earningsExp.entries.length === 0 && <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>No earnings yet</p>}
                                   {earningsExp.entries.map(e => (
                                     <div key={e._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "6px 0", borderBottom: "1px solid rgba(196,122,46,0.1)", fontSize: 11, fontFamily: F }}>
                                       <div>
                                         <span style={{ fontWeight: 700, color: "#2C1A0E" }}>{e.type === 'manual' ? '🔧 Manual' : '📋 Booking'}</span>
-                                        {e.type === 'booking' && e.coordinatorPct && <span style={{ color: "#9B7450", marginLeft: 5 }}>{e.coordinatorPct}% of ₹{(e.platformFee || 0).toLocaleString('en-IN')} fee</span>}
-                                        {e.services?.length > 0 && <div style={{ color: "#9B7450", fontSize: 10 }}>{e.services.join(' · ')}{e.referredByCoordinator ? ' · Referred' : ''}</div>}
-                                        {e.description && <div style={{ color: "#9B7450", fontSize: 10, marginTop: 1 }}>{e.description}</div>}
-                                        <div style={{ color: "#9B7450", fontSize: 10 }}>{e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}</div>
+                                        {e.type === 'booking' && e.coordinatorPct && <span style={{ color: "rgba(107, 58, 31, 0.7)", marginLeft: 5 }}>{e.coordinatorPct}% of ₹{(e.platformFee || 0).toLocaleString('en-IN')} fee</span>}
+                                        {e.services?.length > 0 && <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10 }}>{e.services.join(' · ')}{e.referredByCoordinator ? ' · Referred' : ''}</div>}
+                                        {e.description && <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10, marginTop: 1 }}>{e.description}</div>}
+                                        <div style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10 }}>{e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}</div>
                                       </div>
                                       <span style={{ fontWeight: 800, color: "#15803D", whiteSpace: "nowrap", marginLeft: 8 }}>+₹{(e.amount || 0).toLocaleString('en-IN')}</span>
                                     </div>
@@ -7575,9 +7575,9 @@ const AdminDashboard = () => {
               {/* ── Earnings sub-tab ── */}
               {coordSubTab === "earnings" && (
                 <>
-                  {!earningsLoaded && <p style={{ color: "#9B7450", fontFamily: F, fontSize: 13 }}>Loading earnings…</p>}
+                  {!earningsLoaded && <p style={{ color: "rgba(107, 58, 31, 0.7)", fontFamily: F, fontSize: 13 }}>Loading earnings…</p>}
                   {earningsLoaded && allEarnings.length === 0 && (
-                    <div style={{ textAlign: "center", padding: "60px 0", color: "#9B7450", fontFamily: F }}>
+                    <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(107, 58, 31, 0.7)", fontFamily: F }}>
                       <div style={{ fontSize: 40, marginBottom: 12 }}>💸</div>
                       <p style={{ fontWeight: 700, color: "#2C1A0E" }}>No earnings recorded yet</p>
                     </div>
@@ -7592,7 +7592,7 @@ const AdminDashboard = () => {
                           ["Total Manual Credits", allEarnings.reduce((s, c) => s + (c.manualCount || 0), 0)],
                         ].map(([k, v]) => (
                           <div key={k} style={{ background: "#FFFCF5", borderRadius: 10, padding: "14px 16px", border: "1.5px solid rgba(196,122,46,0.15)", fontFamily: F }}>
-                            <p style={{ margin: 0, fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{k}</p>
+                            <p style={{ margin: 0, fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{k}</p>
                             <p style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 800, color: "#2C1A0E" }}>{v}</p>
                           </div>
                         ))}
@@ -7602,7 +7602,7 @@ const AdminDashboard = () => {
                           <thead>
                             <tr style={{ background: "#FFF8EE", borderBottom: "1.5px solid rgba(196,122,46,0.2)" }}>
                               {["Coordinator", "City", "Ref Code", "Wallet Balance", "Booking Credits", "Manual Credits", "Last Activity"].map(h => (
-                                <th key={h} style={{ padding: "9px 12px", textAlign: "left", fontWeight: 700, color: "#5A3A1A", whiteSpace: "nowrap" }}>{h}</th>
+                                <th key={h} style={{ padding: "9px 12px", textAlign: "left", fontWeight: 700, color: "#6B3A1F", whiteSpace: "nowrap" }}>{h}</th>
                               ))}
                             </tr>
                           </thead>
@@ -7610,12 +7610,12 @@ const AdminDashboard = () => {
                             {allEarnings.sort((a, b) => (b.wallet || 0) - (a.wallet || 0)).map((c, i) => (
                               <tr key={c._id} style={{ background: i % 2 === 0 ? "#FFFCF5" : "#fff", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
                                 <td style={{ padding: "9px 12px", fontWeight: 700, color: "#2C1A0E" }}>{c.name}</td>
-                                <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.city || "—"}</td>
+                                <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.city || "—"}</td>
                                 <td style={{ padding: "9px 12px", color: "#C47A2E", fontWeight: 600, letterSpacing: "0.05em" }}>{c.referralCode || "—"}</td>
                                 <td style={{ padding: "9px 12px", fontWeight: 800, color: "#15803D" }}>₹{(c.wallet || 0).toLocaleString('en-IN')}</td>
-                                <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.bookingCount || 0}</td>
-                                <td style={{ padding: "9px 12px", color: "#5A3A1A" }}>{c.manualCount || 0}</td>
-                                <td style={{ padding: "9px 12px", color: "#9B7450", fontSize: 11 }}>{c.lastEntry ? new Date(c.lastEntry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</td>
+                                <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.bookingCount || 0}</td>
+                                <td style={{ padding: "9px 12px", color: "#6B3A1F" }}>{c.manualCount || 0}</td>
+                                <td style={{ padding: "9px 12px", color: "rgba(107, 58, 31, 0.7)", fontSize: 11 }}>{c.lastEntry ? new Date(c.lastEntry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -7656,7 +7656,7 @@ const AdminDashboard = () => {
           <div style={{ padding: "20px 24px 16px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>📋 Booking Summary</h3>
-              <p style={{ fontSize: 12, color: "#9B7450", margin: "4px 0 0" }}>
+              <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "4px 0 0" }}>
                 {currentPinned.length} pinned message{currentPinned.length !== 1 ? "s" : ""} · for {selectedChat.customerId?.name}
               </p>
             </div>
@@ -7673,7 +7673,7 @@ const AdminDashboard = () => {
           {/* Pinned messages list */}
           {currentPinned.length > 0 && (
             <div style={{ padding: "12px 24px 0", borderBottom: "1px solid rgba(196,122,46,0.08)" }}>
-              <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Pinned Messages</p>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Pinned Messages</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 12 }}>
                 {currentPinned.map((m, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, background: "rgba(196,122,46,0.05)", borderRadius: 8, padding: "6px 10px" }}>
@@ -7689,7 +7689,7 @@ const AdminDashboard = () => {
 
           {/* Editable summary text */}
           <div style={{ flex: 1, padding: "14px 24px", overflowY: "auto" }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>WhatsApp Message Preview</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>WhatsApp Message Preview</p>
             <textarea
               value={summaryDraft}
               onChange={e => setSummaryDraft(e.target.value)}
@@ -7735,16 +7735,16 @@ const AdminDashboard = () => {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: "1px solid rgba(196,122,46,0.12)", flexShrink: 0 }}>
             <div>
               <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>Decoration Gallery</div>
-              <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2 }}>Tap to select{adminGallerySelected.length > 0 ? ` · ${adminGallerySelected.length} selected` : ""}</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Tap to select{adminGallerySelected.length > 0 ? ` · ${adminGallerySelected.length} selected` : ""}</div>
             </div>
             <button onClick={() => { setAdminGalleryOpen(false); setAdminGallerySelected([]); }}
-              style={{ background: "none", border: "none", fontSize: 20, color: "#9B7450", cursor: "pointer", padding: "4px 8px" }}>✕</button>
+              style={{ background: "none", border: "none", fontSize: 20, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", padding: "4px 8px" }}>✕</button>
           </div>
           <div style={{ flex: 1, overflowY: "auto", padding: 16 }}>
             {adminGalleryLoading ? (
-              <div style={{ textAlign: "center", padding: 48, color: "#9B7450" }}>Loading…</div>
+              <div style={{ textAlign: "center", padding: 48, color: "rgba(107, 58, 31, 0.7)" }}>Loading…</div>
             ) : adminGalleryPhotos.length === 0 ? (
-              <div style={{ textAlign: "center", padding: 48, color: "#9B7450" }}>No photos available</div>
+              <div style={{ textAlign: "center", padding: 48, color: "rgba(107, 58, 31, 0.7)" }}>No photos available</div>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
                 {adminGalleryPhotos.map(p => {
@@ -7782,7 +7782,7 @@ const AdminDashboard = () => {
               </button>
             )}
             <button onClick={() => { setAdminGalleryOpen(false); setAdminGallerySelected([]); }}
-              style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+              style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
               Close
             </button>
           </div>
@@ -7800,13 +7800,13 @@ const AdminDashboard = () => {
               <div style={{ fontSize: 16, fontWeight: 800, color: "#1C0A04", fontFamily: "'Outfit', sans-serif" }}>
                 {coordModal.mode === 'booking' ? '🎯 Assign to Coordinator' : coordModal.mode === 'copy' ? '📋 Copy Chat to Coordinator' : '💬 Transfer Chat to Coordinator'}
               </div>
-              <div style={{ fontSize: 12, color: "#9B7450", marginTop: 3, fontFamily: "'Outfit', sans-serif" }}>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 3, fontFamily: "'Outfit', sans-serif" }}>
                 {coordModal.mode === 'booking'
                   ? `Event plan for ${coordModal.payload?.customerName || 'customer'} · ${coordModal.payload?.eventType || ''}`
                   : `Chat from ${coordModal.payload?.customerName || 'customer'}`}
               </div>
             </div>
-            <button onClick={() => setCoordModal(null)} style={{ background: "none", border: "none", fontSize: 20, color: "#9B7450", cursor: "pointer", lineHeight: 1 }}>✕</button>
+            <button onClick={() => setCoordModal(null)} style={{ background: "none", border: "none", fontSize: 20, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", lineHeight: 1 }}>✕</button>
           </div>
           {/* Search */}
           <div style={{ padding: "12px 24px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
@@ -7820,9 +7820,9 @@ const AdminDashboard = () => {
           {/* List */}
           <div style={{ flex: 1, overflowY: "auto", padding: "10px 16px" }}>
             {coordsLoading ? (
-              <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>Loading coordinators…</div>
+              <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>Loading coordinators…</div>
             ) : approvedCoords.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "32px", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>No approved coordinators found.</div>
+              <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>No approved coordinators found.</div>
             ) : (
               approvedCoords
                 .filter(c => !coordSearch || c.name.toLowerCase().includes(coordSearch.toLowerCase()) || c.city.toLowerCase().includes(coordSearch.toLowerCase()))
@@ -7834,7 +7834,7 @@ const AdminDashboard = () => {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#1C0A04", fontFamily: "'Outfit', sans-serif" }}>{c.name}</div>
-                      <div style={{ fontSize: 12, color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>📍 {c.city} · {c.activeLeads} active lead{c.activeLeads !== 1 ? 's' : ''}</div>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>📍 {c.city} · {c.activeLeads} active lead{c.activeLeads !== 1 ? 's' : ''}</div>
                     </div>
                     <div style={{ textAlign: "right", flexShrink: 0 }}>
                       <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", background: "rgba(196,122,46,0.1)", borderRadius: 100, padding: "3px 10px", fontFamily: "'Outfit', sans-serif" }}>{c.referralCode}</div>
@@ -7848,7 +7848,7 @@ const AdminDashboard = () => {
           </div>
           {/* Footer */}
           <div style={{ padding: "12px 24px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 11, color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>{approvedCoords.length} approved coordinator{approvedCoords.length !== 1 ? 's' : ''}</span>
+            <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>{approvedCoords.length} approved coordinator{approvedCoords.length !== 1 ? 's' : ''}</span>
             <button onClick={() => setCoordModal(null)} style={{ padding: "7px 18px", borderRadius: 100, background: "#F0E8DC", color: "#5A3820", fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>Cancel</button>
           </div>
         </div>

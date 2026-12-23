@@ -455,12 +455,12 @@ export default function DashboardAssistant({
                   <div style={{ fontSize: 24 }}>💬</div>
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: INK }}>Ask a Question</div>
-                    <div style={{ fontSize: 11.5, color: "#9B7450", marginTop: 2 }}>Get instant answers about your bookings and how things work.</div>
+                    <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Get instant answers about your bookings and how things work.</div>
                   </div>
                 </div>
 
                 {/* Quick action chips */}
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Quick questions</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Quick questions</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {quickQuestions.map(q => (
                     <button key={q}
@@ -479,7 +479,7 @@ export default function DashboardAssistant({
               <>
                 <div style={{ flex: 1, overflowY: "auto", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
                   {/* Back button */}
-                  <button onClick={() => setView("home")} style={{ alignSelf: "flex-start", background: "none", border: "none", color: "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: F, padding: "2px 0", marginBottom: 4 }}>
+                  <button onClick={() => setView("home")} style={{ alignSelf: "flex-start", background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: F, padding: "2px 0", marginBottom: 4 }}>
                     ← Back
                   </button>
 
@@ -507,7 +507,7 @@ export default function DashboardAssistant({
                   {typing && (
                     <div style={{ alignSelf: "flex-start", padding: "9px 14px", borderRadius: "16px 16px 16px 4px", background: "#F8F4EF", display: "flex", gap: 4, alignItems: "center" }}>
                       {[0,1,2].map(i => (
-                        <div key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: "#9B7450", animation: `bounce 1s ${i * 0.15}s infinite` }} />
+                        <div key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", animation: `bounce 1s ${i * 0.15}s infinite` }} />
                       ))}
                     </div>
                   )}

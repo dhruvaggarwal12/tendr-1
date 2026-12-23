@@ -110,7 +110,7 @@ export default function SelectedVendorsFloat() {
             >
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>
                 Compare Vendors
-                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "#9B7450" }}>
+                <span style={{ marginLeft: 8, fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>
                   ({compareSelected.length})
                 </span>
               </h3>
@@ -203,7 +203,7 @@ export default function SelectedVendorsFloat() {
                           {v.name || v.businessName || "Verified Vendor"}
                         </div>
                         {v.city && (
-                          <div style={{ fontSize: 12, color: "#9B7450" }}>{v.city}</div>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{v.city}</div>
                         )}
                       </div>
                       <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>

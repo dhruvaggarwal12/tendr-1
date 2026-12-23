@@ -408,9 +408,9 @@ export default function ChooseBooking() {
                 <div>
                   <div style={{ fontSize:11, fontWeight:700, letterSpacing:"0.13em", color:gold, textTransform:"uppercase", marginBottom:5 }}>Optional</div>
                   <div style={{ fontFamily:serif, fontSize:20, fontWeight:400, color:inkMid, lineHeight:1.25 }}>Invitation Flyer</div>
-                  <div style={{ fontSize:12, fontWeight:400, color:"#9B7450", marginTop:4 }}>Fill this in and we'll design a flyer for your event</div>
+                  <div style={{ fontSize:12, fontWeight:400, color:"rgba(107, 58, 31, 0.7)", marginTop:4 }}>Fill this in and we'll design a flyer for your event</div>
                 </div>
-                <button onClick={handleFlyerSkip} style={{ background:"none", border:"1.5px solid rgba(196,122,46,0.3)", borderRadius:8, padding:"5px 12px", fontSize:12, fontWeight:500, color:"#9B7450", cursor:"pointer", flexShrink:0, fontFamily:font, marginTop:2 }}>Skip →</button>
+                <button onClick={handleFlyerSkip} style={{ background:"none", border:"1.5px solid rgba(196,122,46,0.3)", borderRadius:8, padding:"5px 12px", fontSize:12, fontWeight:500, color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", flexShrink:0, fontFamily:font, marginTop:2 }}>Skip →</button>
               </div>
             </div>
 
@@ -441,7 +441,7 @@ export default function ChooseBooking() {
               >Save & go to Baat Karo →</button>
               <button
                 onClick={handleFlyerSkip}
-                style={{ width:"100%", padding:"10px", borderRadius:12, border:"1.5px solid rgba(196,122,46,0.22)", background:"transparent", color:"#9B7450", fontSize:13, fontWeight:400, fontFamily:font, cursor:"pointer" }}
+                style={{ width:"100%", padding:"10px", borderRadius:12, border:"1.5px solid rgba(196,122,46,0.22)", background:"transparent", color:"rgba(107, 58, 31, 0.7)", fontSize:13, fontWeight:400, fontFamily:font, cursor:"pointer" }}
               >Skip — go to Baat Karo without flyer</button>
             </div>
           </div>

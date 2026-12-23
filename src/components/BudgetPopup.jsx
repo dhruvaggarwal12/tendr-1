@@ -106,7 +106,7 @@ export default function BudgetPopup({ onClose }) {
               {isSaved ? "✓ Saved" : "Save"}
             </button>
             <button onClick={onClose}
-              style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(44,26,14,0.15)", background: "transparent", color: "#9B7450", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0 }}>
+              style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(44,26,14,0.15)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0 }}>
               ×
             </button>
           </div>
@@ -115,7 +115,7 @@ export default function BudgetPopup({ onClose }) {
           <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 10 }}>
             {Object.entries(EVENT_TYPES).map(([key, et]) => (
               <button key={key} onClick={() => handleEventType(key)}
-                style={{ padding: "3px 9px", borderRadius: 20, border: `1.5px solid ${eventKey === key ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: eventKey === key ? "rgba(196,122,46,0.1)" : "#fff", color: eventKey === key ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: eventKey === key ? 700 : 500, cursor: "pointer", fontFamily: font, WebkitTapHighlightColor: "transparent" }}>
+                style={{ padding: "3px 9px", borderRadius: 20, border: `1.5px solid ${eventKey === key ? "#C47A2E" : "rgba(196,122,46,0.18)"}`, background: eventKey === key ? "rgba(196,122,46,0.1)" : "#fff", color: eventKey === key ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: eventKey === key ? 700 : 500, cursor: "pointer", fontFamily: font, WebkitTapHighlightColor: "transparent" }}>
                 {et.icon} {et.label}
               </button>
             ))}
@@ -124,7 +124,7 @@ export default function BudgetPopup({ onClose }) {
           {/* Budget input + summary */}
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#fff", border: "1.5px solid rgba(196,122,46,0.25)", borderRadius: 9, padding: "5px 11px", flex: 1, minWidth: 120 }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", flexShrink: 0 }}>Budget ₹</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>Budget ₹</span>
               <input type="number" value={totalBudget} min="1000" step="5000"
                 onChange={e => setTotalBudget(Math.max(1000, Number(e.target.value) || 1000))}
                 style={{ flex: 1, border: "none", outline: "none", fontSize: 13, fontWeight: 700, fontFamily: font, color: "#2C1A0E", width: 80 }} />
@@ -151,7 +151,7 @@ export default function BudgetPopup({ onClose }) {
                   <div style={{ width: 9, height: 9, borderRadius: 3, background: c.color, flexShrink: 0 }} />
                   <span style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
                   <span style={{ fontSize: 11, fontWeight: 800, color: c.color, flexShrink: 0 }}>{c.pct}%</span>
-                  <span style={{ fontSize: 11, color: "#9B7450", flexShrink: 0 }}>{formatINR(allocated)}</span>
+                  <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>{formatINR(allocated)}</span>
                 </div>
                 <input type="range" min="0" max="60" step="1" value={c.pct}
                   onChange={e => updatePct(c.id, e.target.value)}

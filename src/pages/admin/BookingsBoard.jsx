@@ -126,7 +126,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
   };
 
   if (loading && !bookings.length) {
-    return <div style={{ padding: 32, textAlign: "center", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>Loading bookings…</div>;
+    return <div style={{ padding: 32, textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>Loading bookings…</div>;
   }
 
   return (
@@ -138,7 +138,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
         </button>
       </div>
       {!bookings.length && (
-        <div style={{ padding: 32, textAlign: "center", color: "#9B7450", fontFamily: "'Outfit', sans-serif" }}>No bookings yet.</div>
+        <div style={{ padding: 32, textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontFamily: "'Outfit', sans-serif" }}>No bookings yet.</div>
       )}
       {bookings.map(({ conversation, tabs }) => {
         const convoId = conversation._id;
@@ -154,7 +154,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#1C0A04", fontFamily: "'Outfit', sans-serif" }}>
                   {conversation.customerName || "Customer"}
                 </div>
-                <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2, fontFamily: "'Outfit', sans-serif" }}>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2, fontFamily: "'Outfit', sans-serif" }}>
                   {conversation.eventDetails?.eventType || conversation.serviceType || ""}
                   {conversation.eventDate ? ` · ${new Date(conversation.eventDate).toLocaleDateString("en-IN")}` : ""}
                 </div>
@@ -176,7 +176,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
                     padding: "8px 14px", borderRadius: "10px 10px 0 0", border: "none",
                     borderBottom: i === activeIdx ? "3px solid #C47A2E" : "3px solid transparent",
                     background: i === activeIdx ? "#FDF6EA" : "transparent",
-                    color: i === activeIdx ? "#1C0A04" : "#9B7450",
+                    color: i === activeIdx ? "#1C0A04" : "rgba(107, 58, 31, 0.7)",
                     fontWeight: i === activeIdx ? 700 : 500, fontSize: 13, cursor: "pointer",
                     fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap", flexShrink: 0,
                   }}>
@@ -233,14 +233,14 @@ export default function BookingsBoard({ token, openCoordPicker }) {
                   return (
                     <div key={slot.category} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
                       <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{slot.category}</span>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450" }}>₹</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>₹</span>
                       <input type="number" placeholder="0" value={current} min="0"
                         onChange={e => setSlotPrices(p => ({ ...p, [key]: e.target.value }))}
                         onBlur={savePrice} onKeyDown={e => e.key === "Enter" && savePrice()}
                         title={slot.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
                         style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", color: "#2C1A0E", background: "transparent" }}
                       />
-                      {(busyKey("set-price") || busyKey("finalize-price")) && <span style={{ fontSize: 10, color: "#9B7450" }}>…</span>}
+                      {(busyKey("set-price") || busyKey("finalize-price")) && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>…</span>}
                       {!busyKey("set-price") && !busyKey("finalize-price") && slot.priceFinalized ? (
                         <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
                       ) : !busyKey("set-price") && !busyKey("finalize-price") && current > 0 ? (
@@ -255,7 +255,7 @@ export default function BookingsBoard({ token, openCoordPicker }) {
             {/* Pinned messages */}
             {conversation.pinnedMessages?.length > 0 && (
               <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", background: "#FFFCF5" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", marginBottom: 6, fontFamily: "'Outfit', sans-serif" }}>📌 Pinned from chat</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 6, fontFamily: "'Outfit', sans-serif" }}>📌 Pinned from chat</div>
                 {conversation.pinnedMessages.map((m, i) => (
                   <div key={i} style={{ fontSize: 12.5, color: "#1C0A04", marginBottom: 4, fontFamily: "'Outfit', sans-serif" }}>{m.content}</div>
                 ))}

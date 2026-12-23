@@ -210,10 +210,10 @@ const VendorList_ListingPage = ({
             <div style={{ textAlign: "center", padding: "60px 24px 40px", fontFamily: font }}>
               <div style={{ fontSize: 52, marginBottom: 16 }}>🔍</div>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 10px" }}>No vendors found</h3>
-              <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 6px", lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 6px", lineHeight: 1.6 }}>
                 {serviceType ? `No ${serviceType.toLowerCase()} vendors matched your filters.` : "No vendors matched your filters."}
               </p>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 6px" }}>Want to see all {serviceType ? `${serviceType.toLowerCase()} vendors` : "vendors"}?</p>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 6px" }}>Want to see all {serviceType ? `${serviceType.toLowerCase()} vendors` : "vendors"}?</p>
               <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 24px" }}>Start your event planning and browse all available vendors.</p>
               <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                 <button
@@ -397,7 +397,7 @@ const VendorList_ListingPage = ({
                         <h3 style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", margin: 0, lineHeight: 1.25 }}>{vendor.name}</h3>
                         {/* Category + top rated + event intelligence tag */}
                         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "#9B7450", padding: "2px 0" }}>
+                          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "rgba(107, 58, 31, 0.7)", padding: "2px 0" }}>
                             {vendor.serviceType}
                           </span>
                           {vendor.isTopRated && (
@@ -411,7 +411,7 @@ const VendorList_ListingPage = ({
                         </div>
                         {/* Location */}
                         {(vendor.locations?.length > 0 || vendor.city) && (
-                          <div style={{ fontSize: 11, color: "#9B7450", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                             {vendor.locations?.length > 0 ? vendor.locations.slice(0,3).join(" · ") : vendor.city}
                             {vendor.locations?.length > 3 && ` +${vendor.locations.length - 3} more`}
                           </div>
@@ -422,13 +422,13 @@ const VendorList_ListingPage = ({
                             <span style={{ color: "#C47A2E", fontSize: 11 }}>{"★".repeat(Math.min(5, Math.round(rating)))}{"☆".repeat(Math.max(0, 5 - Math.round(rating)))}</span>
                             <span style={{ fontSize: 11.5, fontWeight: 700, color: "#2C1A0E" }}>{Number(rating).toFixed(1)}</span>
                             {(vendor.reviewCount > 0 || vendor.totalReviews > 0) && (
-                              <span style={{ fontSize: 11, color: "#9B7450" }}>({(vendor.reviewCount || vendor.totalReviews).toLocaleString("en-IN")} reviews)</span>
+                              <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>({(vendor.reviewCount || vendor.totalReviews).toLocaleString("en-IN")} reviews)</span>
                             )}
                           </div>
                         )}
                         {/* Price */}
                         <div style={{ display: "flex", gap: 8, fontSize: 11.5, flexWrap: "wrap", alignItems: "center" }}>
-                          <span style={{ color: "#5a3a1a", fontWeight: 700 }}>
+                          <span style={{ color: "#6B3A1F", fontWeight: 700 }}>
                             {(vendor.price > 0 || vendor.startingPrice > 0)
                               ? `Starting at ₹${Number(vendor.price || vendor.startingPrice).toLocaleString("en-IN")} / event`
                               : "Price on request"}
@@ -449,7 +449,7 @@ const VendorList_ListingPage = ({
                         <button
                           onClick={(e) => { e.stopPropagation(); onToggleCompare?.(vendor); }}
                           title={isSelected ? "In compare list" : "Add to compare"}
-                          style={{ padding: "9px 13px", minWidth: 40, minHeight: 40, borderRadius: 10, border: `1.5px solid ${isSelected ? "#C47A2E" : "rgba(0,0,0,0.12)"}`, background: isSelected ? "rgba(196,122,46,0.08)" : "transparent", color: isSelected ? "#C47A2E" : "#9B7450", fontSize: 16, cursor: "pointer", flexShrink: 0, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}
+                          style={{ padding: "9px 13px", minWidth: 40, minHeight: 40, borderRadius: 10, border: `1.5px solid ${isSelected ? "#C47A2E" : "rgba(0,0,0,0.12)"}`, background: isSelected ? "rgba(196,122,46,0.08)" : "transparent", color: isSelected ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", flexShrink: 0, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}
                         >
                           {isSelected ? "♥" : "♡"}
                         </button>
@@ -491,7 +491,7 @@ const VendorList_ListingPage = ({
                                 <span style={{ fontSize: 9.5, fontWeight: 800, color: "#b45309", background: "rgba(245,158,11,0.12)", borderRadius: 100, padding: "1.5px 7px", flexShrink: 0 }}>⭐ Top Rated</span>
                               )}
                             </div>
-                            <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.05em" }}>{vendor.serviceType}</div>
+                            <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{vendor.serviceType}</div>
                           </div>
                         </div>
 
@@ -500,12 +500,12 @@ const VendorList_ListingPage = ({
                             <span style={{ color: "#C47A2E", fontSize: 12 }}>{"★".repeat(Math.min(5, Math.round(rating)))}{"☆".repeat(Math.max(0, 5 - Math.round(rating)))}</span>
                             <span style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{Number(rating).toFixed(1)}</span>
                             {(vendor.reviewCount > 0 || vendor.totalReviews > 0) && (
-                              <span style={{ fontSize: 11, color: "#9B7450" }}>({(vendor.reviewCount || vendor.totalReviews).toLocaleString("en-IN")})</span>
+                              <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>({(vendor.reviewCount || vendor.totalReviews).toLocaleString("en-IN")})</span>
                             )}
                           </div>
                         )}
 
-                        <div style={{ fontSize: 13, fontWeight: 700, color: "#5a3a1a", marginBottom: 8 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: "#6B3A1F", marginBottom: 8 }}>
                           {(vendor.price > 0 || vendor.startingPrice > 0)
                             ? `Starting at ₹${Number(vendor.price || vendor.startingPrice).toLocaleString("en-IN")} / event`
                             : "Price on request"}
@@ -522,13 +522,13 @@ const VendorList_ListingPage = ({
                             (vendor.locations?.length > 0 || vendor.city) && { label: "Serves", value: vendor.locations?.length > 0 ? vendor.locations.slice(0, 2).join(", ") : vendor.city },
                           ].filter(Boolean);
                           if (!stats.length) return (vendor.locations?.[0] || vendor.city) ? (
-                            <div style={{ fontSize: 11.5, color: "#9B7450", marginBottom: 8 }}>📍 {vendor.locations?.length > 1 ? vendor.locations.slice(0,3).join(" · ") : (vendor.locations?.[0] || vendor.city)}</div>
+                            <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 8 }}>📍 {vendor.locations?.length > 1 ? vendor.locations.slice(0,3).join(" · ") : (vendor.locations?.[0] || vendor.city)}</div>
                           ) : null;
                           return (
                             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginBottom: 10 }}>
                               {stats.map(({ label, value }) => (
                                 <div key={label} style={{ background: "rgba(196,122,46,0.05)", borderRadius: 8, padding: "6px 9px", border: "1px solid rgba(196,122,46,0.1)" }}>
-                                  <div style={{ fontSize: 8.5, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>{label}</div>
+                                  <div style={{ fontSize: 8.5, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>{label}</div>
                                   <div style={{ fontSize: 12.5, fontWeight: 800, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{value}</div>
                                 </div>
                               ))}
@@ -623,9 +623,9 @@ const VendorList_ListingPage = ({
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
               <div>
                 <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Your Event Details</h2>
-                <p style={{ fontSize: 13, color: "#9B7450", margin: 0 }}>Tell us about your event — this goes to {chatFormVendor.name}</p>
+                <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Tell us about your event — this goes to {chatFormVendor.name}</p>
               </div>
-              <button onClick={() => setChatFormVendor(null)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9B7450", padding: 0 }}>✕</button>
+              <button onClick={() => setChatFormVendor(null)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", padding: 0 }}>✕</button>
             </div>
             {(() => {
               const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
@@ -634,9 +634,9 @@ const VendorList_ListingPage = ({
                 <div className="ep-chat-form-fields" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {/* Occasion — full width */}
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>What's the occasion? *</label>
+                    <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>What's the occasion? *</label>
                     <select value={chatEventForm.eventType} onChange={e => setChatEventForm(p => ({ ...p, eventType: e.target.value }))}
-                      style={{ ...fieldStyle, color: chatEventForm.eventType ? "#2C1A0E" : "#9B7450" }}>
+                      style={{ ...fieldStyle, color: chatEventForm.eventType ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                       <option value="">Select event type</option>
                       {["Birthday","1st Birthday","Baby Shower","Newborn Welcome","Get-together","Anniversary","Housewarming","Graduation","Office Party","Pre Wedding","Corporate Event","Festival","Others"].map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
@@ -647,7 +647,7 @@ const VendorList_ListingPage = ({
                     <div>
                       <label style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>
                         {{"Birthday":"Whose birthday is it?","1st Birthday":"Whose birthday is it?","Anniversary":"Whose anniversary?","Baby Shower":"Baby's name (if decided)","Newborn Welcome":"Baby's name","Graduation":"Who's graduating?"}[chatEventForm.eventType]}
-                        <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, color: "#9B7450" }}> — for invitation flyer</span>
+                        <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, color: "rgba(107, 58, 31, 0.7)" }}> — for invitation flyer</span>
                       </label>
                       <input
                         type="text"
@@ -661,7 +661,7 @@ const VendorList_ListingPage = ({
                   {/* Date + Time — side by side on mobile */}
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 10px" }}>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Event date *</label>
+                      <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Event date *</label>
                       <input
                         type="date"
                         value={chatEventForm.date}
@@ -674,22 +674,22 @@ const VendorList_ListingPage = ({
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>
+                      <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>
                         Start time <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, color: "#C47A2E", fontSize: 10 }}>(flyer)</span>
                       </label>
                       <input
                         type="time"
                         value={chatEventForm.eventTime}
                         onChange={e => setChatEventForm(p => ({ ...p, eventTime: e.target.value }))}
-                        style={{ ...fieldStyle, color: chatEventForm.eventTime ? "#2C1A0E" : "#9B7450" }}
+                        style={{ ...fieldStyle, color: chatEventForm.eventTime ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}
                       />
                     </div>
                   </div>
                   {/* Guest count — full width below date so it never overlaps the calendar */}
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Guest count *</label>
+                    <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Guest count *</label>
                     <select value={chatEventForm.guests} onChange={e => setChatEventForm(p => ({ ...p, guests: e.target.value }))}
-                      style={{ ...fieldStyle, color: chatEventForm.guests ? "#2C1A0E" : "#9B7450" }}>
+                      style={{ ...fieldStyle, color: chatEventForm.guests ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                       <option value="">Select guests</option>
                       {["Under 25","25–50","50–100","100–150","150–200","200–300","300+"].map(g => <option key={g} value={g}>{g}</option>)}
                     </select>
@@ -697,17 +697,17 @@ const VendorList_ListingPage = ({
                   {/* Budget + Location side by side on desktop, stacked on mobile */}
                   <div className="ep-chat-form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 14px" }}>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Budget *</label>
+                      <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Budget *</label>
                       <select value={chatEventForm.budget} onChange={e => setChatEventForm(p => ({ ...p, budget: e.target.value }))}
-                        style={{ ...fieldStyle, color: chatEventForm.budget ? "#2C1A0E" : "#9B7450" }}>
+                        style={{ ...fieldStyle, color: chatEventForm.budget ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                         <option value="">Select budget</option>
                         {["Under ₹10K","₹10K–₹30K","₹30K–₹50K","₹50K–₹1L","Over ₹1L"].map(b => <option key={b} value={b}>{b}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Location *</label>
+                      <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>Location *</label>
                       <select value={chatEventForm.location} onChange={e => setChatEventForm(p => ({ ...p, location: e.target.value }))}
-                        style={{ ...fieldStyle, color: chatEventForm.location ? "#2C1A0E" : "#9B7450" }}>
+                        style={{ ...fieldStyle, color: chatEventForm.location ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                         <option value="">Select city</option>
                         {["Delhi","Noida","Greater Noida","Ghaziabad"].map(l => <option key={l} value={l}>{l}</option>)}
                       </select>
@@ -718,7 +718,7 @@ const VendorList_ListingPage = ({
                     <div>
                       <label style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: 6 }}>
                         Venue name & address
-                        <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, color: "#9B7450" }}> — for invitation flyer</span>
+                        <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, color: "rgba(107, 58, 31, 0.7)" }}> — for invitation flyer</span>
                       </label>
                       <input
                         type="text"
@@ -804,12 +804,12 @@ const VendorList_ListingPage = ({
                 <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px" }}>
                   {unavailModal.vendor.name} is fully booked
                 </h2>
-                <p style={{ fontSize: 13, color: "#9B7450", margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.5 }}>
                   No slots available on{" "}
                   {new Date(unavailModal.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
                 </p>
               </div>
-              <button onClick={() => setUnavailModal(null)} style={{ background: "none", border: "none", fontSize: 22, cursor: "pointer", color: "#9B7450", padding: "0 0 0 14px", flexShrink: 0 }}>✕</button>
+              <button onClick={() => setUnavailModal(null)} style={{ background: "none", border: "none", fontSize: 22, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", padding: "0 0 0 14px", flexShrink: 0 }}>✕</button>
             </div>
 
             {/* Alternative vendors */}
@@ -835,8 +835,8 @@ const VendorList_ListingPage = ({
                           <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 2 }}>{v.name}</div>
                           <div style={{ fontSize: 11, color: "#C47A2E", fontWeight: 700, marginBottom: 5 }}>{v.serviceType}</div>
                           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                            {(v.city || v.locations?.[0]) && <span style={{ fontSize: 11, color: "#9B7450" }}>📍 {v.city || v.locations?.[0]}</span>}
-                            <span style={{ fontSize: 11, color: "#5a3a1a", fontWeight: 600 }}>{(v.price || v.startingPrice) > 0 ? `Starting from ₹${Number(v.price || v.startingPrice).toLocaleString("en-IN")}` : "Starting price : Price based on request"}</span>
+                            {(v.city || v.locations?.[0]) && <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>📍 {v.city || v.locations?.[0]}</span>}
+                            <span style={{ fontSize: 11, color: "#6B3A1F", fontWeight: 600 }}>{(v.price || v.startingPrice) > 0 ? `Starting from ₹${Number(v.price || v.startingPrice).toLocaleString("en-IN")}` : "Starting price : Price based on request"}</span>
                           </div>
                         </div>
                         <span style={{ fontSize: 13, color: "#C47A2E", fontWeight: 700, flexShrink: 0 }}>View →</span>
@@ -846,14 +846,14 @@ const VendorList_ListingPage = ({
                 </div>
               </>
             ) : (
-              <div style={{ textAlign: "center", padding: "16px 0", color: "#9B7450", fontSize: 13, lineHeight: 1.6 }}>
+              <div style={{ textAlign: "center", padding: "16px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, lineHeight: 1.6 }}>
                 No other {unavailModal.vendor.serviceType}s available on this date in your area.<br />Try a different date.
               </div>
             )}
 
             <button
               onClick={() => setUnavailModal(null)}
-              style={{ width: "100%", marginTop: 20, padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}
+              style={{ width: "100%", marginTop: 20, padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}
             >
               Try a different date
             </button>

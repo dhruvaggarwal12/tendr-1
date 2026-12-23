@@ -80,7 +80,7 @@ function CourseSection({ course, items, onAdd, onDelete, suggestions }) {
     <div style={{ marginBottom: 20 }}>
       <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}>
         <span>{course}</span>
-        <span style={{ fontSize: 10, fontWeight: 600, color: "#9B7450", textTransform: "none", letterSpacing: 0 }}>({items.length} dishes)</span>
+        <span style={{ fontSize: 10, fontWeight: 600, color: "rgba(107, 58, 31, 0.7)", textTransform: "none", letterSpacing: 0 }}>({items.length} dishes)</span>
       </div>
 
       {/* Existing dishes */}
@@ -98,7 +98,7 @@ function CourseSection({ course, items, onAdd, onDelete, suggestions }) {
       {/* Suggestions */}
       {suggestions?.length > 0 && (
         <div style={{ marginBottom: 8 }}>
-          <div style={{ fontSize: 10, color: "#9B7450", marginBottom: 5 }}>Quick add:</div>
+          <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginBottom: 5 }}>Quick add:</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             {suggestions.filter(s => !items.find(i => i.name === s)).map(s => (
               <button key={s} onClick={() => handleAdd(s)}
@@ -199,7 +199,7 @@ export default function CatererMenuEditor({ vendor, onClose }) {
         <div style={{ padding: "16px 24px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FFFCF7", flexShrink: 0 }}>
           <div>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Menu Editor — {vendor.name}</h3>
-            <p style={{ fontSize: 12, color: "#9B7450", margin: "3px 0 0" }}>
+            <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "3px 0 0" }}>
               Cuisines: {(vendor.cuisine || []).join(", ") || "None listed"}
             </p>
           </div>
@@ -208,14 +208,14 @@ export default function CatererMenuEditor({ vendor, onClose }) {
             <button onClick={loadDefaults} style={{ padding: "8px 14px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.3)", background: "transparent", color: "#C47A2E", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
               ⚡ Load Defaults
             </button>
-            <button onClick={onClose} style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "#9B7450", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={onClose} style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
           </div>
         </div>
 
         {/* Body */}
         <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px" }}>
           {loading ? (
-            <div style={{ textAlign: "center", padding: "40px", color: "#9B7450" }}>Loading menu…</div>
+            <div style={{ textAlign: "center", padding: "40px", color: "rgba(107, 58, 31, 0.7)" }}>Loading menu…</div>
           ) : (
             COURSES.map(course => (
               <CourseSection
@@ -236,7 +236,7 @@ export default function CatererMenuEditor({ vendor, onClose }) {
             style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: saving ? "#e5e7eb" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: saving ? "#9ca3af" : "#fff", fontSize: 14, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", fontFamily: font, boxShadow: saving ? "none" : "0 4px 14px rgba(196,122,46,0.3)" }}>
             {saving ? "Saving…" : `Save Menu (${menuItems.length} dishes)`}
           </button>
-          <button onClick={onClose} style={{ padding: "12px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+          <button onClick={onClose} style={{ padding: "12px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
             Cancel
           </button>
         </div>

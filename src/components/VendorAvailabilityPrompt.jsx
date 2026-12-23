@@ -28,7 +28,7 @@ export default function VendorAvailabilityPrompt({ open, vendorLabel, onAnswer, 
         <div style={{ fontSize: 16, fontWeight: 800, color: INK, marginBottom: 8 }}>
           If {vendorLabel || "this one"} isn't available, should we fix vendors from our side?
         </div>
-        <div style={{ fontSize: 12.5, color: "#9B7450", lineHeight: 1.5, marginBottom: 22 }}>
+        <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, marginBottom: 22 }}>
           Say yes and we'll keep things moving with an alternative if needed. Say no and we'll check with {vendorLabel ? "them" : "this vendor"} specifically first.
         </div>
         <div style={{ display: "flex", gap: 10 }}>

@@ -9,7 +9,7 @@ const gold   = "#C47A2E";
 const goldLt = "#CCAB4A";
 const ink    = "#1C0A04";
 const cream  = "#FAF7F2";
-const muted  = "#9B7450";
+const muted  = "rgba(107, 58, 31, 0.7)";
 const font   = "'Outfit', sans-serif";
 const serif  = "'Cormorant Garamond', Georgia, serif";
 

@@ -144,7 +144,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
     }
   };
 
-  if (loading) return <div style={{ padding: 32, textAlign: 'center', color: '#9B7450', fontFamily: font }}>Loading…</div>;
+  if (loading) return <div style={{ padding: 32, textAlign: 'center', color: 'rgba(107, 58, 31, 0.7)', fontFamily: font }}>Loading…</div>;
 
   const isMobile = window.innerWidth < 768;
 
@@ -154,7 +154,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, marginBottom: 22 }}>
         <div>
           <div style={{ fontSize: 18, fontWeight: 800, color: ink }}>My Link Hub</div>
-          <div style={{ fontSize: 12, color: '#9B7450', marginTop: 2 }}>One link to share everything — social, booking, portfolio</div>
+          <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2 }}>One link to share everything — social, booking, portfolio</div>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button onClick={copy} style={{ padding: '8px 14px', borderRadius: 10, border: `1.5px solid ${gold}`, background: copied ? '#dcfce7' : '#fff', color: copied ? '#16a34a' : gold, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
@@ -174,7 +174,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
         <div style={{ display: 'flex', gap: 6, marginBottom: 16 }}>
           {['links', 'preview'].map(k => (
             <button key={k} onClick={() => setTab(k)}
-              style={{ flex: 1, padding: '8px', borderRadius: 10, border: `1.5px solid ${tab===k ? gold : 'rgba(196,122,46,0.2)'}`, background: tab===k ? `${gold}15` : 'transparent', color: tab===k ? gold : '#9B7450', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: font, textTransform: 'capitalize' }}>
+              style={{ flex: 1, padding: '8px', borderRadius: 10, border: `1.5px solid ${tab===k ? gold : 'rgba(196,122,46,0.2)'}`, background: tab===k ? `${gold}15` : 'transparent', color: tab===k ? gold : 'rgba(107, 58, 31, 0.7)', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: font, textTransform: 'capitalize' }}>
               {k === 'links' ? '✏️ Edit' : '👁 Preview'}
             </button>
           ))}
@@ -189,7 +189,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
 
             {/* Profile info */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '18px 16px', border: '1px solid rgba(196,122,46,0.12)' }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Profile</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Profile</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 600, color: ink, display: 'block', marginBottom: 4 }}>Page Title</label>
@@ -206,7 +206,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
 
             {/* Theme */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '18px 16px', border: '1px solid rgba(196,122,46,0.12)' }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Theme</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Theme</div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {THEMES.map(t => (
                   <button key={t.id} onClick={() => setData(d => ({ ...d, theme: t.id }))}
@@ -220,12 +220,12 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
             {/* Links */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '18px 16px', border: '1px solid rgba(196,122,46,0.12)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Links ({(data.links || []).length}/20)</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Links ({(data.links || []).length}/20)</div>
               </div>
 
               {/* Quick-add presets */}
               <div style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 11.5, fontWeight: 600, color: '#9B7450', marginBottom: 8 }}>Quick add</div>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 8 }}>Quick add</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {PRESETS.map(p => (
                     <button key={p.label} onClick={() => addLink(p)}
@@ -242,13 +242,13 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
                   <LinkCard key={l.id} link={l} theme={theme} onChange={next => updateLink(l.id, next)} onDelete={() => deleteLink(l.id)} />
                 ))}
                 {(data.links || []).length === 0 && (
-                  <div style={{ textAlign: 'center', padding: '18px 0', fontSize: 13, color: '#9B7450' }}>Add links from the quick-add buttons above, or any custom link</div>
+                  <div style={{ textAlign: 'center', padding: '18px 0', fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>Add links from the quick-add buttons above, or any custom link</div>
                 )}
               </div>
 
               {/* Custom link */}
               <button onClick={() => addLink({ emoji: '🔗', label: '', url: '' })}
-                style={{ marginTop: 12, width: '100%', padding: '9px', borderRadius: 10, border: '1.5px dashed rgba(196,122,46,0.35)', background: 'transparent', color: '#9B7450', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: font }}>
+                style={{ marginTop: 12, width: '100%', padding: '9px', borderRadius: 10, border: '1.5px dashed rgba(196,122,46,0.35)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: font }}>
                 + Custom link
               </button>
             </div>
@@ -256,7 +256,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
             {/* Share section */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '16px', border: '1px solid rgba(196,122,46,0.12)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <div style={{ flex: 1, minWidth: 180 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', marginBottom: 3 }}>Your public link</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 3 }}>Your public link</div>
                 <div style={{ fontSize: 12, color: ink, wordBreak: 'break-all', fontWeight: 600 }}>{publicUrl}</div>
               </div>
               <button onClick={copy} style={{ padding: '8px 14px', borderRadius: 10, border: `1.5px solid ${gold}`, background: copied ? '#dcfce7' : '#fff', color: copied ? '#16a34a' : gold, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font, whiteSpace: 'nowrap' }}>
@@ -269,7 +269,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
         {/* ── Preview panel ── */}
         {(!isMobile || tab === 'preview') && (
           <div style={{ position: isMobile ? 'static' : 'sticky', top: 20 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'center' }}>Live Preview</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'center' }}>Live Preview</div>
             <div ref={previewRef} style={{ border: '1.5px solid rgba(196,122,46,0.15)', borderRadius: 20, overflow: 'hidden' }}>
               <Preview data={data} vendorName={vendorName} photo={apiPhoto} theme={theme} />
             </div>

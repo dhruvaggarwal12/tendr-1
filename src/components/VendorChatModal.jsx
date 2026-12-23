@@ -196,7 +196,7 @@ function MenuSelectCard({ payload, onSend }) {
             <div key={course} style={{ marginBottom: 12 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 5 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E" }}>{COURSE_ICONS[course]} {course}</span>
-                {pkg !== "Free" && <span style={{ fontSize: 10, color: selCount >= limit ? "#ef4444" : "#9B7450" }}>
+                {pkg !== "Free" && <span style={{ fontSize: 10, color: selCount >= limit ? "#ef4444" : "rgba(107, 58, 31, 0.7)" }}>
                   {selCount}/{limit === 99 ? "∞" : limit} selected
                 </span>}
               </div>
@@ -304,7 +304,7 @@ function FullMenuCard({ payload, onSend }) {
               style={{ width: 40, height: 40, borderRadius: "50%", border: "2px solid rgba(196,122,46,0.4)", background: "#fff", color: "#C47A2E", fontSize: 22, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>−</button>
             <div style={{ textAlign: "center" }}>
               <div style={{ fontSize: 42, fontWeight: 900, color: "#2C1A0E", lineHeight: 1 }}>{plates}</div>
-              <div style={{ fontSize: 11, color: "#9B7450", marginTop: 3 }}>plates each</div>
+              <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>plates each</div>
             </div>
             <button onClick={() => setPlates(p => p + 1)}
               style={{ width: 40, height: 40, borderRadius: "50%", border: "2px solid rgba(196,122,46,0.4)", background: "#fff", color: "#C47A2E", fontSize: 22, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</button>
@@ -316,7 +316,7 @@ function FullMenuCard({ payload, onSend }) {
               <div key={dish} style={{ fontSize: 11, color: "#2C1A0E", padding: "2px 0", display: "flex", gap: 6, alignItems: "center" }}>
                 <span style={{ color: "#C47A2E", fontWeight: 700 }}>•</span>
                 <span style={{ fontWeight: 600 }}>{dish}</span>
-                <span style={{ color: "#9B7450", fontSize: 10 }}>({cuisine})</span>
+                <span style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 10 }}>({cuisine})</span>
               </div>
             ))}
           </div>
@@ -355,7 +355,7 @@ function FullMenuCard({ payload, onSend }) {
           return (
             <button key={c} onClick={() => setActiveCuisine(c)}
               className="vcm-cuisine-tab"
-              style={{ flexShrink: 0, padding: "8px 12px", border: "none", borderBottom: isActive ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: "transparent", color: isActive ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: isActive ? 800 : 500, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 4 }}>
+              style={{ flexShrink: 0, padding: "8px 12px", border: "none", borderBottom: isActive ? "2.5px solid #C47A2E" : "2.5px solid transparent", background: "transparent", color: isActive ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: isActive ? 800 : 500, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 4 }}>
               {c}
               {cnt > 0 && <span style={{ background: "#C47A2E", color: "#fff", borderRadius: 10, fontSize: 9, fontWeight: 700, padding: "1px 5px", lineHeight: 1.4 }}>{cnt}</span>}
             </button>
@@ -366,7 +366,7 @@ function FullMenuCard({ payload, onSend }) {
       {/* Dishes */}
       <div style={{ padding: "10px 12px", background: "#FFFCF7", maxHeight: 310, overflowY: "auto" }}>
         {coursesWithDishes.length === 0 && (
-          <div style={{ textAlign: "center", color: "#9B7450", fontSize: 12, padding: "20px 0" }}>No items listed for this cuisine</div>
+          <div style={{ textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, padding: "20px 0" }}>No items listed for this cuisine</div>
         )}
         {coursesWithDishes.map(([course, dishList]) => {
           const limit = limits[course] ?? 99;
@@ -377,7 +377,7 @@ function FullMenuCard({ payload, onSend }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E" }}>{COURSE_ICONS[course] || "•"} {courseLabel}</span>
                 {pkg !== "Free" && (
-                  <span style={{ fontSize: 10, fontWeight: 700, color: selCount >= limit && limit < 99 ? "#ef4444" : "#9B7450" }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: selCount >= limit && limit < 99 ? "#ef4444" : "rgba(107, 58, 31, 0.7)" }}>
                     {selCount}/{limit > 50 ? "∞" : limit} selected
                   </span>
                 )}
@@ -401,7 +401,7 @@ function FullMenuCard({ payload, onSend }) {
 
       {/* Footer */}
       <div style={{ padding: "8px 12px", borderTop: "1px solid rgba(196,122,46,0.1)", background: "#FFFCF7", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 11, color: "#9B7450", fontWeight: 500 }}>
+        <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 500 }}>
           {totalSelected > 0 ? `${totalSelected} dish${totalSelected !== 1 ? "es" : ""} selected` : "Tap dishes to select"}
         </span>
         <button onClick={handleConfirmSelection} disabled={totalSelected === 0}
@@ -1480,7 +1480,7 @@ export default function VendorChatModal() {
                 setMessages(prev => [...prev, { text: reply, sender: "user", ts: Date.now() }]);
                 socketRef.current?.emit("send_message", { conversationId, sender: "user", content: reply });
               }}
-              style={{ textAlign: "center", padding: "7px 12px", borderRadius: 10, border: "1px dashed rgba(139,69,19,0.25)", background: "transparent", color: "#9B7450", fontSize: 11, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
+              style={{ textAlign: "center", padding: "7px 12px", borderRadius: 10, border: "1px dashed rgba(139,69,19,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 11, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
             >Skip → discuss directly</button>
           </div>
         </div>
@@ -1548,8 +1548,8 @@ export default function VendorChatModal() {
                     <div style={{ padding: '10px 12px 0' }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: '#2C1A0E', marginBottom: 2 }}>{v.name}</div>
                       <div style={{ fontSize: 11, color: '#C47A2E', fontWeight: 600, marginBottom: 2 }}>{v.serviceType}</div>
-                      {location && <div style={{ fontSize: 11, color: '#9B7450', marginBottom: 2 }}>📍 {location}</div>}
-                      {v.startingPrice > 0 && <div style={{ fontSize: 11, color: '#5a3a1a', marginBottom: 2 }}>From ₹{v.startingPrice.toLocaleString('en-IN')}</div>}
+                      {location && <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 2 }}>📍 {location}</div>}
+                      {v.startingPrice > 0 && <div style={{ fontSize: 11, color: '#6B3A1F', marginBottom: 2 }}>From ₹{v.startingPrice.toLocaleString('en-IN')}</div>}
                       <div style={{ fontSize: 11, color: '#15803d', fontWeight: 600 }}>⚡ Responds in 3 hrs</div>
                     </div>
                   </div>
@@ -1676,7 +1676,7 @@ export default function VendorChatModal() {
             <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Your Event Details</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {formLines.map(({ label, value }) => (
-                <span key={label} style={{ fontSize: 12, fontWeight: 500, background: "#fff", borderRadius: 100, padding: "3px 11px", color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.2)" }}>
+                <span key={label} style={{ fontSize: 12, fontWeight: 500, background: "#fff", borderRadius: 100, padding: "3px 11px", color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.2)" }}>
                   <b style={{ color: "#C47A2E" }}>{label}:</b> {value}
                 </span>
               ))}
@@ -1699,12 +1699,12 @@ export default function VendorChatModal() {
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                   <span style={{ fontSize: 13 }}>📦</span>
                   <span style={{ fontSize: 11.5, fontWeight: 700, color: "#C47A2E", whiteSpace: "nowrap" }}>Services</span>
-                  <span style={{ fontSize: 11, color: "#9B7450", whiteSpace: "nowrap" }}>{confirmed.length}/{orderPlans.length} priced</span>
+                  <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>{confirmed.length}/{orderPlans.length} priced</span>
                   <div style={{ display: "flex", gap: 4, flexWrap: "wrap", overflow: "hidden", maxHeight: 20 }}>
                     {orderPlans.map(p => {
                       const name = p.bookingType === 'vendor-enquiry' ? (p.vendorName || 'Vendor') : (BK[p.bookingType] || p.bookingType);
                       return (
-                        <span key={p._id} style={{ fontSize: 10, fontWeight: 600, color: p.quotedPrice > 0 ? "#15803d" : "#9B7450", background: p.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(155,116,80,0.08)", borderRadius: 100, padding: "2px 7px", whiteSpace: "nowrap" }}>
+                        <span key={p._id} style={{ fontSize: 10, fontWeight: 600, color: p.quotedPrice > 0 ? "#15803d" : "rgba(107, 58, 31, 0.7)", background: p.quotedPrice > 0 ? "rgba(21,128,61,0.1)" : "rgba(155,116,80,0.08)", borderRadius: 100, padding: "2px 7px", whiteSpace: "nowrap" }}>
                           {name}{p.quotedPrice > 0 ? ` ✓` : ""}
                         </span>
                       );
@@ -1713,7 +1713,7 @@ export default function VendorChatModal() {
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
                   {total > 0 && <span style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E" }}>₹{total.toLocaleString('en-IN')}</span>}
-                  <span style={{ fontSize: 10, color: "#9B7450" }}>{plansHeaderOpen ? "▲" : "▼"}</span>
+                  <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{plansHeaderOpen ? "▲" : "▼"}</span>
                 </div>
               </button>
               {/* Expanded dropdown */}
@@ -1726,10 +1726,10 @@ export default function VendorChatModal() {
                         <div>
                           <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{name}</div>
                           {p.bookingType === 'vendor-enquiry' && p.bookingType !== name && (
-                            <div style={{ fontSize: 10, color: "#9B7450" }}>{p.eventType || 'Vendor Enquiry'}</div>
+                            <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{p.eventType || 'Vendor Enquiry'}</div>
                           )}
                         </div>
-                        <span style={{ fontSize: 13, fontWeight: 800, color: p.quotedPrice > 0 ? "#15803d" : "#9B7450", fontStyle: p.quotedPrice > 0 ? "normal" : "italic" }}>
+                        <span style={{ fontSize: 13, fontWeight: 800, color: p.quotedPrice > 0 ? "#15803d" : "rgba(107, 58, 31, 0.7)", fontStyle: p.quotedPrice > 0 ? "normal" : "italic" }}>
                           {p.quotedPrice > 0 ? `₹${p.quotedPrice.toLocaleString('en-IN')}` : "Pending"}
                         </span>
                       </div>
@@ -1805,7 +1805,7 @@ export default function VendorChatModal() {
                             const isSaved = wizardPrefilled && opt === botAnswers[cur.key];
                             return (
                               <button key={opt} onClick={() => handleBotAnswer(opt)}
-                                style={{ padding: "8px 16px", borderRadius: 100, border: `1.5px solid ${isSaved ? "#C47A2E" : opt === OTHER_OPTION ? "rgba(139,69,19,0.25)" : "rgba(196,122,46,0.4)"}`, background: isSaved ? "rgba(196,122,46,0.14)" : opt === OTHER_OPTION ? "#f9f9f9" : "#fff", color: isSaved ? "#7A4010" : opt === OTHER_OPTION ? "#9B7450" : "#C47A2E", fontSize: 13, fontWeight: isSaved ? 700 : 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}
+                                style={{ padding: "8px 16px", borderRadius: 100, border: `1.5px solid ${isSaved ? "#C47A2E" : opt === OTHER_OPTION ? "rgba(139,69,19,0.25)" : "rgba(196,122,46,0.4)"}`, background: isSaved ? "rgba(196,122,46,0.14)" : opt === OTHER_OPTION ? "#f9f9f9" : "#fff", color: isSaved ? "#7A4010" : opt === OTHER_OPTION ? "rgba(107, 58, 31, 0.7)" : "#C47A2E", fontSize: 13, fontWeight: isSaved ? 700 : 600, cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}
                                 onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.08)"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = isSaved ? "rgba(196,122,46,0.14)" : opt === OTHER_OPTION ? "#f9f9f9" : "#fff"; }}
                               >{isSaved ? `✓ ${opt}` : opt}</button>
@@ -1838,23 +1838,23 @@ export default function VendorChatModal() {
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{key}</div>
-                        {p.guests && <div style={{ fontSize: 10, color: "#9B7450", marginTop: 1 }}>{p.guests} guests</div>}
+                        {p.guests && <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginTop: 1 }}>{p.guests} guests</div>}
                       </div>
                       <button onClick={e => { e.stopPropagation(); setPkgExpanded(x => ({ ...x, [key]: !open })); }}
-                        style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 16, padding: "2px 4px", transform: open ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.2s" }}>⌄</button>
+                        style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, padding: "2px 4px", transform: open ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.2s" }}>⌄</button>
                     </div>
                     {open && (
                       <div style={{ padding: "0 14px 12px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
                         {p.items ? (
                           <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 3 }}>
                             {p.items.map(item => (
-                              <li key={item} style={{ fontSize: 12, color: "#5a3a1a", lineHeight: 1.5, display: "flex", alignItems: "center", gap: 6 }}>
+                              <li key={item} style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.5, display: "flex", alignItems: "center", gap: 6 }}>
                                 <span style={{ color: "#C47A2E", fontSize: 10 }}>•</span>{item}
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <p style={{ fontSize: 12, color: "#5a3a1a", lineHeight: 1.6, margin: "8px 0 0" }}>{p.desc}</p>
+                          <p style={{ fontSize: 12, color: "#6B3A1F", lineHeight: 1.6, margin: "8px 0 0" }}>{p.desc}</p>
                         )}
                       </div>
                     )}
@@ -1869,7 +1869,7 @@ export default function VendorChatModal() {
                   </button>
                 )}
                 <button onClick={() => handlePkgConfirm(null)}
-                  style={{ flex: 1, padding: "11px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                  style={{ flex: 1, padding: "11px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                   Skip
                 </button>
               </div>
@@ -1899,12 +1899,12 @@ export default function VendorChatModal() {
                   >{cuisine}</button>
                 ))}
                 <button onClick={() => handleCuisineSelect("Other")}
-                  style={{ padding: "8px 15px", borderRadius: 100, border: "1.5px dashed rgba(196,122,46,0.35)", background: "#f9f9f9", color: "#9B7450", fontSize: 12.5, fontWeight: 500, cursor: "pointer", fontFamily: font }}>
+                  style={{ padding: "8px 15px", borderRadius: 100, border: "1.5px dashed rgba(196,122,46,0.35)", background: "#f9f9f9", color: "rgba(107, 58, 31, 0.7)", fontSize: 12.5, fontWeight: 500, cursor: "pointer", fontFamily: font }}>
                   Other…
                 </button>
               </div>
               <button onClick={() => { setShowCuisineStep(false); setBotDone(true); botDoneRef.current = true; openConversation(botAnswersRef.current); }}
-                style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "#9B7450", fontSize: 12, cursor: "pointer", fontFamily: font }}>
+                style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", fontFamily: font }}>
                 Skip dish selection →
               </button>
             </div>
@@ -1921,7 +1921,7 @@ export default function VendorChatModal() {
                 onSend={handleWizardDishSend}
               />
               <button onClick={() => { setShowDishStep(false); setBotDone(true); botDoneRef.current = true; openConversation(botAnswersRef.current); }}
-                style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "#9B7450", fontSize: 12, cursor: "pointer", fontFamily: font }}>
+                style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", fontFamily: font }}>
                 Skip dish selection →
               </button>
             </div>
@@ -1945,7 +1945,7 @@ export default function VendorChatModal() {
               </div>
               {selectedRefPhotos.length > 0 && (
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", marginBottom: 6 }}>{selectedRefPhotos.length} photo{selectedRefPhotos.length !== 1 ? "s" : ""} selected</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 6 }}>{selectedRefPhotos.length} photo{selectedRefPhotos.length !== 1 ? "s" : ""} selected</div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
                     {selectedRefPhotos.map((p, i) => (
                       <img key={i} src={p.src} alt="" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", borderRadius: 8, display: "block" }} />
@@ -1961,7 +1961,7 @@ export default function VendorChatModal() {
                   </button>
                 )}
                 <button onClick={() => handlePhotoConfirm([])}
-                  style={{ flex: 1, padding: "10px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                  style={{ flex: 1, padding: "10px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                   Skip
                 </button>
               </div>
@@ -2019,7 +2019,7 @@ export default function VendorChatModal() {
                 <div style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", lineHeight: 1.45, marginBottom: 6 }}>
                   Your Smart Plan is under review
                 </div>
-                <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.6 }}>Our team is checking vendor availability for your event. We'll get back to you soon!</div>
+                <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6 }}>Our team is checking vendor availability for your event. We'll get back to you soon!</div>
               </div>
               <div style={{ background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.18)", borderRadius: 14, padding: "14px 18px", textAlign: "left" }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8 }}>What happens next</div>
@@ -2031,7 +2031,7 @@ export default function VendorChatModal() {
                   ].map(({ icon, text }) => (
                     <div key={text} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                       <span style={{ flexShrink: 0 }}>{icon}</span>
-                      <span style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.5 }}>{text}</span>
+                      <span style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5 }}>{text}</span>
                     </div>
                   ))}
                 </div>
@@ -2047,7 +2047,7 @@ export default function VendorChatModal() {
                 <div style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", lineHeight: 1.45, marginBottom: 6 }}>
                   Our team is personally reaching out<br />to <span style={{ color: "#C47A2E" }}>{vendor?.name}</span> for you.
                 </div>
-                <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.6 }}>Sit back — we handle the coordination so you don't have to.</div>
+                <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6 }}>Sit back — we handle the coordination so you don't have to.</div>
               </div>
               <div style={{ background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.18)", borderRadius: 14, padding: "14px 18px", textAlign: "left" }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8 }}>📲 What happens next</div>
@@ -2059,7 +2059,7 @@ export default function VendorChatModal() {
                   ].map(({ icon, text }) => (
                     <div key={text} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                       <span style={{ flexShrink: 0 }}>{icon}</span>
-                      <span style={{ fontSize: 13, color: "#5a3a1a", lineHeight: 1.5 }}>{text}</span>
+                      <span style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5 }}>{text}</span>
                     </div>
                   ))}
                 </div>
@@ -2068,7 +2068,7 @@ export default function VendorChatModal() {
                 <span style={{ fontSize: 22, flexShrink: 0 }}>📲</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", marginBottom: 2 }}>Install the Tendr App</div>
-                  <div style={{ fontSize: 11, color: "#7A5535", lineHeight: 1.4 }}>Get notified the moment {vendor?.name} responds.</div>
+                  <div style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>Get notified the moment {vendor?.name} responds.</div>
                 </div>
                 <button onClick={() => canInstall ? triggerInstall() : window.open("/install", "_self")} style={{ flexShrink: 0, padding: "6px 12px", borderRadius: 8, background: "#C47A2E", color: "#fff", fontSize: 11, fontWeight: 700, border: "none", cursor: "pointer", whiteSpace: "nowrap" }}>
                   Install →
@@ -2104,7 +2104,7 @@ export default function VendorChatModal() {
               <div style={{ textAlign: "center", padding: "18px 16px 10px", background: "linear-gradient(135deg,rgba(196,122,46,0.07),rgba(204,171,74,0.05))", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.2)" }}>
                 <div style={{ fontSize: 32, marginBottom: 8 }}>🎉</div>
                 <div style={{ fontSize: 18, fontWeight: 900, color: "#2C1A0E", marginBottom: 4 }}>You're connected!</div>
-                <div style={{ fontSize: 13, color: "#9B7450", lineHeight: 1.6 }}>
+                <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.6 }}>
                   {vendor?.name} has been notified.<br />Start the conversation below.
                 </div>
                 <button onClick={() => setJustApproved(false)}
@@ -2118,7 +2118,7 @@ export default function VendorChatModal() {
                   <span style={{ fontSize: 22, flexShrink: 0 }}>📲</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", marginBottom: 2 }}>Never miss a reply</div>
-                    <div style={{ fontSize: 11, color: "#7A5535", lineHeight: 1.4 }}>Install Tendr to get instant notifications from {vendor?.name}.</div>
+                    <div style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>Install Tendr to get instant notifications from {vendor?.name}.</div>
                   </div>
                   <button onClick={triggerInstall} style={{ flexShrink: 0, padding: "6px 12px", borderRadius: 8, background: "#C47A2E", color: "#fff", fontSize: 11, fontWeight: 700, border: "none", cursor: "pointer", whiteSpace: "nowrap" }}>
                     Install →
@@ -2143,7 +2143,7 @@ export default function VendorChatModal() {
           {messages.length > 0 && messages.map((msg, i) => (
             <div key={i} style={{ alignSelf: msg.sender === "user" ? "flex-end" : msg.sender === "system" ? "center" : "flex-start", maxWidth: "80%" }}>
               {msg.sender === "system" ? (
-                <div style={{ fontSize: 12, color: "#9B7450", textAlign: "center", padding: "2px 8px" }}>{renderMsg(msg.text)}</div>
+                <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", padding: "2px 8px" }}>{renderMsg(msg.text)}</div>
               ) : (
                 <div style={{
                   background: msg.sender === "user" ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#fff",
@@ -2256,7 +2256,7 @@ export default function VendorChatModal() {
                         <div style={{ fontSize: 12, color: "rgba(28,9,0,0.5)", marginTop: 2 }}>Results will be sent to chat for decor package suggestions</div>
                       </div>
                       <button onClick={() => setDecorCamOpen(false)}
-                        style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "#9B7450", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                        style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
                     </div>
                     <DecorAnalyzer
                       compact
@@ -2337,7 +2337,7 @@ export default function VendorChatModal() {
               {approved && !isThisVendorFinalised && (
                 <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
                   {!chatCompleted ? (
-                    <p style={{ fontSize: 11, color: "#7A5535", margin: 0, fontWeight: 600, borderLeft: "3px solid #C47A2E", paddingLeft: 8, lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 11, color: "#6B3A1F", margin: 0, fontWeight: 600, borderLeft: "3px solid #C47A2E", paddingLeft: 8, lineHeight: 1.4 }}>
                       Click <b>Mark as Done</b> when {isBaatKaro ? "price & plan is confirmed" : isConcierge ? "plan is ready" : "price is finalised"}
                     </p>
                   ) : <span />}
@@ -2353,7 +2353,7 @@ export default function VendorChatModal() {
                     }}
                     disabled={chatCompleted || (isDirectChat && !adminReplied)}
                     title={isDirectChat && !adminReplied && !chatCompleted ? "Available once our team replies" : ""}
-                    style={{ padding: "6px 14px", borderRadius: 100, border: "none", background: chatCompleted ? "#f0fdf4" : (isDirectChat && !adminReplied) ? "rgba(196,122,46,0.08)" : "linear-gradient(135deg,#0369a1,#3b82f6)", color: chatCompleted ? "#15803d" : (isDirectChat && !adminReplied) ? "#9B7450" : "#fff", fontSize: 12, fontWeight: 700, cursor: chatCompleted || (isDirectChat && !adminReplied) ? "default" : "pointer", fontFamily: font, whiteSpace: "nowrap" }}
+                    style={{ padding: "6px 14px", borderRadius: 100, border: "none", background: chatCompleted ? "#f0fdf4" : (isDirectChat && !adminReplied) ? "rgba(196,122,46,0.08)" : "linear-gradient(135deg,#0369a1,#3b82f6)", color: chatCompleted ? "#15803d" : (isDirectChat && !adminReplied) ? "rgba(107, 58, 31, 0.7)" : "#fff", fontSize: 12, fontWeight: 700, cursor: chatCompleted || (isDirectChat && !adminReplied) ? "default" : "pointer", fontFamily: font, whiteSpace: "nowrap" }}
                   >
                     {chatCompleted ? "✓ Done" : (isDirectChat && !adminReplied) ? "Waiting for reply…" : "Mark as Done"}
                   </button>
@@ -2370,7 +2370,7 @@ export default function VendorChatModal() {
               )}
             </>
           ) : (
-            <div style={{ textAlign: "center", fontSize: 12, color: "#9B7450", padding: "4px 0" }}>
+            <div style={{ textAlign: "center", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", padding: "4px 0" }}>
               {isSmartPlan ? "Your Smart Plan is under review — you'll be notified once accepted." : botDone ? "Waiting for team approval…" : showPkgStep ? "Choose a package or skip to continue" : "Answer the questions above to continue"}
             </div>
           )}
@@ -2387,7 +2387,7 @@ export default function VendorChatModal() {
               <h3 style={{ fontSize: 17, fontWeight: 900, color: "#2C1A0E", margin: "0 0 6px" }}>
                 {isAllBookings ? "My Order Confirmed!" : isBaatKaro ? "Plan Confirmed!" : isConcierge ? "Smart Plan Finalised!" : "Vendor Finalised!"}
               </h3>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 16px", lineHeight: 1.6 }}>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px", lineHeight: 1.6 }}>
                 {isAllBookings
                   ? "Continue browsing to add more services, or tap Pay to proceed."
                   : isBaatKaro
@@ -2438,7 +2438,7 @@ export default function VendorChatModal() {
             <div style={{ background: "#FFFCF5", borderRadius: 20, padding: "28px 24px", width: "85%", maxWidth: 340, boxShadow: "0 20px 60px rgba(44,26,14,0.25)", fontFamily: font, textAlign: "center" }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>🎉</div>
               <h3 style={{ fontSize: 17, fontWeight: 900, color: "#2C1A0E", margin: "0 0 8px" }}>Ready to proceed?</h3>
-              <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 20px", lineHeight: 1.6 }}>
+              <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px", lineHeight: 1.6 }}>
                 Complete your booking now, or browse more vendors first.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -2451,7 +2451,7 @@ export default function VendorChatModal() {
                   Browse More Vendors
                 </button>
                 <button onClick={() => setShowReviewPopup(false)}
-                  style={{ fontSize: 12, color: "#9B7450", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>
+                  style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "none", border: "none", cursor: "pointer", fontFamily: font }}>
                   Cancel
                 </button>
               </div>
@@ -2465,7 +2465,7 @@ export default function VendorChatModal() {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
               <style>{`@keyframes vcm-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
               <div style={{ width: 36, height: 36, borderRadius: "50%", border: "3px solid rgba(196,122,46,0.2)", borderTopColor: "#C47A2E", animation: "vcm-spin 0.7s linear infinite" }} />
-              <span style={{ fontSize: 13, color: "#9B7450", fontFamily: font }}>Loading messages…</span>
+              <span style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>Loading messages…</span>
             </div>
           </div>
         )}
@@ -2495,7 +2495,7 @@ export default function VendorChatModal() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 16px 0', flexShrink: 0 }}>
               <button
                 onClick={() => setRejQvVendor(null)}
-                style={{ background: 'none', border: 'none', fontSize: 20, color: '#9B7450', cursor: 'pointer', padding: '4px 8px', minWidth: 40, minHeight: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ background: 'none', border: 'none', fontSize: 20, color: 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', padding: '4px 8px', minWidth: 40, minHeight: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >✕</button>
             </div>
             {/* Cover photo */}
@@ -2512,16 +2512,16 @@ export default function VendorChatModal() {
               <div style={{ fontSize: 20, fontWeight: 900, color: '#2C1A0E', marginBottom: 4 }}>{rejQvVendor.name}</div>
               <div style={{ fontSize: 13, color: '#C47A2E', fontWeight: 700, marginBottom: 8 }}>{rejQvVendor.serviceType}</div>
               {((rejQvVendor.locations && rejQvVendor.locations[0]) || rejQvVendor.city) && (
-                <div style={{ fontSize: 13, color: '#9B7450', marginBottom: 6 }}>📍 {(rejQvVendor.locations && rejQvVendor.locations[0]) || rejQvVendor.city}</div>
+                <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 6 }}>📍 {(rejQvVendor.locations && rejQvVendor.locations[0]) || rejQvVendor.city}</div>
               )}
               {rejQvVendor.yearsOfExperience > 0 && (
-                <div style={{ fontSize: 13, color: '#5a3a1a', marginBottom: 6 }}>🏆 {rejQvVendor.yearsOfExperience} yrs experience</div>
+                <div style={{ fontSize: 13, color: '#6B3A1F', marginBottom: 6 }}>🏆 {rejQvVendor.yearsOfExperience} yrs experience</div>
               )}
               {rejQvVendor.teamSize > 0 && (
-                <div style={{ fontSize: 13, color: '#5a3a1a', marginBottom: 6 }}>👥 Team of {rejQvVendor.teamSize}</div>
+                <div style={{ fontSize: 13, color: '#6B3A1F', marginBottom: 6 }}>👥 Team of {rejQvVendor.teamSize}</div>
               )}
               {rejQvVendor.startingPrice > 0 && (
-                <div style={{ fontSize: 13, color: '#5a3a1a', fontWeight: 700, marginBottom: 6 }}>From ₹{rejQvVendor.startingPrice.toLocaleString('en-IN')}</div>
+                <div style={{ fontSize: 13, color: '#6B3A1F', fontWeight: 700, marginBottom: 6 }}>From ₹{rejQvVendor.startingPrice.toLocaleString('en-IN')}</div>
               )}
               {/* Portfolio thumbnails */}
               {rejQvVendor.portfolioPhotos && rejQvVendor.portfolioPhotos.length > 1 && (
@@ -2608,19 +2608,19 @@ export default function VendorChatModal() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 18px", borderBottom: "1px solid rgba(196,122,46,0.12)", flexShrink: 0 }}>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", fontFamily: font }}>Decoration Gallery</div>
-                <div style={{ fontSize: 11, color: "#9B7450", marginTop: 2, fontFamily: font }}>
+                <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2, fontFamily: font }}>
                   Tap to select{gallerySelected.length > 0 ? ` · ${gallerySelected.length} selected` : ""}
                 </div>
               </div>
               <button onClick={() => setGalleryOpen(false)}
-                style={{ background: "none", border: "none", fontSize: 18, color: "#9B7450", cursor: "pointer", padding: "4px 8px" }}>✕</button>
+                style={{ background: "none", border: "none", fontSize: 18, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", padding: "4px 8px" }}>✕</button>
             </div>
             {/* Photo grid */}
             <div style={{ flex: 1, overflowY: "auto", padding: 14 }}>
               {galleryLoading ? (
-                <div style={{ textAlign: "center", padding: 40, color: "#9B7450", fontFamily: font }}>Loading…</div>
+                <div style={{ textAlign: "center", padding: 40, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>Loading…</div>
               ) : galleryPhotos.length === 0 ? (
-                <div style={{ textAlign: "center", padding: 40, color: "#9B7450", fontFamily: font }}>No photos available</div>
+                <div style={{ textAlign: "center", padding: 40, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>No photos available</div>
               ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
                   {galleryPhotos.map(p => {
@@ -2658,7 +2658,7 @@ export default function VendorChatModal() {
                 </button>
               )}
               <button onClick={() => setGalleryOpen(false)}
-                style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                 Close
               </button>
             </div>

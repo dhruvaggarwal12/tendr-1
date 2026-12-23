@@ -22,7 +22,7 @@ const PHOTO_EDIT   = ["2", "5", "7", "10+"];
 function Field({ label, required, children }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+      <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
         {label}{required && <span style={{ color: "#ef4444", marginLeft: 2 }}>*</span>}
       </span>
       {children}
@@ -266,7 +266,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
 
         {/* Header */}
         <div style={{ padding: "16px 24px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", gap: 12, flexShrink: 0, background: "#FFFCF7" }}>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "#9B7450", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "10px 4px", minHeight: 40, display: "flex", alignItems: "center" }}>← Cancel</button>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontFamily: font, fontSize: 13, padding: "10px 4px", minHeight: 40, display: "flex", alignItems: "center" }}>← Cancel</button>
           <div style={{ width: 1, height: 18, background: "#EDE6D8" }} />
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#2C1A0E", margin: 0 }}>
             Edit — {vendor.name} <span style={{ fontSize: 14, color: "#C47A2E" }}>({st})</span>
@@ -317,7 +317,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
 
           <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, cursor: "pointer" }}>
             <input type="checkbox" checked={f.profileVerified} onChange={e => set("profileVerified", e.target.checked)} style={{ width: 16, height: 16 }} />
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#2C1A0E" }}>Tendr Verified Artist ✓ <span style={{ color: "#9B7450", fontWeight: 400 }}>— shows the public verified badge on their profile</span></span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#2C1A0E" }}>Tendr Verified Artist ✓ <span style={{ color: "rgba(107, 58, 31, 0.7)", fontWeight: 400 }}>— shows the public verified badge on their profile</span></span>
           </label>
 
           <SectionTitle>Portfolio Photos</SectionTitle>
@@ -327,20 +327,20 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
             {pendingFile ? (
               <div style={{ background: "#FFFCF7", border: "1.5px solid rgba(196,122,46,0.25)", borderRadius: 14, padding: "14px 16px", marginBottom: 12 }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 10 }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em" }}>Tag this photo before uploading</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Tag this photo before uploading</span>
                   {pendingQueue.length > 1 && <span style={{ fontSize: 11, color: "#C47A2E", fontWeight: 600 }}>{pendingQueue.length - 1} more in queue</span>}
                 </div>
                 <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                   <img src={pendingPreview} alt="preview" style={{ width: 80, height: 80, borderRadius: 10, objectFit: "cover", flexShrink: 0, border: "1.5px solid rgba(196,122,46,0.18)" }} />
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
                     <select value={pendingCat} onChange={e => { setPendingCat(e.target.value); if (e.target.value !== "Decoration") setPendingTheme(""); }}
-                      style={{ ...inp, fontSize: 12, color: pendingCat ? "#2C1A0E" : "#9B7450" }}>
+                      style={{ ...inp, fontSize: 12, color: pendingCat ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                       <option value="">Add to Glimpse gallery? (optional)</option>
                       {GALLERY_CATS.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
                     {st === "Decorator" && (
                       <select value={pendingTheme} onChange={e => setPendingTheme(e.target.value)}
-                        style={{ ...inp, fontSize: 12, color: pendingTheme ? "#2C1A0E" : "#9B7450" }}>
+                        style={{ ...inp, fontSize: 12, color: pendingTheme ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)" }}>
                         <option value="">Decor theme for this photo? (optional)</option>
                         {DECOR_THEMES_LIST.map(t => <option key={t} value={t}>{t}</option>)}
                       </select>
@@ -351,7 +351,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
                         {uploading ? "Uploading…" : "✓ Upload"}
                       </button>
                       <button type="button" onClick={() => setPendingQueue(prev => prev.slice(1))}
-                        style={{ padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                        style={{ padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                         Cancel
                       </button>
                     </div>
@@ -366,7 +366,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
                   <input type="file" accept="image/*" multiple onChange={handleFileSelect} style={{ display: "none" }} />
                 </label>
                 {photoMsg && <span style={{ fontSize: 12, color: "#15803d", fontWeight: 600 }}>{photoMsg}</span>}
-                <span style={{ fontSize: 11, color: "#9B7450", marginLeft: "auto" }}>{photos.length}/10 photos</span>
+                <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginLeft: "auto" }}>{photos.length}/10 photos</span>
               </div>
             )}
 
@@ -391,7 +391,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
               </div>
             ) : (
               !pendingFile && (
-                <label style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "28px", border: "2px dashed rgba(196,122,46,0.25)", borderRadius: 12, cursor: "pointer", color: "#9B7450", gap: 8 }}>
+                <label style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "28px", border: "2px dashed rgba(196,122,46,0.25)", borderRadius: 12, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", gap: 8 }}>
                   <span style={{ fontSize: 32 }}>🖼️</span>
                   <span style={{ fontSize: 13, fontWeight: 600 }}>Click to upload first photo</span>
                   <input type="file" accept="image/*" multiple onChange={handleFileSelect} style={{ display: "none" }} />
@@ -469,7 +469,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
               {submitting ? "Saving…" : "Save Changes"}
             </button>
             <button type="button" onClick={onClose}
-              style={{ padding: "13px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+              style={{ padding: "13px 20px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
               Cancel
             </button>
           </div>

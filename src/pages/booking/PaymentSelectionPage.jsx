@@ -116,7 +116,7 @@ export default function PaymentSelectionPage() {
                 <span style={{ fontSize: 22 }}>{m.icon}</span>
                 <div style={{ textAlign: "left" }}>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E" }}>{m.label}</div>
-                  <div style={{ fontSize: 12, color: "#9B7450" }}>{m.hint}</div>
+                  <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{m.hint}</div>
                 </div>
               </div>
               <div style={{ width: 20, height: 20, borderRadius: "50%", border: `2px solid ${method === m.id ? "#C47A2E" : "#ddd"}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -129,7 +129,7 @@ export default function PaymentSelectionPage() {
         {/* UPI ID pre-fill when UPI selected */}
         {method === "upi" && (
           <div style={{ marginBottom: 20 }}>
-            <label style={{ fontSize: 13, fontWeight: 600, color: "#5a3a1a", display: "block", marginBottom: 6 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: "#6B3A1F", display: "block", marginBottom: 6 }}>
               UPI ID {savedUpi && <span style={{ fontSize: 11, color: "#15803d", fontWeight: 500 }}>● Saved from last time</span>}
             </label>
             <input
@@ -140,7 +140,7 @@ export default function PaymentSelectionPage() {
               style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontSize: 14, fontFamily: font, outline: "none", boxSizing: "border-box", background: savedUpi ? "rgba(196,122,46,0.04)" : "#fff" }}
             />
             {savedUpi && (
-              <p style={{ fontSize: 11, color: "#9B7450", margin: "4px 0 0" }}>
+              <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", margin: "4px 0 0" }}>
                 This UPI ID will be saved for your next payment.
               </p>
             )}

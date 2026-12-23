@@ -79,7 +79,7 @@ export default function FeedbackForm() {
           <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.8rem,5vw,2.4rem)", fontWeight: 400, color: "#2C1A0E", margin: "0 0 12px" }}>
             Thank you for your feedback!
           </h1>
-          <p style={{ fontSize: 14, color: "#9B7450", lineHeight: 1.7, maxWidth: 360, margin: "0 auto 28px" }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, maxWidth: 360, margin: "0 auto 28px" }}>
             We'll use this to improve Tendr for everyone. If you ever need us, we're just a click away.
           </p>
           <img src={logo} alt="Tendr" style={{ height: 32, opacity: 0.6 }} />
@@ -100,7 +100,7 @@ export default function FeedbackForm() {
           <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(1.8rem,5vw,2.4rem)", fontWeight: 400, color: "#2C1A0E", margin: "0 0 10px" }}>
             We'd love to know what happened
           </h1>
-          <p style={{ fontSize: 14, color: "#9B7450", margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0, lineHeight: 1.6 }}>
             Your feedback helps us do better for every event. Takes under 2 minutes.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function FeedbackForm() {
           <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 4 }}>
             🎉 Got Another Event Coming Up?
           </div>
-          <p style={{ fontSize: 13, color: "#9B7450", margin: "0 0 14px", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 14px", lineHeight: 1.6 }}>
             Tell us and we'll help you plan it — on us to make sure it goes perfectly this time.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -188,7 +188,7 @@ export default function FeedbackForm() {
           {submitting ? "Submitting…" : "Send Feedback"}
         </button>
 
-        <p style={{ textAlign: "center", fontSize: 11, color: "#9B7450", marginTop: 16, lineHeight: 1.6 }}>
+        <p style={{ textAlign: "center", fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 16, lineHeight: 1.6 }}>
           This is completely anonymous and helps us improve for everyone.
         </p>
       </div>

@@ -7,7 +7,7 @@ const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
 const gold = "#C47A2E";
 const ink = "#2C1A0E";
-const muted = "#9B7450";
+const muted = "rgba(107, 58, 31, 0.7)";
 const cream = "#FFFCF5";
 
 const LABELS = {
@@ -199,7 +199,7 @@ export default function ProfessionalAccount() {
         .pa-card-muted { background: rgba(196,122,46,0.05); border-style: dashed; }
         .pa-card-icon { font-size: 28px; margin-bottom: 10px; }
         .pa-card-title { font-size: 14.5px; font-weight: 800; color: #2C1A0E; margin: 0 0 6px; font-family: 'Outfit', sans-serif; }
-        .pa-card-desc { font-size: 12.5px; color: #9B7450; line-height: 1.5; margin: 0 0 16px; font-family: 'Outfit', sans-serif; flex: 1; }
+        .pa-card-desc { font-size: 12.5px; color: rgba(107, 58, 31, 0.7); line-height: 1.5; margin: 0 0 16px; font-family: 'Outfit', sans-serif; flex: 1; }
         .pa-card-note { font-size: 11px; color: #C47A2E; font-weight: 700; margin: 0; font-family: 'Outfit', sans-serif; }
         .pa-card-btn {
           width: 100%;

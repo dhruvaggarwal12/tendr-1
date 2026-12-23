@@ -123,10 +123,10 @@ const PaymentProcessingPage = () => {
             <h2 style={{ fontSize: 22, fontWeight: 900, color: "#2C1A0E", margin: "0 0 12px", letterSpacing: "-0.01em" }}>
               Payments coming very soon!
             </h2>
-            <p style={{ fontSize: 15, color: "#9B7450", lineHeight: 1.7, margin: "0 0 10px" }}>
+            <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.7, margin: "0 0 10px" }}>
               We're not accepting online payments just yet — but <strong>your booking is confirmed</strong> and our team will reach out with payment details shortly.
             </p>
-            <p style={{ fontSize: 14, color: "#9B7450", lineHeight: 1.65, margin: "0 0 28px" }}>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.65, margin: "0 0 28px" }}>
               Thanks for your patience and trust in Tendr. 🙏
             </p>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -164,7 +164,7 @@ const PaymentProcessingPage = () => {
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 48, marginBottom: 16, animation: "pulse 1.5s infinite" }}>⏳</div>
           <h2 style={{ fontSize: 20, fontWeight: 700, color: "#2C1A0E", margin: "0 0 8px" }}>Opening secure payment…</h2>
-          <p style={{ fontSize: 14, color: "#9B7450" }}>Please don't close this window.</p>
+          <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>Please don't close this window.</p>
           {isTestMode && <p style={{ fontSize: 12, color: "#C9A84C", marginTop: 8, fontWeight: 600 }}>Test mode — no real money charged</p>}
         </div>
       </div>

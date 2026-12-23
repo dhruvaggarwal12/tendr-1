@@ -186,7 +186,7 @@ export default function ArtistListingsPage() {
           <div style={{ position: 'relative', display: 'inline-block' }}>
             <button
               onClick={() => setCityDropdownOpen(o => !o)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 11px', borderRadius: 100, border: `1.5px solid ${cityFilter ? info.color : 'rgba(196,122,46,0.25)'}`, background: cityFilter ? info.bg : '#fff', color: cityFilter ? info.color : '#7A5535', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: font }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 11px', borderRadius: 100, border: `1.5px solid ${cityFilter ? info.color : 'rgba(196,122,46,0.25)'}`, background: cityFilter ? info.bg : '#fff', color: cityFilter ? info.color : '#6B3A1F', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: font }}
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               {cityFilter || 'All cities'}
@@ -215,13 +215,13 @@ export default function ArtistListingsPage() {
         {/* Carousel area */}
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '80px 24px' }}>
-            <div style={{ textAlign: 'center', color: '#9B7450' }}>
+            <div style={{ textAlign: 'center', color: 'rgba(107, 58, 31, 0.7)' }}>
               <div style={{ fontSize: 36, marginBottom: 12 }}>🎭</div>
               <div style={{ fontSize: 14, fontWeight: 600 }}>Finding artists…</div>
             </div>
           </div>
         ) : vendors.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 24px', color: '#9B7450' }}>
+          <div style={{ textAlign: 'center', padding: '80px 24px', color: 'rgba(107, 58, 31, 0.7)' }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}>{activeType.emoji}</div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#2C1A0E', marginBottom: 8 }}>No {activeType.label}s listed yet</div>
             <div style={{ fontSize: 13, marginBottom: 24 }}>We're onboarding artists in your city. Check back soon!</div>
@@ -309,13 +309,13 @@ export default function ArtistListingsPage() {
                   {vendor?.name || 'Artist'}
                 </div>
                 {vendor?.location && (
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 4, fontSize: 11.5, fontWeight: 600, color: '#9B7450' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 4, fontSize: 11.5, fontWeight: 600, color: 'rgba(107, 58, 31, 0.7)' }}>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     Based in {vendor.location}
                   </div>
                 )}
                 {vendor?.tagline && (
-                  <div style={{ fontSize: 12, color: '#5a3a1a', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vendor.tagline}</div>
+                  <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vendor.tagline}</div>
                 )}
 
                 {/* Stats row */}
@@ -324,11 +324,11 @@ export default function ArtistListingsPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                       <span style={{ color: '#F59E0B', fontSize: 14 }}>★</span>
                       <span style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E' }}>{rating}</span>
-                      {vendor.reviewCount > 0 && <span style={{ fontSize: 12, color: '#9B7450' }}>({vendor.reviewCount})</span>}
+                      {vendor.reviewCount > 0 && <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>({vendor.reviewCount})</span>}
                     </div>
                   )}
                   {vendor?.totalEventsCompleted > 0 && (
-                    <div style={{ fontSize: 12.5, color: '#9B7450' }}>
+                    <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>
                       🎪 {vendor.totalEventsCompleted} events done
                     </div>
                   )}
@@ -342,7 +342,7 @@ export default function ArtistListingsPage() {
                 {/* Description — hidden once a tagline already summarises the
                     act, to save the vertical space this card is tight on. */}
                 {vendor?.description && !vendor?.tagline && (
-                  <p style={{ fontSize: 12, color: '#5a3a1a', lineHeight: 1.45, margin: '0 0 10px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  <p style={{ fontSize: 12, color: '#6B3A1F', lineHeight: 1.45, margin: '0 0 10px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                     {vendor.description}
                   </p>
                 )}
@@ -431,11 +431,11 @@ export default function ArtistListingsPage() {
               <div>
                 <div style={{ fontSize: 11, fontWeight: 700, color: info.color, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>Book Artist</div>
                 <div style={{ fontSize: 19, fontWeight: 800, color: '#2C1A0E', lineHeight: 1.2 }}>{vendor.name}</div>
-                <div style={{ fontSize: 12.5, color: '#9B7450', marginTop: 3 }}>
+                <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)', marginTop: 3 }}>
                   {activeType.label}{vendor.location && <> · based in <strong style={{ color: '#2C1A0E' }}>{vendor.location}</strong></>} · How would you like to proceed?
                 </div>
               </div>
-              <button onClick={() => setShowBookModal(false)} style={{ background: 'rgba(196,122,46,0.08)', border: 'none', cursor: 'pointer', borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: '#9B7450', flexShrink: 0 }}>✕</button>
+              <button onClick={() => setShowBookModal(false)} style={{ background: 'rgba(196,122,46,0.08)', border: 'none', cursor: 'pointer', borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', flexShrink: 0 }}>✕</button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -447,7 +447,7 @@ export default function ArtistListingsPage() {
                 <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(196,122,46,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>💬</div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E', marginBottom: 3 }}>Chat with Artist</div>
-                  <div style={{ fontSize: 12, color: '#9B7450', lineHeight: 1.4 }}>Discuss details, availability and pricing. Finalize and pay after approval.</div>
+                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', lineHeight: 1.4 }}>Discuss details, availability and pricing. Finalize and pay after approval.</div>
                 </div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -460,7 +460,7 @@ export default function ArtistListingsPage() {
                 <div style={{ width: 42, height: 42, borderRadius: 12, background: `linear-gradient(135deg,${info.color},${info.color}88)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>⚡</div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E', marginBottom: 3 }}>Book Directly</div>
-                  <div style={{ fontSize: 12, color: '#9B7450', lineHeight: 1.4 }}>Add to your booking and proceed to payment. Confirmed within hours.</div>
+                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', lineHeight: 1.4 }}>Add to your booking and proceed to payment. Confirmed within hours.</div>
                 </div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -482,10 +482,10 @@ export default function ArtistListingsPage() {
             <div style={{ textAlign: 'center', marginBottom: 22 }}>
               <div style={{ fontSize: 36, marginBottom: 10 }}>📋</div>
               <div style={{ fontSize: 18, fontWeight: 800, color: '#2C1A0E', marginBottom: 5 }}>Artist Booking Terms</div>
-              <div style={{ fontSize: 12.5, color: '#9B7450' }}>Please review before proceeding</div>
+              <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>Please review before proceeding</div>
             </div>
 
-            <div style={{ background: '#FDFAF5', borderRadius: 14, padding: '16px 18px', marginBottom: 18, fontSize: 12.5, color: '#5a3a1a', lineHeight: 1.6 }}>
+            <div style={{ background: '#FDFAF5', borderRadius: 14, padding: '16px 18px', marginBottom: 18, fontSize: 12.5, color: '#6B3A1F', lineHeight: 1.6 }}>
               {[
                 'By booking, you are requesting this artist through Tendr\'s platform.',
                 'Final pricing and availability will be confirmed by our team within 2–4 hours.',
@@ -503,14 +503,14 @@ export default function ArtistListingsPage() {
             <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 20, cursor: 'pointer' }}>
               <input type="checkbox" checked={tcChecked} onChange={e => setTCChecked(e.target.checked)}
                 style={{ width: 17, height: 17, accentColor: gold, marginTop: 2, flexShrink: 0, cursor: 'pointer' }} />
-              <span style={{ fontSize: 12.5, color: '#5a3a1a', lineHeight: 1.45 }}>
+              <span style={{ fontSize: 12.5, color: '#6B3A1F', lineHeight: 1.45 }}>
                 I have read and agree to the artist booking terms and conditions.
               </span>
             </label>
 
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setShowTCModal(false)}
-                style={{ flex: 1, padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', color: '#9B7450', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
+                style={{ flex: 1, padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
                 Back
               </button>
               <button

@@ -124,7 +124,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
       </div>
 
       {/* Slot label header */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginBottom: 8, fontSize: 10, color: "#9B7450", fontWeight: 600 }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginBottom: 8, fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>
         <span style={{ display: "flex", alignItems: "center", gap: 3 }}>
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#C47A2E", display: "inline-block" }} /> AM
         </span>
@@ -136,7 +136,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
       {/* Day headers */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 3, marginBottom: 4 }}>
         {DAY_NAMES.map(d => (
-          <div key={d} style={{ textAlign: "center", fontSize: 10, fontWeight: 700, color: "#9B7450" }}>{d}</div>
+          <div key={d} style={{ textAlign: "center", fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)" }}>{d}</div>
         ))}
       </div>
 
@@ -189,7 +189,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
       </div>
 
       {/* Legend */}
-      <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 12, fontSize: 11, color: "#9B7450", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 12, fontSize: 11, color: "rgba(107, 58, 31, 0.7)", flexWrap: "wrap" }}>
         {[
           { color: "#22c55e", label: "Available" },
           { color: "#f59e0b", label: "Held (pending payment)" },
@@ -215,7 +215,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
       </div>
 
       {isVendorView && (
-        <p style={{ fontSize: 11, color: "#9B7450", marginTop: 8, fontStyle: "italic" }}>
+        <p style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 8, fontStyle: "italic" }}>
           Tap any dot to toggle your availability for that slot.
         </p>
       )}

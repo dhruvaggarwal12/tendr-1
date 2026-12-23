@@ -54,7 +54,7 @@ const InvitationFlyerPicker = () => {
         <div style={{ textAlign: "center", marginBottom: 32 }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 10 }}>Tendr Invitation Studio</p>
           <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", fontWeight: 900, color: "#2C1A0E", letterSpacing: "-0.02em", margin: "0 0 12px" }}>A design studio, built into Tendr</h1>
-          <p style={{ fontSize: 15, color: "#9B7450", maxWidth: 560, margin: "0 auto" }}>95 art-directed invitation flyers — 5 for every occasion, from Birthday to Diwali to Wedding — each Tendr-branded, personalisable, and ready to share as a live RSVP link, a WhatsApp image, an Instagram Story or a print-ready PDF.</p>
+          <p style={{ fontSize: 15, color: "rgba(107, 58, 31, 0.7)", maxWidth: 560, margin: "0 auto" }}>95 art-directed invitation flyers — 5 for every occasion, from Birthday to Diwali to Wedding — each Tendr-branded, personalisable, and ready to share as a live RSVP link, a WhatsApp image, an Instagram Story or a print-ready PDF.</p>
           <div style={{ width: 48, height: 3, background: "linear-gradient(90deg,#C47A2E,#CCAB4A)", borderRadius: 100, margin: "16px auto 0" }} />
         </div>
 
@@ -66,7 +66,7 @@ const InvitationFlyerPicker = () => {
 
         <div style={{ textAlign: "center" }}>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C47A2E", marginBottom: 6 }}>Or start from a Tendr design</p>
-          <p style={{ fontSize: 13.5, color: "#9B7450", marginBottom: 22 }}>5 signature templates, fully editable, ready to share.</p>
+          <p style={{ fontSize: 13.5, color: "rgba(107, 58, 31, 0.7)", marginBottom: 22 }}>5 signature templates, fully editable, ready to share.</p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             {FLYER_TEMPLATES.map(t => (
               <button key={t.id} onClick={() => navigate(`/invitation/customize?template=${t.id}`)}
@@ -80,7 +80,7 @@ const InvitationFlyerPicker = () => {
 
         <div style={{ textAlign: "center", marginTop: 30 }}>
           <button onClick={() => navigate("/invitation/customize")}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#9B7450", fontSize: 13, fontWeight: 600, fontFamily: font, textDecoration: "underline", textUnderlineOffset: 3 }}>
+            style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, fontFamily: font, textDecoration: "underline", textUnderlineOffset: 3 }}>
             Skip — start with a blank design
           </button>
         </div>

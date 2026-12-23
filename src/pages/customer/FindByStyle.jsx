@@ -194,7 +194,7 @@ export default function FindByStyle() {
           <h1 className="fbs-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 'clamp(2.6rem,6vw,4rem)', fontWeight: 300, color: '#2C1A0E', margin: '0 0 16px', lineHeight: 1.05 }}>
             Upload a photo,<br /><em style={{ color: '#C47A2E', fontStyle: 'italic' }}>find the vendor</em>
           </h1>
-          <p className="fbs-in-2" style={{ fontSize: 15, color: '#7A5535', margin: '0 auto', lineHeight: 1.65, maxWidth: 400 }}>
+          <p className="fbs-in-2" style={{ fontSize: 15, color: '#6B3A1F', margin: '0 auto', lineHeight: 1.65, maxWidth: 400 }}>
             See a decoration style you love? Upload the photo and we'll match you with vendors whose work looks closest to it.
           </p>
         </div>
@@ -233,7 +233,7 @@ export default function FindByStyle() {
             <div style={{ fontSize: 18, fontWeight: 700, color: '#2C1A0E', marginBottom: 8 }}>
               {dragging ? 'Drop it here' : 'Drop a photo here'}
             </div>
-            <div style={{ fontSize: 13, color: '#9B7450', marginBottom: 16 }}>or click to browse · JPG, PNG, WebP</div>
+            <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 16 }}>or click to browse · JPG, PNG, WebP</div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 100, background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: '#fff', fontSize: 13, fontWeight: 700 }}>
               Choose Photo
             </div>
@@ -288,7 +288,7 @@ export default function FindByStyle() {
             <div style={{ fontSize: 16, fontWeight: 600, color: '#2C1A0E', marginBottom: 8, fontFamily: "'Cormorant Garamond', serif" }}>
               This feature is being set up
             </div>
-            <div style={{ fontSize: 13, color: '#9B7450', lineHeight: 1.6, maxWidth: 320, margin: '0 auto 20px' }}>
+            <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', lineHeight: 1.6, maxWidth: 320, margin: '0 auto 20px' }}>
               Photo-based vendor matching is coming soon. In the meantime, browse our decorators directly.
             </div>
             <button
@@ -312,7 +312,7 @@ export default function FindByStyle() {
         {/* Results */}
         {results && !loading && (
           <>
-            <p style={{ fontSize: 13, color: '#9B7450', marginBottom: 16, fontWeight: 600 }}>
+            <p style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 16, fontWeight: 600 }}>
               {displayedItems.length === 0
                 ? 'No matches found yet — vendors need to upload portfolio photos first.'
                 : results.fallback
@@ -335,7 +335,7 @@ export default function FindByStyle() {
                     <div style={{ fontSize: 14, fontWeight: 700, color: '#2C1A0E', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {r.vendor.name}
                     </div>
-                    <div style={{ fontSize: 11, color: '#9B7450', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {r.vendor.serviceType}{r.vendor.city ? ` · ${r.vendor.city}` : ''}
                     </div>
                     <button
@@ -422,9 +422,9 @@ export default function FindByStyle() {
 
                 {/* Stats pills */}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-                  {city && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#7A5535', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{city}</div>}
-                  {v.yearsOfExperience > 0 && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#7A5535', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{v.yearsOfExperience}y experience</div>}
-                  {v.teamSize > 0 && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#7A5535', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team of {v.teamSize}</div>}
+                  {city && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{city}</div>}
+                  {v.yearsOfExperience > 0 && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{v.yearsOfExperience}y experience</div>}
+                  {v.teamSize > 0 && <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 20, padding: '5px 12px', border: '1px solid rgba(196,122,46,0.12)' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team of {v.teamSize}</div>}
                 </div>
 
                 {/* About */}
@@ -434,7 +434,7 @@ export default function FindByStyle() {
                   v.locations?.length > 0    && { label: 'Serves',            value: v.locations.join(', ') },
                 ].filter(Boolean).length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <p style={{ fontSize: 11, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 10px' }}>About</p>
+                    <p style={{ fontSize: 11, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 10px' }}>About</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                       {[
                         v.totalEventsCompleted > 0 && { label: 'Events completed', value: v.totalEventsCompleted },
@@ -442,7 +442,7 @@ export default function FindByStyle() {
                         v.locations?.length > 0    && { label: 'Serves',            value: v.locations.join(', ') },
                       ].filter(Boolean).map(({ label, value }) => (
                         <div key={label} style={{ background: 'rgba(196,122,46,0.05)', borderRadius: 10, padding: '8px 12px', border: '1px solid rgba(196,122,46,0.1)' }}>
-                          <div style={{ fontSize: 10, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 3 }}>{label}</div>
+                          <div style={{ fontSize: 10, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 3 }}>{label}</div>
                           <div style={{ fontSize: 13, fontWeight: 600, color: '#2C1A0E' }}>{value}</div>
                         </div>
                       ))}

@@ -699,10 +699,10 @@ export default function CustomerDashboard() {
             <h2 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: "0 0 3px", letterSpacing: "-0.01em" }}>{user?.name || "Customer"}</h2>
             <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
               {user?.phoneNumber && (
-                <span style={{ fontSize: 12, color: "#9B7450", display: "inline-flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>{user.phoneNumber}</span>
+                <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", display: "inline-flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>{user.phoneNumber}</span>
               )}
               {user?.email && (
-                <span style={{ fontSize: 12, color: "#9B7450", display: "inline-flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{user.email}</span>
+                <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", display: "inline-flex", alignItems: "center", gap: 4 }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{user.email}</span>
               )}
             </div>
             {!user?.professional?.type && (
@@ -725,7 +725,7 @@ export default function CustomerDashboard() {
             ].map(({ label, val }) => (
               <div key={label} style={{ textAlign: "center", background: "rgba(196,122,46,0.07)", borderRadius: 12, padding: "10px 18px", border: "1px solid rgba(196,122,46,0.15)" }}>
                 <div style={{ fontSize: 22, fontWeight: 800, color: "#C47A2E" }}>{val}</div>
-                <div style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{label}</div>
+                <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{label}</div>
               </div>
             ))}
             </div>{/* end stats flex */}
@@ -738,7 +738,7 @@ export default function CustomerDashboard() {
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:14, flexWrap:"wrap", gap:8 }}>
             <div>
               <div style={{ fontSize:13, fontWeight:800, color:"#2C1A0E", letterSpacing:"-0.01em" }}>My Upcoming Events</div>
-              <div style={{ fontSize:11, color:"#9B7450", marginTop:2 }}>Save events to get vendor suggestions &amp; reminders at 30, 14 and 7 days before</div>
+              <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", marginTop:2 }}>Save events to get vendor suggestions &amp; reminders at 30, 14 and 7 days before</div>
             </div>
             <button onClick={() => setShowAddEvent(v => !v)}
               style={{ fontSize:12, fontWeight:700, color:"#fff", background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", border:"none", borderRadius:8, padding:"8px 16px", cursor:"pointer", fontFamily:font }}>
@@ -751,7 +751,7 @@ export default function CustomerDashboard() {
             <div style={{ background:"rgba(196,122,46,0.05)", borderRadius:10, border:"1px solid rgba(196,122,46,0.15)", padding:"14px 16px", marginBottom:14 }}>
               <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
                 <div style={{ flex:"1 1 180px" }}>
-                  <div style={{ fontSize:11, fontWeight:600, color:"#9B7450", marginBottom:4 }}>Occasion *</div>
+                  <div style={{ fontSize:11, fontWeight:600, color:"rgba(107, 58, 31, 0.7)", marginBottom:4 }}>Occasion *</div>
                   <select value={newEvent.occasion} onChange={e => setNewEvent(p => ({...p, occasion:e.target.value}))}
                     style={{ width:"100%", padding:"8px 10px", borderRadius:8, border:"1px solid rgba(196,122,46,0.3)", background:"#fff", fontFamily:font, fontSize:13, color:"#2C1A0E" }}>
                     <option value="">Select occasion</option>
@@ -759,19 +759,19 @@ export default function CustomerDashboard() {
                   </select>
                 </div>
                 <div style={{ flex:"1 1 160px" }}>
-                  <div style={{ fontSize:11, fontWeight:600, color:"#9B7450", marginBottom:4 }}>Date *</div>
+                  <div style={{ fontSize:11, fontWeight:600, color:"rgba(107, 58, 31, 0.7)", marginBottom:4 }}>Date *</div>
                   <input type="date" value={newEvent.date} onChange={e => setNewEvent(p => ({...p, date:e.target.value}))}
                     min={new Date().toISOString().slice(0,10)}
                     style={{ width:"100%", padding:"8px 10px", borderRadius:8, border:"1px solid rgba(196,122,46,0.3)", fontFamily:font, fontSize:13, color:"#2C1A0E" }} />
                 </div>
                 <div style={{ flex:"1 1 160px" }}>
-                  <div style={{ fontSize:11, fontWeight:600, color:"#9B7450", marginBottom:4 }}>Who's it for? <span style={{ fontWeight:400 }}>(optional)</span></div>
+                  <div style={{ fontSize:11, fontWeight:600, color:"rgba(107, 58, 31, 0.7)", marginBottom:4 }}>Who's it for? <span style={{ fontWeight:400 }}>(optional)</span></div>
                   <input type="text" value={newEvent.personName} onChange={e => setNewEvent(p => ({...p, personName:e.target.value}))}
                     placeholder="e.g. Maa, Rahul…"
                     style={{ width:"100%", padding:"8px 10px", borderRadius:8, border:"1px solid rgba(196,122,46,0.3)", fontFamily:font, fontSize:13, color:"#2C1A0E", boxSizing:"border-box" }} />
                 </div>
                 <div style={{ flex:"1 1 120px" }}>
-                  <div style={{ fontSize:11, fontWeight:600, color:"#9B7450", marginBottom:4 }}>Guests <span style={{ fontWeight:400 }}>(optional)</span></div>
+                  <div style={{ fontSize:11, fontWeight:600, color:"rgba(107, 58, 31, 0.7)", marginBottom:4 }}>Guests <span style={{ fontWeight:400 }}>(optional)</span></div>
                   <input type="number" value={newEvent.guestCount} onChange={e => setNewEvent(p => ({...p, guestCount:e.target.value}))}
                     placeholder="e.g. 50"
                     style={{ width:"100%", padding:"8px 10px", borderRadius:8, border:"1px solid rgba(196,122,46,0.3)", fontFamily:font, fontSize:13, color:"#2C1A0E", boxSizing:"border-box" }} />
@@ -786,7 +786,7 @@ export default function CustomerDashboard() {
 
           {/* Event countdown cards */}
           {plannedEvents.length === 0 ? (
-            <div style={{ textAlign:"center", padding:"20px 0", color:"#9B7450", fontSize:12 }}>
+            <div style={{ textAlign:"center", padding:"20px 0", color:"rgba(107, 58, 31, 0.7)", fontSize:12 }}>
               No upcoming events saved yet. Add one to get reminders and vendor suggestions.
             </div>
           ) : (
@@ -818,13 +818,13 @@ export default function CustomerDashboard() {
                     </div>
 
                     {!isEditing ? (<>
-                      <div style={{ fontSize:11, fontWeight:700, color:urgent?"#C47A2E":"#9B7450", textTransform:"uppercase", letterSpacing:"0.07em" }}>
+                      <div style={{ fontSize:11, fontWeight:700, color:urgent?"#C47A2E":"rgba(107, 58, 31, 0.7)", textTransform:"uppercase", letterSpacing:"0.07em" }}>
                         {past ? "Past" : days === 0 ? "Today!" : `${days} day${days>1?"s":""} away`}
                       </div>
                       <div style={{ fontSize:16, fontWeight:800, color:"#2C1A0E" }}>{ev.occasion}{ev.personName ? ` · ${ev.personName}` : ""}</div>
                       <div style={{ display:"flex", gap:8, flexWrap:"wrap", alignItems:"center" }}>
                         <span style={{ fontSize:12, color:"#B8A090" }}>{new Date(ev.date.slice(0,10)+"T00:00:00").toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
-                        {ev.guestCount && <span style={{ fontSize:11, color:"#9B7450", background:"rgba(196,122,46,0.08)", padding:"2px 8px", borderRadius:20 }}>👥 {ev.guestCount} guests</span>}
+                        {ev.guestCount && <span style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", background:"rgba(196,122,46,0.08)", padding:"2px 8px", borderRadius:20 }}>👥 {ev.guestCount} guests</span>}
                       </div>
                     </>) : (
                       <div style={{ display:"flex", flexDirection:"column", gap:8, paddingTop:4 }}>
@@ -844,7 +844,7 @@ export default function CustomerDashboard() {
                           <button onClick={() => handleEditPlannedEvent(ev._id)}
                             style={{ flex:1, padding:"8px 0", borderRadius:8, border:"none", background:"#C47A2E", color:"#fff", fontFamily:font, fontSize:12, fontWeight:700, cursor:"pointer" }}>Save</button>
                           <button onClick={() => { setEditingEvent(null); setEditFields({}); }}
-                            style={{ flex:1, padding:"8px 0", borderRadius:8, border:"1px solid rgba(196,122,46,0.2)", background:"transparent", color:"#9B7450", fontFamily:font, fontSize:12, fontWeight:600, cursor:"pointer" }}>Cancel</button>
+                            style={{ flex:1, padding:"8px 0", borderRadius:8, border:"1px solid rgba(196,122,46,0.2)", background:"transparent", color:"rgba(107, 58, 31, 0.7)", fontFamily:font, fontSize:12, fontWeight:600, cursor:"pointer" }}>Cancel</button>
                         </div>
                       </div>
                     )}
@@ -868,7 +868,7 @@ export default function CustomerDashboard() {
                               <span style={{ fontSize:16 }}>🔁</span>
                               <div>
                                 <div>Book Past Vendors</div>
-                                {!hasPastVendors && <div style={{ fontSize:11, color:"#9B7450", fontWeight:400 }}>No past vendors yet</div>}
+                                {!hasPastVendors && <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", fontWeight:400 }}>No past vendors yet</div>}
                               </div>
                             </button>
                             <button
@@ -877,7 +877,7 @@ export default function CustomerDashboard() {
                               <span style={{ fontSize:16 }}>🔍</span>
                               <div>
                                 <div>{hubRoute ? `Open ${ev.occasion} Hub` : "Browse Vendors"}</div>
-                                <div style={{ fontSize:11, color:"#9B7450", fontWeight:400 }}>{hubRoute ? "Games, tools & planning" : "Browse all vendors"}</div>
+                                <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", fontWeight:400 }}>{hubRoute ? "Games, tools & planning" : "Browse all vendors"}</div>
                               </div>
                             </button>
                             <button
@@ -886,7 +886,7 @@ export default function CustomerDashboard() {
                               <span style={{ fontSize:16 }}>✨</span>
                               <div>
                                 <div>Plan from Scratch</div>
-                                <div style={{ fontSize:11, color:"#9B7450", fontWeight:400 }}>Start fresh with AI planning</div>
+                                <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", fontWeight:400 }}>Start fresh with AI planning</div>
                               </div>
                             </button>
                           </div>
@@ -914,9 +914,9 @@ export default function CustomerDashboard() {
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:18 }}>
                   <div>
                     <div style={{ fontSize:17, fontWeight:700, color:"#2C1A0E" }}>Past {occasion} Vendors</div>
-                    <div style={{ fontSize:12, color:"#9B7450", marginTop:2 }}>From your previous {occasion.toLowerCase()} events</div>
+                    <div style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", marginTop:2 }}>From your previous {occasion.toLowerCase()} events</div>
                   </div>
-                  <button onClick={() => setShowPastVendors(null)} style={{ background:"none", border:"none", fontSize:22, color:"#9B7450", cursor:"pointer", flexShrink:0 }}>✕</button>
+                  <button onClick={() => setShowPastVendors(null)} style={{ background:"none", border:"none", fontSize:22, color:"rgba(107, 58, 31, 0.7)", cursor:"pointer", flexShrink:0 }}>✕</button>
                 </div>
                 <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
                   {plansToShow.map((p, pi) => {
@@ -926,9 +926,9 @@ export default function CustomerDashboard() {
                         {/* Event context chips — only show fields that exist */}
                         {(p.guests || p.location || p.theme) && (
                           <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:12 }}>
-                            {p.guests   && <span style={{ fontSize:11, fontWeight:500, color:"#7A5535", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>👥 {p.guests} guests</span>}
-                            {p.location && <span style={{ fontSize:11, fontWeight:500, color:"#7A5535", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>📍 {p.location}</span>}
-                            {p.theme    && <span style={{ fontSize:11, fontWeight:500, color:"#7A5535", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>🎨 {p.theme}</span>}
+                            {p.guests   && <span style={{ fontSize:11, fontWeight:500, color:"#6B3A1F", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>👥 {p.guests} guests</span>}
+                            {p.location && <span style={{ fontSize:11, fontWeight:500, color:"#6B3A1F", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>📍 {p.location}</span>}
+                            {p.theme    && <span style={{ fontSize:11, fontWeight:500, color:"#6B3A1F", background:"rgba(196,122,46,0.1)", padding:"3px 8px", borderRadius:20 }}>🎨 {p.theme}</span>}
                           </div>
                         )}
                         {/* Vendor rows */}
@@ -937,7 +937,7 @@ export default function CustomerDashboard() {
                             <div key={vi} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
                               <div style={{ flex:1, minWidth:0 }}>
                                 <div style={{ fontSize:13, fontWeight:600, color:"#2C1A0E", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{v.name || "Vendor"}</div>
-                                <div style={{ fontSize:11, color:"#9B7450" }}>{cat}</div>
+                                <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)" }}>{cat}</div>
                               </div>
                               <button onClick={() => { setShowPastVendors(null); openVendorQV(v._id); }}
                                 style={{ fontSize:11, fontWeight:600, padding:"6px 12px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", cursor:"pointer", fontFamily:font, whiteSpace:"nowrap", flexShrink:0 }}>
@@ -963,7 +963,7 @@ export default function CustomerDashboard() {
               style={{ background:"#FFFCF5", width:"100%", maxWidth:420, height:"100%", overflowY:"auto", boxShadow:"-8px 0 40px rgba(44,26,14,0.2)", display:"flex", flexDirection:"column" }}>
 
               {vendorQvLoading ? (
-                <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", color:"#9B7450", fontSize:14 }}>Loading…</div>
+                <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", color:"rgba(107, 58, 31, 0.7)", fontSize:14 }}>Loading…</div>
               ) : vendorQuickView && (() => {
                 const v = vendorQuickView;
                 const photo = v.portfolioPhotos?.[0] || v.coverPhoto || null;
@@ -988,7 +988,7 @@ export default function CustomerDashboard() {
                     <div style={{ padding:"18px 20px", flex:1, display:"flex", flexDirection:"column", gap:10 }}>
                       <div>
                         <div style={{ fontSize:20, fontWeight:800, color:"#2C1A0E", lineHeight:1.2 }}>{v.name}</div>
-                        <div style={{ fontSize:13, color:"#9B7450", marginTop:4 }}>{v.serviceType}</div>
+                        <div style={{ fontSize:13, color:"rgba(107, 58, 31, 0.7)", marginTop:4 }}>{v.serviceType}</div>
                       </div>
 
                       <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
@@ -998,19 +998,19 @@ export default function CustomerDashboard() {
                           </span>
                         )}
                         {(v.city || v.address?.city || v.locations?.[0]) && (
-                          <span style={{ fontSize:12, color:"#9B7450", background:"rgba(196,122,46,0.05)", borderRadius:100, padding:"4px 12px", border:"1px solid rgba(196,122,46,0.12)" }}>
+                          <span style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", background:"rgba(196,122,46,0.05)", borderRadius:100, padding:"4px 12px", border:"1px solid rgba(196,122,46,0.12)" }}>
                             📍 {v.city || v.address?.city || v.locations?.[0]}
                           </span>
                         )}
                         {v.avgReviewScore > 0 && (
-                          <span style={{ fontSize:12, color:"#9B7450", background:"rgba(196,122,46,0.05)", borderRadius:100, padding:"4px 12px", border:"1px solid rgba(196,122,46,0.12)" }}>
+                          <span style={{ fontSize:12, color:"rgba(107, 58, 31, 0.7)", background:"rgba(196,122,46,0.05)", borderRadius:100, padding:"4px 12px", border:"1px solid rgba(196,122,46,0.12)" }}>
                             ⭐ {v.avgReviewScore.toFixed(1)}
                           </span>
                         )}
                       </div>
 
                       {v.description && (
-                        <p style={{ fontSize:13, color:"#5a3a1a", lineHeight:1.6, margin:0 }}>{v.description.slice(0,200)}{v.description.length > 200 ? "…" : ""}</p>
+                        <p style={{ fontSize:13, color:"#6B3A1F", lineHeight:1.6, margin:0 }}>{v.description.slice(0,200)}{v.description.length > 200 ? "…" : ""}</p>
                       )}
 
                       {/* Portfolio thumbnails */}
@@ -1040,7 +1040,7 @@ export default function CustomerDashboard() {
                         </button>
                         <button
                           onClick={() => { setVendorQuickView(null); navigate(`/vendor/${v._id}`); }}
-                          style={{ width:"100%", padding:"11px", borderRadius:12, border:"1px solid rgba(196,122,46,0.2)", background:"transparent", color:"#9B7450", fontSize:13, fontWeight:600, fontFamily:font, cursor:"pointer" }}>
+                          style={{ width:"100%", padding:"11px", borderRadius:12, border:"1px solid rgba(196,122,46,0.2)", background:"transparent", color:"rgba(107, 58, 31, 0.7)", fontSize:13, fontWeight:600, fontFamily:font, cursor:"pointer" }}>
                           View Full Profile →
                         </button>
                       </div>
@@ -1057,7 +1057,7 @@ export default function CustomerDashboard() {
           const formatted = myReferralCode.loading ? "…" : myReferralCode.formatted;
           const tier = referralWallet?.tier || "none";
           const tierLabel = { none: "Unrated", starter: "Starter", achiever: "Achiever", pro: "Pro", champion: "Champion" }[tier];
-          const tierColor = { none: "#9B7450", starter: "#C47A2E", achiever: "#0EA5E9", pro: "#7C3AED", champion: "#D4AF37" }[tier];
+          const tierColor = { none: "rgba(107, 58, 31, 0.7)", starter: "#C47A2E", achiever: "#0EA5E9", pro: "#7C3AED", champion: "#D4AF37" }[tier];
           const LADDER = [200, 400, 600, 800, 1000];
           const rungIdx = Math.max(0, ["none", "starter", "achiever", "pro", "champion"].indexOf(tier));
           const nextSuggestion = referralWallet?.progress?.suggestions?.[0];
@@ -1246,7 +1246,7 @@ export default function CustomerDashboard() {
                 <button onClick={() => setWithdrawModalOpen(false)} aria-label="Close"
                   style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(196,122,46,0.1)", color: "#6B3A1F", fontSize: 14, cursor: "pointer" }}>✕</button>
               </div>
-              <p style={{ fontSize: 12.5, color: "#9B7450", margin: "0 0 18px", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 18px", lineHeight: 1.5 }}>
                 Available balance: <strong style={{ color: "#2C1A0E" }}>₹{(referralWallet?.balance || 0).toLocaleString("en-IN")}</strong>. Minimum withdrawal ₹200, paid by UPI.
               </p>
 
@@ -1254,7 +1254,7 @@ export default function CustomerDashboard() {
                 <div style={{ textAlign: "center", padding: "20px 0" }}>
                   <div style={{ fontSize: 32, marginBottom: 10 }}>⏳</div>
                   <p style={{ fontSize: 13.5, fontWeight: 700, color: "#2C1A0E", margin: "0 0 4px" }}>Request already in progress</p>
-                  <p style={{ fontSize: 12, color: "#9B7450", margin: 0 }}>We'll update the status here once it's processed.</p>
+                  <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>We'll update the status here once it's processed.</p>
                 </div>
               ) : (
                 <>
@@ -1304,10 +1304,10 @@ export default function CustomerDashboard() {
 
               {payouts && payouts.length > 0 && (
                 <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid rgba(196,122,46,0.12)" }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>History</p>
+                  <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>History</p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                     {payouts.map(p => {
-                      const statusColor = { pending: "#C47A2E", approved: "#0EA5E9", processing: "#0EA5E9", paid: "#16A34A", rejected: "#DC2626", failed: "#DC2626" }[p.status] || "#9B7450";
+                      const statusColor = { pending: "#C47A2E", approved: "#0EA5E9", processing: "#0EA5E9", paid: "#16A34A", rejected: "#DC2626", failed: "#DC2626" }[p.status] || "rgba(107, 58, 31, 0.7)";
                       return (
                         <div key={p._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", borderRadius: 9, background: "#fff", border: "1px solid rgba(196,122,46,0.12)" }}>
                           <span style={{ fontSize: 12.5, fontWeight: 700, color: "#2C1A0E" }}>₹{p.amount.toLocaleString("en-IN")}</span>
@@ -1326,7 +1326,7 @@ export default function CustomerDashboard() {
         {activeTab === "Party Hub" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {myParties === null ? (
-              <div style={{ textAlign: "center", padding: "40px", color: "#9B7450" }}>Loading…</div>
+              <div style={{ textAlign: "center", padding: "40px", color: "rgba(107, 58, 31, 0.7)" }}>Loading…</div>
             ) : myParties.length === 0 ? (
               <EmptyState
                 icon="🎉"
@@ -1336,7 +1336,7 @@ export default function CustomerDashboard() {
               />
             ) : (
               myParties.map(p => {
-                const statusColor = { upcoming: "#C47A2E", live: "#16A34A", completed: "#9B7450" }[p.status] || "#9B7450";
+                const statusColor = { upcoming: "#C47A2E", live: "#16A34A", completed: "rgba(107, 58, 31, 0.7)" }[p.status] || "rgba(107, 58, 31, 0.7)";
                 return (
                   <div key={p._id} style={{ background: "#fff", borderRadius: 16, border: "1px solid rgba(196,122,46,0.15)", padding: "16px 18px", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
                     <div style={{ fontSize: 28, flexShrink: 0 }}>🎉</div>
@@ -1345,7 +1345,7 @@ export default function CustomerDashboard() {
                         <span style={{ fontSize: 14.5, fontWeight: 700, color: "#2C1A0E" }}>{p.eventName || "My House Party"}</span>
                         <span style={{ fontSize: 9.5, fontWeight: 800, color: statusColor, background: `${statusColor}18`, border: `1px solid ${statusColor}44`, borderRadius: 100, padding: "2px 8px", textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</span>
                       </div>
-                      <div style={{ fontSize: 12, color: "#9B7450" }}>
+                      <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                         {[p.eventDate, p.venue].filter(Boolean).join(" · ") || "No date or venue added yet"}
                       </div>
                     </div>
@@ -1376,7 +1376,7 @@ export default function CustomerDashboard() {
         {activeTab === "Guest List" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {myInvites === null ? (
-              <div style={{ textAlign: "center", padding: "40px", color: "#9B7450" }}>Loading…</div>
+              <div style={{ textAlign: "center", padding: "40px", color: "rgba(107, 58, 31, 0.7)" }}>Loading…</div>
             ) : myInvites.length === 0 ? (
               <EmptyState
                 icon="📋"
@@ -1394,7 +1394,7 @@ export default function CustomerDashboard() {
                       <div style={{ fontSize: 28, flexShrink: 0 }}>📋</div>
                       <div style={{ flex: 1, minWidth: 160 }}>
                         <div style={{ fontSize: 14.5, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>{invite.partyName}</div>
-                        <div style={{ fontSize: 12, color: "#9B7450" }}>
+                        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                           {yes.length} attending · {totalHeadcount} {totalHeadcount === 1 ? "person" : "people"} total
                         </div>
                       </div>
@@ -1403,29 +1403,29 @@ export default function CustomerDashboard() {
                       </button>
                     </div>
                     {invite.rsvps.length === 0 ? (
-                      <div style={{ padding: "18px", textAlign: "center", color: "#9B7450", fontSize: 13 }}>No RSVPs yet — share the link to get started.</div>
+                      <div style={{ padding: "18px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>No RSVPs yet — share the link to get started.</div>
                     ) : (
                       <div style={{ overflowX: "auto" }}>
                         <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: font, fontSize: 13 }}>
                           <thead>
                             <tr style={{ background: "rgba(196,122,46,0.04)" }}>
                               {["Name", "Phone", "Status", "Guests", "Bringing"].map(h => (
-                                <th key={h} style={{ textAlign: "left", padding: "9px 14px", fontSize: 10, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap" }}>{h}</th>
+                                <th key={h} style={{ textAlign: "left", padding: "9px 14px", fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap" }}>{h}</th>
                               ))}
                             </tr>
                           </thead>
                           <tbody>
                             {invite.rsvps.map((r, i) => {
-                              const statusColor = { yes: "#059669", maybe: "#D97706", no: "#DC2626" }[r.status] || "#9B7450";
+                              const statusColor = { yes: "#059669", maybe: "#D97706", no: "#DC2626" }[r.status] || "rgba(107, 58, 31, 0.7)";
                               return (
                                 <tr key={r._id || i} style={{ borderTop: "1px solid rgba(196,122,46,0.07)" }}>
                                   <td style={{ padding: "9px 14px", fontWeight: 700, color: "#2C1A0E" }}>{r.name}</td>
-                                  <td style={{ padding: "9px 14px", color: "#9B7450" }}>{r.phone || "—"}</td>
+                                  <td style={{ padding: "9px 14px", color: "rgba(107, 58, 31, 0.7)" }}>{r.phone || "—"}</td>
                                   <td style={{ padding: "9px 14px" }}>
                                     <span style={{ fontSize: 11, fontWeight: 700, color: statusColor, background: `${statusColor}18`, border: `1px solid ${statusColor}44`, borderRadius: 100, padding: "2px 9px", textTransform: "capitalize" }}>{r.status}</span>
                                   </td>
-                                  <td style={{ padding: "9px 14px", color: "#9B7450" }}>{r.status === "yes" ? (r.guestCount || 1) : "—"}</td>
-                                  <td style={{ padding: "9px 14px", color: "#9B7450" }}>{r.gift || "—"}</td>
+                                  <td style={{ padding: "9px 14px", color: "rgba(107, 58, 31, 0.7)" }}>{r.status === "yes" ? (r.guestCount || 1) : "—"}</td>
+                                  <td style={{ padding: "9px 14px", color: "rgba(107, 58, 31, 0.7)" }}>{r.gift || "—"}</td>
                                 </tr>
                               );
                             })}
@@ -1531,7 +1531,7 @@ export default function CustomerDashboard() {
                 <h4 style={{ fontSize: 18, fontWeight: 700, color: "#2C1A0E", margin: "0 0 8px" }}>
                   {activeTab === "In Progress" ? "No bookings in progress" : "Nothing here"}
                 </h4>
-                <p style={{ fontSize: 14, color: "#9B7450", margin: 0 }}>
+                <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>
                   {activeTab === "In Progress" ? "Your submitted events will appear here." : "Bookings that never got finalised before their event date will appear here."}
                 </p>
               </div>
@@ -1546,7 +1546,7 @@ export default function CustomerDashboard() {
                     if (!sp) return null;
                     const slots = sp.vendorSlots || [];
                     const CAT_EMOJI = { Caterer: '🍽', Decorator: '🎀', Photographer: '📸', "DJ Setup": '🎵' };
-                    const statusColor = s => s === 'Confirmed' ? '#16a34a' : s === 'Chatting' ? '#d97706' : s === 'Declined' ? '#dc2626' : '#9B7450';
+                    const statusColor = s => s === 'Confirmed' ? '#16a34a' : s === 'Chatting' ? '#d97706' : s === 'Declined' ? '#dc2626' : 'rgba(107, 58, 31, 0.7)';
                     return (
                       <div style={{ background: "linear-gradient(135deg,#FFFCF5,#fff9f0)", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.3)", boxShadow: "0 2px 12px rgba(196,122,46,0.1)", padding: "18px 22px", marginBottom: 12 }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
@@ -1554,7 +1554,7 @@ export default function CustomerDashboard() {
                             <div style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>✨</div>
                             <div>
                               <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>Smart Plan — {sp.eventDetails?.eventType || "Event"}</div>
-                              <div style={{ fontSize: 12, color: "#9B7450" }}>Tendr is coordinating your vendors</div>
+                              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Tendr is coordinating your vendors</div>
                             </div>
                           </div>
                           <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 12px", borderRadius: 100, background: "#fffbeb", color: "#b45309", border: "1px solid #fde68a" }}>⏳ Waiting for Approval</span>
@@ -1574,7 +1574,7 @@ export default function CustomerDashboard() {
                             View Plan →
                           </button>
                           <button onClick={() => { if (window.confirm("Clear your Smart Plan?")) { localStorage.removeItem("tendr_smart_plan"); window.location.reload(); } }}
-                            style={{ padding: "9px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#9B7450", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                            style={{ padding: "9px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                             Clear
                           </button>
                         </div>
@@ -1593,7 +1593,7 @@ export default function CustomerDashboard() {
                           <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>
                             {formData.eventType ? `${formData.eventType} Event` : "Event Planning in Progress"}
                           </div>
-                          <div style={{ fontSize: 12, color: "#9B7450" }}>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>
                             {bookingType === "let-us-do-it" ? "Let Us Do It — Concierge" : "You Do It — Self Service"}
                           </div>
                         </div>
@@ -1611,7 +1611,7 @@ export default function CustomerDashboard() {
                         formData.guests    && { icon: "👥", text: `${formData.guests} guests` },
                         formData.location  && { icon: "📍", text: formData.location },
                       ].filter(Boolean).map(({ icon, text }) => (
-                        <span key={text} style={{ fontSize: 12, fontWeight: 600, background: "#fff", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "3px 11px", color: "#5a3a1a" }}>
+                        <span key={text} style={{ fontSize: 12, fontWeight: 600, background: "#fff", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "3px 11px", color: "#6B3A1F" }}>
                           {icon} {text}
                         </span>
                       ))}
@@ -1620,7 +1620,7 @@ export default function CustomerDashboard() {
                     {/* Selected services */}
                     {selectedServices.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", alignSelf: "center" }}>Services:</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center" }}>Services:</span>
                         {selectedServices.map(s => (
                           <span key={s} style={{ fontSize: 12, fontWeight: 600, background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "2px 10px", color: "#C47A2E" }}>{s}</span>
                         ))}
@@ -1647,7 +1647,7 @@ export default function CustomerDashboard() {
                           </div>
                           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                             {allPinned.map((m, i) => (
-                              <div key={i} style={{ background: "#fff", borderRadius: 8, padding: "7px 12px", fontSize: 12.5, color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 8, alignItems: "flex-start" }}>
+                              <div key={i} style={{ background: "#fff", borderRadius: 8, padding: "7px 12px", fontSize: 12.5, color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 8, alignItems: "flex-start" }}>
                                 <span style={{ color: "#C47A2E", flexShrink: 0 }}>•</span>
                                 <span style={{ flex: 1 }}>{m.text}</span>
                                 <span style={{ fontSize: 11, color: "#bbb", flexShrink: 0 }}>({m.vendor})</span>
@@ -1680,7 +1680,7 @@ export default function CustomerDashboard() {
                           <span style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E" }}>{plan.eventType || "Event"}</span>
                           {statusBadge(isPastUnbooked(plan) ? "cancelled" : plan.status)}
                         </div>
-                        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: "#7A5535" }}>
+                        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: "#6B3A1F" }}>
                           {plan.date     && <span>📅 {plan.date}</span>}
                           {plan.location && <span>📍 {plan.location}</span>}
                           {plan.guests   && <span>👥 {plan.guests} guests</span>}
@@ -1689,7 +1689,7 @@ export default function CustomerDashboard() {
                           ))}
                         </div>
                         {plan.bookingSummary && (
-                          <div style={{ marginTop: 10, background: "rgba(196,122,46,0.05)", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, color: "#5a3a1a", lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word", border: "1px solid rgba(196,122,46,0.12)" }}>
+                          <div style={{ marginTop: 10, background: "rgba(196,122,46,0.05)", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word", border: "1px solid rgba(196,122,46,0.12)" }}>
                             <span style={{ fontWeight: 700, color: "#C47A2E" }}>📋 Booking Summary: </span>{plan.bookingSummary}
                           </div>
                         )}
@@ -1708,7 +1708,7 @@ export default function CustomerDashboard() {
                             <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 5 }}>
                               <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.06em" }}>📌 Pinned from chats</span>
                               {allPinned.map((m, mi) => (
-                                <div key={mi} style={{ background: "#fff", borderRadius: 8, padding: "7px 12px", fontSize: 12.5, color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 6 }}>
+                                <div key={mi} style={{ background: "#fff", borderRadius: 8, padding: "7px 12px", fontSize: 12.5, color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 6 }}>
                                   <span style={{ color: "#C47A2E", flexShrink: 0 }}>•</span>
                                   <span style={{ flex: 1, lineHeight: 1.5 }}>{m.text} <span style={{ color: "#bbb", fontSize: 11 }}>({m.vendor})</span></span>
                                 </div>
@@ -1756,7 +1756,7 @@ export default function CustomerDashboard() {
                         <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E" }}>
                           {(() => { const vid = typeof convo.vendorId === 'object' ? convo.vendorId?._id : convo.vendorId; return vid ? (convo.vendorName || convo.vendorId?.name || "Vendor Chat") : (convo.serviceType || convo.vendorName || "Tendr Team"); })()}
                         </div>
-                        <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>
+                        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
                           {convo.serviceType || convo.vendorServiceType || "Vendor"} · Chat started {new Date(convo.createdAt).toLocaleDateString("en-IN")}
                         </div>
                       </div>
@@ -1780,7 +1780,7 @@ export default function CustomerDashboard() {
                     return (
                       <div style={{ background: "rgba(196,122,46,0.04)", borderRadius: 10, padding: "10px 14px", border: "1px solid rgba(196,122,46,0.12)", display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 6 }}>
                         {lines.map(({ k, v }) => (
-                          <span key={k} style={{ fontSize: 12, background: "#fff", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "2px 10px", color: "#5a3a1a" }}>
+                          <span key={k} style={{ fontSize: 12, background: "#fff", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "2px 10px", color: "#6B3A1F" }}>
                             <b style={{ color: "#C47A2E" }}>{k}:</b> {v}
                           </span>
                         ))}
@@ -1795,7 +1795,7 @@ export default function CustomerDashboard() {
                         const text = typeof m === "string" ? m : m.content || m.text;
                         if (!text) return null;
                         return (
-                          <div key={mi} style={{ background: "#fff", borderRadius: 8, padding: "6px 12px", fontSize: 12.5, color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.15)" }}>
+                          <div key={mi} style={{ background: "#fff", borderRadius: 8, padding: "6px 12px", fontSize: 12.5, color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.15)" }}>
                             • {text}
                           </div>
                         );
@@ -1841,7 +1841,7 @@ export default function CustomerDashboard() {
               <div style={{ textAlign: "center", padding: "56px 24px", background: "#FFFCF5", borderRadius: 16, border: "1.5px dashed rgba(196,122,46,0.25)" }}>
                 <div style={{ fontSize: 40, marginBottom: 14 }}>💬</div>
                 <h4 style={{ fontSize: 18, fontWeight: 700, color: "#2C1A0E", margin: "0 0 8px" }}>No team chats yet</h4>
-                <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 16px" }}>When our team starts coordinating your event, conversations will appear here.</p>
+                <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>When our team starts coordinating your event, conversations will appear here.</p>
                 <button onClick={() => openBookVendors()} style={{ padding: "10px 24px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: font, cursor: "pointer" }}>Plan an Event →</button>
               </div>
             ) : (
@@ -1914,7 +1914,7 @@ export default function CustomerDashboard() {
           {activeTab === "Gift Hampers" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: "#9B7450", letterSpacing: 0.5 }}>YOUR ORDERS</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", letterSpacing: 0.5 }}>YOUR ORDERS</span>
                 <button onClick={() => navigate("/gift-hampers-cakes")}
                   style={{ padding: "7px 16px", borderRadius: 8, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
                   + New Order
@@ -1922,7 +1922,7 @@ export default function CustomerDashboard() {
               </div>
 
               {ghOrdersLoading ? (
-                <div style={{ textAlign: "center", padding: "40px", color: "#9B7450" }}>Loading orders…</div>
+                <div style={{ textAlign: "center", padding: "40px", color: "rgba(107, 58, 31, 0.7)" }}>Loading orders…</div>
               ) : ghOrders.length === 0 ? (
                 <EmptyState
                   icon="🎁"
@@ -1938,7 +1938,7 @@ export default function CustomerDashboard() {
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
                         <div>
                           <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>Order — {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div>
-                          <div style={{ fontSize: 12, color: "#9B7450", marginTop: 2 }}>Deliver to: {order.city}</div>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Deliver to: {order.city}</div>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                           <Badge status={order.status} />
@@ -1948,7 +1948,7 @@ export default function CustomerDashboard() {
 
                       <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                         {order.items.map((item, i) => (
-                          <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#7A5535" }}>
+                          <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F" }}>
                             <span>{item.productName} ×{item.quantity}</span>
                             <span style={{ fontWeight: 600 }}>₹{item.subtotal.toLocaleString("en-IN")}</span>
                           </div>
@@ -1968,7 +1968,7 @@ export default function CustomerDashboard() {
                         </Button>
                       )}
                       {order.status === "cancelled" && (
-                        <div style={{ fontSize: 12, color: "#9B7450", textAlign: "center", padding: "6px 0" }}>
+                        <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", padding: "6px 0" }}>
                           Cancelled — refund will be processed manually within 3–5 days
                         </div>
                       )}
@@ -1995,7 +1995,7 @@ export default function CustomerDashboard() {
               <h4 style={{ fontSize: 18, fontWeight: 700, color: "#2C1A0E", margin: "0 0 8px" }}>
                 {activeTab === "All" ? "No events yet" : `No ${activeTab.toLowerCase()} events`}
               </h4>
-              <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 20px" }}>
+              <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px" }}>
                 {activeTab === "All" ? "Start planning your first event with Tendr." : ""}
               </p>
               {activeTab === "All" && (
@@ -2034,7 +2034,7 @@ export default function CustomerDashboard() {
                           {plan.bookingType === "you-do-it" ? "You Do It" : "Let Us Do It"}
                         </span>
                       </div>
-                      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", fontSize: 13, color: "#7A5535" }}>
+                      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", fontSize: 13, color: "#6B3A1F" }}>
                         <span>📋 {plan.eventType}</span>
                         <span>📅 {plan.date}</span>
                         <span>📍 {plan.location}</span>
@@ -2075,7 +2075,7 @@ export default function CustomerDashboard() {
                       <div style={{ marginTop: 14, borderTop: "1px solid rgba(196,122,46,0.1)", paddingTop: 12 }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                           <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.07em" }}>✅ Pre-event Checklist</span>
-                          <span style={{ fontSize: 11, color: "#9B7450", fontWeight: 600 }}>{doneCount}/{items.length} done</span>
+                          <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", fontWeight: 600 }}>{doneCount}/{items.length} done</span>
                         </div>
                         <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6, msOverflowStyle: "none", scrollbarWidth: "none" }}>
                           {items.map(item => {
@@ -2089,7 +2089,7 @@ export default function CustomerDashboard() {
                                 <span style={{ width: 16, height: 16, borderRadius: "50%", border: `2px solid ${done ? "#C47A2E" : "rgba(196,122,46,0.35)"}`, background: done ? "#C47A2E" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transition: "all 0.15s" }}>
                                   {done && <span style={{ color: "#fff", fontSize: 9, fontWeight: 900, lineHeight: 1 }}>✓</span>}
                                 </span>
-                                <span style={{ fontSize: 12, fontWeight: done ? 700 : 500, color: done ? "#C47A2E" : "#5a3a1a", textDecoration: done ? "line-through" : "none", whiteSpace: "nowrap" }}>{item}</span>
+                                <span style={{ fontSize: 12, fontWeight: done ? 700 : 500, color: done ? "#C47A2E" : "#6B3A1F", textDecoration: done ? "line-through" : "none", whiteSpace: "nowrap" }}>{item}</span>
                               </button>
                             );
                           })}
@@ -2120,12 +2120,12 @@ export default function CustomerDashboard() {
                           style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: font }}
                         >
                           <span style={{ fontSize: 13, fontWeight: 700, color: "#C47A2E" }}>📌 Pinned Messages ({allPinned.length})</span>
-                          <span style={{ fontSize: 11, color: "#9B7450" }}>{open ? "▲ hide" : "▼ show"}</span>
+                          <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{open ? "▲ hide" : "▼ show"}</span>
                         </button>
                         {open && (
                           <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                             {allPinned.map((m, i) => (
-                              <div key={i} style={{ background: "rgba(196,122,46,0.04)", borderRadius: 9, padding: "8px 12px", fontSize: 12.5, color: "#5a3a1a", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 8, alignItems: "flex-start" }}>
+                              <div key={i} style={{ background: "rgba(196,122,46,0.04)", borderRadius: 9, padding: "8px 12px", fontSize: 12.5, color: "#6B3A1F", border: "1px solid rgba(196,122,46,0.15)", display: "flex", gap: 8, alignItems: "flex-start" }}>
                                 <span style={{ color: "#C47A2E", flexShrink: 0, marginTop: 1 }}>📌</span>
                                 <span style={{ flex: 1, lineHeight: 1.5 }}>{m.text}</span>
                                 <span style={{ fontSize: 11, color: "#bbb", flexShrink: 0, marginTop: 2 }}>({m.vendor})</span>
@@ -2255,7 +2255,7 @@ export default function CustomerDashboard() {
                             </button>
                             )}
                             <button disabled={pdfGenerating} onClick={async () => { setPdfGenerating(true); try { await generateEventDetailsPDF({ eventSummary, confirmedVendors, pinnedMessages: pinnedMsgDict, pinnedPhotos: pinnedPhotosList, vendorPhotos: vendorPhotoUrls, vendorPricing: vendorPricingDict, userName: pdfUserName, orderId: plan.orderId }); } finally { setPdfGenerating(false); } }}
-                              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 6px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#2C1A0E,#5a3a1a)", color: "#CCAB4A", fontSize: 11, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font }}>
+                              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 6px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#2C1A0E,#6B3A1F)", color: "#CCAB4A", fontSize: 11, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font }}>
                               <span style={{ fontSize: 18 }}>📋</span>{pdfGenerating ? "..." : "Event Details"}
                             </button>
                             </>);
@@ -2273,7 +2273,7 @@ export default function CustomerDashboard() {
                       <div style={{ fontSize: 24, flexShrink: 0 }}>🎉</div>
                       <div style={{ flex: 1, minWidth: 160 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>Your Invitation & RSVP is ready</div>
-                        <div style={{ fontSize: 11.5, color: "#9B7450" }}>Share the link — guests RSVP instantly.</div>
+                        <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>Share the link — guests RSVP instantly.</div>
                       </div>
                       <button onClick={() => navigate(`/house-party/invite/${plan.partyInviteId}`)}
                         style={{ padding: "8px 14px", borderRadius: 9, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, flexShrink: 0 }}>
@@ -2293,7 +2293,7 @@ export default function CustomerDashboard() {
                           <span style={{ fontSize: 14 }}>⏳</span>
                           <div>
                             <div style={{ fontSize: 13, fontWeight: 700, color: "#b45309" }}>Change request sent</div>
-                            {cr.message && <div style={{ fontSize: 12, color: "#7A5535", marginTop: 2, fontStyle: "italic" }}>"{cr.message}"</div>}
+                            {cr.message && <div style={{ fontSize: 12, color: "#6B3A1F", marginTop: 2, fontStyle: "italic" }}>"{cr.message}"</div>}
                             <div style={{ fontSize: 11, color: "#bbb", marginTop: 2 }}>Waiting for Tendr team to respond</div>
                           </div>
                         </div>
@@ -2329,7 +2329,7 @@ export default function CustomerDashboard() {
                             </button>
                             <button
                               onClick={() => setChangeReqState(prev => ({ ...prev, [plan._id]: { ...prev[plan._id], open: false } }))}
-                              style={{ padding: "8px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "#9B7450", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}
+                              style={{ padding: "8px 14px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.2)", background: "#fff", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}
                             >
                               Cancel
                             </button>
@@ -2342,7 +2342,7 @@ export default function CustomerDashboard() {
                       <div style={{ marginTop: 14, background: "rgba(196,122,46,0.05)", border: "1.5px solid rgba(196,122,46,0.18)", borderRadius: 12, padding: "12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                         <div>
                           <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>Need to change something?</div>
-                          <div style={{ fontSize: 11.5, color: "#9B7450", marginTop: 2 }}>Date, guest count, vendors, or any other detail</div>
+                          <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Date, guest count, vendors, or any other detail</div>
                         </div>
                         <button
                           onClick={() => openChangeReq(plan._id)}
@@ -2362,7 +2362,7 @@ export default function CustomerDashboard() {
                       return (
                         <div style={{ marginTop: 10, background: "#fff5f5", border: "1.5px solid #fca5a5", borderRadius: 12, padding: "14px 16px" }}>
                           <div style={{ fontSize: 13, fontWeight: 700, color: "#c0392b", marginBottom: 8 }}>Cancel this booking?</div>
-                          <p style={{ fontSize: 12, color: "#7A5535", margin: "0 0 10px", lineHeight: 1.5 }}>
+                          <p style={{ fontSize: 12, color: "#6B3A1F", margin: "0 0 10px", lineHeight: 1.5 }}>
                             This action cannot be undone. Please refer to our Cancellation Policy for refund details.
                           </p>
                           <textarea
@@ -2428,7 +2428,7 @@ export default function CustomerDashboard() {
                       <div style={{ fontSize:14, fontWeight:800, color:"#2C1A0E" }}>
                         {album.eventType || "Event"}{album.eventDate ? ` · ${album.eventDate}` : ""}
                       </div>
-                      <div style={{ fontSize:11, color:"#9B7450", marginTop:2 }}>
+                      <div style={{ fontSize:11, color:"rgba(107, 58, 31, 0.7)", marginTop:2 }}>
                         {album.photos.length} photo{album.photos.length !== 1 ? "s" : ""} · available for {daysLeft} more day{daysLeft !== 1 ? "s" : ""}
                       </div>
                     </div>

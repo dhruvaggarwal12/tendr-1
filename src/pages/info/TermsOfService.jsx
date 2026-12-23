@@ -126,10 +126,10 @@ export default function TermsOfService() {
           <h1 className="tos-in-1" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 5vw, 3.4rem)", fontWeight: 300, color: "#2C1A0E", margin: "0 0 16px", lineHeight: 1.15 }}>
             Terms of <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Service</em>
           </h1>
-          <p className="tos-in-2" style={{ fontSize: 17, color: "#7A5535", maxWidth: 540, margin: "0 auto", lineHeight: 1.65 }}>
+          <p className="tos-in-2" style={{ fontSize: 17, color: "#6B3A1F", maxWidth: 540, margin: "0 auto", lineHeight: 1.65 }}>
             Please read these terms carefully. They govern your use of Tendr and define our responsibilities to each other.
           </p>
-          <p style={{ fontSize: 13, color: "#9B7450", marginTop: 16 }}>Last updated: October 2026</p>
+          <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginTop: 16 }}>Last updated: October 2026</p>
         </div>
       </div>
 
@@ -140,7 +140,7 @@ export default function TermsOfService() {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {items.map(({ heading, body }) => (
                 <div key={heading} style={{ background: "#fff", border: "1.5px solid rgba(196,122,46,0.12)", borderRadius: 14, padding: "18px 20px", boxShadow: "0 2px 8px rgba(196,122,46,0.06)" }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "#7A5535", marginBottom: 6 }}>{heading}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#6B3A1F", marginBottom: 6 }}>{heading}</div>
                   <div style={{ fontSize: 14, color: "#4A3020", lineHeight: 1.7, whiteSpace: "pre-line" }}>{body}</div>
                 </div>
               ))}
@@ -149,7 +149,7 @@ export default function TermsOfService() {
         ))}
 
         <div style={{ background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 16, padding: "24px", textAlign: "center", marginTop: 16 }}>
-          <p style={{ fontSize: 14, color: "#7A5535", margin: 0, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: "#6B3A1F", margin: 0, lineHeight: 1.7 }}>
             Questions about these terms? Email us at{" "}
             <a href="mailto:support@tendr.co.in" style={{ color: "#C47A2E", fontWeight: 700 }}>support@tendr.co.in</a>
           </p>

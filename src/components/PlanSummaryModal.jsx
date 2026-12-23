@@ -79,11 +79,11 @@ function downloadPlanAsHTML(plan) {
 <style>
   body { font-family: 'Outfit', Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 24px; color: #2C1A0E; background: #fff; }
   h1 { font-size: 26px; font-weight: 700; color: #C47A2E; margin: 0 0 4px; }
-  .sub { color: #9B7450; font-size: 14px; margin-bottom: 28px; }
-  h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #9B7450; margin: 24px 0 10px; border-bottom: 1px solid #f0e8dc; padding-bottom: 6px; }
+  .sub { color: rgba(107, 58, 31, 0.7); font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(107, 58, 31, 0.7); margin: 24px 0 10px; border-bottom: 1px solid #f0e8dc; padding-bottom: 6px; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 8px; }
   .tile { border: 1.5px solid rgba(196,122,46,0.18); border-radius: 10px; padding: 14px; }
-  .tile-label { font-size: 11px; color: #9B7450; text-transform: uppercase; letter-spacing: 0.1em; }
+  .tile-label { font-size: 11px; color: rgba(107, 58, 31, 0.7); text-transform: uppercase; letter-spacing: 0.1em; }
   .tile-value { font-size: 18px; font-weight: 700; color: #2C1A0E; margin-top: 2px; }
   .vendor-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #f0e8dc; border-radius: 10px; margin-bottom: 6px; }
   .status { font-size: 11px; font-weight: 700; border-radius: 20px; padding: 3px 10px; margin-left: auto; }
@@ -110,7 +110,7 @@ ${slots.map(s => `
   <span style="font-size:18px">${CAT_ICON[s.category] || '📌'}</span>
   <div>
     <div style="font-size:13px;font-weight:700">${s.category}</div>
-    ${s.vendorName ? `<div style="font-size:12px;color:#9B7450">${s.vendorName}</div>` : ''}
+    ${s.vendorName ? `<div style="font-size:12px;color:rgba(107, 58, 31, 0.7)">${s.vendorName}</div>` : ''}
   </div>
   <span class="status" style="background:${STATUS_STYLE[s.status]?.bg || '#f0e8dc'};color:${STATUS_STYLE[s.status]?.color || '#2C1A0E'}">${s.status || 'Pending'}</span>
 </div>`).join('')}
@@ -431,7 +431,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                 {eventType || 'My Event'}
               </h2>
               {dateStr && (
-                <p style={{ margin: '3px 0 0', fontSize: 12.5, color: '#9B7450' }}>
+                <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>
                   {dateStr}{daysLeft !== null && daysLeft > 0 ? ` · ${daysLeft} day${daysLeft !== 1 ? 's' : ''} away` : daysLeft === 0 ? ' · Today!' : ' · Event passed'}
                 </p>
               )}
@@ -453,7 +453,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
               </button>
               <button
                 onClick={onClose}
-                style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(44,26,14,0.07)', border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9B7450' }}
+                style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(44,26,14,0.07)', border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(107, 58, 31, 0.7)' }}
               >×</button>
             </div>
           </div>
@@ -486,7 +486,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
               { label: 'Tasks done', value: `${doneTaskCount}/${tasks.length}` },
             ].map(({ label, value }) => (
               <div key={label} style={{ border: '1.5px solid rgba(196,122,46,0.15)', borderRadius: 12, padding: '11px 14px', background: '#fff' }}>
-                <div style={{ fontSize: 10.5, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 3 }}>{label}</div>
+                <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 3 }}>{label}</div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: INK }}>{value}</div>
               </div>
             ))}
@@ -526,7 +526,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                       <span style={{ fontSize: 20, flexShrink: 0 }}>{CAT_ICON[slot.category] || '📌'}</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, color: INK }}>{slot.category}</div>
-                        {slot.vendorName && <div style={{ fontSize: 11, color: '#9B7450', marginTop: 1 }}>{slot.vendorName}</div>}
+                        {slot.vendorName && <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', marginTop: 1 }}>{slot.vendorName}</div>}
                       </div>
                       <span style={{ fontSize: 11, fontWeight: 700, background: ss.bg, color: ss.color, borderRadius: 20, padding: '3px 10px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 5 }}>
                         <span style={{ width: 5, height: 5, borderRadius: '50%', background: ss.dot, display: 'inline-block' }} />
@@ -617,7 +617,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
             )}
             <button
               onClick={onDismiss}
-              style={{ padding: '11px 14px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.22)', background: 'transparent', color: '#9B7450', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '11px 14px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.22)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}
             >
               Clear
             </button>
@@ -636,7 +636,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                 <div style={{ textAlign: 'center', marginBottom: 20 }}>
                   <div style={{ fontSize: 36, marginBottom: 10 }}>🎨</div>
                   <p style={{ fontSize: 16, fontWeight: 800, color: INK, margin: '0 0 8px' }}>Want decor mockups?</p>
-                  <p style={{ fontSize: 13, color: '#9B7450', margin: 0, lineHeight: 1.6 }}>Share a reference photo from your space or inspiration — our team will suggest decor ideas for your event.</p>
+                  <p style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)', margin: 0, lineHeight: 1.6 }}>Share a reference photo from your space or inspiration — our team will suggest decor ideas for your event.</p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <button
@@ -648,7 +648,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                   <input ref={decorFileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleDecorPhotoChange} />
                   <button
                     onClick={handleDecorNo}
-                    style={{ padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: 'transparent', color: '#9B7450', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+                    style={{ padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
                   >
                     No thanks, just send plan
                   </button>
@@ -659,13 +659,13 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
               <>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <p style={{ fontSize: 15, fontWeight: 800, color: INK, margin: 0 }}>🎨 Decor Reference</p>
-                  <button onClick={() => setDecorPhoto(null)} style={{ background: 'none', border: 'none', color: '#9B7450', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: F }}>Change photo</button>
+                  <button onClick={() => setDecorPhoto(null)} style={{ background: 'none', border: 'none', color: 'rgba(107, 58, 31, 0.7)', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: F }}>Change photo</button>
                 </div>
                 <div style={{ borderRadius: 12, overflow: 'hidden', marginBottom: 14, maxHeight: 180 }}>
                   <img src={decorPhoto.preview} alt="Reference" style={{ width: '100%', height: 180, objectFit: 'cover', display: 'block' }} />
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label style={{ fontSize: 12, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 6 }}>Description <span style={{ fontWeight: 400, textTransform: 'none' }}>(optional)</span></label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 6 }}>Description <span style={{ fontWeight: 400, textTransform: 'none' }}>(optional)</span></label>
                   <textarea
                     value={decorDesc}
                     onChange={e => setDecorDesc(e.target.value)}
@@ -676,7 +676,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button
                     onClick={() => { setDecorPopup(false); setDecorPhoto(null); setDecorDesc(''); }}
-                    style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid #E5D5C0', background: 'transparent', color: '#9B7450', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: F }}
+                    style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid #E5D5C0', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: F }}
                   >
                     Cancel
                   </button>
@@ -736,7 +736,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
 
 function SectionLabel({ children }) {
   return (
-    <div style={{ fontSize: 10.5, fontWeight: 700, color: '#9B7450', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 8 }}>
+    <div style={{ fontSize: 10.5, fontWeight: 700, color: 'rgba(107, 58, 31, 0.7)', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 8 }}>
       {children}
     </div>
   );
@@ -746,7 +746,7 @@ function InfoRow({ icon, label, value }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: INK }}>
       <span style={{ fontSize: 15 }}>{icon}</span>
-      <span style={{ color: '#9B7450', fontWeight: 500 }}>{label}:</span>
+      <span style={{ color: 'rgba(107, 58, 31, 0.7)', fontWeight: 500 }}>{label}:</span>
       <span style={{ fontWeight: 600 }}>{value}</span>
     </div>
   );
@@ -850,7 +850,7 @@ export function usePlanFloat() {
               <span style={{ fontSize: 18 }}>📋</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: INK }}>Planning in progress</div>
-                <div style={{ fontSize: 11, color: '#9B7450' }}>{eventType || 'Your event'}</div>
+                <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>{eventType || 'Your event'}</div>
               </div>
             </div>
             <button
@@ -920,7 +920,7 @@ export function usePlanFloat() {
                   }}
                 >
                   <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>{pEventType}</span>
-                  <span style={{ fontSize: 11, color: '#9B7450' }}>
+                  <span style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)' }}>
                     {p.date ? new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
                     {pDaysLeft !== null && pDaysLeft >= 0 ? ` · ${pDaysLeft} day${pDaysLeft !== 1 ? 's' : ''} away` : ''}
                   </span>

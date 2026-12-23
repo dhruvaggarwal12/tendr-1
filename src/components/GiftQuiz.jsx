@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 
 const gold   = '#C47A2E';
 const ink    = '#2C1A0E';
-const muted  = '#9B7450';
+const muted  = 'rgba(107, 58, 31, 0.7)';
 const cream  = '#FFFCF8';
 const softBg = '#FAF6F0';
 const font   = "'Outfit', sans-serif";
@@ -153,7 +153,7 @@ function Chip({ emoji, label, selected, onClick }) {
       onMouseEnter={e => { if (!selected) e.currentTarget.style.borderColor='rgba(196,122,46,0.38)'; }}
       onMouseLeave={e => { if (!selected) e.currentTarget.style.borderColor=selected?gold:'rgba(196,122,46,0.14)'; }}>
       <span style={{ fontSize:17, flexShrink:0 }}>{emoji}</span>
-      <span style={{ fontSize:13, fontWeight:selected?700:600, color:selected?ink:'#5A3A1A', lineHeight:1.2, flex:1 }}>{label}</span>
+      <span style={{ fontSize:13, fontWeight:selected?700:600, color:selected?ink:'#6B3A1F', lineHeight:1.2, flex:1 }}>{label}</span>
       {selected && (
         <div style={{ width:16,height:16,borderRadius:'50%',background:gold,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}>
           <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>

@@ -260,17 +260,17 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
         <>
           <div onClick={() => setShowPayPopup(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1300, backdropFilter: "blur(4px)" }} />
           <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(90vw,360px)", background: "#FFFCF5", borderRadius: 20, zIndex: 1301, padding: "28px 24px", boxShadow: "0 20px 60px rgba(0,0,0,0.25)", fontFamily: font, textAlign: "center" }}>
-            <button onClick={() => setShowPayPopup(false)} style={{ position: "absolute", top: 12, right: 12, width: 30, height: 30, borderRadius: "50%", border: "none", background: "rgba(155,116,80,0.12)", color: "#9B7450", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+            <button onClick={() => setShowPayPopup(false)} style={{ position: "absolute", top: 12, right: 12, width: 30, height: 30, borderRadius: "50%", border: "none", background: "rgba(155,116,80,0.12)", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
             <div style={{ fontSize: 36, marginBottom: 12 }}>🎉</div>
             <h3 style={{ fontSize: 18, fontWeight: 900, color: "#2C1A0E", margin: "0 0 8px" }}>Vendor added!</h3>
-            <p style={{ fontSize: 14, color: "#9B7450", margin: "0 0 24px", lineHeight: 1.5 }}>Ready to confirm, or want to add more vendors first?</p>
+            <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.5 }}>Ready to confirm, or want to add more vendors first?</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <button onClick={() => { setShowPayPopup(false); setShowPayHint(false); router.navigate("/booking/review"); }}
                 style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#2C1A0E,#4A2810)", color: "#CCAB4A", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(44,26,14,0.3)" }}>
                 Continue to Payment →
               </button>
               <button onClick={() => { setShowPayPopup(false); setShowPayHint(true); }}
-                style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#9B7450", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                 Book Other Things
               </button>
             </div>
@@ -382,7 +382,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                   <div style={{ textAlign: "center", padding: "60px 20px" }}>
                     <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
                     <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>No active chats</div>
-                    <div style={{ fontSize: 13, color: "#9B7450" }}>Start a chat from any vendor profile.</div>
+                    <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)" }}>Start a chat from any vendor profile.</div>
                   </div>
                 );
                 return (
@@ -438,7 +438,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                         <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {(() => { const vid = typeof convo.vendorId === 'object' ? convo.vendorId?._id : convo.vendorId; return vid ? (convo.vendorName || "Vendor") : (convo.serviceType || convo.vendorName || "Tendr Team"); })()}
                         </div>
-                        <div style={{ fontSize: 12, color: convo.chatRejected ? "#dc2626" : "#9B7450" }}>
+                        <div style={{ fontSize: 12, color: convo.chatRejected ? "#dc2626" : "rgba(107, 58, 31, 0.7)" }}>
                           {convo.chatRejected ? "Vendor not available — see alternatives →" : (() => { const vid = typeof convo.vendorId === 'object' ? convo.vendorId?._id : convo.vendorId; return vid ? (convo.serviceType || "Chat") : "Tendr Team"; })()}
                         </div>
                       </div>
@@ -504,12 +504,12 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
               {rejectedPanelLoading ? (
                 <div style={{ textAlign: "center", padding: "48px 20px" }}>
                   <div style={{ fontSize: 32, marginBottom: 12 }}>⏳</div>
-                  <div style={{ fontSize: 14, color: "#9B7450" }}>Finding perfect alternatives for you...</div>
+                  <div style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)" }}>Finding perfect alternatives for you...</div>
                 </div>
               ) : (
                 <>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 4 }}>Below are perfect options for you</div>
-                  <div style={{ fontSize: 13, color: "#9B7450", marginBottom: 18 }}>
+                  <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 18 }}>
                     These {rejectedPanel?.serviceType} vendors are available and match your needs.
                   </div>
 
@@ -517,7 +517,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                     <div style={{ textAlign: "center", padding: "32px 20px", background: "rgba(196,122,46,0.06)", borderRadius: 16 }}>
                       <div style={{ fontSize: 28, marginBottom: 8 }}>🔍</div>
                       <div style={{ fontSize: 14, color: "#2C1A0E", fontWeight: 600, marginBottom: 4 }}>No alternatives found right now</div>
-                      <div style={{ fontSize: 13, color: "#9B7450", marginBottom: 16 }}>Browse all vendors on the listings page</div>
+                      <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>Browse all vendors on the listings page</div>
                       <button
                         onClick={() => { setRejectedPanel(null); setRejectedPanelLoading(false); router.navigate(`/listings${rejectedPanel?.serviceType ? `?serviceType=${encodeURIComponent(rejectedPanel.serviceType)}` : ''}`); }}
                         style={{ padding: "10px 22px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: font }}
@@ -548,8 +548,8 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                                   {v.isTopRated && <span style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", background: "rgba(196,122,46,0.1)", borderRadius: 8, padding: "1px 6px" }}>⭐ Top Rated</span>}
                                 </div>
                                 <div style={{ fontSize: 12, color: "#C47A2E", fontWeight: 600, marginBottom: 3 }}>{v.serviceType}</div>
-                                {location && <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 3 }}>📍 {location}</div>}
-                                {v.startingPrice > 0 && <div style={{ fontSize: 12, color: "#5a3a1a" }}>From ₹{v.startingPrice.toLocaleString("en-IN")}</div>}
+                                {location && <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 3 }}>📍 {location}</div>}
+                                {v.startingPrice > 0 && <div style={{ fontSize: 12, color: "#6B3A1F" }}>From ₹{v.startingPrice.toLocaleString("en-IN")}</div>}
                               </div>
                               <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
                                 <button
@@ -613,20 +613,20 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14, marginBottom: 20 }}>
                 {((rejectedQv.locations && rejectedQv.locations[0]) || rejectedQv.city) && (
-                  <div style={{ fontSize: 13, color: "#5a3a1a", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>📍 {(rejectedQv.locations && rejectedQv.locations[0]) || rejectedQv.city}</div>
+                  <div style={{ fontSize: 13, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>📍 {(rejectedQv.locations && rejectedQv.locations[0]) || rejectedQv.city}</div>
                 )}
                 {rejectedQv.startingPrice > 0 && (
-                  <div style={{ fontSize: 13, color: "#5a3a1a", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>💰 From ₹{rejectedQv.startingPrice.toLocaleString("en-IN")}</div>
+                  <div style={{ fontSize: 13, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>💰 From ₹{rejectedQv.startingPrice.toLocaleString("en-IN")}</div>
                 )}
                 {rejectedQv.yearsOfExperience > 0 && (
-                  <div style={{ fontSize: 13, color: "#5a3a1a", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>🏆 {rejectedQv.yearsOfExperience}+ yrs exp</div>
+                  <div style={{ fontSize: 13, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>🏆 {rejectedQv.yearsOfExperience}+ yrs exp</div>
                 )}
                 {rejectedQv.avgReviewScore > 0 && (
-                  <div style={{ fontSize: 13, color: "#5a3a1a", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>⭐ {rejectedQv.avgReviewScore.toFixed(1)} rating</div>
+                  <div style={{ fontSize: 13, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", borderRadius: 8, padding: "5px 10px" }}>⭐ {rejectedQv.avgReviewScore.toFixed(1)} rating</div>
                 )}
               </div>
 
-              <div style={{ fontSize: 12, color: "#9B7450", marginBottom: 20, lineHeight: 1.6 }}>
+              <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 20, lineHeight: 1.6 }}>
                 ⚡ Responds in ~3 hours · Free consultation available
               </div>
 
@@ -672,7 +672,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           <div style={{ fontSize: 12.5, fontWeight: 700, color: "#2C1A0E", lineHeight: 1.4, marginRight: 14 }}>
             🎨 Not sure what décor you want?
           </div>
-          <div style={{ fontSize: 11.5, color: "#9B7450", margin: "3px 0 8px", lineHeight: 1.4 }}>
+          <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: "3px 0 8px", lineHeight: 1.4 }}>
             Answer 5 questions → get your perfect theme
           </div>
           <button
@@ -698,12 +698,12 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           {/* Saved popup */}
           {savedOpen && (
             <div className="mobile-saved-popup" style={{ position: "fixed", bottom: 190, right: 12, zIndex: 99996, background: "#FFFCF5", borderRadius: 16, boxShadow: "0 10px 40px rgba(196,122,46,0.22)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "10px", minWidth: 240, maxWidth: 300, fontFamily: font, animation: "chatPop 0.18s ease" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", padding: "2px 8px 8px" }}>💛 Saved Vendors</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", padding: "2px 8px 8px" }}>💛 Saved Vendors</div>
               {savedVendors.map(v => (
                 <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px", borderRadius: 10 }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name || "Vendor"}</div>
-                    <div style={{ fontSize: 11, color: "#9B7450" }}>{v.serviceType || ""}{v.city ? ` · ${v.city}` : ""}</div>
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType || ""}{v.city ? ` · ${v.city}` : ""}</div>
                   </div>
                   <button
                     onClick={() => { setSavedOpen(false); router.navigate(`/vendor/${v._id}`); }}
@@ -718,16 +718,16 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           {/* Compare popup — category dropdown + per-vendor Add/Remove toggle */}
           {compareOpen && (
             <div className="mobile-compare-popup" style={{ position: "fixed", bottom: 190, right: 12, zIndex: 99996, background: "#FFFCF5", borderRadius: 16, boxShadow: "0 10px 40px rgba(196,122,46,0.22)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "12px", minWidth: 280, maxWidth: 320, fontFamily: font, animation: "chatPop 0.18s ease" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#9B7450", textTransform: "uppercase", letterSpacing: "0.07em", padding: "2px 8px 10px" }}>⚖ Compare Vendors</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", padding: "2px 8px 10px" }}>⚖ Compare Vendors</div>
               {compareSelected.length === 0 ? (
-                <div style={{ padding: "8px 8px 4px", fontSize: 12, color: "#9B7450", lineHeight: 1.5 }}>Chat with or save vendors to build your compare list.</div>
+                <div style={{ padding: "8px 8px 4px", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Chat with or save vendors to build your compare list.</div>
               ) : (
                 <>
                   <div style={{ padding: "0 8px 10px" }}>
                     <select
                       value={compareCategory}
                       onChange={e => { setCompareCategory(e.target.value); setActiveCompare([]); }}
-                      style={{ width: "100%", padding: "8px 12px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: compareCategory ? "#2C1A0E" : "#9B7450", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer", outline: "none" }}>
+                      style={{ width: "100%", padding: "8px 12px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: compareCategory ? "#2C1A0E" : "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, fontFamily: font, cursor: "pointer", outline: "none" }}>
                       <option value="">Select a category</option>
                       {[...new Set(compareSelected.map(v => v.serviceType || "Other"))].map(cat => (
                         <option key={cat} value={cat}>{cat}</option>
@@ -744,11 +744,11 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                             <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name || "Vendor"}</div>
-                                <div style={{ fontSize: 11, color: "#9B7450" }}>{v.city || ""}</div>
+                                <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.city || ""}</div>
                               </div>
                               <button
                                 onClick={() => setActiveCompare(prev => isActive ? prev.filter(id => id !== v._id) : [...prev, v._id])}
-                                style={{ flexShrink: 0, padding: "4px 10px", borderRadius: 8, border: `1.5px solid ${isActive ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: isActive ? "rgba(196,122,46,0.1)" : "transparent", color: isActive ? "#C47A2E" : "#9B7450", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+                                style={{ flexShrink: 0, padding: "4px 10px", borderRadius: 8, border: `1.5px solid ${isActive ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: isActive ? "rgba(196,122,46,0.1)" : "transparent", color: isActive ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
                                 {isActive ? "✓ Added" : "Add"}
                               </button>
                               <button
@@ -1018,7 +1018,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                   <div style={{ marginBottom: 20, padding: 16, background: "rgba(196,122,46,0.06)", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.15)" }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>🎁 Gift Hampers</div>
                     {ghCartItems.map(item => (
-                      <div key={item.productId} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5a3a1a", marginBottom: 6 }}>
+                      <div key={item.productId} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F", marginBottom: 6 }}>
                         <span style={{ flex: 1 }}>{item.name} × {item.quantity}</span>
                         <span style={{ fontWeight: 700, color: "#2C1A0E" }}>₹{item.subtotal.toLocaleString("en-IN")}</span>
                       </div>
@@ -1028,8 +1028,8 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                       <span>₹{ghCartItems.reduce((s, i) => s + i.subtotal, 0).toLocaleString("en-IN")}</span>
                     </div>
                     {ghDeliveryForm && (
-                      <div style={{ marginTop: 10, fontSize: 12, color: "#9B7450", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
-                        <div style={{ fontWeight: 700, color: "#5a3a1a", marginBottom: 4 }}>Delivery Details</div>
+                      <div style={{ marginTop: 10, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
+                        <div style={{ fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Delivery Details</div>
                         {ghDeliveryForm.name && <div>👤 {ghDeliveryForm.name}</div>}
                         {ghDeliveryForm.phone && <div>📞 {ghDeliveryForm.phone}</div>}
                         {ghDeliveryForm.address && <div>📦 {ghDeliveryForm.address}{ghDeliveryForm.city ? `, ${ghDeliveryForm.city}` : ""}</div>}
@@ -1045,7 +1045,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                   <div style={{ marginBottom: 20, padding: 16, background: "rgba(122,58,30,0.06)", borderRadius: 14, border: "1.5px solid rgba(122,58,30,0.15)" }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#7A3A1E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>✦ Stationery by Tendr</div>
                     {stCartSnapshot.map(({ item, quantity }) => (
-                      <div key={item._id || item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5a3a1a", marginBottom: 6 }}>
+                      <div key={item._id || item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F", marginBottom: 6 }}>
                         <span style={{ flex: 1 }}>{item.name} × {quantity} {item.unit || "pcs"}</span>
                         <span style={{ fontWeight: 700, color: "#C47A2E" }}>
                           {item.priceOnRequest ? "On request" : item.priceRange || (item.startingPrice ? `₹${(item.startingPrice * quantity).toLocaleString("en-IN")}` : "—")}
@@ -1061,8 +1061,8 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                       </div>
                     )}
                     {stForm && (
-                      <div style={{ marginTop: 10, fontSize: 12, color: "#9B7450", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
-                        <div style={{ fontWeight: 700, color: "#5a3a1a", marginBottom: 4 }}>Event Details</div>
+                      <div style={{ marginTop: 10, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
+                        <div style={{ fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Event Details</div>
                         {stForm.name && <div>👤 {stForm.name}</div>}
                         {stForm.phone && <div>📞 {stForm.phone}</div>}
                         {stForm.address && <div>📍 {stForm.address}</div>}
@@ -1083,7 +1083,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                           {item.totalPrice > 0 && <span style={{ fontSize: 13, fontWeight: 800, color: "#5b21b6" }}>₹{Number(item.totalPrice).toLocaleString("en-IN")}</span>}
                         </div>
                         {item.form && (
-                          <div style={{ fontSize: 12, color: "#9B7450", background: "#fff", borderRadius: 8, padding: "6px 10px", lineHeight: 1.6 }}>
+                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "6px 10px", lineHeight: 1.6 }}>
                             {item.form.eventType && <div>🎉 {item.form.eventType}</div>}
                             {item.form.date && <div>📅 {item.form.date}{item.form.time ? ` · ⏰ ${item.form.time}` : ""}</div>}
                             {item.form.address && <div>📍 {item.form.address}</div>}
@@ -1369,7 +1369,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                 <span style={{ fontSize: 16, flexShrink: 0 }}>💬</span>
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 700, color: "#15803d" }}>Resume</div>
-                  <div style={{ fontSize: 10, color: "#9B7450", maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis" }}>{chatState.vendor.name || "Chat"}</div>
+                  <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis" }}>{chatState.vendor.name || "Chat"}</div>
                 </div>
               </button>
             )}
@@ -1389,7 +1389,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                     <span style={{ fontSize: 9, fontWeight: 800, background: "#22c55e", color: "#fff", borderRadius: 100, padding: "1px 5px" }}>{vendorChats.length}</span>
                   )}
                 </div>
-                <div style={{ fontSize: 10, color: "#9B7450" }}>Vendors · Concierge</div>
+                <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>Vendors · Concierge</div>
               </div>
             </button>
 
@@ -1403,7 +1403,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
               <span style={{ fontSize: 16, flexShrink: 0 }}>🤝</span>
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>Tendr Support</div>
-                <div style={{ fontSize: 10, color: "#9B7450" }}>Help · FAQ</div>
+                <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>Help · FAQ</div>
               </div>
             </button>
           </div>
