@@ -8,6 +8,7 @@ import { clearError, signup, login } from "../../redux/authSlice";
 import { fetchEventData } from "../../redux/eventPlanningSlice";
 import { syncProgressOnLogin } from "../../utils/progressSync";
 import { syncCartToBackend } from "../../utils/cartBookingSync";
+import { Check } from "lucide-react";
 import { useGoogleLogin } from "@react-oauth/google";
 import { appleSignIn } from "../../utils/appleAuth";
 import ApplicationStatusScreen from "../../components/ApplicationStatusScreen";
@@ -616,12 +617,12 @@ const Auth = () => {
 
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
-                { icon: "✓", text: "100+ Verified Vendors" },
-                { icon: "✓", text: "Delhi · Noida · Greater Noida · Ghaziabad" },
-                { icon: "✓", text: "All-in-one event management" },
+                { icon: <Check size={12} strokeWidth={3} />, text: "100+ Verified Vendors" },
+                { icon: <Check size={12} strokeWidth={3} />, text: "Delhi · Noida · Greater Noida · Ghaziabad" },
+                { icon: <Check size={12} strokeWidth={3} />, text: "All-in-one event management" },
               ].map(({ icon, text }) => (
                 <div key={text} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ width: 22, height: 22, borderRadius: "50%", background: "rgba(204,171,74,0.25)", border: "1.5px solid rgba(204,171,74,0.5)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#CCAB4A", flexShrink: 0 }}>
+                  <span style={{ width: 22, height: 22, borderRadius: "50%", background: "rgba(204,171,74,0.25)", border: "1.5px solid rgba(204,171,74,0.5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#CCAB4A", flexShrink: 0 }}>
                     {icon}
                   </span>
                   <span style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", fontWeight: 500 }}>{text}</span>

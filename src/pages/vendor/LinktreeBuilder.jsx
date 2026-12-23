@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { X, Drama, Link2, Download, Check, Pencil, Eye } from 'lucide-react';
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -38,7 +39,7 @@ function LinkCard({ link, onChange, onDelete, theme }) {
         <input value={link.url} placeholder="https://..." onChange={e => onChange({ ...link, url: e.target.value })}
           style={{ width: '100%', border: `1.5px solid ${t.accent}22`, borderRadius: 8, padding: '6px 10px', fontSize: 12, background: t.bg, color: t.text, fontFamily: font }} />
       </div>
-      <button onClick={onDelete} style={{ flexShrink: 0, background: '#fee2e2', border: 'none', borderRadius: 8, width: 32, height: 32, cursor: 'pointer', fontSize: 16, color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+      <button onClick={onDelete} className="tap-target" style={{ flexShrink: 0, background: '#fee2e2', border: 'none', borderRadius: 8, width: 32, height: 32, cursor: 'pointer', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={16} /></button>
     </div>
   );
 }
@@ -49,7 +50,7 @@ function Preview({ data, vendorName, photo, theme }) {
   return (
     <div style={{ background: t.bg, minHeight: 520, borderRadius: 20, padding: '32px 20px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: font }}>
       {photo && <img src={photo} alt="" style={{ width: 76, height: 76, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${t.accent}`, marginBottom: 14, boxShadow: `0 0 0 4px ${t.accent}22` }} />}
-      {!photo && <div style={{ width: 76, height: 76, borderRadius: '50%', background: `${t.accent}22`, border: `3px solid ${t.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, marginBottom: 14 }}>🎭</div>}
+      {!photo && <div style={{ width: 76, height: 76, borderRadius: '50%', background: `${t.accent}22`, border: `3px solid ${t.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: t.accent, marginBottom: 14 }}><Drama size={32} /></div>}
       <div style={{ fontSize: 20, fontWeight: 800, color: t.text, marginBottom: 4, textAlign: 'center' }}>{data.title || vendorName || 'Your Name'}</div>
       {data.bio && <div style={{ fontSize: 13, color: t.text, opacity: 0.65, textAlign: 'center', maxWidth: 260, marginBottom: 4, lineHeight: 1.5 }}>{data.bio}</div>}
       <div style={{ width: 40, height: 2, background: `${t.accent}55`, borderRadius: 2, margin: '10px 0 18px' }} />
@@ -158,13 +159,13 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button onClick={copy} style={{ padding: '8px 14px', borderRadius: 10, border: `1.5px solid ${gold}`, background: copied ? '#dcfce7' : '#fff', color: copied ? '#16a34a' : gold, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
-            {copied ? '✓ Copied!' : '🔗 Copy Link'}
+            {copied ? <><Check size={13} style={{ verticalAlign: '-2px' }} /> Copied!</> : <><Link2 size={13} style={{ verticalAlign: '-2px' }} /> Copy Link</>}
           </button>
           <button onClick={download} disabled={downloading} style={{ padding: '8px 14px', borderRadius: 10, border: `1.5px solid rgba(196,122,46,0.4)`, background: '#fff', color: gold, fontSize: 12.5, fontWeight: 700, cursor: downloading ? 'default' : 'pointer', fontFamily: font, opacity: downloading ? 0.7 : 1 }}>
-            {downloading ? 'Downloading…' : '⬇ Download'}
+            {downloading ? 'Downloading…' : <><Download size={13} style={{ verticalAlign: '-2px' }} /> Download</>}
           </button>
           <button onClick={save} disabled={saving} style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: saved ? '#16a34a' : `linear-gradient(135deg,${gold},#CCAB4A)`, color: '#fff', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
-            {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save'}
+            {saving ? 'Saving…' : saved ? <><Check size={13} style={{ verticalAlign: '-2px' }} /> Saved</> : 'Save'}
           </button>
         </div>
       </div>
@@ -175,7 +176,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
           {['links', 'preview'].map(k => (
             <button key={k} onClick={() => setTab(k)}
               style={{ flex: 1, padding: '8px', borderRadius: 10, border: `1.5px solid ${tab===k ? gold : 'rgba(196,122,46,0.2)'}`, background: tab===k ? `${gold}15` : 'transparent', color: tab===k ? gold : 'rgba(107, 58, 31, 0.7)', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: font, textTransform: 'capitalize' }}>
-              {k === 'links' ? '✏️ Edit' : '👁 Preview'}
+              {k === 'links' ? <><Pencil size={13} style={{ verticalAlign: '-2px' }} /> Edit</> : <><Eye size={13} style={{ verticalAlign: '-2px' }} /> Preview</>}
             </button>
           ))}
         </div>
@@ -260,7 +261,7 @@ export default function LinktreeBuilder({ token, vendorId, vendorName }) {
                 <div style={{ fontSize: 12, color: ink, wordBreak: 'break-all', fontWeight: 600 }}>{publicUrl}</div>
               </div>
               <button onClick={copy} style={{ padding: '8px 14px', borderRadius: 10, border: `1.5px solid ${gold}`, background: copied ? '#dcfce7' : '#fff', color: copied ? '#16a34a' : gold, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font, whiteSpace: 'nowrap' }}>
-                {copied ? '✓ Copied' : 'Copy'}
+                {copied ? <><Check size={13} style={{ verticalAlign: '-2px' }} /> Copied</> : 'Copy'}
               </button>
             </div>
           </div>

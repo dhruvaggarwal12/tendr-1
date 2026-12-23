@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { AlertTriangle, PartyPopper, Star } from 'lucide-react';
 
 const BASE = import.meta.env.VITE_BASE_URL;
 const gold = '#C47A2E';
@@ -59,7 +60,7 @@ export default function RatePage() {
   if (error) return (
     <div style={{ minHeight: '100vh', background: '#FAF7F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, padding: 24 }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 40, marginBottom: 12 }}>⚠️</div>
+        <div style={{ marginBottom: 12, color: gold, display: 'flex', justifyContent: 'center' }}><AlertTriangle size={40} /></div>
         <div style={{ fontSize: 16, fontWeight: 700, color: ink }}>{error}</div>
       </div>
     </div>
@@ -79,7 +80,7 @@ export default function RatePage() {
 
         {/* Event context */}
         <div style={{ background: '#fff', borderRadius: 14, border: '1px solid rgba(196,122,46,0.12)', padding: '12px 16px', marginBottom: 24, display: 'flex', gap: 12, alignItems: 'center' }}>
-          <div style={{ fontSize: 22 }}>🎉</div>
+          <div style={{ color: gold, display: 'flex' }}><PartyPopper size={22} /></div>
           <div>
             {data.eventType && <div style={{ fontSize: 13.5, fontWeight: 700, color: ink }}>{data.eventType}</div>}
             {data.eventDate && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>{fmtDate(data.eventDate)}</div>}
@@ -88,7 +89,9 @@ export default function RatePage() {
 
         {done ? (
           <div style={{ textAlign: 'center', padding: '32px 24px', background: '#fff', borderRadius: 20, border: '1px solid rgba(196,122,46,0.12)' }}>
-            <div style={{ fontSize: 48, marginBottom: 8 }}>{'⭐'.repeat(rating)}</div>
+            <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center', gap: 3, color: gold }}>
+              {Array.from({ length: rating }).map((_, i) => <Star key={i} size={38} fill={gold} />)}
+            </div>
             <div style={{ fontSize: 18, fontWeight: 800, color: ink, marginBottom: 6 }}>Thank you for your review!</div>
             <div style={{ fontSize: 13, color: 'rgba(107, 58, 31, 0.7)' }}>Your feedback helps {data.vendorName} grow.</div>
           </div>
@@ -103,8 +106,8 @@ export default function RatePage() {
                     onClick={() => setRating(s)}
                     onMouseEnter={() => setHovered(s)}
                     onMouseLeave={() => setHovered(0)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, fontSize: 36, transition: 'transform 0.1s', transform: activeRating >= s ? 'scale(1.15)' : 'scale(1)', filter: activeRating >= s ? 'none' : 'grayscale(1) opacity(0.35)' }}>
-                    ⭐
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 7, color: gold, display: 'flex', transition: 'transform 0.1s', transform: activeRating >= s ? 'scale(1.15)' : 'scale(1)', filter: activeRating >= s ? 'none' : 'grayscale(1) opacity(0.35)' }}>
+                    <Star size={30} fill={gold} />
                   </button>
                 ))}
               </div>

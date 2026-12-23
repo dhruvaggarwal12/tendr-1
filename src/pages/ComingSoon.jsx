@@ -206,7 +206,8 @@ export default function ComingSoon() {
                   onBlur={e  => (e.currentTarget.style.borderColor = "rgba(196,122,46,0.3)")}
                 />
                 <button type="submit" disabled={status === "sending"}
-                  style={{ padding: "13px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, fontFamily: font, cursor: status === "sending" ? "not-allowed" : "pointer", whiteSpace: "nowrap", opacity: status === "sending" ? 0.7 : 1, boxShadow: "0 4px 20px rgba(196,122,46,0.4)" }}
+                  className="btn-primary"
+                  style={{ padding: "13px 28px", fontSize: 15, fontFamily: font, cursor: status === "sending" ? "not-allowed" : "pointer", whiteSpace: "nowrap", opacity: status === "sending" ? 0.7 : 1, boxShadow: "0 4px 20px rgba(196,122,46,0.4)" }}
                 >
                   {status === "sending" ? "Adding…" : "Notify Me 🚀"}
                 </button>
@@ -232,7 +233,8 @@ export default function ComingSoon() {
 
             <button
               onClick={handleInstall}
-              style={{ width: "100%", padding: "14px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, fontFamily: font, cursor: "pointer", boxShadow: "0 4px 20px rgba(196,122,46,0.4)", marginBottom: 12 }}
+              className="btn-primary"
+              style={{ width: "100%", padding: "14px 28px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 20px rgba(196,122,46,0.4)", marginBottom: 12 }}
             >
               Add to Home Screen
             </button>

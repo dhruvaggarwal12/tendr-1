@@ -526,7 +526,7 @@ export default function GuestList() {
                   {inviteStep === "compose" ? "Send Invitations" : inviteStep === "done" ? "Invitations Sent" : "Send via WhatsApp"}
                 </div>
               </div>
-              <button onClick={closeInvite} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+              <button className="tap-target" onClick={closeInvite} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
             </div>
 
             {/* ── STEP 1: Compose ── */}
@@ -562,6 +562,7 @@ export default function GuestList() {
                     <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", border: "1.5px solid rgba(196,122,46,0.2)", marginBottom: 8 }}>
                       <img src={invitePhoto} alt="Invitation card" style={{ width: "100%", maxHeight: 200, objectFit: "cover", display: "block" }} />
                       <button
+                        className="tap-target"
                         onClick={() => { setInvitePhoto(null); setInvitePhotoFile(null); if (photoInputRef.current) photoInputRef.current.value = ""; }}
                         style={{ position: "absolute", top: 8, right: 8, background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", cursor: "pointer", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
                     </div>

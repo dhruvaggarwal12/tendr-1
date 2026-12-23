@@ -4174,7 +4174,7 @@ export default function OccasionDetail(){
                   <span style={{fontSize:20}}>🛠️</span>
                   <span style={{fontFamily:serif,fontSize:19,color:ink}}>{v}</span>
                 </div>
-                <button onClick={()=>setEditingService(null)} aria-label="Close" style={{width:30,height:30,borderRadius:"50%",border:"none",background:"rgba(28,9,0,0.06)",color:ink,fontSize:16,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+                <button onClick={()=>setEditingService(null)} aria-label="Close" className="tap-target" style={{width:30,height:30,borderRadius:"50%",border:"none",background:"rgba(28,9,0,0.06)",color:ink,fontSize:16,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
               </div>
               <p style={{fontSize:12,color:muted,margin:"2px 0 16px"}}>Pick a package — what's included updates below each one.</p>
 
@@ -4248,7 +4248,7 @@ export default function OccasionDetail(){
       <div style={{position:"sticky",top:0,zIndex:100,background:"#fff",borderBottom:"1px solid rgba(0,0,0,0.07)"}}>
         <HamburgerNav active="Occasions" hideTopBar/>
         <div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 20px 6px"}}>
-          <button onClick={back} style={{width:36,height:36,borderRadius:10,border:"none",background:`${occAccent}10`,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+          <button onClick={back} className="tap-target" style={{width:36,height:36,borderRadius:10,border:"none",background:`${occAccent}10`,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={occAccent} strokeWidth="2.5" strokeLinecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           </button>
           <span style={{fontSize:22}}>{occasion.icon}</span>
@@ -4390,14 +4390,14 @@ export default function OccasionDetail(){
                   className="theme-carousel-arrow"
                   onClick={()=>scrollThemeCarousel(-1)}
                   aria-label="Previous theme"
-                  style={{position:"absolute",top:95,left:6,transform:"translateY(-50%)",width:38,height:38,borderRadius:"50%",border:"none",background:"rgba(255,255,255,0.4)",backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 8px 20px rgba(0,0,0,0.28),0 2px 6px rgba(0,0,0,0.15)",zIndex:5}}>
+                  className="tap-target" style={{position:"absolute",top:95,left:6,transform:"translateY(-50%)",width:38,height:38,borderRadius:"50%",border:"none",background:"rgba(255,255,255,0.4)",backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 8px 20px rgba(0,0,0,0.28),0 2px 6px rgba(0,0,0,0.15)",zIndex:5}}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
                 <button
                   className="theme-carousel-arrow"
                   onClick={()=>scrollThemeCarousel(1)}
                   aria-label="Next theme"
-                  style={{position:"absolute",top:95,right:6,transform:"translateY(-50%)",width:38,height:38,borderRadius:"50%",border:"none",background:"rgba(255,255,255,0.4)",backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 8px 20px rgba(0,0,0,0.28),0 2px 6px rgba(0,0,0,0.15)",zIndex:5}}>
+                  className="tap-target" style={{position:"absolute",top:95,right:6,transform:"translateY(-50%)",width:38,height:38,borderRadius:"50%",border:"none",background:"rgba(255,255,255,0.4)",backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 8px 20px rgba(0,0,0,0.28),0 2px 6px rgba(0,0,0,0.15)",zIndex:5}}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
               </>)}
@@ -5001,6 +5001,7 @@ export default function OccasionDetail(){
                       <div style={{fontSize:18,fontWeight:800,color:ink,marginTop:2}}>Venue Decor Analyser</div>
                     </div>
                     <button onClick={()=>setDecorAnalyserOpen(false)}
+                      className="tap-target"
                       style={{width:32,height:32,borderRadius:"50%",border:"1.5px solid rgba(196,122,46,0.25)",background:"#fff",cursor:"pointer",fontSize:16,color:"rgba(107, 58, 31, 0.7)",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:font}}>×</button>
                   </div>
                   <DecorAnalyzer onClose={()=>setDecorAnalyserOpen(false)} initialEventType={occasion?.name||""} compact onAnalysisComplete={handleVenueAnalysisDone} />
@@ -5334,7 +5335,7 @@ export default function OccasionDetail(){
                       <div style={{ fontSize: 17, fontWeight: 800, color: ink }}>Live Performance</div>
                       <div style={{ fontSize: 12.5, color: muted, marginTop: 3 }}>Select what kind you'd like for your event</div>
                     </div>
-                    <button onClick={() => setShowOccPerfModal(false)} style={{ background: "rgba(196,122,46,0.08)", border: "none", cursor: "pointer", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: muted, flexShrink: 0 }}>✕</button>
+                    <button onClick={() => setShowOccPerfModal(false)} className="tap-target" style={{ background: "rgba(196,122,46,0.08)", border: "none", cursor: "pointer", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: muted, flexShrink: 0 }}>✕</button>
                   </div>
                   {occPerfLoading ? (
                     <div style={{ textAlign: "center", padding: "32px 0", color: muted }}>Checking availability…</div>
@@ -5398,6 +5399,7 @@ export default function OccasionDetail(){
                           </div>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={muted} strokeWidth="2.5" strokeLinecap="round" style={{transform:isOpen?"rotate(180deg)":"none",transition:"transform 0.2s",flexShrink:0}}><polyline points="6 9 12 15 18 9"/></svg>
                           <button onClick={e=>{e.stopPropagation();toggleVendor("Caterer");setVendorPackages(vp=>{const n={...vp};delete n["Caterer"];return n;});setShowCateringBuilder(false);setExpandedVendor(null);}}
+                            className="tap-target"
                             style={{width:26,height:26,borderRadius:"50%",background:"rgba(28,9,0,0.05)",border:"none",cursor:"pointer",fontSize:14,color:"rgba(30,15,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>×</button>
                         </div>
 
@@ -5578,6 +5580,7 @@ export default function OccasionDetail(){
                           </div>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={muted} strokeWidth="2.5" strokeLinecap="round" style={{transform:isOpen?"rotate(180deg)":"none",transition:"transform 0.2s",flexShrink:0}}><polyline points="6 9 12 15 18 9"/></svg>
                           <button onClick={e=>{e.stopPropagation();toggleVendor("Decorator");setVendorPackages(vp=>{const n={...vp};delete n["Decorator"];return n;});setShowDecorBuilder(false);setExpandedVendor(null);}}
+                            className="tap-target"
                             style={{width:26,height:26,borderRadius:"50%",background:"rgba(28,9,0,0.05)",border:"none",cursor:"pointer",fontSize:14,color:"rgba(30,15,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>×</button>
                         </div>
 
@@ -5862,6 +5865,7 @@ export default function OccasionDetail(){
                         </div>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={muted} strokeWidth="2.5" strokeLinecap="round" style={{transform:isOpen?"rotate(180deg)":"none",transition:"transform 0.2s",flexShrink:0}}><polyline points="6 9 12 15 18 9"/></svg>
                         <button onClick={e=>{e.stopPropagation();toggleVendor(v);setVendorPackages(vp=>{const n={...vp};delete n[v];return n;});setExpandedVendor(null);}}
+                          className="tap-target"
                           style={{width:26,height:26,borderRadius:"50%",background:"rgba(28,9,0,0.05)",border:"none",cursor:"pointer",fontSize:14,color:"rgba(30,15,0,0.35)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>×</button>
                       </div>
                       {/* packages — only when expanded */}
@@ -6318,11 +6322,13 @@ export default function OccasionDetail(){
                             const atMin=qty<=minQty;
                             return(
                               <button onClick={()=>setGiftQty(g.name,qty-1)} disabled={atMin}
+                                className="tap-target"
                                 style={{width:24,height:24,borderRadius:"50%",border:`1.5px solid ${border}`,background:"#fff",color:atMin?"rgba(28,9,0,0.2)":gold,fontSize:14,fontWeight:700,cursor:atMin?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:font}}>−</button>
                             );
                           })()}
                           <span style={{fontSize:13,fontWeight:700,color:ink,minWidth:16,textAlign:"center"}}>{qty}</span>
                           <button onClick={()=>setGiftQty(g.name,qty+1)}
+                            className="tap-target"
                             style={{width:24,height:24,borderRadius:"50%",border:"none",background:gold,color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:font}}>+</button>
                         </div>
                       </div>
@@ -6989,7 +6995,7 @@ export default function OccasionDetail(){
                 <div style={{flexShrink:0,width:"100%",maxWidth:1050,padding:"calc(14px + env(safe-area-inset-top,0px)) 24px 10px",display:"flex",flexDirection:"column",gap:10,boxSizing:"border-box"}}>
                   <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                     <span style={{fontSize:11,fontWeight:700,color:muted}}>{storyLabels[storyIdx]}</span>
-                    <button onClick={()=>setPlanStoryOpen(false)} style={{width:30,height:30,borderRadius:"50%",border:"1.5px solid rgba(196,122,46,0.2)",background:"#fff",color:muted,fontSize:15,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}} aria-label="Skip to full plan">×</button>
+                    <button onClick={()=>setPlanStoryOpen(false)} className="tap-target" style={{width:30,height:30,borderRadius:"50%",border:"1.5px solid rgba(196,122,46,0.2)",background:"#fff",color:muted,fontSize:15,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}} aria-label="Skip to full plan">×</button>
                   </div>
                   <div style={{display:"flex",gap:5}}>
                     {storySlides.map((_,i)=>(

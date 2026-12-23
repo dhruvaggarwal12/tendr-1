@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logos/tendr-logo-secondary.png";
+import { CheckCircle2, XCircle, Circle, ClipboardList, PartyPopper, Calendar, Users, Clock, Check } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -80,7 +81,7 @@ export default function VendorBookings() {
       {/* Toast */}
       {toast && (
         <div style={{ position: "fixed", top: "calc(16px + env(safe-area-inset-top, 0px))", right: 16, zIndex: 9999, padding: "12px 20px", borderRadius: 12, background: toast.ok ? "#16a34a" : "#dc2626", color: "#fff", fontSize: 14, fontWeight: 600, boxShadow: "0 4px 20px rgba(0,0,0,0.18)" }}>
-          {toast.ok ? "✅" : "❌"} {toast.msg}
+          {toast.ok ? <CheckCircle2 size={14} style={{ verticalAlign: "-2px" }} /> : <XCircle size={14} style={{ verticalAlign: "-2px" }} />} {toast.msg}
         </div>
       )}
 
@@ -101,9 +102,9 @@ export default function VendorBookings() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         {/* Summary pills */}
         <div className="flex flex-wrap gap-3 mb-6">
-          {[["Pending", "🟡"], ["Confirmed", "🟢"], ["Completed", "🔵"], ["Cancelled", "🔴"]].map(([s, e]) => counts[s] ? (
+          {[["Pending", "#eab308"], ["Confirmed", "#22c55e"], ["Completed", "#3b82f6"], ["Cancelled", "#ef4444"]].map(([s, color]) => counts[s] ? (
             <div key={s} className="bg-white rounded-xl px-4 py-2 shadow-sm flex items-center gap-2 text-sm">
-              <span>{e}</span>
+              <Circle size={10} fill={color} color={color} />
               <span className="font-bold text-gray-800">{counts[s]}</span>
               <span className="text-gray-500">{s}</span>
             </div>
@@ -132,7 +133,7 @@ export default function VendorBookings() {
           <div className="text-center py-16 text-gray-400">Loading bookings…</div>
         ) : visible.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-sm p-16 text-center">
-            <div className="text-5xl mb-4">📋</div>
+            <div className="mb-4 flex justify-center text-gray-400"><ClipboardList size={48} /></div>
             <div className="text-gray-600 font-semibold text-lg mb-1">
               {tab === "all" && !search ? "No bookings yet" : "No bookings match this filter"}
             </div>
@@ -158,10 +159,10 @@ export default function VendorBookings() {
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-sm text-gray-500">
-                        {b.eventType && <span>🎉 {b.eventType}</span>}
-                        {b.eventDate && <span>📅 {new Date(b.eventDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>}
-                        {b.guestCount && <span>👥 {b.guestCount} guests</span>}
-                        {b.timeSlot && <span>⏰ {b.timeSlot}</span>}
+                        {b.eventType && <span className="inline-flex items-center gap-1"><PartyPopper size={13} /> {b.eventType}</span>}
+                        {b.eventDate && <span className="inline-flex items-center gap-1"><Calendar size={13} /> {new Date(b.eventDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>}
+                        {b.guestCount && <span className="inline-flex items-center gap-1"><Users size={13} /> {b.guestCount} guests</span>}
+                        {b.timeSlot && <span className="inline-flex items-center gap-1"><Clock size={13} /> {b.timeSlot}</span>}
                       </div>
                       {b.notes && <div className="mt-1.5 text-sm text-gray-500 italic">"{b.notes}"</div>}
                     </div>
@@ -189,7 +190,7 @@ export default function VendorBookings() {
                             disabled={acting === b.id}
                             className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-xl text-sm font-semibold transition-colors disabled:opacity-60"
                           >
-                            {acting === b.id ? "…" : "✓ Accept"}
+                            {acting === b.id ? "…" : <><Check size={14} style={{ verticalAlign: "-2px" }} /> Accept</>}
                           </button>
                           <button
                             onClick={() => action(b.id, "decline")}
@@ -210,7 +211,7 @@ export default function VendorBookings() {
                         </button>
                       )}
                       {b.status === "Confirmed" && b._type === "request" && (
-                        <span className="text-xs text-green-600 font-medium py-2">✓ Confirmed — awaiting booking</span>
+                        <span className="text-xs text-green-600 font-medium py-2 inline-flex items-center gap-1"><Check size={12} /> Confirmed — awaiting booking</span>
                       )}
                       {(b.status === "Completed" || b.status === "Cancelled" || b.status === "Declined") && (
                         <span className="text-xs text-gray-400 font-medium py-2">No actions</span>

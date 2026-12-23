@@ -25,6 +25,22 @@ import {
   X,
   Plus,
   Briefcase,
+  Sparkles,
+  Star,
+  Check,
+  PartyPopper,
+  Lightbulb,
+  MessageCircle,
+  ClipboardList,
+  Tag,
+  Wrench,
+  Smartphone,
+  Search,
+  Frown,
+  Mic,
+  ShoppingBag,
+  Palette,
+  Hourglass,
 } from "lucide-react";
 
 import EastIcon from "@mui/icons-material/East";
@@ -419,7 +435,7 @@ const EventPlanning = () => {
       type: "textarea",
       placeholder: "e.g. Outdoor birthday for 60 log, pastel theme, live music zaroor chahiye, photo booth bhi... aur ek surprise element bhi add karna hai!",
       optional: true,
-      icon: <span style={{ fontSize: 22 }}>✨</span>,
+      icon: <Sparkles style={{ width: 22, height: 22 }} />,
     },
   ];
 
@@ -448,7 +464,7 @@ const EventPlanning = () => {
     {
       id: "Decorator",
       title: "Decoration",
-      icon: <span style={{ fontSize: 22 }}>🎀</span>,
+      icon: <Palette style={{ width: 22, height: 22 }} />,
       description: "Stunning balloon setups, floral themes and more",
       photo: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&h=340&q=80",
     },
@@ -595,7 +611,7 @@ const EventPlanning = () => {
   useEffect(() => { try { sessionStorage.setItem("tendr_wiz_packages", JSON.stringify(selectedPackages)); } catch {} }, [selectedPackages]);
 
   // ── You-Do-It package helpers ──────────────────────────────────────────────
-  const YDI_ICON = { Caterer: "🍽", Photographer: "📸", Decorator: "🎀", "DJ Setup": "🎵" };
+  const YDI_ICON = { Caterer: <Utensils size="1em" />, Photographer: <Camera size="1em" />, Decorator: <Palette size="1em" />, "DJ Setup": <Music size="1em" /> };
   const YDI_LABEL = { Caterer: "Catering", Photographer: "Photography", Decorator: "Decoration", "DJ Setup": "DJ & Music" };
 
   const openBrowseModal = async (cat) => {
@@ -774,7 +790,7 @@ const EventPlanning = () => {
       return (
         <button onClick={() => multi ? togMulti(sec, field, val) : updAns(sec, field, val)}
           style={{ padding: "10px 12px", borderRadius: 10, border: `2px solid ${sel ? "#C47A2E" : "rgba(196,122,46,0.2)"}`, background: sel ? "rgba(196,122,46,0.08)" : "#FFFCF5", color: "#2C1A0E", fontSize: 13, fontWeight: sel ? 700 : 500, cursor: "pointer", fontFamily: "'Outfit', sans-serif", textAlign: "center", transition: "all 0.15s" }}>
-          {sel && "✓ "}{val}
+          {sel && <><Check size={12} style={{ verticalAlign: "-1px" }} /> </>}{val}
         </button>
       );
     };
@@ -1079,7 +1095,7 @@ const EventPlanning = () => {
           {/* Chat header — Tendr Concierge style */}
           <div style={{ background: "#fff", borderBottom: "1px solid rgba(139,69,19,0.1)", boxShadow: "0 1px 6px rgba(0,0,0,0.05)" }}>
             <div style={{ maxWidth: 860, margin: "0 auto", padding: "12px 20px", display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 20 }}>✨</div>
+              <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "#fff" }}><Sparkles size={20} /></div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 15, color: "#1a1a1a" }}>Tendr Concierge</div>
                 <div style={{ fontSize: 12, color: "#22c55e", fontWeight: 600 }}>● Coordinating your vendors</div>
@@ -1153,7 +1169,7 @@ const EventPlanning = () => {
 
               {/* Install app */}
               <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,rgba(196,122,46,0.1),rgba(204,171,74,0.08))", border: "1.5px solid rgba(196,122,46,0.28)", borderRadius: 12, padding: "12px 14px" }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>📲</span>
+                <span style={{ color: "#C47A2E", flexShrink: 0, display: "flex" }}><Smartphone size={22} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", marginBottom: 2 }}>Install the Tendr App</div>
                   <div style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>Get notified the moment your vendors are confirmed.</div>
@@ -1167,9 +1183,9 @@ const EventPlanning = () => {
               <div style={{ display: "flex", justifyContent: "flex-start" }}>
                 <div style={{ maxWidth: "85%", background: "#fff", borderRadius: "18px 18px 18px 4px", padding: "14px 16px", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }}>
                   <div style={{ fontSize: 12, fontWeight: 700, color: GOLD, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>What happens next</div>
-                  {[{ icon: '⏳', text: 'Wait for WhatsApp confirmation (usually 2–4 hrs)' }, { icon: '💬', text: 'Check View Chats in your dashboard to track status' }, { icon: '✅', text: 'Once confirmed, you can finalise and pay' }].map((s, i) => (
+                  {[{ icon: <Hourglass size={16} />, text: 'Wait for WhatsApp confirmation (usually 2–4 hrs)' }, { icon: <MessageCircle size={16} />, text: 'Check View Chats in your dashboard to track status' }, { icon: <Check size={16} />, text: 'Once confirmed, you can finalise and pay' }].map((s, i) => (
                     <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: i < 2 ? 8 : 0 }}>
-                      <span style={{ fontSize: 16, flexShrink: 0 }}>{s.icon}</span>
+                      <span style={{ flexShrink: 0, display: "flex", color: "#6B3A1F" }}>{s.icon}</span>
                       <span style={{ fontSize: 13, color: "#6B3A1F", lineHeight: 1.5 }}>{s.text}</span>
                     </div>
                   ))}
@@ -1187,10 +1203,11 @@ const EventPlanning = () => {
             </button>
             <button onClick={() => navigate("/my-event")}
               style={{ flex: "1 1 140px", padding: "12px 0", borderRadius: 12, border: `1.5px solid rgba(196,122,46,0.3)`, background: "#fff", color: BROWN, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: F }}>
-              📋 Manage My Event
+              <ClipboardList size={14} style={{ verticalAlign: "-2px" }} /> Manage My Event
             </button>
             <button onClick={() => createdConversationId ? openAllBookingsChat() : navigate("/chats")}
-              style={{ flex: "1 1 120px", padding: "12px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: F }}>
+              className="btn-primary"
+              style={{ flex: "1 1 120px", padding: "12px 0", fontSize: 13, fontFamily: F }}>
               View Chat →
             </button>
           </div>
@@ -1214,7 +1231,7 @@ const EventPlanning = () => {
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 3 }}>Step {wizardStep + 1} of {wizardSteps.length}</div>
                 <h3 style={{ fontSize: "clamp(14px,4vw,18px)", fontWeight: 800, color: "#2C1A0E", margin: 0 }}>{wizardSteps[wizardStep]?.label}</h3>
               </div>
-              <button onClick={() => setShowWizard(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 20, lineHeight: 1, padding: 4, flexShrink: 0 }}>✕</button>
+              <button onClick={() => setShowWizard(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 20, lineHeight: 1, padding: 4, flexShrink: 0 }}><X size={20} /></button>
             </div>
             {/* Step content — scrollable */}
             <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "0 clamp(14px,4vw,24px)" }}>
@@ -1297,7 +1314,7 @@ const EventPlanning = () => {
                       {/* Recommendation badge — AI pick takes priority over default */}
                       {aiRecs?.tier === tier ? (
                         <div style={{ position: "absolute", top: -9, left: "50%", transform: "translateX(-50%)", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", borderRadius: 100, padding: "2px 10px", whiteSpace: "nowrap" }}>
-                          <span style={{ fontSize: 9, fontWeight: 800, color: "#fff", letterSpacing: "0.04em" }}>✨ AI PICK</span>
+                          <span style={{ fontSize: 9, fontWeight: 800, color: "#fff", letterSpacing: "0.04em" }}><Sparkles size={9} style={{ verticalAlign: "-1px" }} /> AI PICK</span>
                         </div>
                       ) : meta.recommended && !aiRecs && (
                         <div style={{ position: "absolute", top: -9, left: "50%", transform: "translateX(-50%)", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", borderRadius: 100, padding: "2px 10px", whiteSpace: "nowrap" }}>
@@ -1307,7 +1324,7 @@ const EventPlanning = () => {
                       {/* Tier label */}
                       <div style={{ marginTop: meta.recommended ? 4 : 0, marginBottom: 3 }}>
                         <span style={{ fontSize: 13, fontWeight: 800, color: meta.color }}>{meta.label}</span>
-                        {isActive && <span style={{ marginLeft: 5, fontSize: 11, color: meta.color }}>✓</span>}
+                        {isActive && <Check size={11} style={{ marginLeft: 5, verticalAlign: "-1px", color: meta.color }} />}
                       </div>
                       <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", marginBottom: 9 }}>{meta.desc}</div>
                       {/* Per-category split rows */}
@@ -1362,11 +1379,11 @@ const EventPlanning = () => {
                   </div>
                   {/* Swap arrows */}
                   {vendor && totalVendors > 1 && (
-                    <div style={{ position: "absolute", top: 6, right: 6, display: "flex", gap: 4 }}>
+                    <div style={{ position: "absolute", top: 6, right: 6, display: "flex", gap: 6 }}>
                       <button onClick={() => { setVendorOffset(p => { const cur = p[category] || 0; return { ...p, [category]: (cur - 1 + totalVendors) % totalVendors }; }); }}
-                        style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.5)", color: "#fff", fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>‹</button>
+                        style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.5)", color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>‹</button>
                       <button onClick={() => { setVendorOffset(p => ({ ...p, [category]: ((p[category] || 0) + 1) % totalVendors })); }}
-                        style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.5)", color: "#fff", fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>›</button>
+                        style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.5)", color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>›</button>
                     </div>
                   )}
                 </div>
@@ -1374,7 +1391,7 @@ const EventPlanning = () => {
                   <div style={{ padding: "8px 10px 10px", flex: 1, display: "flex", flexDirection: "column" }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#2C1A0E", marginBottom: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{vendor.name}</div>
                     <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 5 }}>
-                      {vendor.avgReviewScore > 0 && <span style={{ fontSize: 10, color: "#CCAB4A", fontWeight: 700 }}>{vendor.avgReviewScore.toFixed(1)} ★</span>}
+                      {vendor.avgReviewScore > 0 && <span style={{ fontSize: 10, color: "#CCAB4A", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 2 }}>{vendor.avgReviewScore.toFixed(1)} <Star size={10} fill="#CCAB4A" /></span>}
                       {vendor.yearsOfExperience > 0 && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{vendor.yearsOfExperience}y exp</span>}
                       {vendor.teamSize > 0 && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>Team {vendor.teamSize}</span>}
                       {vendor.totalEventsCompleted > 0 && <span style={{ fontSize: 9.5, background: "rgba(196,122,46,0.08)", color: "#7A4A1A", borderRadius: 100, padding: "1px 5px", fontWeight: 700 }}>{vendor.totalEventsCompleted}+ events</span>}
@@ -1402,7 +1419,7 @@ const EventPlanning = () => {
             <div style={{ width: "100%", maxWidth: 1100, marginBottom: 20 }}>
               <div style={{ background: "linear-gradient(135deg,#1a0f00,#2C1A0E)", borderRadius: 16, padding: "20px 24px", marginBottom: 14 }}>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(204,171,74,0.15)", border: "1px solid rgba(204,171,74,0.3)", borderRadius: 100, padding: "3px 12px", marginBottom: 10 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: "#CCAB4A", textTransform: "uppercase", letterSpacing: "0.1em" }}>🏢 Corporate Event</span>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: "#CCAB4A", textTransform: "uppercase", letterSpacing: "0.1em" }}><Briefcase size={10} style={{ verticalAlign: "-1px" }} /> Corporate Event</span>
                 </div>
                 <div style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", marginBottom: 4 }}>
                   {formData?.companyName && <span style={{ fontWeight: 700, color: "#CCAB4A" }}>{formData.companyName} · </span>}
@@ -1414,7 +1431,7 @@ const EventPlanning = () => {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
                 {/* You Do It */}
                 <div style={{ background: "#FFFCF5", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.2)", padding: "20px 20px 16px", display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>🔍</div>
+                  <div style={{ marginBottom: 8, color: "#C47A2E" }}><Search size={22} /></div>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>Browse Yourself</div>
                   <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, marginBottom: 14, flex: 1 }}>Compare vendor profiles, chat directly, negotiate your own price.</div>
                   <button
@@ -1425,7 +1442,7 @@ const EventPlanning = () => {
                 </div>
                 {/* Smart Planning */}
                 <div style={{ background: "linear-gradient(135deg,rgba(196,122,46,0.06),rgba(204,171,74,0.04))", borderRadius: 14, border: "2px solid rgba(196,122,46,0.35)", padding: "20px 20px 16px", display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>✨</div>
+                  <div style={{ marginBottom: 8, color: "#C47A2E" }}><Sparkles size={22} /></div>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>Build My Package <span style={{ fontSize: 10, fontWeight: 700, background: "#C47A2E", color: "#fff", borderRadius: 100, padding: "2px 7px", marginLeft: 4 }}>Recommended</span></div>
                   <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5, marginBottom: 14, flex: 1 }}>Tell us your budget once. We'll build a complete vendor package and coordinate everything.</div>
                   <button
@@ -1493,10 +1510,10 @@ const EventPlanning = () => {
             {/* Cover */}
             <div style={{ position: "relative", height: 230, flexShrink: 0 }}>
               <img src={spQuickView.portfolioPhotos?.[0] || spQuickView.image || "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"} alt={spQuickView.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <button onClick={() => setSpQuickView(null)} style={{ position: "absolute", top: 12, right: 12, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+              <button className="tap-target" onClick={() => setSpQuickView(null)} style={{ position: "absolute", top: 12, right: 12, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={16} /></button>
               {spQuickView.avgReviewScore > 0 && (
-                <div style={{ position: "absolute", top: 12, left: 12, background: "rgba(196,122,46,0.92)", color: "#fff", borderRadius: 100, padding: "5px 12px", fontSize: 13, fontWeight: 700 }}>
-                  ⭐ {Number(spQuickView.avgReviewScore).toFixed(1)}
+                <div style={{ position: "absolute", top: 12, left: 12, background: "rgba(196,122,46,0.92)", color: "#fff", borderRadius: 100, padding: "5px 12px", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>
+                  <Star size={13} fill="#fff" /> {Number(spQuickView.avgReviewScore).toFixed(1)}
                 </div>
               )}
               <span style={{ position: "absolute", bottom: 10, left: 12, fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.9)", color: "#fff", padding: "3px 9px", borderRadius: 20 }}>
@@ -1509,15 +1526,15 @@ const EventPlanning = () => {
               <h2 style={{ fontSize: 20, fontWeight: 900, color: "#2C1A0E", margin: "0 0 8px", letterSpacing: "-0.01em" }}>{spQuickView.name}</h2>
               <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 14 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", background: "rgba(196,122,46,0.12)", borderRadius: 100, padding: "3px 10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>{spQuickView.serviceType}</span>
-                {spQuickView.isVerified && <span style={{ fontSize: 11, fontWeight: 700, color: "#15803d", background: "rgba(21,128,61,0.1)", borderRadius: 100, padding: "3px 10px" }}>✓ Verified</span>}
-                {spQuickView.isTopRated && <span style={{ fontSize: 11, fontWeight: 700, color: "#b45309", background: "rgba(245,158,11,0.1)", borderRadius: 100, padding: "3px 10px" }}>⭐ Top Rated</span>}
+                {spQuickView.isVerified && <span style={{ fontSize: 11, fontWeight: 700, color: "#15803d", background: "rgba(21,128,61,0.1)", borderRadius: 100, padding: "3px 10px" }}><Check size={11} style={{ verticalAlign: "-1px" }} /> Verified</span>}
+                {spQuickView.isTopRated && <span style={{ fontSize: 11, fontWeight: 700, color: "#b45309", background: "rgba(245,158,11,0.1)", borderRadius: 100, padding: "3px 10px" }}><Star size={11} fill="#b45309" style={{ verticalAlign: "-1px" }} /> Top Rated</span>}
               </div>
 
               {/* Location + exp + team chips */}
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-                {(spQuickView.city || spQuickView.locations?.[0]) && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px" }}>📍 {spQuickView.city || spQuickView.locations?.[0]}</div>}
-                {spQuickView.yearsOfExperience > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px" }}>⏱ {spQuickView.yearsOfExperience}y experience</div>}
-                {spQuickView.teamSize > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px" }}>👥 Team of {spQuickView.teamSize}</div>}
+                {(spQuickView.city || spQuickView.locations?.[0]) && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px", display: "flex", alignItems: "center", gap: 4 }}><MapPin size={12} /> {spQuickView.city || spQuickView.locations?.[0]}</div>}
+                {spQuickView.yearsOfExperience > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px", display: "flex", alignItems: "center", gap: 4 }}><Clock size={12} /> {spQuickView.yearsOfExperience}y experience</div>}
+                {spQuickView.teamSize > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", background: "#f5ede0", borderRadius: 20, padding: "5px 12px", display: "flex", alignItems: "center", gap: 4 }}><Users size={12} /> Team of {spQuickView.teamSize}</div>}
               </div>
 
               {/* ABOUT section — 2×2 grid */}
@@ -1564,7 +1581,7 @@ const EventPlanning = () => {
                     {spQuickView.avgReviewScore > 0 && (
                       <div style={{ background: "#FFFCF5", borderRadius: 10, padding: "12px 14px", border: "1px solid rgba(196,122,46,0.1)" }}>
                         <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>Rating</div>
-                        <div style={{ fontSize: 16, fontWeight: 800, color: "#C47A2E" }}>⭐ {Number(spQuickView.avgReviewScore).toFixed(1)}</div>
+                        <div style={{ fontSize: 16, fontWeight: 800, color: "#C47A2E", display: "flex", alignItems: "center", gap: 4 }}><Star size={14} fill="#C47A2E" /> {Number(spQuickView.avgReviewScore).toFixed(1)}</div>
                       </div>
                     )}
                   </div>
@@ -1573,7 +1590,7 @@ const EventPlanning = () => {
 
               <button onClick={() => setSpQuickView(null)}
                 style={{ width: "100%", padding: "12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 14, fontWeight: 700, fontFamily: "'Outfit',sans-serif", cursor: "pointer", marginTop: 4 }}>
-                ✕ Close
+                <X size={14} style={{ verticalAlign: "-2px" }} /> Close
               </button>
             </div>
           </div>
@@ -1590,9 +1607,9 @@ const EventPlanning = () => {
             <div style={{ position: "relative", height: 240, flexShrink: 0 }}>
               <img src={spProfileView.portfolioPhotos?.[0] || spProfileView.image || "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80"} alt={spProfileView.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%)" }} />
-              <button onClick={() => setSpProfileView(null)} style={{ position: "absolute", top: 14, right: 14, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
-              {spProfileView.avgReviewScore > 0 && <div style={{ position: "absolute", top: 14, left: 14, background: "rgba(196,122,46,0.95)", color: "#fff", borderRadius: 100, padding: "5px 13px", fontSize: 13, fontWeight: 700 }}>⭐ {Number(spProfileView.avgReviewScore).toFixed(1)}</div>}
-              {spProfileView.isVerified && <div style={{ position: "absolute", top: 14, left: spProfileView.avgReviewScore > 0 ? 90 : 14, background: "rgba(21,128,61,0.92)", color: "#fff", borderRadius: 100, padding: "5px 13px", fontSize: 12, fontWeight: 700 }}>✓ Verified</div>}
+              <button className="tap-target" onClick={() => setSpProfileView(null)} style={{ position: "absolute", top: 14, right: 14, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={17} /></button>
+              {spProfileView.avgReviewScore > 0 && <div style={{ position: "absolute", top: 14, left: 14, background: "rgba(196,122,46,0.95)", color: "#fff", borderRadius: 100, padding: "5px 13px", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}><Star size={13} fill="#fff" /> {Number(spProfileView.avgReviewScore).toFixed(1)}</div>}
+              {spProfileView.isVerified && <div style={{ position: "absolute", top: 14, left: spProfileView.avgReviewScore > 0 ? 90 : 14, background: "rgba(21,128,61,0.92)", color: "#fff", borderRadius: 100, padding: "5px 13px", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}><Check size={12} /> Verified</div>}
               <div style={{ position: "absolute", bottom: 16, left: 18 }}>
                 <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.9)", color: "#fff", padding: "3px 10px", borderRadius: 20 }}>{spProfileView.serviceType}</span>
                 <h2 style={{ fontSize: "clamp(1.2rem,3vw,1.6rem)", fontWeight: 900, color: "#fff", margin: "6px 0 0", letterSpacing: "-0.01em" }}>{spProfileView.name}</h2>
@@ -1603,17 +1620,17 @@ const EventPlanning = () => {
             <div style={{ padding: "20px 24px 28px" }}>
               {/* Info chips */}
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
-                {spProfileView.city && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)" }}>📍 {spProfileView.city}</span>}
-                {spProfileView.yearsOfExperience > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)" }}>⏱ {spProfileView.yearsOfExperience}y exp</span>}
-                {spProfileView.teamSize > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)" }}>👥 Team {spProfileView.teamSize}</span>}
-                {spProfileView.totalEventsCompleted > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)" }}>🎉 {spProfileView.totalEventsCompleted}+ events</span>}
+                {spProfileView.city && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)", display: "inline-flex", alignItems: "center", gap: 4 }}><MapPin size={12} /> {spProfileView.city}</span>}
+                {spProfileView.yearsOfExperience > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)", display: "inline-flex", alignItems: "center", gap: 4 }}><Clock size={12} /> {spProfileView.yearsOfExperience}y exp</span>}
+                {spProfileView.teamSize > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)", display: "inline-flex", alignItems: "center", gap: 4 }}><Users size={12} /> Team {spProfileView.teamSize}</span>}
+                {spProfileView.totalEventsCompleted > 0 && <span style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)", display: "inline-flex", alignItems: "center", gap: 4 }}><PartyPopper size={12} /> {spProfileView.totalEventsCompleted}+ events</span>}
                 {spProfileView.price > 0 && <span style={{ fontSize: 12, color: "#C47A2E", background: "rgba(196,122,46,0.07)", borderRadius: 20, padding: "5px 13px", border: "1px solid rgba(196,122,46,0.15)", fontWeight: 700 }}>₹{Number(spProfileView.price).toLocaleString("en-IN")}+</span>}
               </div>
 
               {/* Stats grid — like VendorDetails */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 10, marginBottom: 18 }}>
                 {[
-                  { label: "Rating",    value: spProfileView.avgReviewScore > 0 ? `⭐ ${Number(spProfileView.avgReviewScore).toFixed(1)}` : "—" },
+                  { label: "Rating",    value: spProfileView.avgReviewScore > 0 ? <><Star size={13} fill="#2C1A0E" style={{ verticalAlign: "-2px" }} /> {Number(spProfileView.avgReviewScore).toFixed(1)}</> : "—" },
                   { label: "Experience", value: spProfileView.yearsOfExperience > 0 ? `${spProfileView.yearsOfExperience} yrs` : "—" },
                   { label: "Team",      value: spProfileView.teamSize > 0 ? spProfileView.teamSize : "—" },
                   { label: "Events",    value: spProfileView.totalEventsCompleted > 0 ? `${spProfileView.totalEventsCompleted}+` : "—" },
@@ -1645,7 +1662,7 @@ const EventPlanning = () => {
               {/* Locations */}
               {spProfileView.locations?.length > 0 && (
                 <div style={{ marginBottom: 16, padding: "12px 16px", background: "rgba(196,122,46,0.04)", borderRadius: 10, border: "1px solid rgba(196,122,46,0.1)" }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "#6B3A1F" }}>📍 Serves: </span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: "#6B3A1F" }}><MapPin size={12} style={{ verticalAlign: "-2px" }} /> Serves: </span>
                   <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>{spProfileView.locations.join(", ")}</span>
                 </div>
               )}
@@ -1656,7 +1673,7 @@ const EventPlanning = () => {
                   <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>Highlights</p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {spProfileView.amenities.slice(0, 8).map((a, i) => (
-                      <span key={i} style={{ fontSize: 11.5, color: "#6B3A1F", background: "rgba(196,122,46,0.06)", borderRadius: 100, padding: "3px 10px", border: "1px solid rgba(196,122,46,0.12)" }}>✓ {a}</span>
+                      <span key={i} style={{ fontSize: 11.5, color: "#6B3A1F", background: "rgba(196,122,46,0.06)", borderRadius: 100, padding: "3px 10px", border: "1px solid rgba(196,122,46,0.12)", display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> {a}</span>
                     ))}
                   </div>
                 </div>
@@ -1670,7 +1687,7 @@ const EventPlanning = () => {
                   openVendorChat({ _id: spProfileView._id, name: spProfileView.name, serviceType: spProfileView.serviceType });
                 }}
                 style={{ width: "100%", padding: "14px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 14, fontWeight: 700, fontFamily: "'Outfit',sans-serif", cursor: "pointer" }}>
-                💬 Request to Chat
+                <MessageCircle size={14} style={{ verticalAlign: "-2px" }} /> Request to Chat
               </button>
             </div>
           </div>
@@ -1701,8 +1718,8 @@ const EventPlanning = () => {
           </p>
           <div style={{ display: "flex", gap: 8, marginTop: 28, flexWrap: "wrap", justifyContent: "center" }}>
             {selectedVendors.map(cat => (
-              <span key={cat} style={{ padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.1)", color: "#C47A2E", fontSize: 12, fontWeight: 700, border: "1.5px solid rgba(196,122,46,0.2)" }}>
-                {cat === "Caterer" ? "🍽" : cat === "Decorator" ? "🎀" : cat === "Photographer" ? "📸" : "🎵"} {cat}
+              <span key={cat} style={{ padding: "5px 14px", borderRadius: 100, background: "rgba(196,122,46,0.1)", color: "#C47A2E", fontSize: 12, fontWeight: 700, border: "1.5px solid rgba(196,122,46,0.2)", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                {cat === "Caterer" ? <Utensils size={12} /> : cat === "Decorator" ? <Palette size={12} /> : cat === "Photographer" ? <Camera size={12} /> : <Music size={12} />} {cat}
               </span>
             ))}
           </div>
@@ -1729,7 +1746,7 @@ const EventPlanning = () => {
                   <div style={{ fontSize: 10, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 3 }}>{YDI_ICON[browseModalCat]} {YDI_LABEL[browseModalCat] || browseModalCat}</div>
                   <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>Pick a vendor for your package</h3>
                 </div>
-                <button onClick={() => setBrowseModalCat(null)} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+                <button className="tap-target" onClick={() => setBrowseModalCat(null)} style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.2)", background: "transparent", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}><X size={16} /></button>
               </div>
             </div>
             <div style={{ flex: 1, overflowY: "auto", padding: "4px 0" }}>
@@ -1737,7 +1754,7 @@ const EventPlanning = () => {
                 <div style={{ padding: "40px 0", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>Loading vendors…</div>
               ) : browseVendorList.length === 0 ? (
                 <div style={{ padding: "36px 18px", textAlign: "center" }}>
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>😕</div>
+                  <div style={{ marginBottom: 8, color: "rgba(107, 58, 31, 0.7)", display: "flex", justifyContent: "center" }}><Frown size={22} /></div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 4 }}>No vendors found</div>
                   <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)" }}>Try browsing all vendors on the listings page</div>
                 </div>
@@ -1752,14 +1769,14 @@ const EventPlanning = () => {
                       <div style={{ fontSize: 13, fontWeight: 800, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name || v.businessName || "Vendor"}</div>
                       <div style={{ display: "flex", gap: 8, marginTop: 2, flexWrap: "wrap" }}>
                         {price && <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E" }}>₹{Number(price).toLocaleString("en-IN")}+</span>}
-                        {v.isVerified && <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Verified</span>}
-                        {(v.city || v.locations?.[0]) && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>📍 {v.city || v.locations[0]}</span>}
+                        {v.isVerified && <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}><Check size={10} style={{ verticalAlign: "-1px" }} /> Verified</span>}
+                        {(v.city || v.locations?.[0]) && <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}><MapPin size={10} style={{ verticalAlign: "-1px" }} /> {v.city || v.locations[0]}</span>}
                       </div>
                     </div>
                     <button
                       onClick={() => { setPickedVendors(p => ({ ...p, [browseModalCat]: v })); setBrowseModalCat(null); }}
                       style={{ padding: "7px 14px", borderRadius: 9, border: "none", background: isPicked ? "#15803d" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap", flexShrink: 0 }}
-                    >{isPicked ? "✓ Picked" : "Pick"}</button>
+                    >{isPicked ? <><Check size={12} style={{ verticalAlign: "-2px" }} /> Picked</> : "Pick"}</button>
                   </div>
                 );
               })}
@@ -1796,7 +1813,7 @@ const EventPlanning = () => {
               <div style={{ fontSize: 10, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 2 }}>Vendors Selected</div>
               {Object.entries(pickedVendors).map(([cat, v]) => (
                 <div key={cat} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderRadius: 10, background: "rgba(21,128,61,0.05)", border: "1px solid rgba(21,128,61,0.12)" }}>
-                  <span style={{ fontSize: 15 }}>{YDI_ICON[cat] || "🏷"}</span>
+                  <span style={{ fontSize: 15, display: "inline-flex" }}>{YDI_ICON[cat] || <Tag size="1em" />}</span>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{v.name || v.businessName}</div>
                     <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)" }}>{YDI_LABEL[cat] || cat}</div>
@@ -1882,7 +1899,7 @@ const EventPlanning = () => {
               <div style={{ width: "100%", maxWidth: 1100, marginBottom: 16, borderRadius: 14, overflow: "hidden", background: "linear-gradient(135deg, #1a0f06 0%, #2C1A0E 55%, #3a1e0a 100%)", border: "1.5px solid rgba(204,171,74,0.2)", boxShadow: "0 4px 16px rgba(0,0,0,0.15)" }}>
                 <div className="tendr-suggests-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 14px", flexWrap: "wrap", gap: 6 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontSize: 13 }}>✨</span>
+                    <Sparkles size={13} color="#CCAB4A" />
                     <span style={{ fontSize: 11, fontWeight: 800, color: "#CCAB4A", letterSpacing: "0.06em", textTransform: "uppercase" }}>Tendr Suggests</span>
                     <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.4)" }}>
                       · For your {formData.eventType}
@@ -1895,7 +1912,7 @@ const EventPlanning = () => {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {recs.services.map((svc) => (
                       <span key={svc} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, fontWeight: 700, color: "#fff", background: "rgba(204,171,74,0.14)", border: "1px solid rgba(204,171,74,0.3)", borderRadius: 100, padding: "3px 10px" }}>
-                        <span style={{ color: "#CCAB4A", fontSize: 10, fontWeight: 900 }}>✓</span>
+                        <Check size={10} color="#CCAB4A" style={{ strokeWidth: 3 }} />
                         {SERVICE_LABELS[svc] || svc}
                       </span>
                     ))}
@@ -1906,7 +1923,7 @@ const EventPlanning = () => {
                     ))}
                   </div>
                   {recs.tip && (
-                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", lineHeight: 1.4 }}>💡 {recs.tip}</div>
+                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", lineHeight: 1.4, display: "flex", alignItems: "flex-start", gap: 4 }}><Lightbulb size={12} style={{ flexShrink: 0, marginTop: 1 }} /> {recs.tip}</div>
                   )}
                 </div>
               </div>
@@ -1975,13 +1992,14 @@ const EventPlanning = () => {
                         {/* Recommended badge — top left */}
                         {isRecommended && !isSelected && (
                           <div style={{ position: "absolute", top: 9, left: 9, background: "linear-gradient(135deg, #C47A2E, #CCAB4A)", borderRadius: 100, padding: "3px 9px", display: "flex", alignItems: "center", gap: 4 }}>
-                            <span style={{ fontSize: 9, color: "#fff", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}>✨ Recommended</span>
+                            <Sparkles size={9} color="#fff" />
+                            <span style={{ fontSize: 9, color: "#fff", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}>Recommended</span>
                           </div>
                         )}
 
                         {/* Selected checkmark — top right */}
-                        <div style={{ position: "absolute", top: 10, right: 10, width: 26, height: 26, borderRadius: "50%", background: isSelected ? "#C47A2E" : "rgba(255,255,255,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: isSelected ? "#fff" : "transparent", fontSize: 13, fontWeight: 800, border: isSelected ? "none" : "2px solid rgba(255,255,255,0.7)", transition: "all 0.2s", backdropFilter: "blur(4px)" }}>
-                          ✓
+                        <div style={{ position: "absolute", top: 10, right: 10, width: 26, height: 26, borderRadius: "50%", background: isSelected ? "#C47A2E" : "rgba(255,255,255,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: isSelected ? "#fff" : "transparent", border: isSelected ? "none" : "2px solid rgba(255,255,255,0.7)", transition: "all 0.2s", backdropFilter: "blur(4px)" }}>
+                          <Check size={14} />
                         </div>
                       </div>
 
@@ -2005,7 +2023,7 @@ const EventPlanning = () => {
                         {isYouDoIt && (
                           <span style={{ display: "inline-block", fontSize: 11.5, fontWeight: 600, color: count !== undefined && count > 0 ? "#16a34a" : "#C47A2E", background: count !== undefined && count > 0 ? "rgba(22,163,74,0.08)" : "rgba(196,122,46,0.1)", padding: "3px 9px", borderRadius: 100, animation: (count === undefined && formData.date) ? "tendr-pulse 1.2s ease-in-out infinite" : "none" }}>
                             {count !== undefined && count > 0
-                              ? `✓ ${count} available on ${new Date(formData.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
+                              ? <><Check size={11} style={{ verticalAlign: "-1px" }} /> {count} available on {new Date(formData.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</>
                               : !availabilityLoaded && formData.date ? "Fetching availability…"
                               : formData.date ? "Tap to browse vendors" : "Add a date to check availability"}
                           </span>
@@ -2132,7 +2150,7 @@ const EventPlanning = () => {
                         <button onClick={() => dispatch(setSelectedPerformer(null))} style={{ marginLeft: 8, background: "none", border: "none", cursor: "pointer", color: "#C47A2E", fontSize: 12, fontWeight: 700, padding: 0, fontFamily: "'Outfit', sans-serif" }}>Change →</button>
                       </div>
                     </div>
-                    <button onClick={() => dispatch(setSelectedPerformer(null))} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(28,9,0,0.35)", fontSize: 18, padding: 4, lineHeight: 1, flexShrink: 0 }}>✕</button>
+                    <button onClick={() => dispatch(setSelectedPerformer(null))} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(28,9,0,0.35)", fontSize: 18, padding: 4, lineHeight: 1, flexShrink: 0 }}><X size={18} /></button>
                   </div>
                 </div>
               );
@@ -2140,7 +2158,7 @@ const EventPlanning = () => {
             return (
               <div className="w-full" style={{ maxWidth: 1100, marginBottom: 24 }}>
                 <div style={{ borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.16)", background: "#fff", padding: "16px 20px", fontFamily: "'Outfit', sans-serif", display: "flex", alignItems: "center", gap: 14 }}>
-                  <span style={{ fontSize: 28, flexShrink: 0 }}>🎤</span>
+                  <span style={{ color: "#C47A2E", flexShrink: 0, display: "flex" }}><Mic size={28} /></span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>Want live performance at your event?</div>
                     <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginBottom: 12, lineHeight: 1.4 }}>Add a singer, live band, anchor, choreographer and more.</div>
@@ -2168,7 +2186,7 @@ const EventPlanning = () => {
                     <div style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E" }}>Live Performance</div>
                     <div style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Select what kind you'd like for your event</div>
                   </div>
-                  <button onClick={() => setShowPerfModal(false)} style={{ background: "rgba(196,122,46,0.08)", border: "none", cursor: "pointer", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>✕</button>
+                  <button className="tap-target" onClick={() => setShowPerfModal(false)} style={{ background: "rgba(196,122,46,0.08)", border: "none", cursor: "pointer", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}><X size={16} /></button>
                 </div>
                 {perfLoading ? (
                   <div style={{ textAlign: "center", padding: "32px 0", color: "rgba(107, 58, 31, 0.7)" }}>Checking availability…</div>
@@ -2203,7 +2221,7 @@ const EventPlanning = () => {
           {isYouDoIt && selectedVendors.length > 0 && (
             <div className="w-full" style={{ maxWidth: 1100, marginBottom: 24 }}>
               <div style={{ borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.18)", background: "linear-gradient(135deg,rgba(196,122,46,0.06),rgba(204,171,74,0.04))", padding: "18px 22px", fontFamily: "'Outfit', sans-serif", display: "flex", alignItems: "center", gap: 16 }}>
-                <div style={{ fontSize: 32, flexShrink: 0 }}>🛍️</div>
+                <div style={{ color: "#C47A2E", flexShrink: 0, display: "flex" }}><ShoppingBag size={32} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 3 }}>Browse &amp; shortlist vendors</div>
                   <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>
@@ -2262,8 +2280,8 @@ const EventPlanning = () => {
                         Not sure what to set? Try the Price Estimator →
                       </button>
                     </div>
-                    <button onClick={() => setShowBudgetModal(false)}
-                      style={{ background: "transparent", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+                    <button className="tap-target" onClick={() => setShowBudgetModal(false)}
+                      style={{ background: "transparent", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={14} /></button>
                   </div>
 
                   {/* Two columns on desktop, tabs on mobile */}
@@ -2382,7 +2400,7 @@ const EventPlanning = () => {
                       <h3 style={{ fontSize: 15, fontWeight: 900, color: "#CCAB4A", margin: 0 }}>Set budget per service</h3>
                       <p style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", margin: "2px 0 0" }}>Adjust anytime while browsing</p>
                     </div>
-                    <button onClick={() => setShowYouDoItBudget(false)} style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "rgba(255,255,255,0.6)", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+                    <button className="tap-target" onClick={() => setShowYouDoItBudget(false)} style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "rgba(255,255,255,0.6)", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={14} /></button>
                   </div>
                   {/* Per-category sliders */}
                   <div style={{ padding: "14px 18px 18px", display: "flex", flexDirection: "column", gap: 14, maxHeight: "60vh", overflowY: "auto" }}>
@@ -2428,7 +2446,8 @@ const EventPlanning = () => {
                         dispatch(setFilters({ serviceType: selectedVendors[0], eventType: formData?.eventType || "", locationType: formData?.location || "", date: formData?.date || "", guestCount: Number(formData?.guests) || 0 }));
                         navigate("/listings?fromPlan=1", { state: { selectedCategories: selectedVendors } });
                       }}
-                      style={{ width: "100%", padding: "12px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.3)", marginTop: 2 }}>
+                      className="btn-primary"
+                      style={{ width: "100%", padding: "12px", fontSize: 14, fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.3)", marginTop: 2 }}>
                       Browse Vendors →
                     </button>
                   </div>
@@ -2443,13 +2462,13 @@ const EventPlanning = () => {
                     onClick={() => window.open('/timeline-picker', '_blank')}
                     style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: 20, border: "1.5px solid rgba(196,122,46,0.3)", background: "#FFFCF5", color: "#2C1A0E", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 2px 8px rgba(196,122,46,0.08)" }}
                   >
-                    📅 Plan Timeline
+                    <Calendar size={14} /> Plan Timeline
                   </button>
                   <button
                     onClick={() => window.open('/equipment-generator', '_blank')}
                     style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", borderRadius: 20, border: "1.5px solid rgba(196,122,46,0.3)", background: "#FFFCF5", color: "#2C1A0E", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 2px 8px rgba(196,122,46,0.08)" }}
                   >
-                    🔧 Equipment List
+                    <Wrench size={14} /> Equipment List
                   </button>
                 </div>
                 <button

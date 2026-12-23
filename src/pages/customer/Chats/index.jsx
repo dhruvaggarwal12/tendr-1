@@ -4,11 +4,12 @@ import { useSelector } from "react-redux";
 import { useChatOverlay } from "../../../context/ChatContext";
 import HamburgerNav from "../../../components/HamburgerNav";
 import MiniChatWidget from "../../../components/MiniChatWidget";
+import { LifeBuoy, Sparkles, Lock, MessageCircle, Camera, Utensils, Palette, Music, Handshake, Tag } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
 
-const CAT_EMOJI = { Photographer: "📸", Caterer: "🍽", Decorator: "🎀", "DJ Setup": "🎵", Concierge: "🤝", support: "🛟" };
+const CAT_EMOJI = { Photographer: <Camera size={22} />, Caterer: <Utensils size={22} />, Decorator: <Palette size={22} />, "DJ Setup": <Music size={22} />, Concierge: <Handshake size={22} />, support: <LifeBuoy size={22} /> };
 
 export default function CustomerChatList() {
   const navigate = useNavigate();
@@ -103,9 +104,9 @@ export default function CustomerChatList() {
             <div style={{
               width: 46, height: 46, borderRadius: 14, flexShrink: 0,
               background: "linear-gradient(135deg,#2C1A0E,#4A2810)",
-              display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22,
+              display: "flex", alignItems: "center", justifyContent: "center", color: "#fff",
             }}>
-              🛟
+              <LifeBuoy size={22} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 2 }}>Tendr Support</div>
@@ -141,10 +142,10 @@ export default function CustomerChatList() {
                     <div style={{
                       width: 46, height: 46, borderRadius: 14, flexShrink: 0,
                       background: "linear-gradient(135deg,#C47A2E,#CCAB4A)",
-                      display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22,
+                      display: "flex", alignItems: "center", justifyContent: "center", color: "#fff",
                       position: "relative",
                     }}>
-                      ✨
+                      <Sparkles size={22} />
                       {hasUnread && (
                         <div style={{ position: "absolute", top: -4, right: -4, width: 18, height: 18, borderRadius: "50%", background: "#C47A2E", border: "2px solid #fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 800, color: "#fff" }}>
                           {unread > 9 ? "9+" : unread}
@@ -178,7 +179,7 @@ export default function CustomerChatList() {
 
           {!token ? (
             <div style={{ textAlign: "center", padding: "40px 24px", background: "#fff", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.1)" }}>
-              <div style={{ fontSize: 40, marginBottom: 12 }}>🔒</div>
+              <div style={{ marginBottom: 12, color: "rgba(107, 58, 31, 0.7)", display: "flex", justifyContent: "center" }}><Lock size={40} /></div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>Sign in to see your chats</div>
               <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginBottom: 16 }}>Your vendor conversations appear here after you sign in.</div>
               <button onClick={() => navigate("/login")}
@@ -200,7 +201,7 @@ export default function CustomerChatList() {
               border: "1.5px solid rgba(196,122,46,0.1)",
               boxShadow: "0 2px 8px rgba(196,122,46,0.05)",
             }}>
-              <div style={{ fontSize: 40, marginBottom: 12 }}>💬</div>
+              <div style={{ marginBottom: 12, color: "rgba(107, 58, 31, 0.7)", display: "flex", justifyContent: "center" }}><MessageCircle size={40} /></div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>No active chats yet</div>
               <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.55 }}>
                 Once a vendor approves your chat request, they'll appear here.
@@ -209,7 +210,7 @@ export default function CustomerChatList() {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {vendorChats.map(convo => {
-                const emoji = CAT_EMOJI[convo.serviceType] || "🏷";
+                const emoji = CAT_EMOJI[convo.serviceType] || <Tag size={22} />;
                 const isPending = !convo.chatApproved;
                 const unread = unreadFor(convo); const hasUnread = unread > 0;
 

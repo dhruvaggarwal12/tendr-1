@@ -261,6 +261,7 @@ export default function ReviewForm() {
                 <div key={i} style={{ position: "relative", aspectRatio: "1", borderRadius: 10, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.1)" }}>
                   <img src={p.preview} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   <button
+                    className="tap-target"
                     onClick={() => removePhoto(i)}
                     style={{ position: "absolute", top: 4, right: 4, width: 22, height: 22, borderRadius: "50%", background: "rgba(0,0,0,0.65)", color: "#fff", border: "none", fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                   >✕</button>

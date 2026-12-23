@@ -43,6 +43,7 @@ export default function NotificationPermissionPrompt({ show, onEnable, onDismiss
         </div>
       </div>
       <button
+        className="tap-target"
         onClick={onDismiss}
         aria-label="Dismiss"
         style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", border: "none", background: "rgba(44,26,14,0.06)", color: "rgba(107, 58, 31, 0.7)", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}

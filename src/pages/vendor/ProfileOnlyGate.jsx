@@ -5,6 +5,7 @@ import VendorProfileEditor from "../../components/vendor/VendorProfileEditor";
 import useVendorPlanUpgrade from "../../hooks/useVendorPlanUpgrade";
 import { canStartTrial } from "../../utils/vendorAccess";
 import { logout } from "../../redux/authSlice";
+import { Check, X } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -122,7 +123,7 @@ export default function ProfileOnlyGate({ comingSoonNotice }) {
 
       {toast && (
         <div style={{ position: "fixed", top: 16, right: 16, zIndex: 9999, padding: "12px 20px", borderRadius: 12, background: toast.ok ? "#166534" : "#991B1B", color: "#fff", fontSize: 14, fontWeight: 600, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
-          {toast.ok ? "✓" : "✕"} {toast.msg}
+          {toast.ok ? <Check size={14} style={{ verticalAlign: "-2px" }} /> : <X size={14} style={{ verticalAlign: "-2px" }} />} {toast.msg}
         </div>
       )}
     </div>

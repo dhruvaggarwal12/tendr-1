@@ -100,7 +100,7 @@ function NotifyModal({ phases, eventDate, eventType, planKey, onClose }) {
 
         {/* Header */}
         <div style={{ background: 'linear-gradient(135deg,#2C1A0E,#4A2810)', padding: '20px 22px 18px', position: 'relative' }}>
-          <button onClick={onClose} style={{ position: 'absolute', top: 12, right: 14, width: 28, height: 28, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F }}>×</button>
+          <button className="tap-target" onClick={onClose} style={{ position: 'absolute', top: 12, right: 14, width: 28, height: 28, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F }}>×</button>
           <div style={{ fontSize: 32, marginBottom: 10 }}>🔔</div>
           <h3 style={{ fontSize: 17, fontWeight: 900, color: '#fff', margin: '0 0 5px' }}>Get WhatsApp Reminders</h3>
           <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', margin: 0, lineHeight: 1.5 }}>
@@ -814,6 +814,7 @@ export default function Timeline() {
                       <div key={task.id}>
                         <div className="tl-task-row" style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "10px 18px", borderBottom: "1px solid rgba(196,122,46,0.06)" }}>
                           <button
+                            className="tap-target"
                             onClick={() => toggleTask(phase.id, task.id)}
                             style={{ width: 36, height: 36, borderRadius: 8, border: `2px solid ${task.done ? "#15803d" : "rgba(196,122,46,0.3)"}`, background: task.done ? "#15803d" : "#fff", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0, marginTop: 1, transition: "all 0.15s" }}>
                             {task.done ? "✓" : ""}
@@ -832,13 +833,14 @@ export default function Timeline() {
                               </button>
                             ) : null; })()}
                           </div>
-                          <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                          <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
                             <button
+                              className="tap-target"
                               onClick={() => setExpandedNote(expandedNote === task.id ? null : task.id)}
                               style={{ background: task.note ? `${phase.color}20` : "none", border: "none", color: task.note ? phase.color : "#bbb", cursor: "pointer", fontSize: 14, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8 }}>
                               💬
                             </button>
-                            <button onClick={() => deleteTask(phase.id, task.id)}
+                            <button className="tap-target" onClick={() => deleteTask(phase.id, task.id)}
                               style={{ background: "none", border: "none", color: "#ddd", cursor: "pointer", fontSize: 15, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8 }}>✕</button>
                           </div>
                         </div>

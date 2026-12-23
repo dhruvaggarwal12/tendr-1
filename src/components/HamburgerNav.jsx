@@ -355,7 +355,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 <p style={{ fontSize: 9, color: "rgba(255,243,224,0.42)", margin: "3px 0 0", letterSpacing: "0.05em" }}>We Curate, You Celebrate</p>
               </div>
             </div>
-            <button onClick={() => setSidebarOpen(false)}
+            <button className="tap-target" onClick={() => setSidebarOpen(false)}
               style={{ width: 24, height: 24, borderRadius: "50%", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.45)", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
               title="Close navigation"
             >‹</button>
@@ -389,7 +389,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 placeholder="Search vendors, tools..."
                 style={{ flex: 1, background: "transparent", border: "none", outline: "none", padding: "9px 8px 9px 8px", fontSize: 12, color: "#FFF3E0", fontFamily: font }}
               />
-              <button onClick={() => { handleNavSearch(); setShowSuggest(false); }}
+              <button className="tap-target" onClick={() => { handleNavSearch(); setShowSuggest(false); }}
                 style={{ width: 26, height: 26, margin: "0 3px 0 0", borderRadius: "50%", background: "rgba(196,122,46,0.25)", border: "none", cursor: "pointer", color: "#FFCC66", fontSize: 13, lineHeight: 1, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
             </div>
             {/* Suggestions dropdown */}
@@ -660,7 +660,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               onClick={e => e.stopPropagation()}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
                 <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>♥ Saved Vendors ({savedList.length})</h3>
-                <button onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                <button className="tap-target" onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
               </div>
               {savedList.length === 0 ? (
                 <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No saved vendors yet.</div>
@@ -848,7 +848,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   <img src={tendrLogo} alt="Tendr" style={{ height: 32, display: "block", filter: "brightness(1.1)" }} />
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", margin: "5px 0 0", letterSpacing: "0.03em" }}>We Curate, You Celebrate</p>
                 </div>
-                <button onClick={close} style={{ width: 32, height: 32, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#CCAB4A" }}>
+                <button className="tap-target" onClick={close} style={{ width: 32, height: 32, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#CCAB4A" }}>
                   <FaTimes size={12} />
                 </button>
               </div>
@@ -1023,7 +1023,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
               <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>♥ Saved Vendors ({savedList.length})</h3>
-              <button onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+              <button className="tap-target" onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
             {savedList.length === 0 ? (
               <div style={{ padding: "40px 24px", textAlign: "center", color: "rgba(107, 58, 31, 0.7)", fontSize: 14 }}>No saved vendors yet.<br />Tap ♡ on any vendor card to save them here.</div>
@@ -1102,7 +1102,8 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <button
                 onClick={() => { setReviewPopup(false); navigate("/booking/review"); }}
-                style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
+                className="btn-primary"
+                style={{ width: "100%", padding: "13px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
               >
                 Continue to Payment →
               </button>

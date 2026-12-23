@@ -87,7 +87,7 @@ export default function TimelinePopup({ onClose }) {
               style={{ padding: "4px 10px", borderRadius: 7, border: isSaved ? "1.5px solid #22c55e" : "1.5px solid rgba(196,122,46,0.3)", background: isSaved ? "rgba(34,197,94,0.08)" : "#fff", color: isSaved ? "#15803d" : "#C47A2E", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
               {isSaved ? "✓ Saved" : "Save"}
             </button>
-            <button onClick={onClose}
+            <button className="tap-target" onClick={onClose}
               style={{ width: 26, height: 26, borderRadius: "50%", border: "1px solid rgba(44,26,14,0.15)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font, flexShrink: 0 }}>
               ×
             </button>

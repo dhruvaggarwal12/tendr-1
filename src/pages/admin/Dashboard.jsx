@@ -354,6 +354,7 @@ function RenderMessage({ text }) {
             download={fileName}
             onClick={e => e.stopPropagation()}
             title="Download PDF"
+            className="tap-target"
             style={{ width: 24, height: 24, borderRadius: "50%", background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", color: "#fff", fontSize: 12, flexShrink: 0 }}
           >
             ⬇
@@ -376,6 +377,7 @@ function RenderMessage({ text }) {
           download={`tendr-image-${Date.now()}.jpg`}
           onClick={e => e.stopPropagation()}
           title="Download image"
+          className="tap-target"
           style={{ position: "absolute", bottom: 6, right: 6, width: 24, height: 24, borderRadius: "50%", background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", color: "#fff", fontSize: 12 }}
         >
           ⬇
@@ -2593,7 +2595,7 @@ const AdminDashboard = () => {
                   <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 520, maxHeight: "90vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: "22px 24px", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
                       <span style={{ fontSize: 19, fontWeight: 800, color: "#2C1A0E" }}>+ Add Manual Booking</span>
-                      <button onClick={() => setShowManualBookingModal(false)} style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(28,9,0,0.06)", cursor: "pointer", fontSize: 15 }}>×</button>
+                      <button className="tap-target" onClick={() => setShowManualBookingModal(false)} style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(28,9,0,0.06)", cursor: "pointer", fontSize: 15 }}>×</button>
                     </div>
                     <p style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>For bookings taken over phone or offline. The customer must already have a Tendr account — search by name or phone below.</p>
 
@@ -3956,7 +3958,7 @@ const AdminDashboard = () => {
                       onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
                     >
                       {/* Action buttons — top right corner */}
-                      <div style={{ position: "absolute", top: 8, right: 8, display: "flex", gap: 4 }}>
+                      <div style={{ position: "absolute", top: 8, right: 8, display: "flex", gap: 6 }}>
                         {/* Top Rated toggle */}
                         <button
                           onClick={async (e) => {
@@ -3973,7 +3975,7 @@ const AdminDashboard = () => {
                             } catch {}
                           }}
                           title={v.isTopRated ? "Remove from Top Rated" : "Mark as Top Rated"}
-                          style={{ width: 26, height: 26, borderRadius: "50%", border: `1.5px solid ${v.isTopRated ? "rgba(234,179,8,0.5)" : "rgba(156,163,175,0.3)"}`, background: v.isTopRated ? "rgba(234,179,8,0.15)" : "rgba(156,163,175,0.06)", color: v.isTopRated ? "#ca8a04" : "#9ca3af", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
+                          style={{ width: 30, height: 30, borderRadius: "50%", border: `1.5px solid ${v.isTopRated ? "rgba(234,179,8,0.5)" : "rgba(156,163,175,0.3)"}`, background: v.isTopRated ? "rgba(234,179,8,0.15)" : "rgba(156,163,175,0.06)", color: v.isTopRated ? "#ca8a04" : "#9ca3af", cursor: "pointer", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
                           onMouseEnter={e => { e.currentTarget.style.background = v.isTopRated ? "rgba(234,179,8,0.25)" : "rgba(234,179,8,0.1)"; e.currentTarget.style.color = "#ca8a04"; }}
                           onMouseLeave={e => { e.currentTarget.style.background = v.isTopRated ? "rgba(234,179,8,0.15)" : "rgba(156,163,175,0.06)"; e.currentTarget.style.color = v.isTopRated ? "#ca8a04" : "#9ca3af"; }}
                         >
@@ -3995,7 +3997,7 @@ const AdminDashboard = () => {
                             } catch {}
                           }}
                           title={v.hasCorporateExperience ? "Remove Corporate tag (vendor still shows in all bookings)" : "Tag as Corporate Experienced — shows in all bookings + corporate filter"}
-                          style={{ width: 26, height: 26, borderRadius: "50%", border: `1.5px solid ${v.hasCorporateExperience ? "rgba(124,58,237,0.5)" : "rgba(156,163,175,0.3)"}`, background: v.hasCorporateExperience ? "rgba(124,58,237,0.15)" : "rgba(156,163,175,0.06)", color: v.hasCorporateExperience ? "#7c3aed" : "#9ca3af", cursor: "pointer", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
+                          style={{ width: 30, height: 30, borderRadius: "50%", border: `1.5px solid ${v.hasCorporateExperience ? "rgba(124,58,237,0.5)" : "rgba(156,163,175,0.3)"}`, background: v.hasCorporateExperience ? "rgba(124,58,237,0.15)" : "rgba(156,163,175,0.06)", color: v.hasCorporateExperience ? "#7c3aed" : "#9ca3af", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
                           onMouseEnter={e => { e.currentTarget.style.background = "rgba(124,58,237,0.15)"; e.currentTarget.style.color = "#7c3aed"; }}
                           onMouseLeave={e => { e.currentTarget.style.background = v.hasCorporateExperience ? "rgba(124,58,237,0.15)" : "rgba(156,163,175,0.06)"; e.currentTarget.style.color = v.hasCorporateExperience ? "#7c3aed" : "#9ca3af"; }}
                         >
@@ -4005,7 +4007,7 @@ const AdminDashboard = () => {
                           <button
                             onClick={(e) => { e.stopPropagation(); setMenuVendor(v); }}
                             title="Manage Menu"
-                            style={{ width: 26, height: 26, borderRadius: "50%", border: "1.5px solid rgba(21,128,61,0.3)", background: "rgba(21,128,61,0.06)", color: "#15803d", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
+                            style={{ width: 30, height: 30, borderRadius: "50%", border: "1.5px solid rgba(21,128,61,0.3)", background: "rgba(21,128,61,0.06)", color: "#15803d", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
                             onMouseEnter={(e) => { e.currentTarget.style.background = "#15803d"; e.currentTarget.style.color = "#fff"; }}
                             onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(21,128,61,0.06)"; e.currentTarget.style.color = "#15803d"; }}
                           >
@@ -4015,7 +4017,7 @@ const AdminDashboard = () => {
                         <button
                           onClick={(e) => { e.stopPropagation(); openEditVendor(v); }}
                           title="Edit vendor"
-                          style={{ width: 26, height: 26, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: "#C47A2E", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
+                          style={{ width: 30, height: 30, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: "#C47A2E", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
                           onMouseEnter={(e) => { e.currentTarget.style.background = "#C47A2E"; e.currentTarget.style.color = "#fff"; }}
                           onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(196,122,46,0.06)"; e.currentTarget.style.color = "#C47A2E"; }}
                         >
@@ -4038,7 +4040,7 @@ const AdminDashboard = () => {
                           }}
                           disabled={togglingHideId === v._id}
                           title={v.isHidden ? "Vendor is hidden — click to show on website" : "Hide vendor from website"}
-                          style={{ padding: "2px 8px", height: 26, borderRadius: 7, border: `1.5px solid ${v.isHidden ? "rgba(239,68,68,0.4)" : "rgba(107,114,128,0.3)"}`, background: v.isHidden ? "rgba(239,68,68,0.1)" : "rgba(107,114,128,0.06)", color: v.isHidden ? "#dc2626" : "#6b7280", cursor: togglingHideId === v._id ? "not-allowed" : "pointer", fontSize: 11, fontWeight: 700, fontFamily: "'Outfit',sans-serif", whiteSpace: "nowrap", transition: "all 0.15s" }}
+                          style={{ padding: "4px 10px", height: 30, borderRadius: 7, border: `1.5px solid ${v.isHidden ? "rgba(239,68,68,0.4)" : "rgba(107,114,128,0.3)"}`, background: v.isHidden ? "rgba(239,68,68,0.1)" : "rgba(107,114,128,0.06)", color: v.isHidden ? "#dc2626" : "#6b7280", cursor: togglingHideId === v._id ? "not-allowed" : "pointer", fontSize: 11, fontWeight: 700, fontFamily: "'Outfit',sans-serif", whiteSpace: "nowrap", transition: "all 0.15s" }}
                           onMouseEnter={e => { if (togglingHideId !== v._id) { e.currentTarget.style.background = v.isHidden ? "rgba(239,68,68,0.2)" : "rgba(107,114,128,0.15)"; } }}
                           onMouseLeave={e => { e.currentTarget.style.background = v.isHidden ? "rgba(239,68,68,0.1)" : "rgba(107,114,128,0.06)"; }}
                         >
@@ -4048,7 +4050,7 @@ const AdminDashboard = () => {
                           onClick={(e) => { e.stopPropagation(); handleDeleteVendor(v); }}
                           disabled={deletingVendorId === v._id}
                           title="Delete vendor"
-                          style={{ width: 26, height: 26, borderRadius: "50%", border: "1.5px solid rgba(239,68,68,0.25)", background: deletingVendorId === v._id ? "#f3f4f6" : "rgba(239,68,68,0.06)", color: "#ef4444", cursor: deletingVendorId === v._id ? "not-allowed" : "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
+                          style={{ width: 30, height: 30, borderRadius: "50%", border: "1.5px solid rgba(239,68,68,0.25)", background: deletingVendorId === v._id ? "#f3f4f6" : "rgba(239,68,68,0.06)", color: "#ef4444", cursor: deletingVendorId === v._id ? "not-allowed" : "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit',sans-serif", transition: "all 0.15s" }}
                           onMouseEnter={(e) => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; }}
                           onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.06)"; e.currentTarget.style.color = "#ef4444"; }}
                         >
@@ -4134,7 +4136,7 @@ const AdminDashboard = () => {
                           <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>{selectedVendor.name}</h2>
                           <p style={{ fontSize: 13, color: "#C47A2E", fontWeight: 600, margin: "4px 0 0" }}>{selectedVendor.serviceType} · {selectedVendor.city}</p>
                         </div>
-                        <button onClick={() => setSelectedVendor(null)} style={{ border: "none", background: "#f3f4f6", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", fontSize: 16 }}>×</button>
+                        <button className="tap-target" onClick={() => setSelectedVendor(null)} style={{ border: "none", background: "#f3f4f6", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", fontSize: 16 }}>×</button>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
                         {[
@@ -5142,7 +5144,7 @@ const AdminDashboard = () => {
                     {/* Input Box */}
                     <div className="p-2 sm:p-3 border-t border-[#F1E1A8] flex gap-2">
                       {/* Image upload */}
-                      <label style={{ cursor: "pointer", flexShrink: 0, width: 36, height: 36, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #e5e7eb" }}>
+                      <label className="tap-target" style={{ cursor: "pointer", flexShrink: 0, width: 36, height: 36, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #e5e7eb" }}>
                         📎
                         <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => {
                           const file = e.target.files?.[0];
@@ -5790,7 +5792,7 @@ const AdminDashboard = () => {
 
                     <div className="p-2 sm:p-3 border-t border-[#F1E1A8] flex gap-2">
                       {/* Image upload */}
-                      <label style={{ cursor: "pointer", flexShrink: 0, width: 36, height: 36, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #e5e7eb" }}>
+                      <label className="tap-target" style={{ cursor: "pointer", flexShrink: 0, width: 36, height: 36, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #e5e7eb" }}>
                         📎
                         <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => {
                           const file = e.target.files?.[0];
@@ -6424,14 +6426,14 @@ const AdminDashboard = () => {
                                   });
                                   if (r.ok) setGhSamples(prev => prev.filter(x => x._id !== s._id));
                                 }}
-                                style={{ position: "absolute", top: 5, right: 5, width: 22, height: 22, borderRadius: "50%", background: "rgba(239,68,68,0.85)", border: "none", color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+                                style={{ position: "absolute", top: 4, right: 4, width: 26, height: 26, borderRadius: "50%", background: "rgba(239,68,68,0.85)", border: "none", color: "#fff", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                               >✕</button>
 
                               {/* Edit button */}
                               {!isEditing && (
                                 <button
                                   onClick={() => { setGhEditingId(s._id); setGhEditData({ name: s.name || "", vendorName: s.vendorName || "", priceRange: s.priceRange || "", minQty: s.minQty ?? "", category: Array.isArray(s.category) ? s.category : (s.category ? [s.category] : []), occasion: s.occasion || [], base: s.base || "" }); }}
-                                  style={{ position: "absolute", top: 5, right: 32, width: 22, height: 22, borderRadius: "50%", background: "rgba(196,122,46,0.85)", border: "none", color: "#fff", fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+                                  style={{ position: "absolute", top: 4, right: 34, width: 26, height: 26, borderRadius: "50%", background: "rgba(196,122,46,0.85)", border: "none", color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                                   title="Edit info"
                                 >✎</button>
                               )}
@@ -6611,7 +6613,7 @@ const AdminDashboard = () => {
                           {invoiceModal.mode === "create" ? "Fill in the details to generate a downloadable invoice." : "Make changes and re-download or re-send."}
                         </p>
                       </div>
-                      <button onClick={() => setInvoiceModal(null)}
+                      <button className="tap-target" onClick={() => setInvoiceModal(null)}
                         style={{ width:32, height:32, borderRadius:"50%", border:"1.5px solid rgba(44,26,14,0.12)", background:"#fff", color:"rgba(107, 58, 31, 0.7)", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:F }}>×</button>
                     </div>
 
@@ -6675,7 +6677,7 @@ const AdminDashboard = () => {
                                   <input type="number" value={sv.amount} onChange={e => invServiceSet(i,"amount",e.target.value)}
                                     placeholder="₹ Amount"
                                     style={{ flex:1, padding:"8px 10px", borderRadius:8, border:"1.5px solid rgba(44,26,14,0.12)", fontFamily:F, fontSize:13, color:BROWN, outline:"none" }} />
-                                  <button onClick={() => invServiceRemove(i)}
+                                  <button className="tap-target" onClick={() => invServiceRemove(i)}
                                     style={{ width:28, height:28, borderRadius:8, border:"1.5px solid #FEE2E2", background:"#FEF2F2", color:"#DC2626", fontSize:14, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>×</button>
                                 </div>
                               ))}
@@ -6883,7 +6885,7 @@ const AdminDashboard = () => {
                                   {photo.caption}
                                 </div>
                               )}
-                              <button className="del-btn" onClick={() => handleDelete(photo._id)}
+                              <button className="del-btn tap-target" onClick={() => handleDelete(photo._id)}
                                 style={{ position: "absolute", top: 6, right: 6, width: 26, height: 26, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.55)", color: "#fff", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", opacity: 0, transition: "opacity 0.15s" }}>
                                 ✕
                               </button>
@@ -7665,7 +7667,7 @@ const AdminDashboard = () => {
                 style={{ padding: "6px 14px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
                 ↺ Rebuild
               </button>
-              <button onClick={() => setShowSummaryModal(false)}
+              <button className="tap-target" onClick={() => setShowSummaryModal(false)}
                 style={{ width: 30, height: 30, borderRadius: "50%", border: "none", background: "#f3f4f6", cursor: "pointer", fontSize: 16 }}>✕</button>
             </div>
           </div>
@@ -7777,7 +7779,8 @@ const AdminDashboard = () => {
                 setAdminGalleryOpen(false);
                 setAdminGallerySelected([]);
               }}
-                style={{ flex: 2, padding: "12px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>
+                className="btn-primary"
+                style={{ flex: 2, padding: "12px 0", fontSize: 14 }}>
                 Send {adminGallerySelected.length} photo{adminGallerySelected.length !== 1 ? "s" : ""} →
               </button>
             )}
@@ -7838,7 +7841,7 @@ const AdminDashboard = () => {
                     </div>
                     <div style={{ textAlign: "right", flexShrink: 0 }}>
                       <div style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", background: "rgba(196,122,46,0.1)", borderRadius: 100, padding: "3px 10px", fontFamily: "'Outfit', sans-serif" }}>{c.referralCode}</div>
-                      <button style={{ marginTop: 6, padding: "5px 14px", borderRadius: 100, background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", fontFamily: "'Outfit', sans-serif", opacity: transferring ? 0.6 : 1 }}>
+                      <button className="btn-primary btn-pill" style={{ marginTop: 6, padding: "5px 14px", fontSize: 12, fontFamily: "'Outfit', sans-serif", opacity: transferring ? 0.6 : 1 }}>
                         {transferring ? "Transferring…" : "Assign →"}
                       </button>
                     </div>

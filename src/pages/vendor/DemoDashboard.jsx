@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { Award, Trophy, Gem, Medal, Check, X, Flag, Bell, Zap, FileText, Receipt, Drama, Star } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -12,6 +13,13 @@ const cream  = "#FAF7F2";
 const muted  = "rgba(107, 58, 31, 0.7)";
 const font   = "'Outfit', sans-serif";
 const serif  = "'Cormorant Garamond', Georgia, serif";
+
+const TIER_ICON = {
+  bronze: <Award size={20} color={gold} />,
+  gold: <Trophy size={20} color={gold} />,
+  diamond: <Gem size={20} color={gold} />,
+  silver: <Medal size={20} color={gold} />,
+};
 
 // ── GigPro type list ──────────────────────────────────────────────────────────
 const GIG_PRO_TYPES = ["DJ","Anchor","Emcee/Host","Band","Singer","Musician","Performer","Stand-up Comedian","Magician","Choreographer"];
@@ -146,54 +154,54 @@ const INIT_REVIEWS = [
 // ── Packages per type ─────────────────────────────────────────────────────────
 const PACKAGES_BY_TYPE = {
   Anchor:[
-    {id:1,name:"Half Day",price:25000,unit:"4 hours",icon:"🥉",items:"Pre-event briefing call\nBilingual hosting\nUp to 4 hrs coverage\nScript + cue card prep"},
-    {id:2,name:"Full Day",price:45000,unit:"full event",icon:"🥇",badge:"Most Popular",items:"Pre-event strategy call\nBilingual hosting\nFull-day coverage (10 hrs)\nCustom script writing\nLive audience games\nEmcee standby between segments"},
-    {id:3,name:"Premium Corporate",price:85000,unit:"full event",icon:"💎",items:"2 planning calls + site visit\nCorporate-grade scripting\nAwards & recognition hosting\nPanel moderation\nLive crowd interaction design"},
+    {id:1,name:"Half Day",price:25000,unit:"4 hours",icon:"bronze",items:"Pre-event briefing call\nBilingual hosting\nUp to 4 hrs coverage\nScript + cue card prep"},
+    {id:2,name:"Full Day",price:45000,unit:"full event",icon:"gold",badge:"Most Popular",items:"Pre-event strategy call\nBilingual hosting\nFull-day coverage (10 hrs)\nCustom script writing\nLive audience games\nEmcee standby between segments"},
+    {id:3,name:"Premium Corporate",price:85000,unit:"full event",icon:"diamond",items:"2 planning calls + site visit\nCorporate-grade scripting\nAwards & recognition hosting\nPanel moderation\nLive crowd interaction design"},
   ],
   "Emcee/Host":[
-    {id:1,name:"Half Day Host",price:20000,unit:"4 hours",icon:"🥉",items:"Pre-event briefing\nTrilingual hosting\n4 hrs coverage\nCue card prep"},
-    {id:2,name:"Full Event",price:38000,unit:"full event",icon:"🥇",badge:"Most Popular",items:"Planning call + site check\nFull-day hosting\nCustom script\nAward ceremony facilitation\nLive audience interaction"},
-    {id:3,name:"Corporate Premium",price:70000,unit:"full event",icon:"💎",items:"2 strategy calls\nConference scripting\nPanel moderation\nSpeaker coaching\nLive Q&A management\nPost-event recap"},
+    {id:1,name:"Half Day Host",price:20000,unit:"4 hours",icon:"bronze",items:"Pre-event briefing\nTrilingual hosting\n4 hrs coverage\nCue card prep"},
+    {id:2,name:"Full Event",price:38000,unit:"full event",icon:"gold",badge:"Most Popular",items:"Planning call + site check\nFull-day hosting\nCustom script\nAward ceremony facilitation\nLive audience interaction"},
+    {id:3,name:"Corporate Premium",price:70000,unit:"full event",icon:"diamond",items:"2 strategy calls\nConference scripting\nPanel moderation\nSpeaker coaching\nLive Q&A management\nPost-event recap"},
   ],
   DJ:[
-    {id:1,name:"2-Hour Mix",price:15000,unit:"2 hours",icon:"🥉",items:"2 hrs live DJing\nBasic sound system\nBollywood + commercial set"},
-    {id:2,name:"4-Hour Party",price:28000,unit:"4 hours",icon:"🥇",badge:"Most Popular",items:"4 hrs live DJing\nProfessional PA + subwoofers\nCustom playlist consultation\nWireless mic included\nSmoke machine"},
-    {id:3,name:"Full Night Production",price:55000,unit:"6-8 hours",icon:"💎",items:"6–8 hrs DJing\nLine-array speaker system\nFull LED lighting rig\nLaser show\nCustom event mix prep"},
+    {id:1,name:"2-Hour Mix",price:15000,unit:"2 hours",icon:"bronze",items:"2 hrs live DJing\nBasic sound system\nBollywood + commercial set"},
+    {id:2,name:"4-Hour Party",price:28000,unit:"4 hours",icon:"gold",badge:"Most Popular",items:"4 hrs live DJing\nProfessional PA + subwoofers\nCustom playlist consultation\nWireless mic included\nSmoke machine"},
+    {id:3,name:"Full Night Production",price:55000,unit:"6-8 hours",icon:"diamond",items:"6–8 hrs DJing\nLine-array speaker system\nFull LED lighting rig\nLaser show\nCustom event mix prep"},
   ],
   Band:[
-    {id:1,name:"1-Hour Set",price:40000,unit:"1 hour",icon:"🥉",items:"1 hr live performance\n6 musicians\nSound system included\n10-song set"},
-    {id:2,name:"2-Hour Evening",price:70000,unit:"2 hours",icon:"🥇",badge:"Most Popular",items:"2 hr live performance\nFull 6-piece band\nCustom setlist planning\nSoundcheck + rehearsal\n20-song mixed set"},
-    {id:3,name:"Full Wedding Package",price:120000,unit:"full event",icon:"💎",items:"4 hrs coverage\nFull band + PA\nCustom medleys\nDedicatory songs\nIntermission playlist\nPost-event recording"},
+    {id:1,name:"1-Hour Set",price:40000,unit:"1 hour",icon:"bronze",items:"1 hr live performance\n6 musicians\nSound system included\n10-song set"},
+    {id:2,name:"2-Hour Evening",price:70000,unit:"2 hours",icon:"gold",badge:"Most Popular",items:"2 hr live performance\nFull 6-piece band\nCustom setlist planning\nSoundcheck + rehearsal\n20-song mixed set"},
+    {id:3,name:"Full Wedding Package",price:120000,unit:"full event",icon:"diamond",items:"4 hrs coverage\nFull band + PA\nCustom medleys\nDedicatory songs\nIntermission playlist\nPost-event recording"},
   ],
   Singer:[
-    {id:1,name:"10-Song Set",price:18000,unit:"45 min",icon:"🥉",items:"10 pre-selected songs\nPersonal mic + in-ear\nBacktrack included"},
-    {id:2,name:"20-Song Evening",price:32000,unit:"90 min",icon:"🥇",badge:"Most Popular",items:"Custom 20-song list\nFull rehearsal call\nMix of Bollywood & Sufi\nDedication requests (3)"},
-    {id:3,name:"Concert Experience",price:58000,unit:"2+ hours",icon:"💎",items:"Full 2+ hr performance\nCurated custom setlist\nLive band option (+cost)\nBackstage meet & greet\nPersonalised intro for client"},
+    {id:1,name:"10-Song Set",price:18000,unit:"45 min",icon:"bronze",items:"10 pre-selected songs\nPersonal mic + in-ear\nBacktrack included"},
+    {id:2,name:"20-Song Evening",price:32000,unit:"90 min",icon:"gold",badge:"Most Popular",items:"Custom 20-song list\nFull rehearsal call\nMix of Bollywood & Sufi\nDedication requests (3)"},
+    {id:3,name:"Concert Experience",price:58000,unit:"2+ hours",icon:"diamond",items:"Full 2+ hr performance\nCurated custom setlist\nLive band option (+cost)\nBackstage meet & greet\nPersonalised intro for client"},
   ],
   Musician:[
-    {id:1,name:"Cocktail Set",price:15000,unit:"2 hours",icon:"🥉",items:"2 hrs ambient solo performance\nAcoustic guitar or keyboard\nSoft Bollywood + jazz mix"},
-    {id:2,name:"Event Performance",price:28000,unit:"3 hours",icon:"🥇",badge:"Most Popular",items:"3 hrs mixed performance\nInstrument of choice\nCustom genre consultation\nWireless setup included"},
-    {id:3,name:"Concert Set",price:50000,unit:"full evening",icon:"💎",items:"Full evening 4+ hrs\nMulti-instrument showcase\nCustom compositions\nLive looping included\nPost-show recording"},
+    {id:1,name:"Cocktail Set",price:15000,unit:"2 hours",icon:"bronze",items:"2 hrs ambient solo performance\nAcoustic guitar or keyboard\nSoft Bollywood + jazz mix"},
+    {id:2,name:"Event Performance",price:28000,unit:"3 hours",icon:"gold",badge:"Most Popular",items:"3 hrs mixed performance\nInstrument of choice\nCustom genre consultation\nWireless setup included"},
+    {id:3,name:"Concert Set",price:50000,unit:"full evening",icon:"diamond",items:"Full evening 4+ hrs\nMulti-instrument showcase\nCustom compositions\nLive looping included\nPost-show recording"},
   ],
   Performer:[
-    {id:1,name:"Fire Welcome Act",price:20000,unit:"20 min",icon:"🥉",items:"Grand entrance fire act\n2 performers\nBasic props included\nOutdoor venues only"},
-    {id:2,name:"Full Show Package",price:45000,unit:"45 min",icon:"🥇",badge:"Most Popular",items:"Fire + LED combined show\n3 performers\nRajasthani folk segment\nCustom choreography\nProp setup included"},
-    {id:3,name:"Grand Production",price:80000,unit:"90 min",icon:"💎",items:"Fire + LED + aerial acts\n5 performers\nCustom theme integration\nFull rehearsal walk-through\nOutdoor / indoor flexible"},
+    {id:1,name:"Fire Welcome Act",price:20000,unit:"20 min",icon:"bronze",items:"Grand entrance fire act\n2 performers\nBasic props included\nOutdoor venues only"},
+    {id:2,name:"Full Show Package",price:45000,unit:"45 min",icon:"gold",badge:"Most Popular",items:"Fire + LED combined show\n3 performers\nRajasthani folk segment\nCustom choreography\nProp setup included"},
+    {id:3,name:"Grand Production",price:80000,unit:"90 min",icon:"diamond",items:"Fire + LED + aerial acts\n5 performers\nCustom theme integration\nFull rehearsal walk-through\nOutdoor / indoor flexible"},
   ],
   "Stand-up Comedian":[
-    {id:1,name:"20-Min Set",price:20000,unit:"20 min",icon:"🥉",items:"Clean 20-min stand-up\nHindi + English\nBasic crowd interaction"},
-    {id:2,name:"40-Min Show",price:38000,unit:"40 min",icon:"🥇",badge:"Most Popular",items:"40-min full show\nCustom crowd roast material\nInteractive segment\nPre-show briefing call"},
-    {id:3,name:"Full Hour Corporate",price:70000,unit:"60 min",icon:"💎",items:"60-min headliner set\nCompany-specific jokes\nPre-event research call\nVideo recording rights\nPost-show meet & greet"},
+    {id:1,name:"20-Min Set",price:20000,unit:"20 min",icon:"bronze",items:"Clean 20-min stand-up\nHindi + English\nBasic crowd interaction"},
+    {id:2,name:"40-Min Show",price:38000,unit:"40 min",icon:"gold",badge:"Most Popular",items:"40-min full show\nCustom crowd roast material\nInteractive segment\nPre-show briefing call"},
+    {id:3,name:"Full Hour Corporate",price:70000,unit:"60 min",icon:"diamond",items:"60-min headliner set\nCompany-specific jokes\nPre-event research call\nVideo recording rights\nPost-show meet & greet"},
   ],
   Magician:[
-    {id:1,name:"Table Magic (90 min)",price:18000,unit:"90 min",icon:"🥉",items:"Strolling close-up magic\nCovers 15–20 tables\nCard + coin routines"},
-    {id:2,name:"Stage Show (45 min)",price:35000,unit:"45 min",icon:"🥇",badge:"Most Popular",items:"Full stage magic show\nAudience volunteers\nLevitation act\nMentalism segment\nCustom reveal for client"},
-    {id:3,name:"Grand Experience",price:60000,unit:"full event",icon:"💎",items:"Stage show + roaming magic\nMindreading finale\nCustom-branded reveals\nPre-event personalisation\nPhoto opportunities included"},
+    {id:1,name:"Table Magic (90 min)",price:18000,unit:"90 min",icon:"bronze",items:"Strolling close-up magic\nCovers 15–20 tables\nCard + coin routines"},
+    {id:2,name:"Stage Show (45 min)",price:35000,unit:"45 min",icon:"gold",badge:"Most Popular",items:"Full stage magic show\nAudience volunteers\nLevitation act\nMentalism segment\nCustom reveal for client"},
+    {id:3,name:"Grand Experience",price:60000,unit:"full event",icon:"diamond",items:"Stage show + roaming magic\nMindreading finale\nCustom-branded reveals\nPre-event personalisation\nPhoto opportunities included"},
   ],
   Choreographer:[
-    {id:1,name:"Couple's Dance",price:15000,unit:"5 sessions",icon:"🥉",items:"5 rehearsal sessions\nCouple first dance\nSong selection help\nDay-of guidance"},
-    {id:2,name:"Group Sangeet",price:35000,unit:"10 sessions",icon:"🥇",badge:"Most Popular",items:"10 group sessions\nUp to 15 performers\n2 choreography numbers\nCostume & prop guidance\nDay-of rehearsal included"},
-    {id:3,name:"Full Wedding Package",price:65000,unit:"full event",icon:"💎",items:"Unlimited sessions (3 weeks)\nAll groups covered\n4+ performance numbers\nFlash mob option\nFilming of final performance\nDay-of coordination"},
+    {id:1,name:"Couple's Dance",price:15000,unit:"5 sessions",icon:"bronze",items:"5 rehearsal sessions\nCouple first dance\nSong selection help\nDay-of guidance"},
+    {id:2,name:"Group Sangeet",price:35000,unit:"10 sessions",icon:"gold",badge:"Most Popular",items:"10 group sessions\nUp to 15 performers\n2 choreography numbers\nCostume & prop guidance\nDay-of rehearsal included"},
+    {id:3,name:"Full Wedding Package",price:65000,unit:"full event",icon:"diamond",items:"Unlimited sessions (3 weeks)\nAll groups covered\n4+ performance numbers\nFlash mob option\nFilming of final performance\nDay-of coordination"},
   ],
 };
 
@@ -585,7 +593,7 @@ export default function DemoDashboard() {
             {[
               { label: "Total Gigs", value: profile.events + "+", sub: "all time" },
               { label: "Total Earned", value: fmt(totalRevenue), sub: "collected" },
-              { label: "Rating", value: `${profile.rating} ★`, sub: `${profile.reviewCount} reviews` },
+              { label: "Rating", value: <>{profile.rating} <Star size={18} fill={gold} color={gold} style={{ verticalAlign: "-2px" }} /></>, sub: `${profile.reviewCount} reviews` },
             ].map((s, i) => (
               <div key={i} style={{ background: "#fff", borderRadius: 16, padding: "18px 20px", border: "1px solid rgba(196,122,46,0.1)", boxShadow: "0 2px 10px rgba(28,10,4,0.04)" }}>
                 <div style={{ fontSize: 22, fontWeight: 800, color: ink, fontFamily: font }}>{s.value}</div>
@@ -641,14 +649,14 @@ export default function DemoDashboard() {
                 <div style={{ width: 34, height: 34, borderRadius: 10, background: `${a.accent}18`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={a.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={a.icon}/></svg>
                 </div>
-                <span style={{ fontSize: 13, fontWeight: 600, color: ink }}>{i === 1 && profileCopied ? "✓ Link copied!" : a.label}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: ink }}>{i === 1 && profileCopied ? <><Check size={13} style={{ verticalAlign: "-2px" }} /> Link copied!</> : a.label}</span>
               </button>
             ))}
           </div>
 
           {/* Smart Reminders */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "18px 20px", border: "1px solid rgba(196,122,46,0.1)", marginTop: 18, boxShadow: "0 2px 10px rgba(28,10,4,0.04)" }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14 }}>🔔 Smart Reminders</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: muted, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}><Bell size={13} /> Smart Reminders</div>
             {[
               { text: `Follow up with ${tendr.filter(b=>b.status==="Pending")[0]?.client || "pending clients"} — request pending for 3 days`, type: "warn" },
               { text: "Send invoice for HDFC Life Insurance event (Confirmed)", type: "warn" },
@@ -668,7 +676,7 @@ export default function DemoDashboard() {
             const conflicts = tendr.filter(b => b.status === "Pending" && confirmed.includes(b.date));
             return conflicts.length > 0 ? (
               <div style={{ background: "#FEF2F2", border: "1.5px solid #FECACA", borderRadius: 14, padding: "16px 18px", marginTop: 14 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#DC2626", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10 }}>⚡ Conflict Alerts</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#DC2626", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}><Zap size={13} /> Conflict Alerts</div>
                 {conflicts.map((c, i) => (
                   <div key={i} style={{ fontSize: 13, color: "#B91C1C", marginBottom: 4 }}>
                     <strong>{c.client}</strong> ({c.date}) overlaps with a confirmed booking — review before accepting.
@@ -681,7 +689,7 @@ export default function DemoDashboard() {
           {/* Pending requests alert */}
           {pendingTendr > 0 && (
             <div onClick={() => setTab("work")} style={{ background: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 14, padding: "14px 18px", marginTop: 14, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
-              <span style={{ fontSize: 20 }}>🔔</span>
+              <span style={{ color: "#DC2626", display: "flex" }}><Bell size={20} /></span>
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 700, color: "#DC2626" }}>{pendingTendr} new booking request{pendingTendr > 1 ? "s" : ""} waiting</div>
                 <div style={{ fontSize: 12, color: "#EF4444" }}>Tap to review and accept</div>
@@ -731,16 +739,16 @@ export default function DemoDashboard() {
                   {b.status === "Pending" && (
                     <div style={{ display: "flex", gap: 10 }}>
                       <button onClick={() => setTendr(p => p.map(x => x.id === b.id ? { ...x, status: "Confirmed" } : x))} style={{ flex: 1, padding: "10px", borderRadius: 100, background: `linear-gradient(135deg, ${gold}, ${goldLt})`, color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
-                        ✓ Accept
+                        <Check size={14} style={{ verticalAlign: "-2px" }} /> Accept
                       </button>
                       <button onClick={() => setTendr(p => p.map(x => x.id === b.id ? { ...x, status: "Declined" } : x))} style={{ flex: 1, padding: "10px", borderRadius: 100, background: "#fff", color: "#DC2626", border: "1.5px solid #FECACA", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
-                        ✕ Decline
+                        <X size={14} style={{ verticalAlign: "-2px" }} /> Decline
                       </button>
                     </div>
                   )}
                   {b.status === "Confirmed" && (
                     <button onClick={() => setDispModal(b)} style={{ padding: "8px 16px", borderRadius: 100, background: "none", border: "1px solid #FECACA", color: "#DC2626", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font, marginTop: 4 }}>
-                      ⚑ Dispute / Cancel
+                      <Flag size={12} style={{ verticalAlign: "-2px" }} /> Dispute / Cancel
                     </button>
                   )}
                 </div>
@@ -890,7 +898,7 @@ export default function DemoDashboard() {
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
             <h2 style={{ fontFamily: serif, fontSize: "1.7rem", fontWeight: 400, color: ink }}>Packages</h2>
-            <button onClick={() => { setPkgDraft({ name: "", price: "", unit: "per event", icon: "🥈", items: "" }); setPkgModal("new"); }} style={{ padding: "10px 20px", borderRadius: 100, background: `linear-gradient(135deg, ${gold}, ${goldLt})`, color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+            <button onClick={() => { setPkgDraft({ name: "", price: "", unit: "per event", icon: "silver", items: "" }); setPkgModal("new"); }} style={{ padding: "10px 20px", borderRadius: 100, background: `linear-gradient(135deg, ${gold}, ${goldLt})`, color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
               + New Package
             </button>
           </div>
@@ -900,7 +908,7 @@ export default function DemoDashboard() {
               <div key={pkg.id} style={{ background: "#fff", borderRadius: 16, padding: "18px 20px", border: "1px solid rgba(196,122,46,0.12)", boxShadow: "0 2px 10px rgba(28,10,4,0.04)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
-                    <span style={{ fontSize: 20, marginRight: 8 }}>{pkg.icon}</span>
+                    <span style={{ display: "inline-flex", marginRight: 8 }}>{TIER_ICON[pkg.icon] || TIER_ICON.bronze}</span>
                     <span style={{ fontSize: 16, fontFamily: serif, fontWeight: 500, color: ink }}>{pkg.name}</span>
                     {pkg.badge && <span style={{ background: gold, color: "#fff", borderRadius: 100, padding: "2px 10px", fontSize: 10, fontWeight: 800, marginLeft: 8 }}>{pkg.badge}</span>}
                   </div>
@@ -1059,7 +1067,7 @@ export default function DemoDashboard() {
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 0", borderBottom: i < setlist.length - 1 ? "1px solid rgba(196,122,46,0.08)" : "none" }}>
                 <span style={{ width: 24, height: 24, borderRadius: "50%", background: cream, border: `1px solid rgba(196,122,46,0.2)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10.5, fontWeight: 700, color: gold, flexShrink: 0 }}>{i + 1}</span>
                 <span style={{ flex: 1, fontSize: 14, color: ink }}>{item}</span>
-                <button onClick={() => { const nl = setlist.filter((_, j) => j !== i); setSetlist(nl); syncToApi(profile, pkgs, nl); }} style={{ background: "none", border: "none", color: "#DC2626", cursor: "pointer", fontSize: 16, padding: "4px", lineHeight: 1 }}>×</button>
+                <button onClick={() => { const nl = setlist.filter((_, j) => j !== i); setSetlist(nl); syncToApi(profile, pkgs, nl); }} className="tap-target" style={{ background: "none", border: "none", color: "#DC2626", cursor: "pointer", padding: "4px", lineHeight: 1, display: "flex", alignItems: "center" }}><X size={16}/></button>
               </div>
             ))}
           </div>
@@ -1164,7 +1172,7 @@ export default function DemoDashboard() {
           {/* Photo grid */}
           {filtered.length > 0 ? (
             <div>
-              {mainPhotoUrl && <div style={{ fontSize:11.5, color:gold, fontWeight:700, marginBottom:10 }}>★ Main portrait photo selected — appears on left in profile view</div>}
+              {mainPhotoUrl && <div style={{ fontSize:11.5, color:gold, fontWeight:700, marginBottom:10, display:"flex", alignItems:"center", gap:4 }}><Star size={12} fill={gold} color={gold}/> Main portrait photo selected — appears on left in profile view</div>}
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
                 {filtered.map((p, i) => {
                   const url = p.url;
@@ -1177,15 +1185,15 @@ export default function DemoDashboard() {
                       {p.category && p.category !== "All" && (
                         <span style={{ position:"absolute", bottom:8, left:8, background:"rgba(28,10,4,0.65)", color:"#fff", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:100 }}>{p.category}</span>
                       )}
-                      {isMain && <span style={{ position:"absolute", top:8, left:8, background:gold, color:"#fff", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:100 }}>★ Main</span>}
-                      <div style={{ position:"absolute", top:8, right:8, display:"flex", gap:5 }}>
+                      {isMain && <span style={{ position:"absolute", top:8, left:8, background:gold, color:"#fff", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:100, display:"flex", alignItems:"center", gap:3 }}><Star size={9} fill="#fff" color="#fff"/> Main</span>}
+                      <div style={{ position:"absolute", top:6, right:6, display:"flex", gap:10 }}>
                         <button onClick={() => setMain(url)} title="Set as main photo"
-                          style={{ width:26, height:26, borderRadius:"50%", background:isMain?"rgba(196,122,46,0.9)":"rgba(28,10,4,0.6)", color:"#fff", border:"none", fontSize:13, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
-                          ★
+                          style={{ width:36, height:36, borderRadius:"50%", background:isMain?"rgba(196,122,46,0.9)":"rgba(28,10,4,0.6)", color:"#fff", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                          <Star size={15} fill="#fff" color="#fff"/>
                         </button>
                         <button onClick={() => removePhoto(origIdx)}
-                          style={{ width:26, height:26, borderRadius:"50%", background:"rgba(28,10,4,0.65)", color:"#fff", border:"none", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", lineHeight:1 }}>
-                          ×
+                          style={{ width:36, height:36, borderRadius:"50%", background:"rgba(28,10,4,0.65)", color:"#fff", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", lineHeight:1 }}>
+                          <X size={17}/>
                         </button>
                       </div>
                     </div>
@@ -1348,7 +1356,7 @@ export default function DemoDashboard() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 22 }}>
             <h2 style={{ fontFamily: serif, fontSize: "1.7rem", fontWeight: 400, color: ink }}>Performance Profile</h2>
             <button onClick={() => { const newGenres = gigDraft.genres.split(",").map(g => g.trim()).filter(Boolean); const newProf = { ...profile, genres: newGenres, showreel: gigDraft.showreel, instagram: gigDraft.instagram, youtube: gigDraft.youtube, setlist: gigDraft.setlist }; setProfile(newProf); setGigSaved(true); setTimeout(() => setGigSaved(false), 2000); syncToApi(newProf, pkgs, setlist); }} style={{ padding: "10px 20px", borderRadius: 100, background: gigSaved ? "#16A34A" : `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, transition: "background 0.2s" }}>
-              {gigSaved ? "✓ Saved!" : "Save Changes"}
+              {gigSaved ? <><Check size={14} style={{ verticalAlign: "-2px" }} /> Saved!</> : "Save Changes"}
             </button>
           </div>
 
@@ -1396,9 +1404,9 @@ export default function DemoDashboard() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
             <h2 style={{ fontFamily: serif, fontSize: "1.7rem", fontWeight: 400, color: ink }}>Availability</h2>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <button onClick={prevMonth} style={{ background: cream, border: "1px solid rgba(196,122,46,0.2)", borderRadius: 8, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: muted }}>‹</button>
+              <button className="tap-target" onClick={prevMonth} style={{ background: cream, border: "1px solid rgba(196,122,46,0.2)", borderRadius: 8, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: muted }}>‹</button>
               <span style={{ fontSize: 14, fontWeight: 600, color: ink, minWidth: 120, textAlign: "center" }}>{monthName} {calYear}</span>
-              <button onClick={nextMonth} style={{ background: cream, border: "1px solid rgba(196,122,46,0.2)", borderRadius: 8, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: muted }}>›</button>
+              <button className="tap-target" onClick={nextMonth} style={{ background: cream, border: "1px solid rgba(196,122,46,0.2)", borderRadius: 8, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: muted }}>›</button>
             </div>
           </div>
           <p style={{ fontSize: 12.5, color: muted, marginBottom: 18 }}>Tap any available date to mark it as blocked/unavailable. Confirmed bookings are locked.</p>
@@ -1531,7 +1539,7 @@ export default function DemoDashboard() {
 
           {contracts.length === 0 ? (
             <div style={{ background: "#fff", borderRadius: 20, padding: "40px 24px", textAlign: "center", border: "1px solid rgba(196,122,46,0.1)" }}>
-              <div style={{ fontSize: 36, marginBottom: 12 }}>📝</div>
+              <div style={{ display: "flex", justifyContent: "center", color: muted, marginBottom: 12 }}><FileText size={36} /></div>
               <p style={{ fontSize: 14, color: muted, marginBottom: 18 }}>No contracts yet. Create one to protect yourself legally and set clear expectations.</p>
               <button onClick={() => { setContractDraft({ client: "", event: "", date: "", amount: "", terms: "50% advance before event. Balance due on completion. Cancellation within 7 days: full advance forfeited." }); setContractModal(true); }} style={{ padding: "11px 24px", borderRadius: 100, background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", border: "none", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Create Contract</button>
             </div>
@@ -1585,7 +1593,7 @@ export default function DemoDashboard() {
 
           {invoices.length === 0 ? (
             <div style={{ background: "#fff", borderRadius: 20, padding: "40px 24px", textAlign: "center", border: "1px solid rgba(196,122,46,0.1)" }}>
-              <div style={{ fontSize: 36, marginBottom: 12 }}>🧾</div>
+              <div style={{ display: "flex", justifyContent: "center", color: muted, marginBottom: 12 }}><Receipt size={36} /></div>
               <p style={{ fontSize: 14, color: muted, marginBottom: 18 }}>No invoices yet. Create your first invoice to get paid professionally.</p>
               <button onClick={() => { setInvoiceDraft({ client: "", event: "", date: "", amount: "", notes: "" }); setInvoiceModal(true); }} style={{ padding: "11px 24px", borderRadius: 100, background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", border: "none", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Create Invoice</button>
             </div>
@@ -1660,7 +1668,7 @@ export default function DemoDashboard() {
         <div className="dash-main" style={{ flex: 1, overflowY: "auto", padding: "32px 28px" }}>
           {/* Demo notice */}
           <div style={{ background: "rgba(196,122,46,0.08)", border: "1px solid rgba(196,122,46,0.2)", borderRadius: 12, padding: "10px 16px", marginBottom: 24, display: "flex", alignItems: "center", gap: 10, fontSize: 12.5, color: gold, fontWeight: 600, flexWrap: "wrap" }}>
-            <span>🎭</span>
+            <span style={{ display: "flex" }}><Drama size={16} /></span>
             <span style={{ flex: 1 }}>Demo mode — explore freely. <strong>Changes you make are saved</strong> and survive refresh.</span>
             <button onClick={() => nav(`/vendor/demo?type=${sType}`)} style={{ background: "none", border: "none", color: gold, fontSize: 12, fontWeight: 700, cursor: "pointer", textDecoration: "underline", fontFamily: font, whiteSpace: "nowrap" }}>View Public Profile →</button>
           </div>
@@ -1791,7 +1799,7 @@ export default function DemoDashboard() {
             <div style={{ display: "flex", gap: 10 }}>
               <button onClick={() => { navigator.clipboard.writeText(`Check out my tendr link hub: tendr.in/@${(profile.name || "vendor").toLowerCase().replace(/\s+/g, "")}`); }} style={{ flex: 1, padding: "11px", borderRadius: 100, background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Copy Link</button>
               <button onClick={() => { window.open(`https://wa.me/?text=Check%20out%20my%20tendr%20profile%3A%20tendr.in%2F%40${(profile.name || "vendor").toLowerCase().replace(/\s+/g, "")}`); }} style={{ flex: 1, padding: "11px", borderRadius: 100, background: "#25D366", color: "#fff", border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>WhatsApp</button>
-              <button onClick={() => setLinkHubPreview(false)} style={{ padding: "11px 16px", borderRadius: 100, background: cream, border: "none", color: muted, fontSize: 13, cursor: "pointer", fontFamily: font }}>✕</button>
+              <button onClick={() => setLinkHubPreview(false)} style={{ padding: "11px 16px", borderRadius: 100, background: cream, border: "none", color: muted, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center" }}><X size={15}/></button>
             </div>
           </div>
         </div>

@@ -376,7 +376,7 @@ export default function EditVendorModal({ vendor, onClose, onSaved }) {
                 {photos.map((url, i) => (
                   <div key={url} style={{ position: "relative", borderRadius: 10, overflow: "hidden", aspectRatio: "1", border: "1.5px solid rgba(196,122,46,0.18)" }}>
                     <img src={url} alt={`Photo ${i+1}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                    <button onClick={() => handlePhotoDelete(url)}
+                    <button className="tap-target" onClick={() => handlePhotoDelete(url)}
                       style={{ position: "absolute", top: 6, right: 6, width: 34, height: 34, borderRadius: "50%", background: "rgba(239,68,68,0.85)", border: "none", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       ✕
                     </button>

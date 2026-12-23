@@ -147,7 +147,7 @@ function DetailDrawer({ idea, selected, vendors, onToggleVendor, onToggleSelect,
             <div style={{ fontSize: 10.5, fontWeight: 800, color: occAccent, textTransform: "uppercase", letterSpacing: "0.12em" }}>Entry Experience</div>
             <div style={{ fontFamily: serif, fontSize: "clamp(1.2rem,3vw,1.5rem)", fontWeight: 700, color: ink, marginTop: 2 }}>{idea.title}</div>
           </div>
-          <button onClick={onClose} aria-label="Cancel" style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: muted, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
+          <button className="tap-target" onClick={onClose} aria-label="Cancel" style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: muted, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
         </div>
 
         {/* Scrollable content */}

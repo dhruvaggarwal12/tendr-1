@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import html2canvas from 'html2canvas';
+import { Crown, Sun, Moon, Flame, Columns2, PartyPopper, Newspaper, Check, Download } from 'lucide-react';
 
 const gold   = '#C47A2E';
 const goldLt = '#CCAB4A';
@@ -343,13 +344,13 @@ function T7_Editorial({ d }) {
 }
 
 const TEMPLATES = [
-  { id: 1, name: 'Royal Gold',    preview: '🌙', Comp: T1_RoyalGold  },
-  { id: 2, name: 'Clean Ivory',   preview: '☀️', Comp: T2_CleanIvory  },
-  { id: 3, name: 'Midnight Pro',  preview: '⚫', Comp: T3_MidnightPro },
-  { id: 4, name: 'Warm Saffron',  preview: '🟠', Comp: T4_WarmSaffron },
-  { id: 5, name: 'Split Card',    preview: '🎴', Comp: T5_SplitCard   },
-  { id: 6, name: 'Festive Night', preview: '💜', Comp: T6_FestiveNight },
-  { id: 7, name: 'Editorial',     preview: '📰', Comp: T7_Editorial   },
+  { id: 1, name: 'Royal Gold',    preview: <Crown size={22}/>, Comp: T1_RoyalGold  },
+  { id: 2, name: 'Clean Ivory',   preview: <Sun size={22}/>, Comp: T2_CleanIvory  },
+  { id: 3, name: 'Midnight Pro',  preview: <Moon size={22}/>, Comp: T3_MidnightPro },
+  { id: 4, name: 'Warm Saffron',  preview: <Flame size={22}/>, Comp: T4_WarmSaffron },
+  { id: 5, name: 'Split Card',    preview: <Columns2 size={22}/>, Comp: T5_SplitCard   },
+  { id: 6, name: 'Festive Night', preview: <PartyPopper size={22}/>, Comp: T6_FestiveNight },
+  { id: 7, name: 'Editorial',     preview: <Newspaper size={22}/>, Comp: T7_Editorial   },
 ];
 
 // ── Main component ────────────────────────────────────────────────────────────
@@ -404,7 +405,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
           {TEMPLATES.map(t => (
             <button key={t.id} onClick={() => setSel(t.id)}
               style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, padding: '12px 14px', borderRadius: 12, border: sel === t.id ? `2px solid ${gold}` : '1.5px solid rgba(196,122,46,0.18)', background: sel === t.id ? 'rgba(196,122,46,0.06)' : '#fff', cursor: 'pointer', minWidth: 70, fontFamily: font }}>
-              <span style={{ fontSize: 22 }}>{t.preview}</span>
+              <span style={{ display: 'flex', color: sel === t.id ? gold : 'rgba(107, 58, 31, 0.7)' }}>{t.preview}</span>
               <span style={{ fontSize: 10, fontWeight: 700, color: sel === t.id ? gold : 'rgba(107, 58, 31, 0.7)' }}>{t.name}</span>
             </button>
           ))}
@@ -438,7 +439,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
           <Field label="Your Photo (optional)">
             <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
               <div style={{ padding: '8px 16px', borderRadius: 9, border: `1.5px dashed rgba(196,122,46,0.4)`, background: 'rgba(196,122,46,0.04)', fontSize: 13, fontWeight: 600, color: gold }}>
-                {photo ? '✓ Photo added' : '+ Upload Photo'}
+                {photo ? <><Check size={13} style={{ verticalAlign: '-2px' }} /> Photo added</> : '+ Upload Photo'}
               </div>
               {photo && <button onClick={() => setPhoto(null)} style={{ fontSize: 11, color: '#DC2626', background: 'none', border: 'none', cursor: 'pointer' }}>Remove</button>}
               <input type="file" accept="image/*" onChange={handlePhoto} style={{ display: 'none' }} />
@@ -458,7 +459,7 @@ export default function FlyerBuilder({ vendorName = '', serviceType = '' }) {
 
           <button onClick={download} disabled={downloading}
             style={{ marginTop: 6, width: '100%', padding: '13px', borderRadius: 12, border: 'none', background: downloading ? 'rgba(196,122,46,0.4)' : `linear-gradient(135deg,${gold},${goldLt})`, color: '#fff', fontSize: 14, fontWeight: 800, cursor: downloading ? 'wait' : 'pointer', fontFamily: font, boxShadow: '0 4px 14px rgba(196,122,46,0.3)' }}>
-            {downloading ? 'Generating…' : '⬇ Download Flyer (PNG)'}
+            {downloading ? 'Generating…' : <><Download size={14} style={{ verticalAlign: '-2px' }} /> Download Flyer (PNG)</>}
           </button>
         </div>
 

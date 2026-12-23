@@ -207,7 +207,7 @@ export default function PartyPlacesPage() {
                     </div>
 
                     {/* Save heart */}
-                    <button onClick={e => toggleSave(e, place.id)}
+                    <button className="tap-target" onClick={e => toggleSave(e, place.id)}
                       style={{ position: "absolute", top: 10, right: 10, width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.9)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, boxShadow: "0 2px 8px rgba(0,0,0,0.15)", transition: "transform 0.15s" }}
                       aria-label={isSaved ? "Remove from saved" : "Save place"}>
                       {isSaved ? "♥" : "♡"}

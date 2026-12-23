@@ -129,7 +129,8 @@ export default function MemoryProfile() {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            style={{ padding: "13px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 16px rgba(196,122,46,0.45)", whiteSpace: "nowrap" }}
+            className="btn-primary"
+            style={{ padding: "13px 28px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 16px rgba(196,122,46,0.45)", whiteSpace: "nowrap" }}
           >
             Book Now →
           </button>
@@ -206,7 +207,7 @@ function BookingModal({ product, onClose }) {
             <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>Book — {product.name}</div>
             <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", marginTop: 2 }}>We'll reach out within 2 hours</div>
           </div>
-          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#fff", fontSize: 14, width: 30, height: 30, borderRadius: "50%", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+          <button className="tap-target" onClick={onClose} style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#fff", fontSize: 14, width: 30, height: 30, borderRadius: "50%", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         </div>
 
         {/* Body */}

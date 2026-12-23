@@ -9,6 +9,7 @@
  *   instance) instead of hardcoding the customer-only content below.
  */
 import { useState, useRef, useEffect } from "react";
+import { Map, MessageCircle } from "lucide-react";
 
 const F    = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
@@ -428,7 +429,7 @@ export default function DashboardAssistant({
                 <div style={{ fontSize: 13.5, fontWeight: 800, color: "#CCAB4A" }}>{title}</div>
                 <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }}>{subtitle}</div>
               </div>
-              <button onClick={() => setOpen(false)} aria-label="Close"
+              <button className="tap-target" onClick={() => setOpen(false)} aria-label="Close"
                 style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "rgba(255,255,255,0.7)", width: 28, height: 28, borderRadius: "50%", cursor: "pointer", fontSize: 15, flexShrink: 0 }}>×</button>
             </div>
 
@@ -440,7 +441,7 @@ export default function DashboardAssistant({
                   onClick={() => { setOpen(false); onStartTour?.(); }}
                   style={{ background: "linear-gradient(135deg,#2C1A0E,#3D2210)", borderRadius: 12, padding: "14px 16px", marginBottom: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 12 }}
                 >
-                  <div style={{ fontSize: 24 }}>🗺️</div>
+                  <div style={{ display: "flex" }}><Map size={24} color="#CCAB4A" /></div>
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: "#CCAB4A" }}>Take the Dashboard Tour</div>
                     <div style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 2 }}>A guided walkthrough of every tab and feature — takes 60 seconds.</div>
@@ -452,7 +453,7 @@ export default function DashboardAssistant({
                   onClick={() => setView("bot")}
                   style={{ background: "#FFF8EE", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 12, padding: "14px 16px", marginBottom: 14, cursor: "pointer", display: "flex", alignItems: "center", gap: 12 }}
                 >
-                  <div style={{ fontSize: 24 }}>💬</div>
+                  <div style={{ display: "flex" }}><MessageCircle size={24} color="#C47A2E" /></div>
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: INK }}>Ask a Question</div>
                     <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Get instant answers about your bookings and how things work.</div>
@@ -525,6 +526,7 @@ export default function DashboardAssistant({
                     style={{ flex: 1, padding: "9px 13px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.2)", fontSize: 13, fontFamily: F, color: INK, background: "#FFF8EE", outline: "none" }}
                   />
                   <button
+                    className="tap-target"
                     onClick={() => sendMessage()}
                     disabled={!input.trim()}
                     style={{ width: 36, height: 36, borderRadius: "50%", border: "none", background: input.trim() ? GOLD : "rgba(196,122,46,0.2)", color: "#fff", cursor: input.trim() ? "pointer" : "default", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}

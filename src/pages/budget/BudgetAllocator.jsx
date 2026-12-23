@@ -839,7 +839,7 @@ export default function BudgetAllocator() {
                 Budget for {vendorPanel.catName}: <strong style={{ color: "#C47A2E" }}>{formatINR(vendorPanel.budget)}</strong> — showing vendors at or under this range
               </p>
             </div>
-            <button onClick={() => setVendorPanel(null)} style={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button className="tap-target" onClick={() => setVendorPanel(null)} style={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(196,122,46,0.1)", border: "none", color: "rgba(107, 58, 31, 0.7)", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
           </div>
 
           {/* Body */}

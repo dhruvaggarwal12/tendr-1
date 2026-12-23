@@ -435,7 +435,7 @@ export default function ArtistListingsPage() {
                   {activeType.label}{vendor.location && <> · based in <strong style={{ color: '#2C1A0E' }}>{vendor.location}</strong></>} · How would you like to proceed?
                 </div>
               </div>
-              <button onClick={() => setShowBookModal(false)} style={{ background: 'rgba(196,122,46,0.08)', border: 'none', cursor: 'pointer', borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', flexShrink: 0 }}>✕</button>
+              <button className="tap-target" onClick={() => setShowBookModal(false)} style={{ background: 'rgba(196,122,46,0.08)', border: 'none', cursor: 'pointer', borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', flexShrink: 0 }}>✕</button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

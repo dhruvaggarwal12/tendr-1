@@ -213,7 +213,7 @@ export default function GiftQuiz({ samples, onSelect, onClose }) {
             {/* Left: back + step label */}
             <div style={{ display:'flex', alignItems:'center', gap:10 }}>
               {step > 0 && step < total && (
-                <button onClick={back} style={{ width:30, height:30, borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:gold, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', fontSize:16, fontWeight:700 }}>‹</button>
+                <button className="tap-target" onClick={back} style={{ width:30, height:30, borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'#fff', color:gold, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', fontSize:16, fontWeight:700 }}>‹</button>
               )}
               <span style={{ fontSize:11, fontWeight:700, color:gold, letterSpacing:'0.12em', textTransform:'uppercase' }}>
                 {isResult ? 'Your Hamper Build' : `Step ${step+1} of ${total}`}
@@ -221,7 +221,7 @@ export default function GiftQuiz({ samples, onSelect, onClose }) {
             </div>
 
             {/* Right: close */}
-            <button onClick={onClose} style={{ width:30, height:30, borderRadius:8, background:'rgba(196,122,46,0.07)', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', color:muted, fontSize:16 }}>✕</button>
+            <button className="tap-target" onClick={onClose} style={{ width:30, height:30, borderRadius:8, background:'rgba(196,122,46,0.07)', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', color:muted, fontSize:16 }}>✕</button>
           </div>
 
           {/* Progress bar */}

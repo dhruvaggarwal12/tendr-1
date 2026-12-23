@@ -131,7 +131,8 @@ const PaymentProcessingPage = () => {
             </p>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
               <button onClick={() => navigate("/dashboard")}
-                style={{ padding: "12px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}>
+                className="btn-primary"
+                style={{ padding: "12px 28px", fontSize: 14, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}>
                 Go to Dashboard
               </button>
               <a href="https://wa.me/919211668427?text=Hi%20Tendr%2C%20I%20just%20completed%20my%20booking%20and%20wanted%20to%20check%20payment%20details."

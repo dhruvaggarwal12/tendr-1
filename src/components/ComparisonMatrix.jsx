@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useChatOverlay } from "../context/ChatContext";
+import { Star, Check, MapPin, Sparkles, Clock, PartyPopper, Users, Camera, Calendar } from "lucide-react";
 
 const font    = "'Outfit', sans-serif";
 const FALLBACK = "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&q=80";
@@ -85,7 +86,7 @@ function Stars({ rating, size = 13 }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
       {[1,2,3,4,5].map(i => (
-        <span key={i} style={{ fontSize: size, color: i <= Math.round(n) ? "#F59E0B" : "#E5E7EB" }}>★</span>
+        <Star key={i} size={size} fill={i <= Math.round(n) ? "#F59E0B" : "#E5E7EB"} color={i <= Math.round(n) ? "#F59E0B" : "#E5E7EB"} />
       ))}
       <span style={{ fontSize: size, fontWeight: 700, color: "#2C1A0E", marginLeft: 3 }}>{n.toFixed(1)}</span>
     </span>
@@ -119,7 +120,7 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
       {/* Tendr's Pick banner */}
       {isTendrsPick && (
         <div style={{ background: "linear-gradient(90deg,#C9A84C,#e0c060)", padding: "6px 10px", textAlign: "center", flexShrink: 0 }}>
-          <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", letterSpacing: "0.04em" }}>⭐ Tendr's Pick</span>
+          <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: 5 }}><Star size={12} fill="#fff" /> Tendr's Pick</span>
         </div>
       )}
 
@@ -128,7 +129,7 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
         <img src={photo || FALLBACK} alt={getName(v)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(28,10,0,0.75) 0%, transparent 50%)" }} />
         {verified && (
-          <span style={{ position: "absolute", top: 8, left: 8, fontSize: 10, fontWeight: 700, background: "rgba(21,128,61,0.92)", color: "#fff", padding: "3px 8px", borderRadius: 20 }}>✓ Verified</span>
+          <span style={{ position: "absolute", top: 8, left: 8, fontSize: 10, fontWeight: 700, background: "rgba(21,128,61,0.92)", color: "#fff", padding: "3px 8px", borderRadius: 20, display: "inline-flex", alignItems: "center", gap: 3 }}><Check size={10} /> Verified</span>
         )}
         <div style={{ position: "absolute", bottom: 8, right: 8, display: "flex", flexDirection: "column", gap: 3, alignItems: "flex-end" }}>
             {isBestPrice  && <span style={{ fontSize: 10, fontWeight: 700, background: "#15803d", color: "#fff", padding: "3px 8px", borderRadius: 20 }}>Best Price</span>}
@@ -148,12 +149,12 @@ function MobileCard({ v, isTendrsPick, isBestPrice, isBestRating, openVendorChat
 
       {/* Stats */}
       <div style={{ padding: "0 12px 10px", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
-        {loc               && <div style={{ fontSize: 12, color: "#6B3A1F" }}>📍 {loc}</div>}
-        {spec              && <div style={{ fontSize: 12, color: "#6B3A1F", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>🌟 {spec}</div>}
-        {exp  != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>⏱ {exp} yrs experience</div>}
-        {evts != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>🎉 {evts}+ events done</div>}
-        {team != null      && <div style={{ fontSize: 12, color: "#6B3A1F" }}>👥 Team of {team}</div>}
-        {portfolio != null && portfolio > 0 && <div style={{ fontSize: 12, color: "#6B3A1F" }}>📸 {portfolio} portfolio photos</div>}
+        {loc               && <div style={{ fontSize: 12, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}><MapPin size={12} /> {loc}</div>}
+        {spec              && <div style={{ fontSize: 12, color: "#6B3A1F", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 5 }}><Sparkles size={12} /> {spec}</div>}
+        {exp  != null      && <div style={{ fontSize: 12, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}><Clock size={12} /> {exp} yrs experience</div>}
+        {evts != null      && <div style={{ fontSize: 12, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}><PartyPopper size={12} /> {evts}+ events done</div>}
+        {team != null      && <div style={{ fontSize: 12, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}><Users size={12} /> Team of {team}</div>}
+        {portfolio != null && portfolio > 0 && <div style={{ fontSize: 12, color: "#6B3A1F", display: "flex", alignItems: "center", gap: 5 }}><Camera size={12} /> {portfolio} portfolio photos</div>}
       </div>
 
       {/* CTAs */}
@@ -180,7 +181,7 @@ function StatRow({ values, winIdx, icon, label, tendersPickIdx }) {
   return (
     <tr>
       <td style={{ width: 70, padding: "10px 6px", background: "#FDFAF5", borderBottom: "1px solid rgba(201,168,76,0.08)", verticalAlign: "middle", textAlign: "center" }}>
-        <div style={{ fontSize: 16, lineHeight: 1 }}>{icon}</div>
+        <div style={{ display: "flex", justifyContent: "center", color: "#C47A2E" }}>{icon}</div>
         {label && <div style={{ fontSize: 9, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.2 }}>{label}</div>}
       </td>
       {values.map((val, i) => {
@@ -199,8 +200,8 @@ function StatRow({ values, winIdx, icon, label, tendersPickIdx }) {
                 {val ?? <span style={{ color: "#d1d5db" }}>—</span>}
               </span>
               {isWinner && (
-                <span style={{ fontSize: 11, fontWeight: 700, background: "#22c55e", color: "#fff", padding: "2px 8px", borderRadius: 20, whiteSpace: "nowrap" }}>
-                  Best ✓
+                <span style={{ fontSize: 11, fontWeight: 700, background: "#22c55e", color: "#fff", padding: "2px 8px", borderRadius: 20, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                  Best <Check size={11} />
                 </span>
               )}
             </div>
@@ -343,7 +344,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
                 }}>
                   {isPick && (
                     <div style={{ background: "linear-gradient(90deg,#C9A84C,#e0c060)", padding: "6px 10px", textAlign: "center" }}>
-                      <span style={{ fontSize: 12, fontWeight: 800, color: "#fff" }}>⭐ Tendr's Pick</span>
+                      <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", display: "inline-flex", alignItems: "center", gap: 5 }}><Star size={12} fill="#fff" /> Tendr's Pick</span>
                     </div>
                   )}
                   <div style={{ background: "#FFFCF7" }}>
@@ -352,7 +353,7 @@ const ComparisonMatrix = ({ vendors = [] }) => {
                       <img src={photo || FALLBACK} alt={getName(v)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(28,10,0,0.65) 0%, transparent 50%)" }} />
                       {verified && (
-                        <span style={{ position: "absolute", top: 8, left: 8, fontSize: 10, fontWeight: 700, background: "rgba(21,128,61,0.92)", color: "#fff", padding: "3px 8px", borderRadius: 20 }}>✓ Verified</span>
+                        <span style={{ position: "absolute", top: 8, left: 8, fontSize: 10, fontWeight: 700, background: "rgba(21,128,61,0.92)", color: "#fff", padding: "3px 8px", borderRadius: 20, display: "inline-flex", alignItems: "center", gap: 3 }}><Check size={10} /> Verified</span>
                       )}
                       <div style={{ position: "absolute", bottom: 8, right: 8, display: "flex", flexDirection: "column", gap: 3, alignItems: "flex-end" }}>
                         {isBestPrice  && <span style={{ fontSize: 11, fontWeight: 700, background: "#15803d", color: "#fff", padding: "3px 8px", borderRadius: 20 }}>Best Price</span>}
@@ -379,13 +380,13 @@ const ComparisonMatrix = ({ vendors = [] }) => {
         </thead>
 
         <tbody>
-          <StatRow icon="📍" label="Location"    values={locations}                                                      winIdx={null}          tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="🌟" label="Speciality"  values={specialties}                                                    winIdx={null}          tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="⏱"  label="Experience"  values={exps.map(e  => e  != null ? `${e} yrs`   : null)}              winIdx={bestExpIdx}    tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="🎉" label="Events Done"  values={evts.map(e  => e  != null ? `${e}+`      : null)}              winIdx={bestEventsIdx} tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="👥" label="Team Size"    values={teams.map(t => t  != null ? `${t} people`: null)}              winIdx={null}          tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="📸" label="Portfolio"    values={portfolios.map(p => p != null && p > 0 ? `${p} photos` : null)} winIdx={bestPortIdx}   tendersPickIdx={tendersPickIdx} />
-          <StatRow icon="📅" label="Slots"        values={slots.map(a => a  != null ? `${a} at once`: null)}             winIdx={bestSlotsIdx}  tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<MapPin size={16} />} label="Location"    values={locations}                                                      winIdx={null}          tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<Sparkles size={16} />} label="Speciality"  values={specialties}                                                    winIdx={null}          tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<Clock size={16} />}  label="Experience"  values={exps.map(e  => e  != null ? `${e} yrs`   : null)}              winIdx={bestExpIdx}    tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<PartyPopper size={16} />} label="Events Done"  values={evts.map(e  => e  != null ? `${e}+`      : null)}              winIdx={bestEventsIdx} tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<Users size={16} />} label="Team Size"    values={teams.map(t => t  != null ? `${t} people`: null)}              winIdx={null}          tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<Camera size={16} />} label="Portfolio"    values={portfolios.map(p => p != null && p > 0 ? `${p} photos` : null)} winIdx={bestPortIdx}   tendersPickIdx={tendersPickIdx} />
+          <StatRow icon={<Calendar size={16} />} label="Slots"        values={slots.map(a => a  != null ? `${a} at once`: null)}             winIdx={bestSlotsIdx}  tendersPickIdx={tendersPickIdx} />
 
           {/* CTA row */}
           <tr>

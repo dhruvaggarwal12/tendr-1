@@ -28,6 +28,7 @@ export default function SelectedVendorsFloat() {
     <>
       <button
         onClick={() => setOpen(true)}
+        className="btn-primary btn-pill"
         style={{
           position: "fixed",
           bottom: 90,
@@ -37,14 +38,8 @@ export default function SelectedVendorsFloat() {
           alignItems: "center",
           gap: 8,
           padding: "11px 20px",
-          borderRadius: 100,
-          border: "none",
-          background: "linear-gradient(135deg, #C47A2E, #CCAB4A)",
-          color: "#fff",
           fontSize: 14,
-          fontWeight: 700,
           fontFamily: "'Outfit', sans-serif",
-          cursor: "pointer",
           boxShadow: "0 4px 18px rgba(196,122,46,0.45)",
           transition: "transform 0.2s, box-shadow 0.2s",
           whiteSpace: "nowrap",

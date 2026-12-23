@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 
 const BASE = import.meta.env.VITE_BASE_URL;
 const gold = '#C47A2E';
@@ -47,7 +48,7 @@ export default function ContractPage() {
   if (error) return (
     <div style={{ minHeight: '100vh', background: '#FAF7F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: font, padding: 24 }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 40, marginBottom: 12 }}>⚠️</div>
+        <div style={{ marginBottom: 12, color: '#C47A2E', display: 'flex', justifyContent: 'center' }}><AlertTriangle size={40} /></div>
         <div style={{ fontSize: 16, fontWeight: 700, color: ink }}>{error}</div>
       </div>
     </div>
@@ -89,7 +90,7 @@ export default function ContractPage() {
         {/* Action */}
         {done ? (
           <div style={{ background: 'rgba(22,163,74,0.07)', border: '1.5px solid rgba(22,163,74,0.3)', borderRadius: 16, padding: '20px 24px', textAlign: 'center' }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>✅</div>
+            <div style={{ marginBottom: 8, color: '#16A34A', display: 'flex', justifyContent: 'center' }}><CheckCircle2 size={28} /></div>
             <div style={{ fontSize: 16, fontWeight: 800, color: '#16A34A' }}>Agreement Confirmed</div>
             <div style={{ fontSize: 13, color: '#15803D', marginTop: 4 }}>
               {data.signedAt ? `Signed on ${fmtDate(data.signedAt)}` : 'You have confirmed this agreement.'}

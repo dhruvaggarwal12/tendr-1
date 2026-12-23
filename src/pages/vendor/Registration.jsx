@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import { Check, Handshake, IndianRupee, Camera, MapPin, Search, Wrench, TrendingUp, MessageCircle, X } from "lucide-react";
 import { useSelector } from "react-redux";
 import {
   PERFORMER_CATEGORIES, PERFORMER_ART_FORMS, GIG_STYLE_OPTIONS,
@@ -259,7 +260,7 @@ function Shell({ children, step, steps, narrow = true, maxWidth, sideTitle, side
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#F5ECD8", marginBottom: 10 }}>₹0 forever</div>
                 {FREE_FEATS.map(f => (
                   <div key={f} style={{ fontSize: 11.5, color: "rgba(245,236,216,0.48)", display: "flex", gap: 7, alignItems: "flex-start", marginBottom: 5 }}>
-                    <span style={{ color: gold, flexShrink: 0, lineHeight: 1.5 }}>✓</span>{f}
+                    <span style={{ color: gold, flexShrink: 0, lineHeight: 1.5, display: "inline-flex" }}><Check size={13} /></span>{f}
                   </div>
                 ))}
               </div>
@@ -273,7 +274,7 @@ function Shell({ children, step, steps, narrow = true, maxWidth, sideTitle, side
                 <div style={{ fontSize: 10.5, color: "rgba(245,236,216,0.38)", marginBottom: 10 }}>starts automatically once approved · no charge now</div>
                 {PAID_FEATS.slice(0, showAllPaidFeats ? PAID_FEATS.length : 5).map(f => (
                   <div key={f} style={{ fontSize: 11.5, color: "rgba(245,236,216,0.48)", display: "flex", gap: 7, alignItems: "flex-start", marginBottom: 5 }}>
-                    <span style={{ color: gold, flexShrink: 0, lineHeight: 1.5 }}>✓</span>{f}
+                    <span style={{ color: gold, flexShrink: 0, lineHeight: 1.5, display: "inline-flex" }}><Check size={13} /></span>{f}
                   </div>
                 ))}
                 {PAID_FEATS.length > 5 && (
@@ -399,11 +400,11 @@ function CoordRatingScale({ value, onChange, error }) {
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span style={{ fontSize: 10, fontWeight: 700, color: muted, letterSpacing: "0.04em" }}>POOR</span>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div style={{ display: "flex", gap: 8 }}>
           {[1, 2, 3, 4, 5].map(n => (
             <button key={n} type="button" onClick={() => onChange(n)}
               style={{
-                width: 34, height: 34, borderRadius: "50%", fontSize: 13, fontWeight: 700, fontFamily: font, cursor: "pointer",
+                width: 38, height: 38, borderRadius: "50%", fontSize: 14, fontWeight: 700, fontFamily: font, cursor: "pointer",
                 border: value === n ? "none" : "1.5px solid rgba(28,14,4,0.14)",
                 background: value === n ? gold : "#fff",
                 color: value === n ? "#fff" : muted,
@@ -557,7 +558,7 @@ function CoordinatorForm({ onBack, onSuccess }) {
           </ul>
         </InfoCard>
 
-        <InfoCard title="💰 Coordinator Earnings">
+        <InfoCard title={<><IndianRupee size={14} style={{ verticalAlign: "-2px" }} /> Coordinator Earnings</>}>
           <p style={{ margin: "0 0 14px" }}>Your commission is calculated on <strong>Tendr's earnings</strong> from the booking, NOT on the customer's total event value.</p>
 
           <p style={{ fontWeight: 700, color: ink, margin: "0 0 6px" }}>If you bring the customer</p>
@@ -600,9 +601,9 @@ function CoordinatorForm({ onBack, onSuccess }) {
 
         <InfoCard title="Social Media Requirement">
           <p style={{ margin: "0 0 8px" }}>As a Tendr Event Coordinator, you will represent the Tendr brand. You are expected to follow, interact with and share Tendr's social media content.</p>
-          <p style={{ margin: "0 0 8px" }}>📸 Instagram: <strong>@justtendrit</strong></p>
+          <p style={{ margin: "0 0 8px" }}><Camera size={13} style={{ verticalAlign: "-2px" }} /> Instagram: <strong>@justtendrit</strong></p>
           <p style={{ margin: "0 0 8px" }}>We'd also appreciate you adding <strong>@justtendr</strong> to your Instagram bio while working with Tendr.</p>
-          <p style={{ margin: 0 }}>📍 Location: Delhi NCR</p>
+          <p style={{ margin: 0 }}><MapPin size={13} style={{ verticalAlign: "-2px" }} /> Location: Delhi NCR</p>
         </InfoCard>
 
         <p style={{ fontSize: 14, color: ink, fontWeight: 600, margin: "4px 0 20px" }}>
@@ -1044,7 +1045,7 @@ export default function VendorRegistration() {
     return (
       <div style={{ minHeight: "100vh", background: "#F9F6F1", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: font }}>
         <div style={{ maxWidth: 460, width: "100%", background: "#fff", borderRadius: 20, padding: "40px 32px", boxShadow: "0 8px 32px rgba(44,26,14,0.08)", border: "1px solid rgba(196,122,46,0.14)", textAlign: "center" }}>
-          <div style={{ fontSize: 40, marginBottom: 16 }}>🤝</div>
+          <div style={{ display: "flex", justifyContent: "center", color: gold, marginBottom: 16 }}><Handshake size={40} /></div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: ink, margin: "0 0 10px" }}>Partner with Tendr</h1>
           <p style={{ fontSize: 14, color: muted, lineHeight: 1.6, margin: "0 0 24px" }}>
             Start free and get discovered, or step up to the Dashboard plan for bookings, invoicing, payments and insights — your call, whenever you're ready.
@@ -1052,12 +1053,12 @@ export default function VendorRegistration() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10, textAlign: "left", marginBottom: 28 }}>
             {POINTS.map((t) => (
               <div key={t} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13, color: ink }}>
-                <span style={{ color: gold, fontWeight: 800, flexShrink: 0 }}>✓</span><span>{t}</span>
+                <span style={{ color: gold, flexShrink: 0, display: "inline-flex" }}><Check size={13} strokeWidth={3} /></span><span>{t}</span>
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(initialStep)}
-            style={{ width: "100%", padding: 14, borderRadius: 12, border: "none", background: `linear-gradient(135deg,${gold},#CCAB4A)`, color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+          <button type="button" onClick={() => setStep(initialStep)} className="btn-primary"
+            style={{ width: "100%", padding: 14, fontSize: 15, fontFamily: font }}>
             Get Started →
           </button>
         </div>
@@ -1174,7 +1175,7 @@ export default function VendorRegistration() {
                 <div style={{ fontSize: 22, fontWeight: 800, color: ink }}>₹0 <span style={{ fontSize: 13, fontWeight: 500, color: muted }}>forever</span></div>
               </div>
             </div>
-            {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
+            {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0, display: "inline-flex" }}><Check size={12} /></span>{f}</div>)}
             <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>15% commission only on Tendr bookings</div>
           </button>
 
@@ -1192,7 +1193,7 @@ export default function VendorRegistration() {
             </div>
             <div style={{ fontSize: 11, fontWeight: 700, color: muted, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Everything in Free, plus:</div>
             <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
-              {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
+              {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0, display: "inline-flex" }}><Check size={11} /></span>{f}</div>)}
             </div>
             <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission on Tendr bookings · 0% on bookings made outside Tendr</div>
             <div style={{ marginTop: 10, color: gold, fontSize: 12, fontWeight: 700 }}>See everything you get →</div>
@@ -1222,17 +1223,18 @@ export default function VendorRegistration() {
         </div>
         <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 22 }}>
           {featureSections.map((s, idx) => {
-            const icons = ["🔍", "🛠", "📈", "💬"];
+            const icons = [Search, Wrench, TrendingUp, MessageCircle];
+            const Icon = icons[idx];
             return (
               <div key={s.title} style={{ background: "#fff", borderRadius: 13, padding: "14px 15px", border: "1.5px solid rgba(196,122,46,0.14)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 9 }}>
-                  <span style={{ fontSize: 14 }}>{icons[idx]}</span>
+                  <span style={{ color: gold, display: "flex" }}><Icon size={14} /></span>
                   <p style={{ fontSize: 10, fontWeight: 800, color: gold, textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>{s.title}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {s.items.map(item => (
                     <div key={item} style={{ fontSize: 11.5, color: muted, display: "flex", gap: 6, alignItems: "flex-start" }}>
-                      <span style={{ color: gold, flexShrink: 0, lineHeight: 1.6 }}>✓</span>
+                      <span style={{ color: gold, flexShrink: 0, lineHeight: 1.6, display: "inline-flex" }}><Check size={12} /></span>
                       <span style={{ lineHeight: 1.45 }}>{item}</span>
                     </div>
                   ))}
@@ -1241,8 +1243,8 @@ export default function VendorRegistration() {
             );
           })}
         </div>
-        <button type="button" onClick={() => setStep("a_profile")}
-          style={{ width: "100%", padding: "14px", borderRadius: 12, background: `linear-gradient(135deg,${gold},#CCAB4A)`, color: "#fff", border: "none", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+        <button type="button" onClick={() => setStep("a_profile")} className="btn-primary"
+          style={{ width: "100%", padding: "14px", fontSize: 15, fontFamily: font }}>
           Continue with Dashboard Plan →
         </button>
         <button type="button" onClick={() => { setPlan("free"); setStep("a_profile"); }}
@@ -1491,8 +1493,8 @@ export default function VendorRegistration() {
                         Make cover
                       </button>
                     )}
-                    <button type="button" onClick={() => removeArtistPhoto(i)} aria-label="Remove photo"
-                      style={{ position: "absolute", top: 4, right: 4, width: 20, height: 20, borderRadius: "50%", background: "rgba(0,0,0,0.55)", color: "#fff", border: "none", fontSize: 12, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                    <button type="button" onClick={() => removeArtistPhoto(i)} aria-label="Remove photo" className="tap-target"
+                      style={{ position: "absolute", top: 4, right: 4, width: 20, height: 20, borderRadius: "50%", background: "rgba(0,0,0,0.55)", color: "#fff", border: "none", lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={12} /></button>
                   </div>
                 ))}
                 {artistPhotos.length < 10 && (
@@ -1590,7 +1592,7 @@ export default function VendorRegistration() {
                       />
                       {i > 0 ? (
                         <button type="button" onClick={() => setArtistForm(p => ({ ...p, packages: p.packages.filter((_, j) => j !== i) }))}
-                          style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                          className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                       ) : <div style={{ width: 36 }} />}
                     </div>
                     <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 600, color: muted }}>
@@ -1630,7 +1632,7 @@ export default function VendorRegistration() {
                             style={inputStyle(focused, {}, "", gold, ink)}
                           />
                           <button type="button" onClick={() => setArtistForm(p => ({ ...p, packages: p.packages.map((x, j) => j === i ? { ...x, items: x.items.filter((_, m) => m !== k) } : x) }))}
-                            style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                            className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                         </div>
                       ))}
                       {(pkg.items || []).length < 6 && (
@@ -1666,7 +1668,7 @@ export default function VendorRegistration() {
                             placeholder="e.g. Extra hour of performance — ₹3,000"
                             style={inputStyle(focused, {}, "", gold, ink)} />
                           <button type="button" onClick={() => setArtistForm(p => ({ ...p, packages: p.packages.map((x, j) => j === i ? { ...x, addOns: x.addOns.filter((_, m) => m !== k) } : x) }))}
-                            style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                            className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                         </div>
                       ))}
                       {(pkg.addOns || []).length < 6 && (
@@ -1698,7 +1700,7 @@ export default function VendorRegistration() {
                       <input value={m.role} onChange={e => setArtRow("lineup", i, "role", e.target.value)}
                         placeholder="Role — e.g. Lead Vocalist" style={inputStyle(focused, {}, "", gold, ink)} />
                       <button type="button" onClick={() => removeArtRow("lineup", i)}
-                        style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                        className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                     </div>
                   ))}
                   {artistForm.lineup.length < 12 && (
@@ -1911,7 +1913,7 @@ export default function VendorRegistration() {
                     <input value={h.desc} onChange={e => setArtRow("highlights", i, "desc", e.target.value)}
                       placeholder="One line explaining why (optional)" style={inputStyle(focused, {}, "", gold, ink)} />
                     <button type="button" onClick={() => removeArtRow("highlights", i)}
-                      style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                      className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                   </div>
                 ))}
                 {artistForm.highlights.length < 4 && (
@@ -1934,7 +1936,7 @@ export default function VendorRegistration() {
                     <input value={m.text} onChange={e => setArtRow("milestones", i, "text", e.target.value)}
                       placeholder="e.g. Performed at 30+ private celebrations" style={inputStyle(focused, {}, "", gold, ink)} />
                     <button type="button" onClick={() => removeArtRow("milestones", i)}
-                      style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                      className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                   </div>
                 ))}
                 {artistForm.milestones.length < 6 && (
@@ -1955,7 +1957,7 @@ export default function VendorRegistration() {
                       <input value={c} onChange={e => setArtStr("notableClients", i, e.target.value)}
                         placeholder="e.g. Taj Palace, New Delhi" style={inputStyle(focused, {}, "", gold, ink)} />
                       <button type="button" onClick={() => removeArtStr("notableClients", i)}
-                        style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                        className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                     </div>
                   ))}
                   {artistForm.notableClients.length < 8 && (
@@ -1974,7 +1976,7 @@ export default function VendorRegistration() {
                       <input value={a} onChange={e => setArtStr("awards", i, e.target.value)}
                         placeholder="e.g. Best Wedding Singer 2024" style={inputStyle(focused, {}, "", gold, ink)} />
                       <button type="button" onClick={() => removeArtStr("awards", i)}
-                        style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                        className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                     </div>
                   ))}
                   {artistForm.awards.length < 5 && (
@@ -2029,7 +2031,7 @@ export default function VendorRegistration() {
                     />
                     {artistForm.performanceItems.length > 1 ? (
                       <button type="button" onClick={() => setArtistForm(p => ({ ...p, performanceItems: p.performanceItems.filter((_, j) => j !== i) }))}
-                        style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
+                        className="tap-target" style={{ height: 42, width: 36, background: "none", border: "1.5px solid #fca5a5", borderRadius: 8, color: "#dc2626", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}><X size={18} /></button>
                     ) : <div style={{ width: 36 }} />}
                   </div>
                 ))}
@@ -2180,7 +2182,7 @@ export default function VendorRegistration() {
                 <div style={{ fontSize: 22, fontWeight: 800, color: ink }}>₹0 <span style={{ fontSize: 13, fontWeight: 500, color: muted }}>forever</span></div>
               </div>
             </div>
-            {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
+            {FREE_FEATS.map(f => <div key={f} style={{ fontSize: 12.5, color: muted, display: "flex", gap: 8, marginBottom: 4 }}><span style={{ color: gold, flexShrink: 0, display: "inline-flex" }}><Check size={12} /></span>{f}</div>)}
             <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>15% commission only on Tendr bookings</div>
           </button>
 
@@ -2198,7 +2200,7 @@ export default function VendorRegistration() {
             </div>
             <div style={{ fontSize: 11, fontWeight: 700, color: muted, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Everything in Free, plus:</div>
             <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
-              {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0 }}>✓</span>{f}</div>)}
+              {PAID_FEATS.map(f => <div key={f} style={{ fontSize: 12, color: muted, display: "flex", gap: 6, marginBottom: 2 }}><span style={{ color: gold, flexShrink: 0, display: "inline-flex" }}><Check size={11} /></span>{f}</div>)}
             </div>
             <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "rgba(196,122,46,0.07)", fontSize: 12, color: "#7a4d1b", fontWeight: 600 }}>10% commission on Tendr bookings · 0% on bookings made outside Tendr</div>
             <div style={{ marginTop: 10, color: gold, fontSize: 12, fontWeight: 700 }}>See everything you get →</div>
@@ -2228,17 +2230,18 @@ export default function VendorRegistration() {
         </div>
         <div className="areg-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 22 }}>
           {featureSections.map((s, idx) => {
-            const icons = ["🔍", "🛠", "📈", "💬"];
+            const icons = [Search, Wrench, TrendingUp, MessageCircle];
+            const Icon = icons[idx];
             return (
               <div key={s.title} style={{ background: "#fff", borderRadius: 13, padding: "14px 15px", border: "1.5px solid rgba(196,122,46,0.14)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 9 }}>
-                  <span style={{ fontSize: 14 }}>{icons[idx]}</span>
+                  <span style={{ color: gold, display: "flex" }}><Icon size={14} /></span>
                   <p style={{ fontSize: 10, fontWeight: 800, color: gold, textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>{s.title}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {s.items.map(item => (
                     <div key={item} style={{ fontSize: 11.5, color: muted, display: "flex", gap: 6, alignItems: "flex-start" }}>
-                      <span style={{ color: gold, flexShrink: 0, lineHeight: 1.6 }}>✓</span>
+                      <span style={{ color: gold, flexShrink: 0, lineHeight: 1.6, display: "inline-flex" }}><Check size={12} /></span>
                       <span style={{ lineHeight: 1.45 }}>{item}</span>
                     </div>
                   ))}
@@ -2247,8 +2250,8 @@ export default function VendorRegistration() {
             );
           })}
         </div>
-        <button type="button" onClick={() => setStep("v_form")}
-          style={{ width: "100%", padding: "14px", borderRadius: 12, background: `linear-gradient(135deg,${gold},#CCAB4A)`, color: "#fff", border: "none", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font }}>
+        <button type="button" onClick={() => setStep("v_form")} className="btn-primary"
+          style={{ width: "100%", padding: "14px", fontSize: 15, fontFamily: font }}>
           Continue with Dashboard Plan →
         </button>
         <button type="button" onClick={() => { setPlan("free"); setStep("v_form"); }}

@@ -126,7 +126,7 @@ function Modal({ onClose, title, emoji, children, wide }) {
             <span style={{ fontSize: 28 }}>{emoji}</span>
             <span style={{ fontSize: 18, fontWeight: 800, color: "#fff" }}>{title}</span>
           </div>
-          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+          <button onClick={onClose} className="tap-target" style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         </div>
         {children}
       </div>
@@ -160,7 +160,7 @@ function LightFormModal({ onClose, emoji, title, subtitle, accent, children, onL
             {onLeaderboard && (
               <button onClick={e=>{e.stopPropagation();onLeaderboard();}} style={{ background:"rgba(255,255,255,0.10)", border:`1px solid ${glow}40`, color:"rgba(255,255,255,0.80)", height:28, borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, padding:"0 9px", display:"flex", alignItems:"center", gap:4 }}>🏆 Board</button>
             )}
-            <button onClick={onClose} style={{ background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:28, height:28, borderRadius:"50%", cursor:"pointer", fontSize:12, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+            <button onClick={onClose} style={{ background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:34, height:34, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
           </div>
           {/* System tag + title row */}
           {sys && <div style={{ fontSize:8.5, fontWeight:900, color:`${glow}90`, textTransform:"uppercase", letterSpacing:"0.2em", marginBottom:8, position:"relative", zIndex:1 }}>{sys.tag}</div>}
@@ -4870,7 +4870,7 @@ function EventMemoryModal({ onClose, data, accent }) {
         {/* Header */}
         <div style={{ background:`linear-gradient(145deg,#0D0820,#1A0830)`, padding:"24px 20px 20px", position:"relative", overflow:"hidden" }}>
           <div style={{ position:"absolute", top:-40, right:-40, width:180, height:180, borderRadius:"50%", background:`radial-gradient(ellipse,${ac}35 0%,transparent 70%)`, pointerEvents:"none" }} />
-          <button onClick={onClose} style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"none", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center", zIndex:2 }}>✕</button>
+          <button onClick={onClose} className="tap-target" style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"none", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center", zIndex:2 }}>✕</button>
           <div style={{ fontSize:9, fontWeight:900, color:`${ac}90`, textTransform:"uppercase", letterSpacing:"0.22em", marginBottom:8 }}>Event Memory</div>
           <div style={{ fontSize:22, fontWeight:800, color:"#fff", marginBottom:4 }}>{partyName || "Party"}</div>
           <div style={{ fontSize:13, color:"rgba(255,255,255,0.50)" }}>hosted by {hostName} · {players.length} guests</div>
@@ -5098,12 +5098,12 @@ function OccGuestListModal({ onClose, occasion, accent }) {
                 {/* RSVP badge */}
                 <span style={{ fontSize:9, fontWeight:800, color:rm.color, background:`${rm.color}18`, padding:'3px 9px', borderRadius:100, border:`1px solid ${rm.color}30`, letterSpacing:"0.06em", whiteSpace:"nowrap" }}>{rm.badge}</span>
                 {/* Compact RSVP toggles */}
-                <div style={{ display:'flex', gap:4 }}>
+                <div style={{ display:'flex', gap:5 }}>
                   {[['✓','yes','#22c55e'],['?','maybe','#f59e0b'],['✗','no','#ef4444']].map(([lbl,val,color]) => (
-                    <button key={val} onClick={()=>setRsvp(g.id,g.rsvp===val?'pending':val)} style={{ width:26, height:26, borderRadius:6, border:`1.5px solid ${g.rsvp===val?color:'rgba(0,0,0,0.09)'}`, background:g.rsvp===val?color+'22':'transparent', color:g.rsvp===val?color:'rgba(28,9,0,0.35)', fontSize:11, fontWeight:800, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>{lbl}</button>
+                    <button key={val} onClick={()=>setRsvp(g.id,g.rsvp===val?'pending':val)} style={{ width:30, height:30, borderRadius:7, border:`1.5px solid ${g.rsvp===val?color:'rgba(0,0,0,0.09)'}`, background:g.rsvp===val?color+'22':'transparent', color:g.rsvp===val?color:'rgba(28,9,0,0.35)', fontSize:12, fontWeight:800, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>{lbl}</button>
                   ))}
                 </div>
-                <button onClick={()=>save(guests.filter(x=>x.id!==g.id))} style={{ background:'none', border:'none', color:'rgba(28,9,0,0.25)', cursor:'pointer', fontSize:18, lineHeight:1, padding:'0 2px' }}>×</button>
+                <button onClick={()=>save(guests.filter(x=>x.id!==g.id))} className="tap-target" style={{ background:'none', border:'none', color:'rgba(28,9,0,0.25)', cursor:'pointer', fontSize:18, lineHeight:1, padding:'0 2px' }}>×</button>
               </div>
             );
           })}
@@ -10929,7 +10929,7 @@ function LeaderboardPanel({ onClose, scores = {}, players = [], accent = "#C4973
         {/* Header */}
         <div style={{ background:"linear-gradient(155deg,#0D0820 0%,#1A0830 100%)", padding:"24px 20px 20px", position:"relative", overflow:"hidden", flexShrink:0 }}>
           <div style={{ position:"absolute", top:-60, right:-60, width:220, height:220, borderRadius:"50%", background:`radial-gradient(ellipse,${accent}30 0%,transparent 70%)`, pointerEvents:"none" }} />
-          <button onClick={onClose} style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+          <button onClick={onClose} className="tap-target" style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
           <div style={{ display:"flex", alignItems:"center", gap:14, position:"relative", zIndex:1 }}>
             <div style={{ width:52, height:52, borderRadius:15, background:`${accent}22`, border:`1.5px solid ${accent}50`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, boxShadow:`0 0 22px ${accent}35`, fontSize:26 }}>🏆</div>
             <div>
@@ -10985,7 +10985,7 @@ function GameQueuePanel({ onClose, queue, setQueue, onLaunchGame, accent = "#C49
         {/* Header */}
         <div style={{ background:"linear-gradient(155deg,#0D0820 0%,#1A0830 100%)", padding:"24px 20px 20px", flexShrink:0, position:"relative", overflow:"hidden" }}>
           <div style={{ position:"absolute", top:-60, right:-60, width:220, height:220, borderRadius:"50%", background:`radial-gradient(ellipse,${accent}30 0%,transparent 70%)`, pointerEvents:"none" }} />
-          <button onClick={onClose} style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+          <button onClick={onClose} className="tap-target" style={{ position:"absolute", top:14, right:14, background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
           <div style={{ display:"flex", alignItems:"center", gap:14, position:"relative", zIndex:1 }}>
             <div style={{ width:52, height:52, borderRadius:15, background:`${accent}22`, border:`1.5px solid ${accent}50`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:26 }}>🎮</div>
             <div>
@@ -11004,11 +11004,11 @@ function GameQueuePanel({ onClose, queue, setQueue, onLaunchGame, accent = "#C49
                 <div key={item.id} style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 12px", background:"rgba(0,0,0,0.04)", borderRadius:12, marginBottom:6, border:"1px solid rgba(0,0,0,0.06)" }}>
                   <div style={{ fontSize:16, flexShrink:0 }}>{item.emoji}</div>
                   <div style={{ flex:1, fontSize:13, fontWeight:600, color:"rgba(28,9,0,0.80)" }}>{item.title}</div>
-                  <div style={{ display:"flex", gap:4 }}>
-                    {i > 0 && <button onClick={()=>moveUp(i)} style={{ width:26, height:26, borderRadius:8, border:"1px solid rgba(0,0,0,0.10)", background:"none", cursor:"pointer", fontSize:12 }}>↑</button>}
-                    {i < queue.length-1 && <button onClick={()=>moveDown(i)} style={{ width:26, height:26, borderRadius:8, border:"1px solid rgba(0,0,0,0.10)", background:"none", cursor:"pointer", fontSize:12 }}>↓</button>}
+                  <div style={{ display:"flex", gap:6 }}>
+                    {i > 0 && <button onClick={()=>moveUp(i)} style={{ width:30, height:30, borderRadius:8, border:"1px solid rgba(0,0,0,0.10)", background:"none", cursor:"pointer", fontSize:13 }}>↑</button>}
+                    {i < queue.length-1 && <button onClick={()=>moveDown(i)} style={{ width:30, height:30, borderRadius:8, border:"1px solid rgba(0,0,0,0.10)", background:"none", cursor:"pointer", fontSize:13 }}>↓</button>}
                     <button onClick={()=>onLaunchGame(item.id)} style={{ padding:"4px 10px", borderRadius:8, border:"none", background:accent, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>▶</button>
-                    <button onClick={()=>remove(item.id)} style={{ width:26, height:26, borderRadius:8, border:"1px solid rgba(239,68,68,0.25)", background:"rgba(239,68,68,0.06)", color:"#ef4444", cursor:"pointer", fontSize:12 }}>✕</button>
+                    <button onClick={()=>remove(item.id)} style={{ width:30, height:30, borderRadius:8, border:"1px solid rgba(239,68,68,0.25)", background:"rgba(239,68,68,0.06)", color:"#ef4444", cursor:"pointer", fontSize:13 }}>✕</button>
                   </div>
                 </div>
               ))}
@@ -11706,7 +11706,7 @@ export default function OccasionHub({ occasion }) {
         <div style={{ width:"100%", maxWidth:400, background:"linear-gradient(145deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))", border:`1.5px solid ${accent}50`, borderRadius:28, overflow:"hidden", boxShadow:`0 28px 70px rgba(0,0,0,0.8),0 0 60px ${accent}18`, animation:"rm-in 0.32s cubic-bezier(0.22,1,0.36,1)", maxHeight:"90vh", overflowY:"auto" }}>
           {/* Header band */}
           <div style={{ background:`${accent}22`, borderBottom:`1px solid ${accent}30`, padding:"28px 24px 22px", textAlign:"center", position:"relative" }}>
-            <button onClick={close} style={{ position:"absolute", top:14, right:16, background:"rgba(255,255,255,0.1)", border:"none", borderRadius:"50%", width:30, height:30, color:"rgba(255,255,255,0.7)", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>×</button>
+            <button onClick={close} className="tap-target" style={{ position:"absolute", top:14, right:16, background:"rgba(255,255,255,0.1)", border:"none", borderRadius:"50%", width:30, height:30, color:"rgba(255,255,255,0.7)", fontSize:16, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>×</button>
             <div style={{ fontSize:56, lineHeight:1, marginBottom:14, animation:"splash-pulse 2s ease-in-out infinite" }}>{meta.emoji}</div>
             <div style={{ fontSize:21, fontWeight:800, color:"#FFFFFF", marginBottom:6, lineHeight:1.2 }}>{tool.title}</div>
             <div style={{ fontSize:13, color:"rgba(255,255,255,0.62)", lineHeight:1.5, marginBottom:14 }}>{meta.tagline}</div>
@@ -11879,11 +11879,11 @@ export default function OccasionHub({ occasion }) {
                       <span style={{ fontSize:9, fontWeight:800, color: i===0 ? accent : "rgba(255,255,255,0.25)", minWidth:14, textAlign:"center" }}>{i===0?"▶":(i+1)}</span>
                       <span style={{ fontSize:16, flexShrink:0 }}>{item.emoji}</span>
                       <span style={{ fontSize:12.5, fontWeight:700, color: i===0 ? "#FFFFFF" : "rgba(255,255,255,0.65)", flex:1 }}>{item.title}</span>
-                      <div style={{ display:"flex", gap:4, flexShrink:0 }}>
-                        {i > 0 && <button onClick={()=>qMoveUp(i)} style={{ width:24, height:24, borderRadius:6, border:"1px solid rgba(255,255,255,0.12)", background:"rgba(255,255,255,0.05)", color:"rgba(255,255,255,0.50)", cursor:"pointer", fontSize:11, display:"flex", alignItems:"center", justifyContent:"center" }}>↑</button>}
-                        {i < gameQueue.length-1 && <button onClick={()=>qMoveDown(i)} style={{ width:24, height:24, borderRadius:6, border:"1px solid rgba(255,255,255,0.12)", background:"rgba(255,255,255,0.05)", color:"rgba(255,255,255,0.50)", cursor:"pointer", fontSize:11, display:"flex", alignItems:"center", justifyContent:"center" }}>↓</button>}
+                      <div style={{ display:"flex", gap:5, flexShrink:0 }}>
+                        {i > 0 && <button onClick={()=>qMoveUp(i)} style={{ width:28, height:28, borderRadius:6, border:"1px solid rgba(255,255,255,0.12)", background:"rgba(255,255,255,0.05)", color:"rgba(255,255,255,0.50)", cursor:"pointer", fontSize:12, display:"flex", alignItems:"center", justifyContent:"center" }}>↑</button>}
+                        {i < gameQueue.length-1 && <button onClick={()=>qMoveDown(i)} style={{ width:28, height:28, borderRadius:6, border:"1px solid rgba(255,255,255,0.12)", background:"rgba(255,255,255,0.05)", color:"rgba(255,255,255,0.50)", cursor:"pointer", fontSize:12, display:"flex", alignItems:"center", justifyContent:"center" }}>↓</button>}
                         <button onClick={()=>qLaunch(item.id)} style={{ padding:"3px 9px", borderRadius:7, border:"none", background:accent, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>▶</button>
-                        <button onClick={()=>qRemove(item.id)} style={{ width:24, height:24, borderRadius:6, border:"1px solid rgba(239,68,68,0.25)", background:"rgba(239,68,68,0.08)", color:"#ef4444", cursor:"pointer", fontSize:12, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+                        <button onClick={()=>qRemove(item.id)} style={{ width:28, height:28, borderRadius:6, border:"1px solid rgba(239,68,68,0.25)", background:"rgba(239,68,68,0.08)", color:"#ef4444", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
                       </div>
                     </div>
                   ))}
@@ -12987,7 +12987,7 @@ export default function OccasionHub({ occasion }) {
                   <div style={{ fontSize:17, fontWeight:800, color:"#FFFFFF" }}>{room ? (isHost ? "Host Dashboard" : "Room") : "Party Hub"}</div>
                   <div style={{ fontSize:12, color:"rgba(255,255,255,0.45)" }}>{room ? `${roomPlayers?.length||1} player${(roomPlayers?.length||1)!==1?"s":""} online · ${room.code}` : "Set up your party room"}</div>
                 </div>
-                <button onClick={()=>setShowHostControls(false)} style={{ marginLeft:"auto", background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+                <button onClick={()=>setShowHostControls(false)} className="tap-target" style={{ marginLeft:"auto", background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.14)", color:"rgba(255,255,255,0.65)", width:32, height:32, borderRadius:"50%", cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
               </div>
             </div>
 
@@ -13011,7 +13011,7 @@ export default function OccasionHub({ occasion }) {
                           <div style={{ width:30, height:30, borderRadius:"50%", background:`${occAccent}18`, border:`1px solid ${occAccent}28`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12, fontWeight:700, color:occAccent, flexShrink:0 }}>{p.charAt(0).toUpperCase()}</div>
                           <div style={{ flex:1, fontSize:13, fontWeight:600, color:"rgba(255,255,255,0.80)" }}>{p}{p===myName&&<span style={{ fontSize:10, color:occAccent, marginLeft:5 }}>you</span>}{p===room.hostName&&<span style={{ fontSize:10, color:"#FBBF24", marginLeft:5 }}>host</span>}</div>
                           <div style={{ fontSize:13, fontWeight:800, color:occAccent, minWidth:32, textAlign:"right" }}>{pts > 0 ? `${pts}` : "—"}</div>
-                          {isHost && <button onClick={()=>sendAction('score-add',{player:p,points:1})} style={{ width:24, height:24, borderRadius:"50%", border:`1px solid ${occAccent}50`, background:`${occAccent}18`, color:occAccent, fontSize:13, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>+</button>}
+                          {isHost && <button onClick={()=>sendAction('score-add',{player:p,points:1})} className="tap-target" style={{ width:24, height:24, borderRadius:"50%", border:`1px solid ${occAccent}50`, background:`${occAccent}18`, color:occAccent, fontSize:13, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>+</button>}
                           <span style={{ width:6, height:6, borderRadius:"50%", background:"#4ade80", flexShrink:0 }} />
                         </div>
                       );
@@ -13077,7 +13077,7 @@ export default function OccasionHub({ occasion }) {
       <div style={{ flexShrink:0, padding:"max(14px, env(safe-area-inset-top)) 16px 10px", background:"transparent", position:"relative", zIndex:2 }}>
         <div style={{ display:"flex", alignItems:"center", maxWidth:800, margin:"0 auto", position:"relative" }}>
           {/* Close button — fully exits the hub (no minimize) */}
-          <button onClick={handleBack} title="Close" style={{ width:36, height:36, borderRadius:"50%", border:"none", ...T.backBtn, boxShadow:"0 2px 8px rgba(0,0,0,0.1)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1 }}>
+          <button onClick={handleBack} title="Close" className="tap-target" style={{ width:36, height:36, borderRadius:"50%", border:"none", ...T.backBtn, boxShadow:"0 2px 8px rgba(0,0,0,0.1)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1 }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
           {/* Center */}
@@ -13098,7 +13098,7 @@ export default function OccasionHub({ occasion }) {
           <div style={{ flex:1 }} />
           {/* Leaderboard button (only in a room) */}
           {room && (
-            <button onClick={()=>setShowLeaderboard(true)} style={{ display:"flex", alignItems:"center", justifyContent:"center", width:36, height:36, borderRadius:"50%", border:`1.5px solid ${occAccent}50`, background:"rgba(255,255,255,0.80)", color:occAccent, fontSize:16, cursor:"pointer", flexShrink:0, zIndex:1, boxShadow:"0 1px 6px rgba(0,0,0,0.08)", marginRight:8 }}>🏆</button>
+            <button onClick={()=>setShowLeaderboard(true)} className="tap-target" style={{ display:"flex", alignItems:"center", justifyContent:"center", width:36, height:36, borderRadius:"50%", border:`1.5px solid ${occAccent}50`, background:"rgba(255,255,255,0.80)", color:occAccent, fontSize:16, cursor:"pointer", flexShrink:0, zIndex:1, boxShadow:"0 1px 6px rgba(0,0,0,0.08)", marginRight:8 }}>🏆</button>
           )}
           {/* Minimize button */}
           <button
@@ -13114,6 +13114,7 @@ export default function OccasionHub({ occasion }) {
               navigate('/');
             }}
             title="Minimize to a small window"
+            className="tap-target"
             style={{ display:"flex", alignItems:"center", justifyContent:"center", width:34, height:34, borderRadius:"50%", border:`1.5px solid ${occAccent}40`, background:"rgba(255,255,255,0.80)", color:occAccent, fontSize:15, cursor:"pointer", flexShrink:0, zIndex:1, boxShadow:"0 1px 6px rgba(0,0,0,0.08)", marginRight:6 }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="13" y="13" width="7" height="7" rx="1.2" fill="currentColor" stroke="none"/></svg>
           </button>
@@ -13721,16 +13722,16 @@ export default function OccasionHub({ occasion }) {
                     )}
                     {/* Host controls: 🔓 activate + 👁 visibility */}
                     {isHost && room && isParticipantTool && (
-                      <div style={{ position:"absolute", top:6, right:6, display:"flex", gap:3 }}>
+                      <div style={{ position:"absolute", top:6, right:6, display:"flex", gap:5 }}>
                         <button
                           onClick={e => { e.stopPropagation(); if (!isActivated) activateTool(t.id); }}
                           title={isActivated ? "Activated — guests can use this" : "Activate for guests"}
-                          style={{ width:26, height:26, borderRadius:7, border:`1px solid ${isActivated ? "rgba(74,222,128,0.55)" : "rgba(251,191,36,0.65)"}`, background: isActivated ? "rgba(74,222,128,0.18)" : "rgba(251,191,36,0.18)", color: isActivated ? "#4ade80" : "#FBBF24", fontSize:12, cursor: isActivated ? "default" : "pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}
+                          style={{ width:30, height:30, borderRadius:7, border:`1px solid ${isActivated ? "rgba(74,222,128,0.55)" : "rgba(251,191,36,0.65)"}`, background: isActivated ? "rgba(74,222,128,0.18)" : "rgba(251,191,36,0.18)", color: isActivated ? "#4ade80" : "#FBBF24", fontSize:13, cursor: isActivated ? "default" : "pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}
                         >{isActivated ? "✓" : "🔓"}</button>
                         <button
                           onClick={e => { e.stopPropagation(); toggleToolVisibility(t.id); }}
                           title={isHiddenFromPeers ? "Hidden from guests — tap to show" : "Visible to guests — tap to hide"}
-                          style={{ width:26, height:26, borderRadius:7, border:`1px solid ${isHiddenFromPeers ? "rgba(255,80,80,0.50)" : "rgba(255,255,255,0.22)"}`, background: isHiddenFromPeers ? "rgba(255,60,60,0.22)" : "rgba(255,255,255,0.10)", color: isHiddenFromPeers ? "rgba(255,120,120,0.90)" : "rgba(255,255,255,0.65)", fontSize:12, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}
+                          style={{ width:30, height:30, borderRadius:7, border:`1px solid ${isHiddenFromPeers ? "rgba(255,80,80,0.50)" : "rgba(255,255,255,0.22)"}`, background: isHiddenFromPeers ? "rgba(255,60,60,0.22)" : "rgba(255,255,255,0.10)", color: isHiddenFromPeers ? "rgba(255,120,120,0.90)" : "rgba(255,255,255,0.65)", fontSize:13, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}
                         >{isHiddenFromPeers ? "🚫" : "👁"}</button>
                       </div>
                     )}

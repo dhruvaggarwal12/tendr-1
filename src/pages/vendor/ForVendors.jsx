@@ -31,7 +31,7 @@ const DASHBOARD_SECTIONS = [
   {
     id: "overview",
     label: "Overview",
-    icon: "📊",
+    icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>,
     desc: "Your command centre — see bookings, requests, profile views, and earnings at a glance.",
     preview: (
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -53,7 +53,7 @@ const DASHBOARD_SECTIONS = [
   {
     id: "requests",
     label: "Booking Requests",
-    icon: "📩",
+    icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>,
     desc: "Each request shows the customer's event details, date, budget range, and lets you accept or start a chat.",
     preview: (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -77,15 +77,21 @@ const DASHBOARD_SECTIONS = [
   {
     id: "profile",
     label: "Your Profile",
-    icon: "✨",
+    icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>,
     desc: "Upload portfolio photos, set pricing, write your bio, list services — everything customers see is controlled by you.",
     preview: (
       <div style={{ background: "#FFFCF5", borderRadius: 14, border: "1px solid rgba(196,122,46,0.12)", overflow: "hidden" }}>
         <div style={{ background: "linear-gradient(135deg,#2C1A0E,#4A2810)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: "#C47A2E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🎵</div>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: "#C47A2E", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg>
+          </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 800, color: "#fff" }}>Your Stage Name</div>
-            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)" }}>DJ · Delhi NCR · ✓ Verified</div>
+            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", display: "flex", alignItems: "center", gap: 4 }}>
+              DJ · Delhi NCR ·
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </div>
           </div>
         </div>
         <div style={{ padding: "12px 16px", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
@@ -104,7 +110,7 @@ const DASHBOARD_SECTIONS = [
   {
     id: "chat",
     label: "Direct Chat",
-    icon: "💬",
+    icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>,
     desc: "Every request comes with a live chat. Discuss requirements, share quotes, negotiate — and finalise the booking directly.",
     preview: (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -124,7 +130,7 @@ const DASHBOARD_SECTIONS = [
   {
     id: "earnings",
     label: "Earnings",
-    icon: "💳",
+    icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>,
     desc: "Track every booking's payout. Zero commission — the full amount goes to you after the customer pays.",
     preview: (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -206,7 +212,8 @@ export default function ForVendors() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <button
               onClick={() => navigate("/vendor/register")}
-              style={{ padding: "13px 32px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, fontFamily: font, cursor: "pointer", boxShadow: "0 6px 22px rgba(196,122,46,0.4)" }}
+              className="btn-primary"
+              style={{ padding: "13px 32px", fontSize: 14, fontFamily: font, boxShadow: "0 6px 22px rgba(196,122,46,0.4)" }}
             >
               List My Service Free →
             </button>
@@ -362,7 +369,7 @@ export default function ForVendors() {
               <button onClick={() => navigate("/vendor/dashboard")} style={{ padding: "14px 28px", borderRadius: 12, border: "1.5px solid rgba(204,171,74,0.4)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 14, fontWeight: 700, fontFamily: font, cursor: "pointer" }}>
                 View Dashboard
               </button>
-              <button onClick={() => navigate("/vendor/register")} style={{ padding: "14px 36px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, fontFamily: font, cursor: "pointer", boxShadow: "0 6px 22px rgba(196,122,46,0.4)" }}>
+              <button onClick={() => navigate("/vendor/register")} className="btn-primary" style={{ padding: "14px 36px", fontSize: 15, fontFamily: font, boxShadow: "0 6px 22px rgba(196,122,46,0.4)" }}>
                 Get My Dashboard →
               </button>
             </div>

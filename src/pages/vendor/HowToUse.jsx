@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../../assets/logos/tendr-logo-secondary.png';
+import { Zap, BarChart3, Image as ImageIcon, Clock, Map, IndianRupee, BookOpen, Hand, Lightbulb, PartyPopper } from 'lucide-react';
 
 const font = "'Outfit', sans-serif";
 const gold = '#C47A2E';
@@ -304,12 +305,12 @@ const FEATURES = [
 ];
 
 const TIPS = [
-  { icon: '⚡', title: 'Set availability first', body: 'Block your busy dates before accepting new leads to prevent double-bookings.' },
-  { icon: '📊', title: 'Log every order', body: 'Outside Orders isn\'t just a CRM — it\'s your revenue dashboard. Log all sources for an accurate picture.' },
-  { icon: '🖼️', title: 'Add 8–10 portfolio photos', body: 'Vendors with full portfolios appear higher in search and get significantly more inquiries.' },
-  { icon: '⏱️', title: 'Reply within 1 hour', body: 'Tendr boosts fast-responding vendors in search. Set a phone notification for new chats.' },
-  { icon: '🗺️', title: 'Fill all service areas', body: 'Customers search by city. If a city isn\'t listed, you won\'t appear in their results.' },
-  { icon: '💰', title: 'Track payment status', body: 'Use Paid / Partial / Pending on each order to know exactly how much is still outstanding.' },
+  { icon: <Zap size={20} />, title: 'Set availability first', body: 'Block your busy dates before accepting new leads to prevent double-bookings.' },
+  { icon: <BarChart3 size={20} />, title: 'Log every order', body: 'Outside Orders isn\'t just a CRM — it\'s your revenue dashboard. Log all sources for an accurate picture.' },
+  { icon: <ImageIcon size={20} />, title: 'Add 8–10 portfolio photos', body: 'Vendors with full portfolios appear higher in search and get significantly more inquiries.' },
+  { icon: <Clock size={20} />, title: 'Reply within 1 hour', body: 'Tendr boosts fast-responding vendors in search. Set a phone notification for new chats.' },
+  { icon: <Map size={20} />, title: 'Fill all service areas', body: 'Customers search by city. If a city isn\'t listed, you won\'t appear in their results.' },
+  { icon: <IndianRupee size={20} />, title: 'Track payment status', body: 'Use Paid / Partial / Pending on each order to know exactly how much is still outstanding.' },
 ];
 
 // ── Component ────────────────────────────────────────────────────────────────
@@ -325,7 +326,7 @@ export default function HowToUse() {
       <div style={{ background: '#fff', borderBottom: `1px solid ${border}`, position: 'sticky', top: 0, zIndex: 100 }}>
         <div style={{ maxWidth: 720, margin: '0 auto', height: 58, padding: '0 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button onClick={() => navigate('/vendor/dashboard')}
+            <button className="tap-target" onClick={() => navigate('/vendor/dashboard')}
               style={{ width: 32, height: 32, borderRadius: '50%', border: `1.5px solid ${border}`, background: cream, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: muted, fontSize: 16, flexShrink: 0 }}>
               ←
             </button>
@@ -358,8 +359,8 @@ export default function HowToUse() {
         {/* Mode toggle */}
         <div style={{ display: 'inline-flex', background: '#fff', borderRadius: 14, border: `1.5px solid ${border}`, padding: 5, gap: 4, marginBottom: 32 }}>
           {[
-            { key: 'simple', label: '📖 Step by Step', sub: 'New to apps' },
-            { key: 'pro',    label: '⚡ Quick Overview', sub: 'Tech-savvy' },
+            { key: 'simple', label: <><BookOpen size={14} style={{ verticalAlign: '-3px' }} /> Step by Step</>, sub: 'New to apps' },
+            { key: 'pro',    label: <><Zap size={14} style={{ verticalAlign: '-3px' }} /> Quick Overview</>, sub: 'Tech-savvy' },
           ].map(m => (
             <button key={m.key} onClick={() => setMode(m.key)}
               style={{
@@ -381,7 +382,7 @@ export default function HowToUse() {
           <div>
             {/* Intro banner */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '16px 18px', border: `1px solid ${border}`, marginBottom: 24, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-              <div style={{ fontSize: 28, flexShrink: 0 }}>👋</div>
+              <div style={{ flexShrink: 0, color: gold }}><Hand size={28} /></div>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: ink, marginBottom: 4 }}>Don't worry — it's very simple</div>
                 <div style={{ fontSize: 13.5, color: muted, lineHeight: 1.6 }}>Follow the steps below, one at a time. Each step has a picture to help you. If you get stuck, tap "Need help?" at the top to WhatsApp us.</div>
@@ -415,7 +416,7 @@ export default function HowToUse() {
 
                     {/* Tip */}
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: `rgba(196,122,46,0.07)`, borderRadius: 12, padding: '12px 14px', border: `1px solid rgba(196,122,46,0.18)` }}>
-                      <span style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>💡</span>
+                      <span style={{ flexShrink: 0, marginTop: 1, color: gold, display: 'flex' }}><Lightbulb size={16} /></span>
                       <p style={{ fontSize: 13, color: muted, margin: 0, lineHeight: 1.6, fontWeight: 600 }}>{step.tip}</p>
                     </div>
                   </div>
@@ -434,7 +435,7 @@ export default function HowToUse() {
 
             {/* Done! banner */}
             <div style={{ background: `linear-gradient(135deg,${gold},${goldLt})`, borderRadius: 20, padding: '24px 22px', marginTop: 8, textAlign: 'center' }}>
-              <div style={{ fontSize: 32, marginBottom: 8 }}>🎉</div>
+              <div style={{ display: 'flex', justifyContent: 'center', color: '#fff', marginBottom: 8 }}><PartyPopper size={32} /></div>
               <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>You're all set!</div>
               <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.88)', margin: '0 0 18px', lineHeight: 1.6 }}>
                 You now know everything you need to manage your business on Tendr. Go to your dashboard and get started!
@@ -477,7 +478,7 @@ export default function HowToUse() {
           <div>
             {/* Quick-start checklist */}
             <div style={{ background: '#fff', borderRadius: 18, padding: '18px 20px', border: `1px solid ${border}`, marginBottom: 24, boxShadow: '0 2px 12px rgba(196,122,46,0.07)' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: ink, marginBottom: 14 }}>⚡ Quick-start checklist</div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: ink, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 6 }}><Zap size={14} style={{ flexShrink: 0 }} /> Quick-start checklist</div>
               {[
                 { label: 'Complete your profile — photos, price, service areas', path: '/vendor/profile' },
                 { label: 'Block any unavailable dates in Availability tab', path: null, tab: 'avail' },
@@ -529,7 +530,7 @@ export default function HowToUse() {
                 <button key={i} onClick={() => setExpandedTip(expandedTip === i ? null : i)}
                   style={{ textAlign: 'left', padding: '14px 18px', borderRadius: 14, border: `1.5px solid ${expandedTip === i ? gold : border}`, background: expandedTip === i ? 'rgba(196,122,46,0.05)' : '#fff', cursor: 'pointer', fontFamily: font, transition: 'all 0.18s' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ fontSize: 20, flexShrink: 0 }}>{t.icon}</span>
+                    <span style={{ flexShrink: 0, color: gold, display: 'flex' }}>{t.icon}</span>
                     <span style={{ fontSize: 14, fontWeight: 700, color: expandedTip === i ? gold : ink, flex: 1 }}>{t.title}</span>
                     <span style={{ color: muted, fontSize: 14, transform: expandedTip === i ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s', flexShrink: 0 }}>▾</span>
                   </div>
@@ -546,8 +547,8 @@ export default function HowToUse() {
                 <div style={{ fontSize: 16, fontWeight: 800, color: '#fff', marginBottom: 4 }}>Ready to dive in?</div>
                 <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.65)' }}>Your dashboard is waiting — all features, live data.</div>
               </div>
-              <button onClick={() => navigate('/vendor/dashboard')}
-                style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg,${gold},${goldLt})`, color: '#fff', fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px rgba(196,122,46,0.4)`, flexShrink: 0 }}>
+              <button onClick={() => navigate('/vendor/dashboard')} className="btn-primary"
+                style={{ padding: '12px 24px', fontSize: 14, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px rgba(196,122,46,0.4)`, flexShrink: 0 }}>
                 Open Dashboard →
               </button>
             </div>

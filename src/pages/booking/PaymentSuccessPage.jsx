@@ -431,7 +431,8 @@ const PaymentSuccessPage = () => {
                   });
                 } finally { setPdfGenerating(false); }
               }}
-              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, padding: "14px 10px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: pdfGenerating ? "not-allowed" : "pointer", fontFamily: font, transition: "all 0.18s" }}
+              className="btn-primary"
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, padding: "14px 10px", fontSize: 12, fontFamily: font, transition: "all 0.18s", cursor: pdfGenerating ? "not-allowed" : "pointer" }}
             >
               <span style={{ fontSize: 22 }}>📬</span>
               Invitation
@@ -473,7 +474,8 @@ const PaymentSuccessPage = () => {
             💬 Chat with Tendr Team on WhatsApp
           </a>
           <button onClick={() => navigate("/dashboard")}
-            style={{ padding: "14px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
+            className="btn-primary"
+            style={{ padding: "14px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
             Go to My Dashboard →
           </button>
         </div>

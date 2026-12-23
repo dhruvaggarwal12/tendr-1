@@ -229,7 +229,7 @@ export default function WeddingStationery() {
                   Review Cart ({cartCount} items) →
                 </button>
               ) : (
-                <button onClick={() => navigate("/dashboard")} style={{ padding: "13px 34px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 20px rgba(196,122,46,0.4)", letterSpacing: "0.03em" }}>
+                <button onClick={() => navigate("/dashboard")} className="btn-primary btn-pill" style={{ padding: "13px 34px", fontSize: 14, fontFamily: font, boxShadow: "0 4px 20px rgba(196,122,46,0.4)", letterSpacing: "0.03em" }}>
                   Enquire via Chat →
                 </button>
               )}
@@ -245,7 +245,7 @@ export default function WeddingStationery() {
         <div style={{ position: "fixed", inset: 0, zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
           <div onClick={() => setQtyPicker(null)} style={{ position: "absolute", inset: 0, background: "rgba(28,10,0,0.6)", backdropFilter: "blur(4px)" }} />
           <div style={{ position: "relative", background: "#FFFCF7", borderRadius: 24, padding: "28px 28px 24px", width: "100%", maxWidth: 380, boxShadow: "0 24px 80px rgba(44,26,14,0.35)", animation: "ws-fadeIn 0.2s ease" }}>
-            <button onClick={() => setQtyPicker(null)} style={{ position: "absolute", top: 14, right: 14, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#6B3A1F" }}>×</button>
+            <button className="tap-target" onClick={() => setQtyPicker(null)} style={{ position: "absolute", top: 14, right: 14, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "#6B3A1F" }}>×</button>
 
             {(() => {
               const m = CAT_META[qtyPicker.category] || CAT_META["Other"];
@@ -260,7 +260,7 @@ export default function WeddingStationery() {
                     How many {qtyPicker.unit || "pieces"}?
                   </label>
                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-                    <button onClick={() => setQty(q => Math.max(1, Number(q) - 1))} style={{ width: 36, height: 36, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 18, cursor: "pointer", color: "#C47A2E", fontWeight: 700 }}>−</button>
+                    <button className="tap-target" onClick={() => setQty(q => Math.max(1, Number(q) - 1))} style={{ width: 36, height: 36, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 18, cursor: "pointer", color: "#C47A2E", fontWeight: 700 }}>−</button>
                     <input
                       type="number"
                       min="1"
@@ -268,7 +268,7 @@ export default function WeddingStationery() {
                       onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
                       style={{ flex: 1, padding: "10px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontSize: 18, fontWeight: 800, textAlign: "center", color: "#1C1208", background: "#fff", outline: "none", fontFamily: font }}
                     />
-                    <button onClick={() => setQty(q => Number(q) + 1)} style={{ width: 36, height: 36, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 18, cursor: "pointer", color: "#C47A2E", fontWeight: 700 }}>+</button>
+                    <button className="tap-target" onClick={() => setQty(q => Number(q) + 1)} style={{ width: 36, height: 36, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", fontSize: 18, cursor: "pointer", color: "#C47A2E", fontWeight: 700 }}>+</button>
                   </div>
 
                   {!qtyPicker.priceOnRequest && qtyPicker.startingPrice > 0 && (
@@ -295,7 +295,7 @@ export default function WeddingStationery() {
         <div style={{ position: "fixed", inset: 0, zIndex: 100000, fontFamily: font }}>
           <div onClick={() => setSelectedItem(null)} style={{ position: "absolute", inset: 0, background: "rgba(28,10,0,0.55)", backdropFilter: "blur(3px)", animation: "ws-fadeIn 0.25s ease" }} />
           <div className="ws-panel" style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "min(52vw,540px)", background: "#FFFCF7", overflowY: "auto", boxShadow: "-20px 0 80px rgba(44,26,14,0.28)", animation: "ws-slideRight 0.35s cubic-bezier(0.4,0,0.2,1)" }}>
-            <button onClick={() => setSelectedItem(null)} style={{ position: "absolute", top: 16, right: 16, width: 36, height: 36, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", cursor: "pointer", fontSize: 18, color: "#6B3A1F", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
+            <button className="tap-target" onClick={() => setSelectedItem(null)} style={{ position: "absolute", top: 16, right: 16, width: 36, height: 36, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", cursor: "pointer", fontSize: 18, color: "#6B3A1F", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
 
             {selectedItem.images?.length > 0 ? (
               <div>

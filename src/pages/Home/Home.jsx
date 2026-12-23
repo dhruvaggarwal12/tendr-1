@@ -44,6 +44,7 @@ import { usePriceEstimator } from "../../context/PriceEstimatorContext";
 import { FUN_ACTIVITIES } from "../../data/funActivitiesData";
 import { OCCASIONS } from "../../data/occasions";
 import { PARTY_PLACES } from "../../data/partyPlaces";
+import { Gift, PartyPopper, Star, X, Check, Gamepad2, Zap } from "lucide-react";
 
 const FunActivitiesLazy = React.lazy(() => import("../../components/FunActivitiesSection"));
 
@@ -1466,8 +1467,8 @@ const Home = () => {
                   <button
                     type="button"
                     onClick={() => setHeroSearch("")}
-                    style={{ background: "none", border: "none", color: "rgba(255,255,255,0.7)", cursor: "pointer", padding: 0, fontSize: 16, lineHeight: 1, flexShrink: 0 }}
-                  >×</button>
+                    style={{ background: "none", border: "none", color: "rgba(255,255,255,0.7)", cursor: "pointer", padding: 0, lineHeight: 1, flexShrink: 0, display: "flex" }}
+                  ><X size={16} /></button>
                 )}
               </form>
 
@@ -1632,7 +1633,8 @@ const Home = () => {
                     <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Book a live artist for your event</div>
                   </div>
                   <button onClick={() => setShowPerformerModal(false)}
-                    style={{ background: "rgba(28,14,4,0.06)", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 18, lineHeight: 1, width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
+                    className="tap-target"
+                    style={{ background: "rgba(28,14,4,0.06)", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", lineHeight: 1, width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={16} /></button>
                 </div>
                 {availablePerformers === null ? (
                   <div style={{ textAlign: "center", padding: "28px 0", color: "#C47A2E", fontSize: 13 }}>Loading…</div>
@@ -2345,8 +2347,8 @@ const Home = () => {
                 style={{ background: "#C47A2E", color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 28px", borderRadius: 8, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", letterSpacing: "0.01em" }}
               >Browse Hampers →</button>
               <button onClick={() => navigate("/gift-hampers-cakes?quiz=true")}
-                style={{ background: "transparent", color: "rgba(204,171,74,0.75)", fontSize: 13, fontWeight: 600, padding: 0, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", textDecoration: "underline", textDecorationColor: "rgba(204,171,74,0.3)", textUnderlineOffset: "4px" }}>
-                🎁 Find Your Gift
+                style={{ background: "transparent", color: "rgba(204,171,74,0.75)", fontSize: 13, fontWeight: 600, padding: 0, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", textDecoration: "underline", textDecorationColor: "rgba(204,171,74,0.3)", textUnderlineOffset: "4px", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                <Gift size={13} /> Find Your Gift
               </button>
             </div>
           </motion.div>
@@ -2758,7 +2760,7 @@ const Home = () => {
                 </div>
                 {PARTY_PLACES[0].rating >= 4.8 && (
                   <div style={{ background: "rgba(196,122,46,0.9)", borderRadius: 100, padding: "4px 10px", display: "flex", alignItems: "center", gap: 4 }}>
-                    <span style={{ fontSize: 9, color: "#fff" }}>★</span>
+                    <Star size={9} fill="#fff" color="#fff" />
                     <span style={{ fontSize: 10.5, fontWeight: 700, color: "#fff" }}>{PARTY_PLACES[0].rating}</span>
                   </div>
                 )}
@@ -2796,7 +2798,7 @@ const Home = () => {
                     </div>
                     {place.rating >= 4.8 && (
                       <div style={{ background: "rgba(196,122,46,0.9)", borderRadius: 100, padding: "3px 9px", display: "flex", alignItems: "center", gap: 3 }}>
-                        <span style={{ fontSize: 9, color: "#fff" }}>★</span>
+                        <Star size={9} fill="#fff" color="#fff" />
                         <span style={{ fontSize: 10, fontWeight: 700, color: "#fff" }}>{place.rating}</span>
                       </div>
                     )}
@@ -2935,7 +2937,7 @@ const Home = () => {
                 {faModal.duration && <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center" }}>· {faModal.duration}</span>}
                 {faModal.guests && <span style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", alignSelf: "center" }}>· {faModal.guests}</span>}
               </div>
-              <button onClick={() => setFaModal(null)} style={{ position: "absolute", top: 12, right: 14, width: 30, height: 30, borderRadius: "50%", background: "rgba(44,26,14,0.12)", border: "none", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#2C1A0E" }}>✕</button>
+              <button onClick={() => setFaModal(null)} className="tap-target" style={{ position: "absolute", top: 12, right: 14, width: 30, height: 30, borderRadius: "50%", background: "rgba(44,26,14,0.12)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#2C1A0E" }}><X size={14} /></button>
             </div>
             {/* Scrollable body */}
             <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px 8px" }}>
@@ -2945,7 +2947,7 @@ const Home = () => {
                   <div style={{ fontSize: 11, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>What's Included</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {faModal.includes.map((item, idx) => (
-                      <span key={idx} style={{ fontSize: 11.5, background: "rgba(196,122,46,0.08)", color: "#2C1A0E", borderRadius: 100, padding: "3px 10px", fontWeight: 600 }}>✓ {item}</span>
+                      <span key={idx} style={{ fontSize: 11.5, background: "rgba(196,122,46,0.08)", color: "#2C1A0E", borderRadius: 100, padding: "3px 10px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> {item}</span>
                     ))}
                   </div>
                 </div>
@@ -3119,9 +3121,10 @@ const Home = () => {
               {/* Header */}
               <div className="occ-flow-header" style={{ padding: "28px 32px 22px", borderBottom: "1px solid rgba(0,0,0,0.07)", flexShrink: 0, position: "relative" }}>
                 <button
+                  className="tap-target"
                   onClick={closeFlow}
-                  style={{ position: "absolute", top: 22, right: 22, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.06)", border: "1px solid rgba(44,26,14,0.08)", color: "rgba(44,26,14,0.55)", fontSize: 18, lineHeight: 1, cursor: "pointer", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "center" }}
-                >×</button>
+                  style={{ position: "absolute", top: 22, right: 22, width: 32, height: 32, borderRadius: "50%", background: "rgba(44,26,14,0.06)", border: "1px solid rgba(44,26,14,0.08)", color: "rgba(44,26,14,0.55)", lineHeight: 1, cursor: "pointer", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "center" }}
+                ><X size={16} /></button>
                 <p className="occ-flow-eyebrow" style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.18em", margin: "0 0 6px", fontFamily: f }}>PLAN AN OCCASION</p>
                 <h2 className="occ-flow-title" style={{ fontFamily: ser, fontSize: "clamp(1.5rem,5vw,2.2rem)", fontWeight: 700, color: "#2C1A0E", margin: "0 0 16px", lineHeight: 1.1 }}>What are you planning?</h2>
 
@@ -3156,7 +3159,7 @@ const Home = () => {
                     style={{ flex: 1, border: "none", outline: "none", background: "transparent", fontSize: 14, fontFamily: f, color: "#2C1A0E", padding: "13px 0" }}
                   />
                   {occasionSearch && (
-                    <button onClick={() => setOccasionSearch("")} style={{ background: "none", border: "none", color: "rgba(44,26,14,0.35)", cursor: "pointer", fontSize: 20, padding: 0, lineHeight: 1 }}>×</button>
+                    <button onClick={() => setOccasionSearch("")} style={{ background: "none", border: "none", color: "rgba(44,26,14,0.35)", cursor: "pointer", padding: 0, lineHeight: 1, display: "flex" }}><X size={18} /></button>
                   )}
                 </div>
               </div>
@@ -3243,7 +3246,7 @@ const Home = () => {
 
               {/* Sticky join-room footer */}
               <div className="occ-roomcode-footer" style={{ position:"sticky", bottom:0, background:"#FFFFFF", borderTop:"1px solid rgba(0,0,0,0.07)", padding:"12px 24px 14px", paddingBottom:"max(14px,env(safe-area-inset-bottom,14px))", flexShrink:0 }}>
-                <div className="occ-roomcode-label" style={{ fontSize:10, fontWeight:700, color:"#C47A2E", textTransform:"uppercase", letterSpacing:"0.14em", marginBottom:7 }}>🎉 Already have a room code?</div>
+                <div className="occ-roomcode-label" style={{ fontSize:10, fontWeight:700, color:"#C47A2E", textTransform:"uppercase", letterSpacing:"0.14em", marginBottom:7, display:"flex", alignItems:"center", gap:5 }}><PartyPopper size={11} /> Already have a room code?</div>
                 <div style={{ display:"flex", gap:8 }}>
                   <input
                     className="occ-roomcode-input"
@@ -3313,7 +3316,7 @@ const Home = () => {
                       onMouseEnter={e=>e.currentTarget.style.opacity="0.88"}
                       onMouseLeave={e=>e.currentTarget.style.opacity="1"}
                     >
-                      <div style={{width:42,height:42,borderRadius:13,background:"rgba(255,255,255,0.1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>🎮</div>
+                      <div style={{width:42,height:42,borderRadius:13,background:"rgba(255,255,255,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,color:"#fff"}}><Gamepad2 size={20} /></div>
                       <div style={{flex:1}}>
                         <div style={{fontSize:15,fontWeight:700,color:"#fff",marginBottom:2}}>Party Hub</div>
                         <div style={{fontSize:11.5,color:"rgba(255,255,255,0.5)",lineHeight:1.4}}>Games, tools & activities</div>
@@ -3364,7 +3367,7 @@ const Home = () => {
                       onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(196,122,46,0.25)";e.currentTarget.style.background="rgba(196,122,46,0.03)";}}
                       onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(28,9,0,0.08)";e.currentTarget.style.background="#fff";}}
                     >
-                      <div style={{width:42,height:42,borderRadius:13,background:"rgba(28,9,0,0.05)",border:"1.5px solid rgba(28,9,0,0.07)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>⚡</div>
+                      <div style={{width:42,height:42,borderRadius:13,background:"rgba(28,9,0,0.05)",border:"1.5px solid rgba(28,9,0,0.07)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,color:"#1C0900"}}><Zap size={20} /></div>
                       <div style={{flex:1}}>
                         <div style={{fontSize:15,fontWeight:700,color:"#1C0900",marginBottom:2}}>Jump Straight In</div>
                         <div style={{fontSize:11.5,color:"rgba(28,9,0,0.5)",lineHeight:1.4}}>Skip theme — go directly to vendors</div>

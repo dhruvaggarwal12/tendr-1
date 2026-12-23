@@ -436,16 +436,16 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
                 </p>
               )}
             </div>
-            <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+            <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
               <button
                 onClick={handleDownload}
                 title={token ? "Download plan" : "Sign in to download"}
 
-                style={{ width: 32, height: 32, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.28)', background: 'rgba(196,122,46,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                style={{ width: 36, height: 36, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.28)', background: 'rgba(196,122,46,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'rgba(196,122,46,0.14)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'rgba(196,122,46,0.06)'}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label="Download">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label="Download">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" y1="15" x2="12" y2="3"/>
@@ -453,7 +453,7 @@ export function PlanSummaryModal({ plan, daysLeft, isDraft, onClose, onDismiss, 
               </button>
               <button
                 onClick={onClose}
-                style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(44,26,14,0.07)', border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(107, 58, 31, 0.7)' }}
+                style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(44,26,14,0.07)', border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(107, 58, 31, 0.7)' }}
               >×</button>
             </div>
           </div>

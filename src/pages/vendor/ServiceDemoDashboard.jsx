@@ -21,24 +21,24 @@ const PROFILES = {
 // ── Packages per type ─────────────────────────────────────────────────────────
 const INIT_PACKAGES = {
   Caterer:[
-    {id:1,name:"Veg Buffet",price:"₹850",unit:"per plate",icon:"🥗",minPlates:50,badge:"",items:"North Indian + South Indian spread\nLive chaat counter\nDessert station\nService staff (1 per 25 plates)\nSetup & breakdown"},
-    {id:2,name:"Non-Veg Buffet",price:"₹1,200",unit:"per plate",icon:"🍗",minPlates:50,badge:"Most Popular",items:"Full veg + non-veg spread\nLive kebab grill counter\nSignature curry selection\nDessert + ice cream station\nService staff & crockery"},
-    {id:3,name:"Premium Live Counters",price:"₹1,800",unit:"per plate",icon:"✨",minPlates:100,badge:"",items:"8-cuisine live counter setup\nDedicated station chefs\nCustom branded menus\nPremium crockery & linen\nBar setup assistance\nPre-event menu tasting"},
+    {id:1,name:"Veg Buffet",price:"₹850",unit:"per plate",icon:"salad",minPlates:50,badge:"",items:"North Indian + South Indian spread\nLive chaat counter\nDessert station\nService staff (1 per 25 plates)\nSetup & breakdown"},
+    {id:2,name:"Non-Veg Buffet",price:"₹1,200",unit:"per plate",icon:"utensils",minPlates:50,badge:"Most Popular",items:"Full veg + non-veg spread\nLive kebab grill counter\nSignature curry selection\nDessert + ice cream station\nService staff & crockery"},
+    {id:3,name:"Premium Live Counters",price:"₹1,800",unit:"per plate",icon:"sparkles",minPlates:100,badge:"",items:"8-cuisine live counter setup\nDedicated station chefs\nCustom branded menus\nPremium crockery & linen\nBar setup assistance\nPre-event menu tasting"},
   ],
   Decorator:[
-    {id:1,name:"Essential Package",price:18000,unit:"per event",icon:"🌸",badge:"",items:"Entrance floral gate\nStage backdrop (8×6 ft)\n2 centrepiece tables\nBalloon clusters\nBasic fairy lights\nSetup & breakdown"},
-    {id:2,name:"Premium Package",price:42000,unit:"per event",icon:"✨",badge:"Most Popular",items:"Grand floral arch (12 ft)\nFull draping & valance\nLED star backdrop\n6 centrepiece tables\nFairy light canopy ceiling\nPhoto-booth corner\nCustomised name board\nFull-day standby crew"},
-    {id:3,name:"Luxury Package",price:95000,unit:"starting at",icon:"💎",badge:"",items:"Bespoke theme concept\nFull-venue floral installation\nCrystal & chandelier draping\nBranded signage & monogram\n12+ centrepiece tables\nDedicated art director\nPre-event site visit"},
+    {id:1,name:"Essential Package",price:18000,unit:"per event",icon:"flower",badge:"",items:"Entrance floral gate\nStage backdrop (8×6 ft)\n2 centrepiece tables\nBalloon clusters\nBasic fairy lights\nSetup & breakdown"},
+    {id:2,name:"Premium Package",price:42000,unit:"per event",icon:"sparkles",badge:"Most Popular",items:"Grand floral arch (12 ft)\nFull draping & valance\nLED star backdrop\n6 centrepiece tables\nFairy light canopy ceiling\nPhoto-booth corner\nCustomised name board\nFull-day standby crew"},
+    {id:3,name:"Luxury Package",price:95000,unit:"starting at",icon:"gem",badge:"",items:"Bespoke theme concept\nFull-venue floral installation\nCrystal & chandelier draping\nBranded signage & monogram\n12+ centrepiece tables\nDedicated art director\nPre-event site visit"},
   ],
   Photographer:[
-    {id:1,name:"Half Day",price:22000,unit:"4 hours",icon:"📷",badge:"",items:"1 photographer\nUp to 4 hrs coverage\n150 edited photos\nOnline gallery (30 days)\nDelivery in 15 days"},
-    {id:2,name:"Full Day",price:48000,unit:"full day",icon:"🎞",badge:"Most Popular",items:"2 photographers + assistant\nFull day (10 hrs)\n400 edited photos\n1 highlight reel (3 min)\nDrone session (30 min)\nPrivate gallery link\nDelivery in 21 days"},
-    {id:3,name:"Wedding Package",price:110000,unit:"2-day coverage",icon:"💍",badge:"",items:"2-day full coverage\n3 photographers + drone pilot\n2000+ edited photos\n10-min cinematic film\nPre-wedding session\nPriority delivery in 14 days"},
+    {id:1,name:"Half Day",price:22000,unit:"4 hours",icon:"camera",badge:"",items:"1 photographer\nUp to 4 hrs coverage\n150 edited photos\nOnline gallery (30 days)\nDelivery in 15 days"},
+    {id:2,name:"Full Day",price:48000,unit:"full day",icon:"film",badge:"Most Popular",items:"2 photographers + assistant\nFull day (10 hrs)\n400 edited photos\n1 highlight reel (3 min)\nDrone session (30 min)\nPrivate gallery link\nDelivery in 21 days"},
+    {id:3,name:"Wedding Package",price:110000,unit:"2-day coverage",icon:"heart",badge:"",items:"2-day full coverage\n3 photographers + drone pilot\n2000+ edited photos\n10-min cinematic film\nPre-wedding session\nPriority delivery in 14 days"},
   ],
   "DJ Setup":[
-    {id:1,name:"2-Hour Mix",price:15000,unit:"2 hours",icon:"🎵",badge:"",items:"2 hrs live DJing\nBasic PA + subwoofer\nBollywood + commercial set"},
-    {id:2,name:"4-Hour Party",price:28000,unit:"4 hours",icon:"🎶",badge:"Most Popular",items:"4 hrs live DJing\nProfessional PA system\nCustom playlist consultation\nWireless mic\nSmoke machine"},
-    {id:3,name:"Full Night Production",price:55000,unit:"6-8 hours",icon:"🔊",badge:"",items:"6–8 hrs DJing\nLine-array PA\nFull LED lighting rig\nLaser show\nCustom event mix prep"},
+    {id:1,name:"2-Hour Mix",price:15000,unit:"2 hours",icon:"music",badge:"",items:"2 hrs live DJing\nBasic PA + subwoofer\nBollywood + commercial set"},
+    {id:2,name:"4-Hour Party",price:28000,unit:"4 hours",icon:"music2",badge:"Most Popular",items:"4 hrs live DJing\nProfessional PA system\nCustom playlist consultation\nWireless mic\nSmoke machine"},
+    {id:3,name:"Full Night Production",price:55000,unit:"6-8 hours",icon:"volume",badge:"",items:"6–8 hrs DJing\nLine-array PA\nFull LED lighting rig\nLaser show\nCustom event mix prep"},
   ],
 };
 
@@ -124,7 +124,22 @@ function usePersisted(key,init){
 
 const gold0="rgba(196,122,46,0.1)";
 const Ico=({d,sz=16,c="currentColor"})=><svg width={sz} height={sz} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
+const PKG_ICON={
+  salad:<Ico sz={28} c={gold} d="M7 21h10 M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1 m13 12 4-4 M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"/>,
+  utensils:<Ico sz={28} c={gold} d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8 M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7 m2.1 21.8 6.4-6.3 m19 5-7 7"/>,
+  sparkles:<Ico sz={28} c={gold} d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4 M4 17v2 M5 18H3"/>,
+  flower:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/></svg>,
+  gem:<Ico sz={28} c={gold} d="M6 3h12l4 6-10 13L2 9Z M11 3 8 9l4 13 4-13-3-6 M2 9h20"/>,
+  camera:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>,
+  film:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>,
+  heart:<Ico sz={28} c={gold} d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>,
+  music:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>,
+  music2:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg>,
+  volume:<Ico sz={28} c={gold} d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z M16 9a5 5 0 0 1 0 6 M19.364 18.364a9 9 0 0 0 0-12.728"/>,
+  box:<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.29 7L12 12L20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>,
+};
 const Stars=({r=0,sz=12})=><span style={{display:"inline-flex",gap:1}}>{[1,2,3,4,5].map(i=><svg key={i} width={sz} height={sz} viewBox="0 0 24 24" fill={i<=Math.round(r)?goldLt:"none"} stroke={goldLt} strokeWidth="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>)}</span>;
+const StarGlyph=({sz=12,c=goldLt})=><svg width={sz} height={sz} viewBox="0 0 24 24" fill={c} stroke={c} strokeWidth="1.5" style={{display:"inline-block",verticalAlign:"-1px",marginLeft:2}}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
 const Pill=({s})=>{const m={Confirmed:["#DCFCE7","#16A34A"],Pending:["#FEF9C3","#CA8A04"],Declined:["#FEE2E2","#DC2626"],Transferred:["#EDE9FE","#7C3AED"]};const[bg,tc]=m[s]||["#F3F4F6","#6B7280"];return <span style={{background:bg,color:tc,borderRadius:100,padding:"2px 10px",fontSize:11,fontWeight:700}}>{s}</span>;};
 const Card=({children,style})=><div style={{background:"#fff",borderRadius:16,padding:20,border:"1px solid rgba(196,122,46,0.1)",boxShadow:"0 2px 10px rgba(28,10,4,0.04)",...style}}>{children}</div>;
 const SL=({children})=><div style={{fontSize:11,fontWeight:700,color:muted,textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:10}}>{children}</div>;
@@ -345,7 +360,7 @@ export default function ServiceDemoDashboard() {
                     Transfer to Coordinator
                   </button>
                 )}
-                {b.status==="Transferred"&&<div style={{fontSize:11,color:"#7C3AED",fontWeight:600}}>✓ Sent to coordinator</div>}
+                {b.status==="Transferred"&&<div style={{fontSize:11,color:"#7C3AED",fontWeight:600,display:"flex",alignItems:"center",gap:4}}><Ico d="M20 6L9 17l-5-5" sz={11} c="#7C3AED"/>Sent to coordinator</div>}
               </div>
             </div>
           </Card>
@@ -407,7 +422,7 @@ export default function ServiceDemoDashboard() {
           <Card key={p.id} style={{position:"relative"}}>
             {p.badge&&<div style={{position:"absolute",top:14,right:14,background:gold,color:"#fff",borderRadius:100,padding:"2px 10px",fontSize:10,fontWeight:700}}>{p.badge}</div>}
             <div style={{display:"flex",alignItems:"flex-start",gap:14}}>
-              <div style={{fontSize:28}}>{p.icon||"📦"}</div>
+              <div style={{display:"flex",alignItems:"center"}}>{PKG_ICON[p.icon]||PKG_ICON.box}</div>
               <div style={{flex:1}}>
                 <div style={{fontWeight:700,color:ink,fontSize:15,marginBottom:2}}>{p.name}</div>
                 <div style={{fontSize:18,fontWeight:800,color:gold,marginBottom:8}}>{typeof p.price==="number"?fmt(p.price):p.price} <span style={{fontSize:13,color:muted,fontWeight:500}}>{p.unit}</span></div>
@@ -418,7 +433,7 @@ export default function ServiceDemoDashboard() {
                 ))}
                 {p.minPlates&&<div style={{marginTop:6,fontSize:12,color:muted}}>Min. {p.minPlates} plates</div>}
               </div>
-              <button onClick={()=>{setPkgDraft({...p});setPkgModal(p.id);}} style={{background:"none",border:"none",cursor:"pointer",color:muted,fontSize:20,lineHeight:1}}>✏️</button>
+              <button onClick={()=>{setPkgDraft({...p});setPkgModal(p.id);}} className="tap-target" style={{background:"none",border:"none",cursor:"pointer",color:muted,display:"flex",alignItems:"center"}}><Ico d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z m15 5 4 4" sz={18}/></button>
             </div>
           </Card>
         ))}
@@ -453,7 +468,7 @@ export default function ServiceDemoDashboard() {
   function ReviewsTab(){
     return(
       <div style={{display:"flex",flexDirection:"column",gap:12}}>
-        <div style={{fontFamily:serif,fontSize:"1.35rem",fontWeight:600,color:ink}}>Client Reviews <span style={{fontSize:14,color:muted,fontWeight:400}}>({profile.rating}★ · {profile.reviewCount} total)</span></div>
+        <div style={{fontFamily:serif,fontSize:"1.35rem",fontWeight:600,color:ink}}>Client Reviews <span style={{fontSize:14,color:muted,fontWeight:400}}>({profile.rating}<StarGlyph sz={12}/> · {profile.reviewCount} total)</span></div>
         {reviews.map(r=>(
           <Card key={r.id}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
@@ -548,7 +563,7 @@ export default function ServiceDemoDashboard() {
             </div>
             <Inp label="Instagram" value={profDraft.instagram} onChange={v=>setProfDraft(d=>({...d,instagram:v}))}/>
             <Inp label="Website" value={profDraft.website} onChange={v=>setProfDraft(d=>({...d,website:v}))}/>
-            <div style={{fontSize:12,color:gold,fontWeight:600,marginTop:4}}>💡 Saving will update the customer-facing demo profile in real time</div>
+            <div style={{fontSize:12,color:gold,fontWeight:600,marginTop:4,display:"flex",alignItems:"center",gap:4}}><Ico d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M9 18h6 M10 22h4" sz={14} c={gold}/>Saving will update the customer-facing demo profile in real time</div>
           </Card>
         ):(
           <Card>
@@ -601,7 +616,7 @@ export default function ServiceDemoDashboard() {
         <Card>
           <SL>Performance Stats</SL>
           <div className="sdd-grow-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12}}>
-            {[{l:"Events Done",v:profile.events},{l:"Rating",v:profile.rating+"★"},{l:"Reviews",v:profile.reviewCount}].map(s=>(
+            {[{l:"Events Done",v:profile.events},{l:"Rating",v:<>{profile.rating}<StarGlyph sz={16}/></>},{l:"Reviews",v:profile.reviewCount}].map(s=>(
               <div key={s.l} style={{textAlign:"center",padding:"14px 8px",borderRadius:12,background:"rgba(196,122,46,0.06)"}}>
                 <div style={{fontSize:22,fontWeight:800,color:ink,fontFamily:serif}}>{s.v}</div>
                 <div style={{fontSize:11,color:muted,marginTop:4}}>{s.l}</div>
@@ -661,7 +676,7 @@ export default function ServiceDemoDashboard() {
         <div style={{maxWidth:860,margin:"0 auto"}}>
           <div style={{marginBottom:22}}>
             <div style={{fontFamily:serif,fontSize:"1.8rem",fontWeight:400,color:ink}}>{profile.name}</div>
-            <div style={{fontSize:13,color:muted,marginTop:2}}>{profile.type} · {profile.city} · {profile.rating}★ ({profile.reviewCount} reviews)</div>
+            <div style={{fontSize:13,color:muted,marginTop:2}}>{profile.type} · {profile.city} · {profile.rating}<StarGlyph sz={12}/> ({profile.reviewCount} reviews)</div>
           </div>
           {TABS[tab]}
         </div>

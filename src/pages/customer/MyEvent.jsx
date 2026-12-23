@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useChatOverlay } from '../../context/ChatContext';
 import { useBookVendors } from '../../context/BookVendorsContext';
 import { getSmartPlanById } from '../../apis/vendorApi';
+import { UtensilsCrossed, Camera, Palette, Music2, Landmark, Mic, Drama, Bus, Gift, Tag, ClipboardList, PartyPopper, MessageCircle, Check, Target } from 'lucide-react';
 
 // Reads the form session written by eventPlanningSlice every time a field changes
 function loadDraftFromSession() {
@@ -52,8 +53,8 @@ const HUB_ROUTES = {
 };
 
 const CAT_ICON = {
-  Caterer: '🍽', Photographer: '📸', Decorator: '🎀', "DJ Setup": '🎵',
-  Venue: '🏛', AV: '🎤', Entertainment: '🎭', Transport: '🚌', Gifts: '🎁',
+  Caterer: <UtensilsCrossed size="1em" />, Photographer: <Camera size="1em" />, Decorator: <Palette size="1em" />, "DJ Setup": <Music2 size="1em" />,
+  Venue: <Landmark size="1em" />, AV: <Mic size="1em" />, Entertainment: <Drama size="1em" />, Transport: <Bus size="1em" />, Gifts: <Gift size="1em" />,
 };
 
 const VENDOR_STATUSES = [
@@ -190,7 +191,7 @@ export default function MyEvent() {
     return (
       <div style={{ minHeight: '100dvh', background: '#FAF7F2', fontFamily: font, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', padding: 32, maxWidth: 340 }}>
-          <div style={{ fontSize: 52, marginBottom: 16 }}>📋</div>
+          <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }}><ClipboardList size={52} /></div>
           <h2 style={{ fontSize: 22, fontWeight: 800, color: ink, marginBottom: 8 }}>No event in progress</h2>
           <p style={{ fontSize: 14, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 28, lineHeight: 1.6 }}>
             Start filling the event form and your planning dashboard will appear here automatically.
@@ -221,7 +222,7 @@ export default function MyEvent() {
       {/* ── Sticky Header ── */}
       <div style={{ position: 'sticky', top: 0, zIndex: 100, background: '#fff', borderBottom: '1px solid rgba(196,122,46,0.12)', boxShadow: '0 2px 8px rgba(196,122,46,0.07)' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', height: 56, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button onClick={() => navigate(-1)}
+          <button className="tap-target" onClick={() => navigate(-1)}
             style={{ width: 32, height: 32, borderRadius: '50%', border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>
             ←
           </button>
@@ -233,13 +234,13 @@ export default function MyEvent() {
           </div>
           {daysUntil !== null && (
             <div style={{ padding: '4px 11px', borderRadius: 100, fontSize: 11, fontWeight: 800, flexShrink: 0, background: countdownStyle.bg, color: countdownStyle.color }}>
-              {daysUntil > 0 ? `${daysUntil}d to go` : daysUntil === 0 ? '🎉 Today!' : 'Event passed'}
+              {daysUntil > 0 ? `${daysUntil}d to go` : daysUntil === 0 ? <><PartyPopper size={11} style={{ verticalAlign: '-2px' }} /> Today!</> : 'Event passed'}
             </div>
           )}
           {convId && (
             <button onClick={() => openConciergeChat(convId, false)}
               style={{ padding: '7px 14px', borderRadius: 9, border: 'none', background: `linear-gradient(135deg,${gold},${goldLt})`, color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: font, whiteSpace: 'nowrap', flexShrink: 0, boxShadow: '0 2px 8px rgba(196,122,46,0.3)' }}>
-              💬 Chat
+              <MessageCircle size={13} style={{ verticalAlign: '-2px' }} /> Chat
             </button>
           )}
         </div>
@@ -269,7 +270,7 @@ export default function MyEvent() {
           {[
             {
               label: 'Days Left',
-              value: daysUntil !== null ? (daysUntil > 0 ? daysUntil : daysUntil === 0 ? '🎉' : '—') : '—',
+              value: daysUntil !== null ? (daysUntil > 0 ? daysUntil : daysUntil === 0 ? <PartyPopper size={22} /> : '—') : '—',
               sub: daysUntil !== null && daysUntil > 0 ? `Until ${eventDateFmt}` : daysUntil === 0 ? 'Event is today!' : eventDetails.date ? 'Event has passed' : 'Set date in plan',
               accent: 'rgba(59,130,246,0.08)', valColor: '#1E40AF',
             },
@@ -282,14 +283,14 @@ export default function MyEvent() {
             {
               label: 'Vendors Ready',
               value: `${confirmedCount}/${vendorSlots.length}`,
-              sub: confirmedCount === vendorSlots.length && vendorSlots.length > 0 ? 'All confirmed ✓' : 'Update status below',
+              sub: confirmedCount === vendorSlots.length && vendorSlots.length > 0 ? <>All confirmed <Check size={11} style={{ verticalAlign: '-1px' }} /></> : 'Update status below',
               accent: confirmedCount === vendorSlots.length && vendorSlots.length > 0 ? 'rgba(22,163,74,0.08)' : 'rgba(245,158,11,0.08)',
               valColor: confirmedCount === vendorSlots.length && vendorSlots.length > 0 ? '#166534' : '#92400E',
             },
             {
               label: 'Tasks Done',
               value: `${doneCount}/${tasks.length}`,
-              sub: doneCount === tasks.length ? 'All complete 🎯' : `${tasks.length - doneCount} remaining`,
+              sub: doneCount === tasks.length ? <>All complete <Target size={11} style={{ verticalAlign: '-1px' }} /></> : `${tasks.length - doneCount} remaining`,
               accent: 'rgba(124,58,237,0.08)', valColor: '#4C1D95',
             },
           ].map(tile => (
@@ -344,7 +345,7 @@ export default function MyEvent() {
                   const pct  = cost > 0 ? Math.min(100, Math.round((paid / cost) * 100)) : 0;
                   return (
                     <div key={s.category} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <span style={{ fontSize: 18, flexShrink: 0 }}>{CAT_ICON[s.category] || '🏷'}</span>
+                      <span style={{ fontSize: 18, flexShrink: 0, display: 'flex' }}>{CAT_ICON[s.category] || <Tag size="1em" />}</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                           <span style={{ fontSize: 12, fontWeight: 700, color: ink }}>{s.category}</span>
@@ -393,7 +394,7 @@ export default function MyEvent() {
                   <div key={s.category}
                     style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', background: cream, borderRadius: 14, border: `1.5px solid ${sc.dot}33` }}>
                     <div style={{ width: 42, height: 42, borderRadius: 12, background: `${sc.dot}1A`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
-                      {CAT_ICON[s.category] || '🏷'}
+                      {CAT_ICON[s.category] || <Tag size="1em" />}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 800, color: ink }}>{s.category}</div>
@@ -484,8 +485,8 @@ export default function MyEvent() {
             <div onClick={() => navigate(hubPath)}
               style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', background: '#fff', borderRadius: 16, border: '1.5px solid rgba(196,122,46,0.15)', marginBottom: 12, cursor: 'pointer', boxShadow: '0 2px 8px rgba(196,122,46,0.06)', transition: 'box-shadow 0.15s' }}
               role="button">
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg,${gold},${goldLt})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
-                🎉
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg,${gold},${goldLt})`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
+                <PartyPopper size={22} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: ink }}>{hubLabel}</div>
@@ -505,7 +506,7 @@ export default function MyEvent() {
           {convId && (
             <button onClick={() => openConciergeChat(convId, false)}
               style={{ flex: 2, padding: '13px 0', borderRadius: 12, border: 'none', background: `linear-gradient(135deg,${gold},${goldLt})`, color: '#fff', fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: '0 4px 16px rgba(196,122,46,0.35)' }}>
-              💬 Talk to Tendr Team →
+              <MessageCircle size={15} style={{ verticalAlign: '-3px' }} /> Talk to Tendr Team →
             </button>
           )}
         </div>

@@ -1062,6 +1062,7 @@ function BookDetail({ theme, occasion, onClose, onBrowseOtherThemes }) {
                       <div style={{ position: 'relative', borderRadius: 10, overflow: 'hidden' }}>
                         <img src={venuePhoto} alt="Venue" style={{ width: '100%', maxHeight: 110, objectFit: 'cover', display: 'block' }} />
                         <button
+                          className="tap-target"
                           onClick={() => { setVenuePhoto(null); if (venuePhotoInputRef.current) venuePhotoInputRef.current.value = ''; }}
                           style={{ position: 'absolute', top: 6, right: 6, background: 'rgba(0,0,0,0.6)', border: 'none', borderRadius: '50%', width: 22, height: 22, color: '#fff', cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Outfit',sans-serif" }}
                         >✕</button>
@@ -1101,7 +1102,7 @@ function BookDetail({ theme, occasion, onClose, onBrowseOtherThemes }) {
               <PageDots current={pg} total={3} color={color} />
               <span style={{ fontSize: 10, color: 'rgba(245,236,216,0.52)', textTransform: 'uppercase', letterSpacing: '0.14em', fontFamily: "'Outfit',sans-serif" }}>{PAGE_NAMES[pg]}</span>
             </div>
-            <button onClick={onClose} style={{
+            <button className="tap-target" onClick={onClose} style={{
               width: 32, height: 32, borderRadius: '50%',
               background: 'rgba(245,236,216,0.07)', border: '1px solid rgba(245,236,216,0.12)',
               color: 'rgba(245,236,216,0.85)', fontSize: 15, cursor: 'pointer',
@@ -1321,7 +1322,7 @@ export default function OccasionPlanner({ initialOccasion, onClose }) {
           }}>
 
             {/* Close */}
-            <button onClick={onClose} style={{
+            <button className="tap-target" onClick={onClose} style={{
               position: 'absolute', top: 16, right: 16, zIndex: 20,
               width: 34, height: 34, borderRadius: '50%',
               background: 'rgba(245,236,216,0.07)', border: '1px solid rgba(245,236,216,0.12)',

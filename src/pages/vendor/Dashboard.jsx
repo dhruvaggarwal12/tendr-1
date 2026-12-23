@@ -12,6 +12,16 @@ import VendorProfileEditor from '../../components/vendor/VendorProfileEditor';
 import useVendorPlanUpgrade from '../../hooks/useVendorPlanUpgrade';
 import useVendorPortfolioPhotos from '../../hooks/useVendorPortfolioPhotos';
 import { trialDaysLeft, paidDaysLeft } from '../../utils/vendorAccess';
+import {
+  MessageCircle, Camera, Users, Handshake, Footprints, Phone, Link2, ClipboardList,
+  SlidersHorizontal, Mic, Music, Music2, Music3, Drama, Smile, Wand2, Flower2,
+  UtensilsCrossed, Video, Palette, Leaf, Scissors, Cake, Wine, ChefHat, Gift,
+  PartyPopper, Tent, Package, Radio, Printer, Car, Shield, X, Check, AlertTriangle,
+  CreditCard, MapPin, Bell, Flag, FileText, Zap, TrendingDown,
+  Target, Smartphone, BarChart3, Calendar, Banknote,
+  ArrowDownRight, ArrowUpRight, Diamond, Hourglass, Star, Circle,
+  Play, Music4, Pencil, Receipt, Clock, BedDouble, Luggage, IndianRupee,
+} from 'lucide-react';
 const FlyerBuilderLazy    = lazy(() => import('./FlyerBuilder'));
 const LinktreeBuilderLazy = lazy(() => import('./LinktreeBuilder'));
 
@@ -42,8 +52,8 @@ const PAY_COLOR = {
 };
 const dsic = (d) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const SOURCE_EMOJI = {
-  WhatsApp: '💬', Instagram: '📸', Facebook: '👥', Referral: '🤝',
-  'Walk-in': '🚶', Phone: '📞', 'Tendr Profile': '🔗', Other: '📋',
+  WhatsApp: <MessageCircle size={14} />, Instagram: <Camera size={14} />, Facebook: <Users size={14} />, Referral: <Handshake size={14} />,
+  'Walk-in': <Footprints size={14} />, Phone: <Phone size={14} />, 'Tendr Profile': <Link2 size={14} />, Other: <ClipboardList size={14} />,
 };
 const SOURCE_ICON = {
   WhatsApp:  dsic(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>),
@@ -92,7 +102,7 @@ const ENTERTAINMENT_TYPES = ['DJ', 'Emcee/Host', 'Anchor', 'Band', 'Singer', 'Mu
 // Per-type dashboard config
 const TYPE_CONFIG = {
   'DJ': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎧', term:'Gig', terms:'Gigs', invLabel:'Equipment', invEmoji:'🎛️',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎧', term:'Gig', terms:'Gigs', invLabel:'Equipment', invEmoji:<SlidersHorizontal size="1em" />,
     invCats:['DJ Console','Mixer','Speaker','Subwoofer','Amplifier','Microphone','Lighting','Effect Lights','Cables','Stand','Generator','Other'],
     invPlaceholder:'e.g. Pioneer CDJ-3000',
     profileTools:[
@@ -105,7 +115,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No gigs yet — start logging outside bookings to track your income.',
   },
   'Emcee/Host': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎙️', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:'🎤',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎙️', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:<Mic size="1em" />,
     invCats:['Wireless Mic','Lavalier Mic','Earpiece / IEM','Portable Speaker','Prompter Script Stand','Formal Outfit','Blazer / Sherwani','Other'],
     invPlaceholder:'e.g. Sennheiser Wireless Mic',
     profileTools:[
@@ -118,7 +128,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No shows yet — log your first hosting gig to start tracking income.',
   },
   'Anchor': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎙️', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:'🎤',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎙️', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:<Mic size="1em" />,
     invCats:['Wireless Mic','Lavalier Mic','Earpiece / IEM','Portable Speaker','Prompter Script Stand','Formal Outfit','Blazer / Sherwani','Other'],
     invPlaceholder:'e.g. Sennheiser Wireless Mic',
     profileTools:[
@@ -131,7 +141,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No shows yet — log your first anchoring gig to start tracking income.',
   },
   'Band': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎸', term:'Gig', terms:'Gigs', invLabel:'Equipment', invEmoji:'🎸',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎸', term:'Gig', terms:'Gigs', invLabel:'Equipment', invEmoji:<Music2 size="1em" />,
     invCats:['Guitar','Drum Kit','Keyboard / Piano','Bass Guitar','Violin','Trumpet','Saxophone','PA System','Microphone','Cables & Snakes','Stand','Other'],
     invPlaceholder:'e.g. Yamaha Stage Custom Drum Kit',
     profileTools:[
@@ -144,7 +154,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No gigs yet — start logging band bookings to track your collective income.',
   },
   'Singer': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎤', term:'Performance', terms:'Performances', invLabel:'Equipment', invEmoji:'🎵',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎤', term:'Performance', terms:'Performances', invLabel:'Equipment', invEmoji:<Music size="1em" />,
     invCats:['Microphone','Wireless Mic','IEM / In-Ear Monitor','Speaker','Karaoke / Backing Track Player','Cables','Mic Stand','Other'],
     invPlaceholder:'e.g. Shure SM58 Wireless Mic',
     profileTools:[
@@ -157,7 +167,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No performances yet — log your first singing gig to start tracking income.',
   },
   'Musician': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎻', term:'Performance', terms:'Performances', invLabel:'Equipment', invEmoji:'🎼',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎻', term:'Performance', terms:'Performances', invLabel:'Equipment', invEmoji:<Music3 size="1em" />,
     invCats:['Primary Instrument','Secondary Instrument','Amp / Amplifier','Effects Pedal','Cables','Mic / DI Box','Stand','Case / Bag','Other'],
     invPlaceholder:'e.g. Yamaha P-125 Digital Piano',
     profileTools:[
@@ -170,7 +180,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No performances logged yet — start tracking your gigs here.',
   },
   'Performer': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🎭', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:'🎭',
+    isArtist:true, modules:['performance','equipment'], emoji:'🎭', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:<Drama size="1em" />,
     invCats:['Costume / Outfit','Props','Lighting','Sound System','Backdrop','Makeup Kit','Other'],
     invPlaceholder:'e.g. LED costume or prop',
     profileTools:[
@@ -183,7 +193,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No shows logged yet — start tracking your performance bookings.',
   },
   'Stand-up Comedian': {
-    isArtist:true, modules:['performance','equipment'], emoji:'😄', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:'😄',
+    isArtist:true, modules:['performance','equipment'], emoji:'😄', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:<Smile size="1em" />,
     invCats:['Wireless Mic','Lavalier Mic','Speaker','Backdrop / Banner','Outfit','Other'],
     invPlaceholder:'e.g. Shure handheld mic',
     profileTools:[
@@ -196,7 +206,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No shows logged yet — start tracking your comedy bookings.',
   },
   'Magician': {
-    isArtist:true, modules:['performance','equipment'], emoji:'🪄', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:'🪄',
+    isArtist:true, modules:['performance','equipment'], emoji:'🪄', term:'Show', terms:'Shows', invLabel:'Kit', invEmoji:<Wand2 size="1em" />,
     invCats:['Close-up Props','Stage Props','Costume','Sound System','Backdrop','Other'],
     invPlaceholder:'e.g. levitation platform',
     profileTools:[
@@ -210,7 +220,7 @@ const TYPE_CONFIG = {
   },
   // ── Vendors ──
   'Decorator': {
-    isArtist:false, emoji:'🌸', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:'🌺',
+    isArtist:false, emoji:'🌸', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:<Flower2 size="1em" />,
     invCats:['Flowers / Floral','Draping / Fabric','Balloons','LED Panels / Lights','Fairy Lights','Centrepieces','Furniture / Prop','Tools','Packaging','Other'],
     invPlaceholder:'e.g. Fairy light string (100m)',
     profileTools:[
@@ -223,7 +233,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No decoration orders yet — log your first setup to start tracking.',
   },
   'Caterer': {
-    isArtist:false, emoji:'🍽️', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:'🍲',
+    isArtist:false, emoji:'🍽️', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:<UtensilsCrossed size="1em" />,
     invCats:['Utensils / Crockery','Chafing Dishes','Serving Equipment','Gas Cylinders','Disposable Packaging','Ingredients (Bulk)','Chilling Equipment','Other'],
     invPlaceholder:'e.g. Chafing dish set (10 pcs)',
     profileTools:[
@@ -236,7 +246,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No catering orders yet — log your first event to start tracking.',
   },
   'Photographer': {
-    isArtist:false, emoji:'📷', term:'Shoot', terms:'Shoots', invLabel:'Gear', invEmoji:'📷',
+    isArtist:false, emoji:'📷', term:'Shoot', terms:'Shoots', invLabel:'Gear', invEmoji:<Camera size="1em" />,
     invCats:['Camera Body','Lens','Flash / Strobe','Tripod / Monopod','Gimbal','Backdrop','Editing PC / Laptop','Hard Drive','Bag / Case','Other'],
     invPlaceholder:'e.g. Sony A7 IV Camera Body',
     profileTools:[
@@ -249,7 +259,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No shoots logged yet — start tracking your photography bookings.',
   },
   'DJ Setup': {
-    isArtist:false, emoji:'🎚️', term:'Order', terms:'Orders', invLabel:'Equipment', invEmoji:'🎛️',
+    isArtist:false, emoji:'🎚️', term:'Order', terms:'Orders', invLabel:'Equipment', invEmoji:<SlidersHorizontal size="1em" />,
     invCats:['DJ Console','Mixer','Speaker','Subwoofer','Amplifier','Microphone','Lighting','Effect Lights','Cables','Stand','Generator','Other'],
     invPlaceholder:'e.g. Pioneer CDJ-3000',
     profileTools:[
@@ -262,7 +272,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No orders yet — log your first setup to start tracking.',
   },
   'Videographer': {
-    isArtist:false, emoji:'🎬', term:'Shoot', terms:'Shoots', invLabel:'Gear', invEmoji:'🎬',
+    isArtist:false, emoji:'🎬', term:'Shoot', terms:'Shoots', invLabel:'Gear', invEmoji:<Video size="1em" />,
     invCats:['Camera Body','Cinema Lens','Gimbal / Stabilizer','Drone','Tripod','LED Light Panel','Hard Drive','Editing PC','Microphone','Other'],
     invPlaceholder:'e.g. DJI Mavic 3 Pro Drone',
     profileTools:[
@@ -276,7 +286,7 @@ const TYPE_CONFIG = {
   },
   // ── Beauty & Grooming ──
   'Makeup Artist': {
-    isArtist:false, emoji:'💄', term:'Booking', terms:'Bookings', invLabel:'Kit', invEmoji:'💄',
+    isArtist:false, emoji:'💄', term:'Booking', terms:'Bookings', invLabel:'Kit', invEmoji:<Palette size="1em" />,
     invCats:['Foundation & Concealer','Eyeshadow Palette','Lipstick & Gloss','Blush & Highlighter','Setting Spray','Brushes Set','False Lashes','Primer','Contour Kit','Airbrush Machine','Ring Light','Makeup Chair','Kit Bag / Trolley','Other'],
     invPlaceholder:'e.g. MAC Studio Fix Foundation',
     profileTools:[
@@ -289,7 +299,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No bookings yet — log your first makeup session to start tracking.',
   },
   'Mehendi Artist': {
-    isArtist:false, emoji:'🌿', term:'Session', terms:'Sessions', invLabel:'Supplies', invEmoji:'🌿',
+    isArtist:false, emoji:'🌿', term:'Session', terms:'Sessions', invLabel:'Supplies', invEmoji:<Leaf size="1em" />,
     invCats:['Mehendi Cones (natural)','Essential Oil (Eucalyptus/Clove)','Glitter & Stones','Stencils','Lemon & Sugar Mix','Tissues & Wet Wipes','Cape / Apron','Cone Storage Bag','Other'],
     invPlaceholder:'e.g. Natural henna cones (box of 12)',
     profileTools:[
@@ -302,7 +312,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No sessions yet — log your first mehendi booking to start tracking.',
   },
   'Hair Stylist': {
-    isArtist:false, emoji:'💇', term:'Booking', terms:'Bookings', invLabel:'Kit', invEmoji:'✂️',
+    isArtist:false, emoji:'💇', term:'Booking', terms:'Bookings', invLabel:'Kit', invEmoji:<Scissors size="1em" />,
     invCats:['Hair Dryer','Straightener / Flat Iron','Curling Wand / Tong','Bobby Pins & Clips','Hair Spray','Serum & Oils','Hair Extensions','Combs & Brushes','Rollers','Sectioning Clips','Kit Bag','Other'],
     invPlaceholder:'e.g. Dyson Supersonic Hair Dryer',
     profileTools:[
@@ -316,7 +326,7 @@ const TYPE_CONFIG = {
   },
   // ── Food & Sweet ──
   'Cake Artist': {
-    isArtist:false, emoji:'🎂', term:'Order', terms:'Orders', invLabel:'Pantry', invEmoji:'🎂',
+    isArtist:false, emoji:'🎂', term:'Order', terms:'Orders', invLabel:'Pantry', invEmoji:<Cake size="1em" />,
     invCats:['Flour','Sugar','Butter / Oil','Eggs','Fondant (white & coloured)','Food Colouring','Flavouring / Essence','Chocolate','Cake Boards','Cake Boxes','Piping Bags & Tips','Moulds & Cutters','Other'],
     invPlaceholder:'e.g. Fondant, white, 5kg',
     profileTools:[
@@ -329,7 +339,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No cake orders yet — log your first custom order to start tracking.',
   },
   'Bartender': {
-    isArtist:false, emoji:'🍹', term:'Job', terms:'Jobs', invLabel:'Bar Stock', invEmoji:'🍸',
+    isArtist:false, emoji:'🍹', term:'Job', terms:'Jobs', invLabel:'Bar Stock', invEmoji:<Wine size="1em" />,
     invCats:['Cocktail Shaker & Strainer','Jigger / Measuring Tools','Bar Spoon & Muddler','Ice Machine / Ice Bags','Glassware (various)','Bar Counter / Foldable Table','Garnish Kit','Blender','Soda Siphon / Machine','Apron & Uniform','Display Bottles','Other'],
     invPlaceholder:'e.g. Professional cocktail shaker set',
     profileTools:[
@@ -342,7 +352,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No bar jobs yet — log your first bartending event to start tracking.',
   },
   'Food Truck': {
-    isArtist:false, emoji:'🚚', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:'🍳',
+    isArtist:false, emoji:'🚚', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:<ChefHat size="1em" />,
     invCats:['Gas Cylinder','Cooking Range / Burner','Serving Counter','Utensils & Ladles','Disposable Packaging','Generator','Water Tank','Awning / Shade Canopy','Menu Board','Signage / Banner','Gloves & Safety Kit','Other'],
     invPlaceholder:'e.g. 5-burner cooking range',
     profileTools:[
@@ -356,7 +366,7 @@ const TYPE_CONFIG = {
   },
   // ── Gifting ──
   'Gift Hamper': {
-    isArtist:false, emoji:'🎁', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:'🎁',
+    isArtist:false, emoji:'🎁', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:<Gift size="1em" />,
     invCats:['Baskets / Boxes','Tissue Paper & Filler','Ribbons & Bows','Gift Tags','Customised Printed Items','Dry Fruits / Nuts','Chocolates','Candles','Skincare Products','Drinkware / Mugs','Packing Tape & Scissors','Other'],
     invPlaceholder:'e.g. Premium wicker basket, medium',
     profileTools:[
@@ -370,7 +380,7 @@ const TYPE_CONFIG = {
   },
   // ── Décor Specialists ──
   'Florist': {
-    isArtist:false, emoji:'🌹', term:'Order', terms:'Orders', invLabel:'Flowers & Stock', invEmoji:'🌸',
+    isArtist:false, emoji:'🌹', term:'Order', terms:'Orders', invLabel:'Flowers & Stock', invEmoji:<Flower2 size="1em" />,
     invCats:['Roses','Marigold (Genda)','Orchids','Lilies','Carnations','Tuberose / Rajnigandha','Baby\'s Breath','Greenery / Foliage','Floral Foam / Oasis','Vases & Pots','Ribbons & Wire','Floral Tape','Other'],
     invPlaceholder:'e.g. Red roses, 100 stems',
     profileTools:[
@@ -383,7 +393,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No floral orders yet — log your first event to start tracking.',
   },
   'Balloon Artist': {
-    isArtist:false, emoji:'🎈', term:'Order', terms:'Orders', invLabel:'Supplies', invEmoji:'🎈',
+    isArtist:false, emoji:'🎈', term:'Order', terms:'Orders', invLabel:'Supplies', invEmoji:<PartyPopper size="1em" />,
     invCats:['Latex Balloons (11")','Latex Balloons (5")','Foil Balloons (various)','Number & Letter Balloons','Balloon Strip / Grid','Helium Tank','Electric Balloon Pump','Ribbon','Balloon Weights','LED Balloon Lights','Confetti Balloons','Other'],
     invPlaceholder:'e.g. 11" latex balloons, bag of 100',
     profileTools:[
@@ -396,7 +406,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No balloon orders yet — log your first decoration event to start tracking.',
   },
   'Tent House': {
-    isArtist:false, emoji:'⛺', term:'Job', terms:'Jobs', invLabel:'Inventory', invEmoji:'🏕️',
+    isArtist:false, emoji:'⛺', term:'Job', terms:'Jobs', invLabel:'Inventory', invEmoji:<Tent size="1em" />,
     invCats:['Shamiana / Tent','Mandap Structure','Chairs (folding)','Chairs (banquet/cushioned)','Tables (round)','Tables (rectangular)','Stage / Platform','Red Carpet','Draping Fabric','Basic Lighting','Generator','Cooler / AC Unit','Other'],
     invPlaceholder:'e.g. 40×60 ft shamiana tent',
     profileTools:[
@@ -410,7 +420,7 @@ const TYPE_CONFIG = {
   },
   // ── Planning & Coordination ──
   'Wedding Planner': {
-    isArtist:false, emoji:'📋', term:'Event', terms:'Events', invLabel:'Supplies', invEmoji:'📦',
+    isArtist:false, emoji:'📋', term:'Event', terms:'Events', invLabel:'Supplies', invEmoji:<Package size="1em" />,
     invCats:['Stationery & Folders','Emergency Kit','Walkie-Talkies','Measuring Tape & Tools','Laptop / iPad','Extension Board','Signage Board','Vendor Contact Book','Other'],
     invPlaceholder:'e.g. Professional coordinator emergency kit',
     profileTools:[
@@ -423,7 +433,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No events yet — log your first wedding or event to start tracking.',
   },
   'Choreographer': {
-    isArtist:true, modules:['performance','equipment'], emoji:'💃', term:'Session', terms:'Sessions', invLabel:'Studio Gear', invEmoji:'🎵',
+    isArtist:true, modules:['performance','equipment'], emoji:'💃', term:'Session', terms:'Sessions', invLabel:'Studio Gear', invEmoji:<Music size="1em" />,
     invCats:['Bluetooth Speaker','Extension Board','Dance Floor Mat','Portable Mirror','Demo Costume / Outfit','Props','Laptop / Phone Stand','Other'],
     invPlaceholder:'e.g. JBL Partybox Bluetooth Speaker',
     profileTools:[
@@ -437,7 +447,7 @@ const TYPE_CONFIG = {
   },
   // ── Tech Specialists ──
   'Drone Operator': {
-    isArtist:false, emoji:'🚁', term:'Shoot', terms:'Shoots', invLabel:'Equipment', invEmoji:'🚁',
+    isArtist:false, emoji:'🚁', term:'Shoot', terms:'Shoots', invLabel:'Equipment', invEmoji:<Video size="1em" />,
     invCats:['Primary Drone','Backup Drone','Battery Pack (set)','Remote Controller','Tablet / Monitor','ND Filters','Spare Props & Blades','Carrying Case','Landing Pad','Other'],
     invPlaceholder:'e.g. DJI Mavic 3 Pro',
     profileTools:[
@@ -450,7 +460,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No aerial shoots yet — log your first drone shoot to start tracking.',
   },
   'Live Streaming': {
-    isArtist:false, emoji:'📡', term:'Stream', terms:'Streams', invLabel:'Equipment', invEmoji:'📡',
+    isArtist:false, emoji:'📡', term:'Stream', terms:'Streams', invLabel:'Equipment', invEmoji:<Radio size="1em" />,
     invCats:['Streaming Camera','Capture Card','Laptop / PC (encoding)','ATEM / Video Switcher','Microphone','Ring Light / Panel Light','Tripod','HDMI Cables','Internet Dongle / Router','OBS / Streaming Software Licence','Other'],
     invPlaceholder:'e.g. ATEM Mini Pro Switcher',
     profileTools:[
@@ -463,7 +473,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No streams yet — log your first live streaming job to start tracking.',
   },
   'Photo Booth': {
-    isArtist:false, emoji:'🎞️', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:'📸',
+    isArtist:false, emoji:'🎞️', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:<Camera size="1em" />,
     invCats:['Booth Structure / Frame','360 Platform','Camera (DSLR / Mirrorless)','Ring Light / Strobe','Backdrop / Green Screen','Props Box','Printer','Printer Paper & Ink','iPad / Touchscreen Kiosk','Laptop (control)','Extension Board','Other'],
     invPlaceholder:'e.g. 360 photo booth platform',
     profileTools:[
@@ -477,7 +487,7 @@ const TYPE_CONFIG = {
   },
   // ── Stationery & Print ──
   'Invitation Designer': {
-    isArtist:false, emoji:'✉️', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:'🖨️',
+    isArtist:false, emoji:'✉️', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:<Printer size="1em" />,
     invCats:['Paper (250 GSM)','Paper (350 GSM)','Envelopes','Printing Ink / Cartridges','Foil / Embossing Tools','Ribbons & Wax Seals','Tissue & Wrapping','Boxes','Stamps & Dies','Binding Materials','Other'],
     invPlaceholder:'e.g. 350 GSM matte art paper, 500 sheets',
     profileTools:[
@@ -491,7 +501,7 @@ const TYPE_CONFIG = {
   },
   // ── Key-alias fixes: match exact registration values ──
   'Tent & Furniture': {
-    isArtist:false, emoji:'⛺', term:'Job', terms:'Jobs', invLabel:'Inventory', invEmoji:'🏕️',
+    isArtist:false, emoji:'⛺', term:'Job', terms:'Jobs', invLabel:'Inventory', invEmoji:<Tent size="1em" />,
     invCats:['Shamiana / Tent','Mandap Structure','Chairs (folding)','Chairs (banquet/cushioned)','Tables (round)','Tables (rectangular)','Stage / Platform','Red Carpet','Draping Fabric','Basic Lighting','Generator','Cooler / AC Unit','Other'],
     invPlaceholder:'e.g. 40×60 ft shamiana tent',
     profileTools:[
@@ -504,7 +514,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No tent or furniture jobs yet — log your first event to start tracking.',
   },
   'Gift & Favours': {
-    isArtist:false, emoji:'🎁', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:'🎁',
+    isArtist:false, emoji:'🎁', term:'Order', terms:'Orders', invLabel:'Stock', invEmoji:<Gift size="1em" />,
     invCats:['Baskets / Boxes','Tissue Paper & Filler','Ribbons & Bows','Gift Tags','Customised Printed Items','Dry Fruits / Nuts','Chocolates','Candles','Skincare Products','Drinkware / Mugs','Packing Tape & Scissors','Other'],
     invPlaceholder:'e.g. Premium wicker basket, medium',
     profileTools:[
@@ -517,7 +527,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No gift orders yet — log your first order to start tracking.',
   },
   'Transportation': {
-    isArtist:false, emoji:'🚗', term:'Job', terms:'Jobs', invLabel:'Fleet', invEmoji:'🚗',
+    isArtist:false, emoji:'🚗', term:'Job', terms:'Jobs', invLabel:'Fleet', invEmoji:<Car size="1em" />,
     invCats:['Sedan / Car','SUV / Luxury Car','Vintage / Classic Car','Mini Bus (18-seater)','Bus (32-seater)','Tempo Traveller','Truck / Goods Vehicle','Bike / Two-wheeler','Decoration Kit','Driver Uniform','Other'],
     invPlaceholder:'e.g. Mercedes E-Class, 2023',
     profileTools:[
@@ -530,7 +540,7 @@ const TYPE_CONFIG = {
     emptyGigMsg:'No transport jobs yet — log your first event booking to start tracking.',
   },
   'Security': {
-    isArtist:false, emoji:'🛡️', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:'🛡️',
+    isArtist:false, emoji:'🛡️', term:'Job', terms:'Jobs', invLabel:'Equipment', invEmoji:<Shield size="1em" />,
     invCats:['Uniform Set','Walkie-Talkie','Baton / Lathi','Metal Detector (handheld)','Door Frame Metal Detector','Barricades','Hi-Viz Vest','Torch / Flashlight','First Aid Kit','Vehicle','Other'],
     invPlaceholder:'e.g. Handheld metal detector (10 units)',
     profileTools:[
@@ -544,7 +554,7 @@ const TYPE_CONFIG = {
   },
   // Default fallback for any unlisted type
   'default': {
-    isArtist:false, emoji:'💼', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:'📦',
+    isArtist:false, emoji:'💼', term:'Order', terms:'Orders', invLabel:'Inventory', invEmoji:<Package size="1em" />,
     invCats:['Equipment','Materials','Tools','Supplies','Furniture','Other'],
     invPlaceholder:'e.g. item name',
     profileTools:[
@@ -717,7 +727,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
               <div style={{ fontSize: 17, fontWeight: 800, color: ink }}>{initial ? 'Edit Order' : 'Add Outside Order'}</div>
               <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 1 }}>Log a booking received outside Tendr</div>
             </div>
-            <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(196,122,46,0.1)', border: 'none', cursor: 'pointer', fontSize: 17, color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+            <button onClick={onClose} className="tap-target" style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(196,122,46,0.1)', border: 'none', cursor: 'pointer', fontSize: 17, color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
           </div>
         </div>
 
@@ -811,6 +821,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                           placeholder={`Item ${i + 1} — e.g. Speaker`}
                           style={{ flex: 1, ...inp(), padding: '7px 10px', fontSize: 12.5 }} />
                         <button onClick={() => removeEquipItem(i)}
+                          className="tap-target"
                           style={{ width: 28, height: 34, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
                       </div>
                     ))}
@@ -840,9 +851,9 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
               <div>
                 <label style={lbl}>Dietary Split</label>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  {[['vegCount','🟢 Veg'],['nonvegCount','🔴 Non-Veg'],['jainCount','🟡 Jain']].map(([key, dietLabel]) => (
+                  {[['vegCount',<><Circle size={8} fill="#16A34A" color="#16A34A" style={{ marginRight: 4 }} />Veg</>],['nonvegCount',<><Circle size={8} fill="#DC2626" color="#DC2626" style={{ marginRight: 4 }} />Non-Veg</>],['jainCount',<><Circle size={8} fill="#CA8A04" color="#CA8A04" style={{ marginRight: 4 }} />Jain</>]].map(([key, dietLabel]) => (
                     <div key={key} style={{ flex: 1 }}>
-                      <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 3 }}>{dietLabel}</div>
+                      <div style={{ fontSize: 10.5, color: 'rgba(107, 58, 31, 0.7)', marginBottom: 3, display: 'flex', alignItems: 'center' }}>{dietLabel}</div>
                       <input style={inp()} type="number" min="0" value={form[key]} onChange={e => set(key, e.target.value)} placeholder="0" />
                     </div>
                   ))}
@@ -851,9 +862,9 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                   const dietTotal = Number(form.vegCount) + Number(form.nonvegCount) + Number(form.jainCount);
                   const guestTotal = Number(form.guestCount) || 0;
                   if (!dietTotal || !guestTotal) return null;
-                  if (dietTotal > guestTotal) return <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4 }}>⚠️ Split ({dietTotal}) exceeds guest count ({guestTotal})</div>;
+                  if (dietTotal > guestTotal) return <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}><AlertTriangle size={12} /> Split ({dietTotal}) exceeds guest count ({guestTotal})</div>;
                   if (dietTotal < guestTotal) return <div style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', marginTop: 4 }}>{guestTotal - dietTotal} guests unaccounted for</div>;
-                  return <div style={{ fontSize: 11, color: '#16A34A', marginTop: 4 }}>✓ Dietary split accounts for all {guestTotal} guests</div>;
+                  return <div style={{ fontSize: 11, color: '#16A34A', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}><Check size={12} /> Dietary split accounts for all {guestTotal} guests</div>;
                 })()}
               </div>
               <div>
@@ -873,6 +884,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                         <input value={item} onChange={e => set('menuItems', (form.menuItems || []).map((it, idx) => idx === i ? e.target.value : it))}
                           placeholder={`Dish ${i + 1}`} style={{ flex: 1, ...inp(), padding: '7px 10px', fontSize: 12.5 }} />
                         <button onClick={() => set('menuItems', (form.menuItems || []).filter((_, idx) => idx !== i))}
+                          className="tap-target"
                           style={{ width: 28, height: 34, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
                       </div>
                     ))}
@@ -949,7 +961,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
 
             {form.milestones.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '24px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
-                <div style={{ fontSize: 28, marginBottom: 8 }}>💳</div>
+                <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><CreditCard size={28} /></div>
                 <div style={{ marginBottom: 4 }}>No milestones yet</div>
                 <div style={{ fontSize: 12 }}>Split your payment into advance, pre-event, and final installments</div>
                 <button onClick={addMilestone} style={{ marginTop: 12, padding: '7px 18px', borderRadius: 9, border: `1.5px solid ${gold}`, background: 'transparent', color: gold, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
@@ -968,6 +980,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                       <input type="number" min="0" placeholder="Amount ₹" value={m.amount} onChange={e => updateMilestone(i, 'amount', e.target.value)}
                         style={{ width: 110, ...inp(), padding: '7px 10px', fontSize: 12.5 }} />
                       <button onClick={() => removeMilestone(i)}
+                        className="tap-target"
                         style={{ width: 28, height: 32, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
                     </div>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -986,8 +999,8 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                         {m.paid && m.amount && (
                           <a href={`https://wa.me/91${(form.clientPhone||'').replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${form.clientName}, thank you for the ${m.label} payment of ₹${Number(m.amount).toLocaleString('en-IN')}! 🙏`)}`}
                             target="_blank" rel="noopener noreferrer"
-                            style={{ fontSize: 11.5, color: '#25D366', fontWeight: 700, textDecoration: 'none' }}>
-                            WhatsApp ✓
+                            style={{ fontSize: 11.5, color: '#25D366', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                            WhatsApp <Check size={11} />
                           </a>
                         )}
                         {!m.paid && m.amount && form.clientPhone && (
@@ -1023,7 +1036,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
 
             {form.expenses.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '24px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
-                <div style={{ fontSize: 28, marginBottom: 8 }}>📦</div>
+                <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><Package size={28} /></div>
                 <div style={{ marginBottom: 4 }}>No expenses yet</div>
                 <div style={{ fontSize: 12 }}>Track materials, labour, transport and other costs to see your actual profit</div>
                 <button onClick={addExpense} style={{ marginTop: 12, padding: '7px 18px', borderRadius: 9, border: '1.5px solid #DC2626', background: 'transparent', color: '#DC2626', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
@@ -1043,7 +1056,8 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                     <input type="number" min="0" value={e.amount} onChange={ev => updateExpense(i, 'amount', ev.target.value)}
                       placeholder="₹" style={{ width: 90, ...inp(), padding: '7px 8px', fontSize: 12.5, flexShrink: 0 }} />
                     <button onClick={() => removeExpense(i)}
-                      style={{ width: 28, height: 32, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
+                      className="tap-target"
+                        style={{ width: 28, height: 32, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
                   </div>
                 ))}
 
@@ -1082,7 +1096,7 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
 
             {(form.crew || []).length === 0 ? (
               <div style={{ textAlign: 'center', padding: '28px 0', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13 }}>
-                <div style={{ fontSize: 28, marginBottom: 8 }}>👥</div>
+                <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><Users size={28} /></div>
                 <div style={{ fontWeight: 600, marginBottom: 4 }}>No crew added yet</div>
                 <div style={{ fontSize: 12 }}>Add band members, sound engineers, assistants or technicians coming to this gig</div>
                 <button onClick={addCrewMember} style={{ marginTop: 12, padding: '7px 18px', borderRadius: 9, border: '1.5px solid #7C3AED', background: 'transparent', color: '#7C3AED', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
@@ -1103,7 +1117,8 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                       {CREW_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
                     </select>
                     <button onClick={() => removeCrew(i)}
-                      style={{ width: 28, height: 32, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
+                      className="tap-target"
+                        style={{ width: 28, height: 32, borderRadius: 7, border: '1px solid rgba(220,38,38,0.3)', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
                   </div>
                 ))}
                 <div style={{ padding: '10px 14px', borderRadius: 10, background: 'rgba(124,58,237,0.05)', border: '1px solid rgba(124,58,237,0.12)', fontSize: 12.5, color: '#7C3AED', fontWeight: 600 }}>
@@ -1261,9 +1276,9 @@ function OrderModal({ initial, onSave, onClose, saving, existingClients = [], se
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                       {[...(form.reminders||[])].sort((a,b) => b.days-a.days).map((r, i) => (
                         <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5, color: ink }}>
-                          <span>🔔 {r.label} — {new Date(r.reminderDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><Bell size={12} /> {r.label} — {new Date(r.reminderDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                           <button onClick={() => set('reminders', (form.reminders||[]).filter((_,idx) => idx !== i))}
-                            style={{ background: 'none', border: 'none', color: 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', fontSize: 15, padding: '0 4px', lineHeight: 1 }}>×</button>
+                            style={{ background: 'none', border: 'none', color: 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', padding: '0 4px', lineHeight: 1, display: 'flex' }}><X size={13} /></button>
                         </div>
                       ))}
                     </div>
@@ -1424,7 +1439,7 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>New Quote / Estimate</div>
             <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Share a price estimate with your client before booking</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+          <button onClick={onClose} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', color:'rgba(107, 58, 31, 0.7)', display:'flex', alignItems:'center', justifyContent:'center' }}><X size={15} /></button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:11, flex:1 }}>
           <div style={{ display:'flex', gap:10 }}>
@@ -1459,6 +1474,7 @@ function QuoteModal({ initial, onSave, onClose, serviceType = '' }) {
                   <input type="number" min="0" value={it.rate} onChange={e => setItem(i,'rate',e.target.value)} placeholder="0"
                     style={{ padding:'6px 8px', borderRadius:7, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', background:'#FFFCF5', width:'100%', boxSizing:'border-box', textAlign:'right' }} />
                   <button onClick={() => removeItem(i)} disabled={form.items.length === 1}
+                    className="tap-target"
                     style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:form.items.length===1?'default':'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center', opacity:form.items.length===1?0.3:1 }}>×</button>
                 </div>
               ))}
@@ -1512,13 +1528,13 @@ function ViewDocModal({ kind, doc, job, vendorName, serviceType, onClose, onOpen
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Quote' : 'Invoice'} already sent</div>
             <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>To revise it, open the chat — it'll replace this one everywhere.</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+          <button onClick={onClose} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', color:'rgba(107, 58, 31, 0.7)', display:'flex', alignItems:'center', justifyContent:'center' }}><X size={15} /></button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:10, flex:1 }}>
           <div style={{ fontSize:14, fontWeight:700, color:ink }}>{doc.clientName}</div>
           {kind === 'invoice' && (
-            <span style={{ alignSelf:'flex-start', fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:doc.status==='Paid'?'rgba(22,163,74,0.1)':'rgba(217,119,6,0.1)', color:doc.status==='Paid'?'#166534':'#92400E' }}>
-              {doc.status === 'Paid' ? '✓ Paid' : 'Unpaid'}
+            <span style={{ alignSelf:'flex-start', fontSize:10.5, fontWeight:700, padding:'2px 8px', borderRadius:100, background:doc.status==='Paid'?'rgba(22,163,74,0.1)':'rgba(217,119,6,0.1)', color:doc.status==='Paid'?'#166534':'#92400E', display:'flex', alignItems:'center', gap:3 }}>
+              {doc.status === 'Paid' ? <><Check size={11} /> Paid</> : 'Unpaid'}
             </span>
           )}
           <div style={{ border:'1.5px solid rgba(196,122,46,0.15)', borderRadius:10, overflow:'hidden' }}>
@@ -1535,14 +1551,14 @@ function ViewDocModal({ kind, doc, job, vendorName, serviceType, onClose, onOpen
         </div>
         <div style={{ padding:'12px 20px 18px', borderTop:'1px solid rgba(196,122,46,0.1)', display:'flex', flexDirection:'column', gap:10, flexShrink:0 }}>
           <button onClick={download}
-            style={{ padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.28)', background:'rgba(196,122,46,0.07)', color:'#7A4F1E', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
-            ⬇ Download PDF
+            style={{ padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.28)', background:'rgba(196,122,46,0.07)', color:'#7A4F1E', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
+            <Download size={15} /> Download PDF
           </button>
           <div style={{ display:'flex', gap:10 }}>
             <button onClick={onClose} style={{ flex:1, padding:'11px', borderRadius:10, border:'1.5px solid rgba(196,122,46,0.25)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:13.5, fontWeight:600, cursor:'pointer' }}>Close</button>
             <button onClick={() => { onOpenChat(job); onClose(); }} disabled={!job.conversationId}
-              style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default' }}>
-              💬 Open Chat to Revise
+              style={{ flex:2, padding:'11px', borderRadius:10, border:'none', background:job.conversationId?`linear-gradient(135deg,${gold},${goldLt})`:'rgba(196,122,46,0.2)', color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:800, cursor:job.conversationId?'pointer':'default', display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
+              <MessageCircle size={15} /> Open Chat to Revise
             </button>
           </div>
         </div>
@@ -1570,7 +1586,7 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
             <div style={{ fontSize:16, fontWeight:800, color:ink }}>{kind === 'quote' ? 'Send Quote' : 'Send Invoice'}</div>
             <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>To {clientName || 'this client'} — posts straight into your chat</div>
           </div>
-          <button onClick={onClose} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+          <button onClick={onClose} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', color:'rgba(107, 58, 31, 0.7)', display:'flex', alignItems:'center', justifyContent:'center' }}><X size={15} /></button>
         </div>
         <div style={{ overflowY:'auto', padding:'16px 20px', display:'flex', flexDirection:'column', gap:11, flex:1 }}>
           {noChat && (
@@ -1592,7 +1608,7 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
                   <input value={it.desc} onChange={e => setItem(i,'desc',e.target.value)} placeholder={`Item ${i+1}`} style={{ ...inp, padding:'6px 8px', fontSize:12.5 }} />
                   <input type="number" min="1" value={it.qty} onChange={e => setItem(i,'qty',e.target.value)} style={{ ...inp, padding:'6px 4px', fontSize:12.5, textAlign:'center' }} />
                   <input type="number" min="0" value={it.rate} onChange={e => setItem(i,'rate',e.target.value)} placeholder="0" style={{ ...inp, padding:'6px 8px', fontSize:12.5, textAlign:'right' }} />
-                  <button onClick={() => removeItem(i)} disabled={items.length === 1} style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:items.length===1?'default':'pointer', fontSize:13, opacity:items.length===1?0.3:1 }}>×</button>
+                  <button onClick={() => removeItem(i)} disabled={items.length === 1} className="tap-target" style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:items.length===1?'default':'pointer', fontSize:13, opacity:items.length===1?0.3:1 }}>×</button>
                 </div>
               ))}
             </div>
@@ -1649,8 +1665,8 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
       {expanded && (
         <div style={{ padding: '0 16px 14px', borderTop: '1px solid rgba(196,122,46,0.1)' }}>
           <div style={{ paddingTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-            {b.location && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>📍 {b.location}</span>}
-            {b.customerPhone && <a href={`tel:${b.customerPhone}`} style={{ fontSize: 12, color: gold, background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', textDecoration: 'none' }}>📞 {b.customerPhone}</a>}
+            {b.location && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', display: 'inline-flex', alignItems: 'center', gap: 4 }}><MapPin size={11} /> {b.location}</span>}
+            {b.customerPhone && <a href={`tel:${b.customerPhone}`} style={{ fontSize: 12, color: gold, background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}><Phone size={11} /> {b.customerPhone}</a>}
             {b.serviceType && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>{b.serviceType}</span>}
           </div>
           {b.specialRequests && (
@@ -1675,7 +1691,7 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
               }}
               style={{ padding: '6px 16px', borderRadius: 8, border: 'none', background: gold, color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: fnt }}
             >
-              {noteSaved ? '✓ Saved' : 'Save Note'}
+              {noteSaved ? <><Check size={12} /> Saved</> : 'Save Note'}
             </button>
             <button
               onClick={() => generateInvoice({ ...b, clientName: b.customerName, clientPhone: b.customerPhone }, bVendorName || '', b.serviceType || '')}
@@ -1684,8 +1700,8 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
             </button>
             {onDispute && (
               <button onClick={() => onDispute(b)}
-                style={{ padding:'6px 14px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.3)', background:'rgba(220,38,38,0.05)', color:'#DC2626', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:fnt }}>
-                ⚑ Dispute
+                style={{ padding:'6px 14px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.3)', background:'rgba(220,38,38,0.05)', color:'#DC2626', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:fnt, display:'inline-flex', alignItems:'center', gap:5 }}>
+                <Flag size={12} /> Dispute
               </button>
             )}
           </div>
@@ -1762,19 +1778,19 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
   return (
     <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
       {needsConfirm && (artistReadOnlyTendr ? (
-        <span style={{ fontSize:11.5, fontWeight:700, padding:'5px 11px', borderRadius:8, background:'rgba(212,169,64,0.14)', color:'#B07E1A' }}>⏳ Awaiting confirmation</span>
+        <span style={{ fontSize:11.5, fontWeight:700, padding:'5px 11px', borderRadius:8, background:'rgba(212,169,64,0.14)', color:'#B07E1A', display:'inline-flex', alignItems:'center', gap:4 }}><Hourglass size={11} /> Awaiting confirmation</span>
       ) : (
-        <button style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D' }} onClick={() => onConfirm(j)}>✅ Confirm</button>
+        <button style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D', display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onConfirm(j)}><Check size={12} /> Confirm</button>
       ))}
       {!artistReadOnlyTendr && (
-        <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default' }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}>💬 Open Chat</button>
+        <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default', display:'inline-flex', alignItems:'center', gap:4 }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}><MessageCircle size={12} /> Open Chat</button>
       )}
-      {!artistReadOnlyTendr && !isPackageCheckout && <button style={btn} onClick={() => onSendQuote(j)}>📋 Send Quote</button>}
+      {!artistReadOnlyTendr && !isPackageCheckout && <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendQuote(j)}><ClipboardList size={12} /> Send Quote</button>}
       {!artistReadOnlyTendr && isCommitted && (isPackageCheckout
-        ? <button style={btn} onClick={() => onSendInvoiceWhatsApp(j)}>🟢 Send Invoice (WhatsApp)</button>
-        : <button style={btn} onClick={() => onSendInvoice(j)}>🧾 Send Invoice</button>
+        ? <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoiceWhatsApp(j)}><Circle size={8} fill="#16A34A" color="#16A34A" /> Send Invoice (WhatsApp)</button>
+        : <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoice(j)}><Receipt size={12} /> Send Invoice</button>
       )}
-      {!artistReadOnlyTendr && isCommitted && <button style={btn} onClick={() => onRemindPayment(j)}>🔔 Remind Payment</button>}
+      {!artistReadOnlyTendr && isCommitted && <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onRemindPayment(j)}><Bell size={12} /> Remind Payment</button>}
       {isCommitted && (artistReadOnlyTendr ? (
         <span style={{ padding:'5px 9px', borderRadius:8, background:payTag.bg, color:payTag.color, fontFamily:fnt, fontSize:11.5, fontWeight:700 }}>{payStatus === 'Pending' ? 'Unpaid' : payStatus}</span>
       ) : (
@@ -1789,7 +1805,7 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
       {/* Outside-sourced rows only — the artist sets their own total price here;
           Tendr rows are priced by admin (chat + booking card), never here. */}
       {!isTendr && j._type !== 'enquiry' && (
-        <button style={btn} onClick={() => onEditAmount(j)}>✏️ Edit Price</button>
+        <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onEditAmount(j)}><Pencil size={12} /> Edit Price</button>
       )}
     </div>
   );
@@ -1933,31 +1949,37 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 700, color: ink, fontSize: 14 }}>{order.clientName}</span>
               <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: sc.bg, color: sc.color }}>{order.status}</span>
-              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.08)', color: order.source === 'Tendr Profile' ? '#C47A2E' : 'rgba(107, 58, 31, 0.7)', border: order.source === 'Tendr Profile' ? '1px solid rgba(196,122,46,0.25)' : 'none' }}>{order.source === 'Tendr Profile' ? '🔗 Tendr Profile' : order.source}</span>
+              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 100, background: order.source === 'Tendr Profile' ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.08)', color: order.source === 'Tendr Profile' ? '#C47A2E' : 'rgba(107, 58, 31, 0.7)', border: order.source === 'Tendr Profile' ? '1px solid rgba(196,122,46,0.25)' : 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}>{order.source === 'Tendr Profile' ? <><Link2 size={10} /> Tendr Profile</> : order.source}</span>
             </div>
             <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '2px 12px' }}>
               {order.clientPhone && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></>)}{order.clientPhone}</span>}
               {order.eventType   && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>)}{order.eventType}</span>}
               {order.eventDate   && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>)}{new Date(order.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
               {order.guestCount  && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>{dsic(<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>)}{order.guestCount} guests{order.perPlateRate ? ` · ₹${Number(order.perPlateRate).toLocaleString('en-IN')}/plate` : ''}</span>}
-              {(order.vegCount || order.nonvegCount || order.jainCount) && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>{order.vegCount ? `🟢${order.vegCount}` : ''}{order.nonvegCount ? ` 🔴${order.nonvegCount}` : ''}{order.jainCount ? ` 🟡${order.jainCount}` : ''}</span>}
+              {(order.vegCount || order.nonvegCount || order.jainCount) && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                {order.vegCount ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><Circle size={7} fill="#16A34A" color="#16A34A" />{order.vegCount}</span> : ''}
+                {order.nonvegCount ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><Circle size={7} fill="#DC2626" color="#DC2626" />{order.nonvegCount}</span> : ''}
+                {order.jainCount ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><Circle size={7} fill="#CA8A04" color="#CA8A04" />{order.jainCount}</span> : ''}
+              </span>}
             </div>
             {/* Cancellation reason — only set once a reason was actually given */}
             {order.status === 'Cancelled' && order.cancellation?.reason && (
-              <div style={{ marginTop: 5, fontSize: 11.5, color: '#991B1B', background: 'rgba(220,38,38,0.06)', borderRadius: 8, padding: '4px 9px', display: 'inline-block' }}>
-                ✕ {order.cancellation.reason}{order.cancellation.refundAmount > 0 ? ` — ₹${order.cancellation.refundAmount.toLocaleString('en-IN')} refunded` : ''}
+              <div style={{ marginTop: 5, fontSize: 11.5, color: '#991B1B', background: 'rgba(220,38,38,0.06)', borderRadius: 8, padding: '4px 9px', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <X size={11} /> {order.cancellation.reason}{order.cancellation.refundAmount > 0 ? ` — ₹${order.cancellation.refundAmount.toLocaleString('en-IN')} refunded` : ''}
               </div>
             )}
             {/* Contract signed badge */}
             {order.contract?.terms && (
               <div style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: order.contract.signedByClient ? '#16A34A' : '#D97706', background: order.contract.signedByClient ? 'rgba(22,163,74,0.08)' : 'rgba(217,119,6,0.08)', padding: '2px 8px', borderRadius: 100 }}>
-                {order.contract.signedByClient ? '✅ Contract Signed' : '📋 Contract Pending'}
+                {order.contract.signedByClient ? <><Check size={11} /> Contract Signed</> : <><ClipboardList size={11} /> Contract Pending</>}
               </div>
             )}
             {/* Client star rating */}
             {order.clientRating > 0 && (
               <div style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11 }}>
-                {'★'.repeat(order.clientRating)}{'☆'.repeat(5 - order.clientRating)}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+                  {[1,2,3,4,5].map(s => <Star key={s} size={11} fill={s<=order.clientRating?'#CCAB4A':'none'} color="#CCAB4A" />)}
+                </span>
                 <span style={{ color: 'rgba(107, 58, 31, 0.7)', fontWeight: 600 }}>from client</span>
               </div>
             )}
@@ -1985,6 +2007,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             {/* Kebab menu */}
             <div ref={menuRef} style={{ position: 'relative' }}>
               <button onClick={() => setMenuOpen(m => !m)}
+                className="tap-target"
                 style={{ width: 28, height: 28, borderRadius: 7, border: '1px solid rgba(196,122,46,0.2)', background: 'transparent', cursor: 'pointer', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>⋮</button>
               {menuOpen && (
                 <div style={{ position: 'absolute', top: 32, right: 0, background: '#fff', borderRadius: 12, boxShadow: '0 8px 28px rgba(0,0,0,0.14)', border: '1px solid rgba(196,122,46,0.15)', zIndex: 50, minWidth: 160, padding: '6px 0', fontFamily: font }}>
@@ -2038,14 +2061,14 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                     <button onClick={() => { copyContractLink(); setMenuOpen(false); }}
                       style={{ width:'100%', padding:'8px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:'#7C3AED', cursor:'pointer', display:'flex', alignItems:'center', gap:6 }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                      {contractCopied ? '✓ Link Copied!' : 'Share Contract Link'}
+                      {contractCopied ? <><Check size={13} /> Link Copied!</> : 'Share Contract Link'}
                     </button>
                   )}
                   {order.status === 'Completed' && order.reviewToken && (
                     <button onClick={() => { copyReviewLink(); setMenuOpen(false); }}
                       style={{ width:'100%', padding:'8px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:'#128C7E', cursor:'pointer', display:'flex', alignItems:'center', gap:6 }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                      {reviewCopied ? '✓ Copied!' : 'Copy Review Link'}
+                      {reviewCopied ? <><Check size={13} /> Copied!</> : 'Copy Review Link'}
                     </button>
                   )}
                   <button onClick={() => { onDelete(order._id); setMenuOpen(false); }}
@@ -2070,7 +2093,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             target="_blank" rel="noopener noreferrer"
             style={{ marginTop:10, display:'flex', alignItems:'center', justifyContent:'center', gap:6, padding:'9px', borderRadius:9, background:'rgba(37,211,102,0.07)', border:'1.5px solid rgba(37,211,102,0.22)', color:'#128C7E', fontSize:12.5, fontWeight:700, textDecoration:'none', fontFamily:font }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            {order.clientRating ? `★${order.clientRating} — Request another review` : 'Request a Review via WhatsApp'}
+            {order.clientRating ? <><Star size={12} fill="#128C7E" /> {order.clientRating} — Request another review</> : 'Request a Review via WhatsApp'}
           </a>
         )}
       </div>
@@ -2171,7 +2194,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
                   {travel.mode && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(8,145,178,0.08)', color: '#0891B2', fontWeight: 600 }}>{travel.mode}</span>}
                   {travel.departureTime && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(196,122,46,0.08)', color: gold, fontWeight: 600 }}>Depart {travel.departureTime}</span>}
                   {travel.distance && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(22,163,74,0.08)', color: '#16A34A', fontWeight: 600 }}>{travel.distance}</span>}
-                  {travel.hotelNeeded && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(124,58,237,0.08)', color: '#7C3AED', fontWeight: 600 }}>🏨 {travel.hotelName || 'Hotel needed'}</span>}
+                  {travel.hotelNeeded && <span style={{ fontSize: 12, padding: '3px 9px', borderRadius: 100, background: 'rgba(124,58,237,0.08)', color: '#7C3AED', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}><BedDouble size={11} /> {travel.hotelName || 'Hotel needed'}</span>}
                 </div>
                 {travel.notes && <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', fontStyle: 'italic', paddingLeft: 2 }}>"{travel.notes}"</div>}
               </div>
@@ -2215,7 +2238,7 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             </div>
             <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>
               {order.clientName} · {order.eventType || 'Event'}
-              {order.contract?.signedByClient && <span style={{ marginLeft:8, color:'#16A34A', fontWeight:700 }}>✅ Signed</span>}
+              {order.contract?.signedByClient && <span style={{ marginLeft:8, color:'#16A34A', fontWeight:700, display:'inline-flex', alignItems:'center', gap:3 }}><Check size={12} /> Signed</span>}
             </div>
             <textarea
               value={contractTerms}
@@ -2226,8 +2249,8 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
             />
             <div style={{ display:'flex', gap:10, marginTop:14, flexWrap:'wrap' }}>
               {order.contract?.terms && (
-                <button onClick={copyContractLink} style={{ flex:1, padding:'11px', borderRadius:11, border:`1.5px solid #7C3AED`, background:'rgba(124,58,237,0.05)', color:'#7C3AED', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:font }}>
-                  {contractCopied ? '✓ Copied!' : '🔗 Copy Client Link'}
+                <button onClick={copyContractLink} style={{ flex:1, padding:'11px', borderRadius:11, border:`1.5px solid #7C3AED`, background:'rgba(124,58,237,0.05)', color:'#7C3AED', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:font, display:'inline-flex', alignItems:'center', justifyContent:'center', gap:5 }}>
+                  {contractCopied ? <><Check size={13} /> Copied!</> : <><Link2 size={13} /> Copy Client Link</>}
                 </button>
               )}
               <button onClick={saveContractTerms} disabled={contractSaving}
@@ -3449,15 +3472,15 @@ const [tab, setTab] = useState('home');
               const tomorrowStr = (() => { const d = new Date(); d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); })();
               const tomorrowGigs = outsideOrders.filter(o => (o.eventDate||'').slice(0,10) === tomorrowStr);
               const notifs = [
-                ...pendingBookings.map(b => ({ type:'booking', icon:'🎯', title:`New booking — ${b.customerName||'Customer'}`, sub:`${b.eventType||''} · ${b.eventDate ? new Date(b.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}`, action:() => { setTab('work'); setNotifOpen(false); } })),
-                ...unansweredReviews.map(r => ({ type:'review', icon:'⭐', title:`Review from ${r.consumerName||'Customer'}`, sub:(r.averageRating ?? r.ratings?.overall) ? `${r.averageRating ?? r.ratings?.overall}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('reviews'); setNotifOpen(false); } })),
-                ...tomorrowGigs.map(g => ({ type:'tomorrow', icon:'📅', title:`Tomorrow: ${g.clientName||g.eventType||'Event'}`, sub:g.eventType||'', action:() => { setTab('work'); setNotifOpen(false); } })),
-                ...unpaidOrders.slice(0,3).map(o => ({ type:'payment', icon:'💸', title:`Payment pending — ${o.clientName||'Client'}`, sub:`₹${((o.amount||0)-(o.paidAmount||0)).toLocaleString('en-IN')} outstanding`, action:() => { setTab('money'); setNotifOpen(false); } })),
+                ...pendingBookings.map(b => ({ type:'booking', icon:<Target size={16} />, title:`New booking — ${b.customerName||'Customer'}`, sub:`${b.eventType||''} · ${b.eventDate ? new Date(b.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : ''}`, action:() => { setTab('work'); setNotifOpen(false); } })),
+                ...unansweredReviews.map(r => ({ type:'review', icon:<Star size={16} />, title:`Review from ${r.consumerName||'Customer'}`, sub:(r.averageRating ?? r.ratings?.overall) ? `${r.averageRating ?? r.ratings?.overall}/5 — tap to respond` : 'Tap to respond', action:() => { setTab('reviews'); setNotifOpen(false); } })),
+                ...tomorrowGigs.map(g => ({ type:'tomorrow', icon:<Calendar size={16} />, title:`Tomorrow: ${g.clientName||g.eventType||'Event'}`, sub:g.eventType||'', action:() => { setTab('work'); setNotifOpen(false); } })),
+                ...unpaidOrders.slice(0,3).map(o => ({ type:'payment', icon:<Banknote size={16} />, title:`Payment pending — ${o.clientName||'Client'}`, sub:`₹${((o.amount||0)-(o.paidAmount||0)).toLocaleString('en-IN')} outstanding`, action:() => { setTab('money'); setNotifOpen(false); } })),
               ];
               const count = notifs.length;
               return (
                 <div ref={notifRef} style={{ position:'relative' }}>
-                  <button onClick={() => setNotifOpen(p => !p)} style={{ width:34, height:34, borderRadius:'50%', border:`1.5px solid rgba(196,122,46,${count>0?0.4:0.18})`, background:count>0?'rgba(196,122,46,0.08)':'transparent', color:count>0?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', flexShrink:0 }}>
+                  <button onClick={() => setNotifOpen(p => !p)} className="tap-target" style={{ width:34, height:34, borderRadius:'50%', border:`1.5px solid rgba(196,122,46,${count>0?0.4:0.18})`, background:count>0?'rgba(196,122,46,0.08)':'transparent', color:count>0?gold:'rgba(107, 58, 31, 0.7)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', flexShrink:0 }}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     {count > 0 && <span style={{ position:'absolute', top:-3, right:-3, width:16, height:16, borderRadius:'50%', background:'#DC2626', color:'#fff', fontSize:9, fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center', border:'2px solid #fff' }}>{count > 9 ? '9+' : count}</span>}
                   </button>
@@ -3469,7 +3492,7 @@ const [tab, setTab] = useState('home');
                       </div>
                       {notifs.length === 0 ? (
                         <div style={{ padding:'24px 16px', textAlign:'center' }}>
-                          <div style={{ fontSize:24, marginBottom:8 }}>✅</div>
+                          <div style={{ marginBottom:8, display:'flex', justifyContent:'center', color:'#16A34A' }}><Check size={24} /></div>
                           <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>All caught up! Nothing needs attention.</div>
                         </div>
                       ) : (
@@ -3494,7 +3517,7 @@ const [tab, setTab] = useState('home');
               );
             })()}
             <div ref={profileRef} style={{ position:'relative' }}>
-              <button onClick={() => setProfileOpen(p => !p)} style={{ width:34, height:34, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${goldLt})`, border:'none', color:'#fff', fontWeight:800, fontSize:14, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>{initial}</button>
+              <button onClick={() => setProfileOpen(p => !p)} className="tap-target btn-primary btn-pill" style={{ width:34, height:34, fontSize:14, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>{initial}</button>
               {profileOpen && (
                 <div style={{ position:'absolute', top:42, right:0, background:'#fff', borderRadius:14, boxShadow:'0 8px 28px rgba(0,0,0,0.14)', border:'1px solid rgba(196,122,46,0.14)', zIndex:200, minWidth:180, padding:'8px 0', fontFamily:font }}>
                   <div style={{ padding:'8px 16px 10px', borderBottom:'1px solid rgba(196,122,46,0.1)' }}>
@@ -3577,19 +3600,19 @@ const [tab, setTab] = useState('home');
               {/* Milestone banner */}
               {showMilestone && (
                 <div style={{ background:'linear-gradient(135deg,rgba(204,171,74,0.13),rgba(196,122,46,0.07))', borderRadius:16, padding:'14px 18px', marginBottom:16, border:'1.5px solid rgba(196,122,46,0.22)', display:'flex', alignItems:'center', gap:14 }}>
-                  <div style={{ fontSize:34, flexShrink:0 }}>🎉</div>
+                  <div style={{ flexShrink:0, display:'flex' }}><PartyPopper size={30} /></div>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:14, fontWeight:800, color:ink }}>{currentMilestone}+ {t('milestone')}</div>
                     <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginTop:2 }}>{t('milestoneShare')}</div>
                   </div>
-                  <button onClick={() => dismissMilestone(currentMilestone)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(196,122,46,0.12)', color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', fontSize:15, flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:font }}>×</button>
+                  <button onClick={() => dismissMilestone(currentMilestone)} className="tap-target" style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(196,122,46,0.12)', color:'rgba(107, 58, 31, 0.7)', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:font }}><X size={14} /></button>
                 </div>
               )}
 
               {/* Reminders alert */}
               {activeReminders.length > 0 && (
                 <div style={{ background:'rgba(37,99,235,0.05)', border:'1.5px solid rgba(37,99,235,0.18)', borderRadius:14, padding:'12px 16px', marginBottom:16 }}>
-                  <div style={{ fontSize:13, fontWeight:800, color:'#1D4ED8', marginBottom:8 }}>🔔 {activeReminders.length} {t('reminders')}{lang==='en'&&activeReminders.length!==1?'s':''} {t('remindersFor')}</div>
+                  <div style={{ fontSize:13, fontWeight:800, color:'#1D4ED8', marginBottom:8, display:'flex', alignItems:'center', gap:5 }}><Bell size={14} /> {activeReminders.length} {t('reminders')}{lang==='en'&&activeReminders.length!==1?'s':''} {t('remindersFor')}</div>
                   <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                     {activeReminders.slice(0,4).map((r,i) => (
                       <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, padding:'8px 12px', background:'rgba(37,99,235,0.05)', borderRadius:10 }}>
@@ -3636,7 +3659,7 @@ const [tab, setTab] = useState('home');
               {/* UPI / payout not set up */}
               {!vendorUPI.trim() && (
                 <div style={{ background:'rgba(217,119,6,0.05)', border:'1.5px solid rgba(217,119,6,0.18)', borderRadius:14, padding:'12px 16px', marginBottom:16, display:'flex', gap:10, alignItems:'center' }}>
-                  <span style={{ fontSize:20, flexShrink:0 }}>💳</span>
+                  <span style={{ flexShrink:0, display:'flex', color:'#D97706' }}><CreditCard size={20} /></span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#D97706', marginBottom:2 }}>No UPI ID on file</div>
                     <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Add one so clients can pay you directly from a payment request link.</div>
@@ -3652,7 +3675,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ position:'absolute', top:-24, right:-24, width:110, height:110, borderRadius:'50%', background:'rgba(196,122,46,0.07)', pointerEvents:'none' }} />
                   <div style={{ position:'absolute', bottom:-28, right:55, width:80, height:80, borderRadius:'50%', background:'rgba(204,171,74,0.05)', pointerEvents:'none' }} />
                   <div style={{ fontSize:10, fontWeight:700, letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(255,255,255,0.4)', marginBottom:5 }}>
-                    {daysUntilNext===0 ? '🔴 HAPPENING TODAY' : daysUntilNext===1 ? '⏰ TOMORROW' : `📅 IN ${daysUntilNext} DAYS`}
+                    {daysUntilNext===0 ? <><Circle size={7} fill="#DC2626" color="#DC2626" style={{ marginRight:4 }} />HAPPENING TODAY</> : daysUntilNext===1 ? <><Clock size={11} style={{ marginRight:4, verticalAlign:-1 }} />TOMORROW</> : <><Calendar size={11} style={{ marginRight:4, verticalAlign:-1 }} />IN {daysUntilNext} DAYS</>}
                   </div>
                   <div style={{ fontSize:isMobile?18:20, fontWeight:800, marginBottom:2, color:'#fff' }}>
                     {nextEvent.customerName||nextEvent.clientName||'Client'}
@@ -3753,7 +3776,7 @@ const [tab, setTab] = useState('home');
               {/* Travel/logistics gap — out-of-town gig soon, hotel not arranged */}
               {travelGaps.length>0 && (
                 <div style={{ background:'rgba(217,119,6,0.05)', border:'1.5px solid rgba(217,119,6,0.2)', borderRadius:14, padding:'12px 16px', marginBottom:16, display:'flex', flexDirection:'column', gap:8 }}>
-                  <div style={{ fontSize:13, fontWeight:700, color:'#D97706' }}>🧳 Travel not sorted yet</div>
+                  <div style={{ fontSize:13, fontWeight:700, color:'#D97706', display:'flex', alignItems:'center', gap:5 }}><Luggage size={14} /> Travel not sorted yet</div>
                   {travelGaps.slice(0,3).map(o => (
                     <div key={o._id} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>
                       <span style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName} · {o.eventType||'Event'} — {new Date(o.eventDate).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span>
@@ -3766,7 +3789,7 @@ const [tab, setTab] = useState('home');
               {/* Stale quotes — sent 3+ days ago, no client response */}
               {staleQuotes.length>0 && (
                 <div style={{ background:'rgba(37,99,235,0.05)', border:'1.5px solid rgba(37,99,235,0.18)', borderRadius:14, padding:'12px 16px', marginBottom:16, display:'flex', alignItems:'center', gap:10 }}>
-                  <span style={{ fontSize:18, flexShrink:0 }}>📄</span>
+                  <span style={{ flexShrink:0, display:'flex', color:'#1D4ED8' }}><FileText size={18} /></span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:'#1D4ED8', marginBottom:2 }}>{staleQuotes.length} quote{staleQuotes.length!==1?'s':''} awaiting a reply</div>
                     <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Sent 3+ days ago with no response — a follow-up often closes it.</div>
@@ -3778,7 +3801,7 @@ const [tab, setTab] = useState('home');
               {/* Ask for a review — completed gigs with no review requested yet */}
               {pendingReviewRequests.length>0 && (
                 <div style={{ background:'rgba(22,163,74,0.05)', border:'1.5px solid rgba(22,163,74,0.18)', borderRadius:14, padding:'12px 16px', marginBottom:18, display:'flex', flexDirection:'column', gap:8 }}>
-                  <div style={{ fontSize:13, fontWeight:700, color:'#16A34A' }}>⭐ Ask for a review</div>
+                  <div style={{ fontSize:13, fontWeight:700, color:'#16A34A', display:'flex', alignItems:'center', gap:5 }}><Star size={13} /> Ask for a review</div>
                   {pendingReviewRequests.slice(0,3).map(o => (
                     <div key={o._id} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10 }}>
                       <span style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{o.clientName} · {o.eventType||'Event'}</span>
@@ -3846,7 +3869,7 @@ const [tab, setTab] = useState('home');
               {/* Empty state — nothing logged yet */}
               {outsideOrders.length===0 && bookings.length===0 && !nextEvent && (
                 <div style={{ textAlign:'center', padding:'32px 20px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                  <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
+                  <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><ClipboardList size={36} /></div>
                   <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No bookings yet</div>
                   <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16, lineHeight:1.55 }}>Start by logging a booking — WhatsApp, referral, direct — it all goes here.</div>
                   <button onClick={() => setModal('add')} style={{ padding:'11px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:13.5, fontWeight:700, cursor:'pointer' }}>
@@ -3857,7 +3880,7 @@ const [tab, setTab] = useState('home');
 
               {/* Share profile card */}
               <div style={{ marginTop:16, padding:'14px 18px', borderRadius:16, background:'rgba(196,122,46,0.05)', border:'1.5px solid rgba(196,122,46,0.14)', display:'flex', alignItems:'center', gap:14 }}>
-                <div style={{ fontSize:26, flexShrink:0 }}>🔗</div>
+                <div style={{ flexShrink:0, display:'flex' }}><Link2 size={24} /></div>
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ fontSize:13, fontWeight:700, color:ink }}>Share your profile</div>
                   <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:2, lineHeight:1.45 }}>Send to clients directly — they can book through Tendr or contact you straight.</div>
@@ -3920,7 +3943,7 @@ const [tab, setTab] = useState('home');
                     )}
                     {workSubTab==='manual' && (
                       <button onClick={() => setModal('add')} style={{ display:'flex', alignItems:'center', gap:10, width:'100%', padding:'12px 16px', borderRadius:12, border:'1.5px dashed rgba(37,211,102,0.45)', background:'rgba(37,211,102,0.06)', cursor:'pointer', fontFamily:font, marginBottom:12, textAlign:'left' }}>
-                        <span style={{ fontSize:20 }}>📲</span>
+                        <span style={{ display:'flex', color:'#15803D' }}><Smartphone size={20} /></span>
                         <div style={{ flex:1 }}>
                           <div style={{ fontSize:13, fontWeight:700, color:'#15803D' }}>Log a WhatsApp / Direct Booking</div>
                           <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Record bookings from WhatsApp, Instagram, referrals or walk-ins</div>
@@ -3948,7 +3971,7 @@ const [tab, setTab] = useState('home');
                     {(loading || outsideLoading) ? <div style={{ textAlign:'center', padding:'24px', color:'rgba(107, 58, 31, 0.7)' }}>Loading…</div>
                     : visible.length===0 ? (
                       <div style={{ background:'#fff', borderRadius:16, padding:'40px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                        <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
+                        <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><ClipboardList size={36} /></div>
                         <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>{sourceJobs.length===0?`No ${terms.toLowerCase()} yet`:`No ${terms.toLowerCase()} match`}</div>
                         {sourceJobs.length===0 && isTendrTab && <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto' }}>Clients browsing Tendr will book you here automatically.</div>}
                         {sourceJobs.length===0 && !isTendrTab && <>
@@ -3998,7 +4021,7 @@ const [tab, setTab] = useState('home');
                 <div>
                   {clientList.length === 0 ? (
                     <div style={{ background:'#fff', borderRadius:18, padding:'48px 24px', textAlign:'center', border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                      <div style={{ fontSize:40, marginBottom:12 }}>👥</div>
+                      <div style={{ marginBottom:12, display:'flex', justifyContent:'center' }}><Users size={40} /></div>
                       <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:8 }}>No clients yet</div>
                       <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto 18px' }}>Log outside bookings and your client history will build up automatically.</div>
                       <button onClick={() => { setWorkSubTab('manual'); setModal('add'); }}
@@ -4078,8 +4101,8 @@ const [tab, setTab] = useState('home');
                             {phoneDigits && (
                               <div style={{ display:'flex', gap:6, marginTop:12 }}>
                                 <a href={`tel:${c.clientPhone}`}
-                                  style={{ flex:1, padding:'7px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none', textAlign:'center' }}>
-                                  📞 Call
+                                  style={{ flex:1, padding:'7px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none', textAlign:'center', display:'inline-flex', alignItems:'center', justifyContent:'center', gap:4 }}>
+                                  <Phone size={12} /> Call
                                 </a>
                                 <a href={`https://wa.me/91${phoneDigits}`} target="_blank" rel="noopener noreferrer"
                                   style={{ flex:1, padding:'7px', borderRadius:9, border:'none', background:'#25D366', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, textDecoration:'none', textAlign:'center' }}>
@@ -4506,7 +4529,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ marginBottom:16, borderRadius:14, overflow:'hidden' }}>
                     {outOfOrder.length > 0 && (
                       <div style={{ background:'rgba(220,38,38,0.07)', border:'1.5px solid rgba(220,38,38,0.25)', borderRadius:12, padding:'10px 14px', marginBottom:8, display:'flex', alignItems:'flex-start', gap:10 }}>
-                        <span style={{ fontSize:16, flexShrink:0 }}>🔴</span>
+                        <span style={{ flexShrink:0, display:'flex', color:'#DC2626' }}><AlertTriangle size={16} /></span>
                         <div>
                           <div style={{ fontSize:13, fontWeight:700, color:'#DC2626', marginBottom:2 }}>Out of Order — needs repair before next gig</div>
                           <div style={{ fontSize:12, color:'#991B1B' }}>{outOfOrder.map(i => i.name).join(' · ')}</div>
@@ -4515,7 +4538,7 @@ const [tab, setTab] = useState('home');
                     )}
                     {needsService.length > 0 && (
                       <div style={{ background:'rgba(217,119,6,0.07)', border:'1.5px solid rgba(217,119,6,0.25)', borderRadius:12, padding:'10px 14px', display:'flex', alignItems:'flex-start', gap:10 }}>
-                        <span style={{ fontSize:16, flexShrink:0 }}>🟡</span>
+                        <span style={{ flexShrink:0, display:'flex', color:'#D97706' }}><AlertTriangle size={16} /></span>
                         <div>
                           <div style={{ fontSize:13, fontWeight:700, color:'#D97706', marginBottom:2 }}>Needs Service — schedule maintenance soon</div>
                           <div style={{ fontSize:12, color:'#92400E' }}>{needsService.map(i => i.name).join(' · ')}</div>
@@ -4537,7 +4560,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:20, maxWidth:360, margin:'0 auto 20px' }}>
                       Track everything you own — know what you have, what needs attention, and plan each {term.toLowerCase()} better.
                     </div>
-                    <button onClick={() => setInvModal(true)} style={{ padding:'11px 24px', borderRadius:12, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontFamily:font, fontSize:14, fontWeight:700, cursor:'pointer', boxShadow:'0 4px 14px rgba(196,122,46,0.35)' }}>
+                    <button onClick={() => setInvModal(true)} className="btn-primary" style={{ padding:'11px 24px', fontFamily:font, fontSize:14, boxShadow:'0 4px 14px rgba(196,122,46,0.35)' }}>
                       + Add First Item
                     </button>
                     <div style={{ marginTop:22, display:'flex', flexWrap:'wrap', gap:8, justifyContent:'center' }}>
@@ -4569,7 +4592,7 @@ const [tab, setTab] = useState('home');
                                 ))}
                               </div>
                               <span style={{ fontSize:11, fontWeight:700, padding:'2px 8px', borderRadius:100, background:COND_COLOR[item.condition||'Good'].bg, color:COND_COLOR[item.condition||'Good'].color, flexShrink:0 }}>{item.condition||'Good'}</span>
-                              <button onClick={() => removeInvItem(item.id)} style={{ width:26, height:26, borderRadius:7, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>×</button>
+                              <button onClick={() => removeInvItem(item.id)} className="tap-target" style={{ width:26, height:26, borderRadius:7, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>×</button>
                             </div>
                           ))}
                         </div>
@@ -4582,7 +4605,7 @@ const [tab, setTab] = useState('home');
                           <div key={item.id} style={{ background:'#fff', borderRadius:14, padding:'11px 15px', border:'1px solid rgba(196,122,46,0.1)', display:'flex', alignItems:'center', gap:12, marginBottom:7 }}>
                             <div style={{ flex:1 }}><div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{item.name}</div></div>
                             <span style={{ fontSize:11, fontWeight:700, padding:'2px 8px', borderRadius:100, background:COND_COLOR[item.condition||'Good'].bg, color:COND_COLOR[item.condition||'Good'].color }}>{item.condition||'Good'}</span>
-                            <button onClick={() => removeInvItem(item.id)} style={{ width:26, height:26, borderRadius:7, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center' }}>×</button>
+                            <button onClick={() => removeInvItem(item.id)} className="tap-target" style={{ width:26, height:26, borderRadius:7, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center' }}>×</button>
                           </div>
                         ))}
                       </div>
@@ -4674,7 +4697,7 @@ const [tab, setTab] = useState('home');
 
                   {(portfolioPhotos||[]).length === 0 ? (
                     <div style={{ textAlign:'center', padding:'32px 0', color:'rgba(107, 58, 31, 0.7)' }}>
-                      <div style={{ fontSize:40, marginBottom:10 }}>📸</div>
+                      <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><Camera size={40} /></div>
                       <div style={{ fontSize:13, fontWeight:600, marginBottom:4 }}>No photos yet</div>
                       <div style={{ fontSize:12 }}>Upload up to 10 photos — customers see these on your public profile</div>
                       <button onClick={() => photoFileRef.current?.click()} disabled={photoUploading}
@@ -4691,7 +4714,7 @@ const [tab, setTab] = useState('home');
                           <div style={{ position:'relative', aspectRatio:'1', borderRadius:12, overflow:'hidden', border:'1.5px solid rgba(196,122,46,0.13)' }}>
                             {i === 0 && <span style={{ position:'absolute', top:6, left:6, fontSize:10, fontWeight:700, background:gold, color:'#fff', padding:'2px 7px', borderRadius:6, zIndex:1 }}>Cover</span>}
                             <img src={url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
-                            <button onClick={() => removePhoto(p, i)} style={{ position:'absolute', top:4, right:4, width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(0,0,0,0.55)', color:'#fff', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', zIndex:2 }}>×</button>
+                            <button onClick={() => removePhoto(p, i)} className="tap-target" style={{ position:'absolute', top:4, right:4, width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(0,0,0,0.55)', color:'#fff', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', zIndex:2 }}>×</button>
                           </div>
                           <input list="photo-category-suggestions" defaultValue={photoCategories[url] || ''}
                             placeholder="Category (e.g. Wedding)"
@@ -4735,16 +4758,16 @@ const [tab, setTab] = useState('home');
                         const isIG = m.url.includes('instagram');
                         const isSC = m.url.includes('soundcloud');
                         const isSP = m.url.includes('spotify');
-                        const icon = isYT ? '▶' : isIG ? '📸' : isSC ? '🎵' : isSP ? '🎶' : '🔗';
+                        const icon = isYT ? <Play size={16} /> : isIG ? <Camera size={16} /> : isSC ? <Music4 size={16} /> : isSP ? <Music size={16} /> : <Link2 size={16} />;
                         const platform = isYT ? 'YouTube' : isIG ? 'Instagram' : isSC ? 'SoundCloud' : isSP ? 'Spotify' : 'Link';
                         return (
                           <div key={m.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 12px', borderRadius:11, border:'1.5px solid rgba(196,122,46,0.13)', background:'#FFFCF5' }}>
-                            <span style={{ fontSize:18, flexShrink:0 }}>{icon}</span>
+                            <span style={{ flexShrink:0, display:'flex' }}>{icon}</span>
                             <div style={{ flex:1, minWidth:0 }}>
                               <div style={{ fontSize:12.5, fontWeight:700, color:ink, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{m.title || platform}</div>
                               <a href={m.url} target="_blank" rel="noopener noreferrer" style={{ fontSize:11, color:gold, textDecoration:'none', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', display:'block' }}>{m.url.length > 40 ? m.url.slice(0,40)+'…' : m.url}</a>
                             </div>
-                            <button onClick={() => removeMediaLink(m.id)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#dc2626', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>×</button>
+                            <button onClick={() => removeMediaLink(m.id)} className="tap-target" style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#dc2626', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>×</button>
                           </div>
                         );
                       })}
@@ -4812,12 +4835,12 @@ const [tab, setTab] = useState('home');
                         const isOverdue = rem.date && new Date(rem.date) < new Date();
                         return (
                           <div key={rem.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 12px', borderRadius:11, border:`1.5px solid ${isOverdue?'rgba(220,38,38,0.2)':'rgba(196,122,46,0.13)'}`, background: isOverdue?'rgba(220,38,38,0.03)':'#FFFCF5' }}>
-                            <button onClick={() => toggleDone(rem)} style={{ width:20, height:20, borderRadius:'50%', border:`2px solid ${gold}`, background:'transparent', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }} />
+                            <button onClick={() => toggleDone(rem)} className="tap-target" style={{ width:20, height:20, borderRadius:'50%', border:`2px solid ${gold}`, background:'transparent', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }} />
                             <div style={{ flex:1, minWidth:0 }}>
                               <div style={{ fontSize:13, fontWeight:600, color:ink }}>{rem.text}</div>
                               {rem.date && <div style={{ fontSize:11, color: isOverdue?'#DC2626':'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{isOverdue?'Overdue · ':''}{new Date(rem.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
                             </div>
-                            <button onClick={() => deleteRem(rem.id)} style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
+                            <button onClick={() => deleteRem(rem.id)} className="tap-target" style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
                           </div>
                         );
                       })}
@@ -4828,7 +4851,7 @@ const [tab, setTab] = useState('home');
                 {/* Empty */}
                 {genReminders.length === 0 && (
                   <div style={{ textAlign:'center', padding:'40px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>🔔</div>
+                    <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><Bell size={36} /></div>
                     <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No reminders yet</div>
                     <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Set reminders for anything — follow-ups, renewals, rehearsals.</div>
                   </div>
@@ -4841,11 +4864,11 @@ const [tab, setTab] = useState('home');
                     <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
                       {done.map(rem => (
                         <div key={rem.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 12px', borderRadius:10, border:'1px solid rgba(196,122,46,0.1)' }}>
-                          <button onClick={() => toggleDone(rem)} style={{ width:20, height:20, borderRadius:'50%', border:`2px solid #16A34A`, background:'rgba(22,163,74,0.1)', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                          <button onClick={() => toggleDone(rem)} className="tap-target" style={{ width:20, height:20, borderRadius:'50%', border:`2px solid #16A34A`, background:'rgba(22,163,74,0.1)', cursor:'pointer', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                           </button>
                           <div style={{ flex:1, fontSize:13, color:'rgba(107, 58, 31, 0.7)', textDecoration:'line-through' }}>{rem.text}</div>
-                          <button onClick={() => deleteRem(rem.id)} style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14 }}>×</button>
+                          <button onClick={() => deleteRem(rem.id)} className="tap-target" style={{ width:24, height:24, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14 }}>×</button>
                         </div>
                       ))}
                     </div>
@@ -4923,7 +4946,7 @@ const [tab, setTab] = useState('home');
                 {/* List */}
                 {genExpenses.length === 0 ? (
                   <div style={{ textAlign:'center', padding:'40px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>💸</div>
+                    <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><Banknote size={36} /></div>
                     <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No expenses logged</div>
                     <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Track general business expenses — equipment, travel, subscriptions, anything not tied to a specific booking.</div>
                   </div>
@@ -4939,7 +4962,7 @@ const [tab, setTab] = useState('home');
                             {e.date && <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
                           </div>
                           <div style={{ fontSize:14, fontWeight:800, color:ink, whiteSpace:'nowrap' }}>₹{Number(e.amount||0).toLocaleString('en-IN')}</div>
-                          <button onClick={() => deleteExp(e.id)} style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
+                          <button onClick={() => deleteExp(e.id)} className="tap-target" style={{ width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(220,38,38,0.08)', color:'#DC2626', cursor:'pointer', fontSize:14, flexShrink:0 }}>×</button>
                         </div>
                       ))}
                     </div>
@@ -5056,7 +5079,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
                     {/* Pre-written templates */}
                     <div style={{ background:'rgba(124,58,237,0.05)', borderRadius:14, padding:'14px 16px', border:'1.5px solid rgba(124,58,237,0.14)' }}>
-                      <div style={{ fontSize:12, fontWeight:700, color:'#7C3AED', marginBottom:10 }}>⚡ Quick Templates — {serviceType || 'Common Services'}</div>
+                      <div style={{ fontSize:12, fontWeight:700, color:'#7C3AED', marginBottom:10, display:'flex', alignItems:'center', gap:4 }}><Zap size={13} /> Quick Templates — {serviceType || 'Common Services'}</div>
                       <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
                         {tplList.map((tpl, i) => (
                           <button key={i} onClick={() => { setEditQuote(null); setQuoteModal(true); }}
@@ -5086,7 +5109,7 @@ const [tab, setTab] = useState('home');
                     {/* Saved quotes list */}
                     {quotes.length === 0 ? (
                       <div style={{ textAlign:'center', padding:'36px 24px', background:'#fff', borderRadius:16, border:'1px solid rgba(196,122,46,0.1)' }}>
-                        <div style={{ fontSize:30, marginBottom:8 }}>📋</div>
+                        <div style={{ marginBottom:8, display:'flex', justifyContent:'center' }}><ClipboardList size={30} /></div>
                         <div style={{ fontSize:14, fontWeight:700, color:ink, marginBottom:4 }}>No quotes yet</div>
                         <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)' }}>Create your first estimate and download it as a PDF to share with clients.</div>
                       </div>
@@ -5114,7 +5137,7 @@ const [tab, setTab] = useState('home');
                               <div style={{ fontSize:16, fontWeight:800, color:'#7C3AED' }}>₹{qTotal.toLocaleString('en-IN')}</div>
                               <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
                                 {q.status === 'Converted' ? (
-                                  <span style={{ fontSize:12, fontWeight:700, color:'#16A34A' }}>✓ Converted to a gig</span>
+                                  <span style={{ fontSize:12, fontWeight:700, color:'#16A34A', display:'inline-flex', alignItems:'center', gap:3 }}><Check size={12} /> Converted to a gig</span>
                                 ) : (
                                   <>
                                     <button onClick={() => { setEditQuote(q); setQuoteModal(true); }}
@@ -5141,7 +5164,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
                     {/* Templates */}
                     <div style={{ background:`rgba(196,122,46,0.06)`, borderRadius:14, padding:'14px 16px', border:`1.5px solid rgba(196,122,46,0.18)` }}>
-                      <div style={{ fontSize:12, fontWeight:700, color:gold, marginBottom:10 }}>⚡ Quick Line Items — {serviceType || 'Common Services'}</div>
+                      <div style={{ fontSize:12, fontWeight:700, color:gold, marginBottom:10, display:'flex', alignItems:'center', gap:4 }}><Zap size={13} /> Quick Line Items — {serviceType || 'Common Services'}</div>
                       <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
                         {tplList.map((tpl, i) => (
                           <button key={i}
@@ -5179,7 +5202,7 @@ const [tab, setTab] = useState('home');
                               <input value={it.desc} onChange={e => setInvItem(i,'desc',e.target.value)} placeholder={`Item ${i+1}`} style={{ padding:'6px 8px', borderRadius:7, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', background:'#FFFCF5', width:'100%', boxSizing:'border-box' }} />
                               <input type="number" min="1" value={it.qty} onChange={e => setInvItem(i,'qty',e.target.value)} style={{ padding:'6px 4px', borderRadius:7, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', background:'#FFFCF5', width:'100%', boxSizing:'border-box', textAlign:'center' }} />
                               <input type="number" min="0" value={it.rate} onChange={e => setInvItem(i,'rate',e.target.value)} placeholder="0" style={{ padding:'6px 8px', borderRadius:7, border:'1.5px solid rgba(196,122,46,0.2)', fontFamily:font, fontSize:12.5, color:ink, outline:'none', background:'#FFFCF5', width:'100%', boxSizing:'border-box', textAlign:'right' }} />
-                              <button onClick={() => removeInvItem(i)} disabled={toolInvoice.items.length===1} style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:toolInvoice.items.length===1?'default':'pointer', fontSize:13, display:'flex', alignItems:'center', justifyContent:'center', opacity:toolInvoice.items.length===1?0.3:1 }}>×</button>
+                              <button onClick={() => removeInvItem(i)} disabled={toolInvoice.items.length===1} className="tap-target" style={{ width:22, height:22, borderRadius:5, border:'1px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', cursor:toolInvoice.items.length===1?'default':'pointer', display:'flex', alignItems:'center', justifyContent:'center', opacity:toolInvoice.items.length===1?0.3:1 }}><X size={13} /></button>
                             </div>
                           ))}
                         </div>
@@ -5209,7 +5232,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
                     {/* Pre-written terms preview */}
                     <div style={{ background:'rgba(14,165,233,0.05)', borderRadius:14, padding:'14px 16px', border:'1.5px solid rgba(14,165,233,0.18)' }}>
-                      <div style={{ fontSize:12, fontWeight:700, color:'#0284C7', marginBottom:8 }}>📄 Pre-written Terms Included</div>
+                      <div style={{ fontSize:12, fontWeight:700, color:'#0284C7', marginBottom:8, display:'flex', alignItems:'center', gap:4 }}><FileText size={13} /> Pre-written Terms Included</div>
                       <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
                         {['Payment & advance schedule','Cancellation & refund policy','One free reschedule clause','Equipment & setup responsibilities','Portfolio usage rights','Force majeure protection','Dispute resolution clause'].map((t,i) => (
                           <div key={i} style={{ display:'flex', alignItems:'center', gap:7, fontSize:12, color:'#0369A1' }}>
@@ -5262,7 +5285,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ fontSize:13, fontWeight:800, color:ink, marginBottom:10 }}>Quotes ({quotes.length})</div>
                 {quotes.length === 0 ? (
                   <div style={{ background:'#fff', borderRadius:18, padding:'40px 24px', textAlign:'center', border:'1px solid rgba(196,122,46,0.1)', marginBottom:24 }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>📋</div>
+                    <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><ClipboardList size={36} /></div>
                     <div style={{ fontSize:15, fontWeight:800, color:ink, marginBottom:6 }}>No quotes yet</div>
                     <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', marginBottom:16, maxWidth:320, margin:'0 auto 16px' }}>
                       Create estimates for clients before they confirm. A professional quote converts enquiries into bookings.
@@ -5317,7 +5340,7 @@ const [tab, setTab] = useState('home');
                               </button>
                             ))}
                             {q.status === 'Converted' ? (
-                              <span style={{ padding:'5px 12px', borderRadius:8, fontSize:12, fontWeight:700, color:'#16A34A' }}>✓ Converted to a gig</span>
+                              <span style={{ padding:'5px 12px', borderRadius:8, fontSize:12, fontWeight:700, color:'#16A34A', display:'inline-flex', alignItems:'center', gap:3 }}><Check size={12} /> Converted to a gig</span>
                             ) : (
                               <button onClick={() => convertQuoteToOrder(q)}
                                 style={{ padding:'5px 12px', borderRadius:8, border:'none', background:'#16A34A', color:'#fff', fontFamily:font, fontSize:12, fontWeight:700, cursor:'pointer' }}>
@@ -5329,8 +5352,8 @@ const [tab, setTab] = useState('home');
                               Edit
                             </button>}
                             {q.status !== 'Converted' && <button onClick={() => { if (window.confirm('Delete this quote?')) deleteQuote(q.id); }}
-                              style={{ padding:'5px 10px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer' }}>
-                              ×
+                              style={{ padding:'5px 10px', borderRadius:8, border:'1.5px solid rgba(220,38,38,0.2)', background:'transparent', color:'#DC2626', fontFamily:font, fontSize:12, fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center' }}>
+                              <X size={13} />
                             </button>}
                           </div>
                         </div>
@@ -5350,7 +5373,7 @@ const [tab, setTab] = useState('home');
                         <div key={inv.id} style={{ background:'#fff', borderRadius:12, border:'1px solid rgba(196,122,46,0.12)', padding:'11px 14px', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
                           <div style={{ flex:1, minWidth:120 }}>
                             <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{inv.clientName || 'Client'}</div>
-                            <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)' }}>{inv.gigType === 'booking' ? '🔷 Tendr booking' : '📋 Outside gig'}</div>
+                            <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', display:'flex', alignItems:'center', gap:3 }}>{inv.gigType === 'booking' ? <><Diamond size={10} /> Tendr booking</> : <><ClipboardList size={10} /> Outside gig</>}</div>
                           </div>
                           <div style={{ fontSize:14, fontWeight:800, color:ink }}>₹{Number(inv.total||0).toLocaleString('en-IN')}</div>
                           <select value={inv.status} onChange={(e) => setInvoiceStatus(inv.id, e.target.value)}
@@ -5394,7 +5417,7 @@ const [tab, setTab] = useState('home');
                         <div style={{ fontSize:14, fontWeight:800, color:ink }}>My Plan</div>
                         <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Tendr Business Dashboard</div>
                       </div>
-                      <span style={{ padding:'4px 13px', borderRadius:100, background:isPro?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.1)', color:isPro?'#16A34A':gold, fontSize:12, fontWeight:700 }}>{isPro ? 'Pro ✓' : 'Free'}</span>
+                      <span style={{ padding:'4px 13px', borderRadius:100, background:isPro?'rgba(22,163,74,0.1)':'rgba(196,122,46,0.1)', color:isPro?'#16A34A':gold, fontSize:12, fontWeight:700, display:'inline-flex', alignItems:'center', gap:3 }}>{isPro ? <>Pro <Check size={12} /></> : 'Free'}</span>
                     </div>
                     {!isPro && (
                       <div style={{ fontSize:12, color:'#6B3A1F', lineHeight:1.55, marginBottom:14, padding:'10px 12px', background:'rgba(196,122,46,0.05)', borderRadius:9, border:'1px solid rgba(196,122,46,0.12)' }}>
@@ -5427,7 +5450,7 @@ const [tab, setTab] = useState('home');
                     {/* No auto-renewal — each ₹399 payment is a one-time charge that buys
                         30 days, not a subscription, so there's nothing to "cancel". */}
                     {!isPro && <div style={{ textAlign:'center', fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginTop:6 }}>No auto-renewal · No hidden fees · Instant activation · Renew anytime it runs out</div>}
-                    {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center' }}>{paidDaysLeft(user)} day{paidDaysLeft(user) === 1 ? '' : 's'} left this month ✓</div>}
+                    {isPro && <div style={{ marginTop:6, fontSize:12, color:'#16A34A', fontWeight:600, textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center', gap:4 }}>{paidDaysLeft(user)} day{paidDaysLeft(user) === 1 ? '' : 's'} left this month <Check size={12} /></div>}
                   </div>
                 );
               })()}
@@ -5473,7 +5496,7 @@ const [tab, setTab] = useState('home');
                   <div style={{ textAlign:'center', flexShrink:0 }}>
                     <div style={{ fontSize:32, fontWeight:800, lineHeight:1 }}>{realRating.avg.toFixed(1)}</div>
                     <div style={{ display:'flex', gap:1, justifyContent:'center', margin:'4px 0 2px' }}>
-                      {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:12, color:s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
+                      {[1,2,3,4,5].map(s => <Star key={s} size={12} fill={s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)'} color={s<=Math.round(realRating.avg)?'#CCAB4A':'rgba(255,255,255,0.25)'} />)}
                     </div>
                   </div>
                   <div>
@@ -5488,7 +5511,7 @@ const [tab, setTab] = useState('home');
                 </div>
               ) : vendorReviews.length === 0 ? (
                 <div style={{ textAlign:'center', padding:'56px 24px', background:'#fff', borderRadius:18, border:'1.5px dashed rgba(196,122,46,0.18)' }}>
-                  <div style={{ fontSize:40, marginBottom:12 }}>⭐</div>
+                  <div style={{ marginBottom:12, display:'flex', justifyContent:'center' }}><Star size={40} /></div>
                   <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No reviews yet</div>
                   <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)', maxWidth:300, margin:'0 auto' }}>After completing a Tendr booking, customers can leave a review. Share your profile to get more bookings.</div>
                   <button onClick={() => setTab('about')} style={{ marginTop:16, padding:'9px 20px', borderRadius:10, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontFamily:font, fontSize:13, fontWeight:700, cursor:'pointer' }}>View My Profile →</button>
@@ -5505,7 +5528,7 @@ const [tab, setTab] = useState('home');
                         <div style={{ textAlign:'center', flexShrink:0 }}>
                           <div style={{ fontSize:44, fontWeight:800, lineHeight:1 }}>{avg.toFixed(1)}</div>
                           <div style={{ display:'flex', gap:2, justifyContent:'center', margin:'6px 0 2px' }}>
-                            {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:14, color:s<=Math.round(avg)?'#CCAB4A':'rgba(255,255,255,0.25)' }}>★</span>)}
+                            {[1,2,3,4,5].map(s => <Star key={s} size={14} fill={s<=Math.round(avg)?'#CCAB4A':'rgba(255,255,255,0.25)'} color={s<=Math.round(avg)?'#CCAB4A':'rgba(255,255,255,0.25)'} />)}
                           </div>
                           <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)' }}>{vendorReviews.length} review{vendorReviews.length!==1?'s':''}</div>
                         </div>
@@ -5513,7 +5536,7 @@ const [tab, setTab] = useState('home');
                           {dist.map(({ n, count }) => (
                             <div key={n} style={{ display:'flex', alignItems:'center', gap:8 }}>
                               <span style={{ fontSize:11, color:'rgba(255,255,255,0.5)', width:12, textAlign:'right' }}>{n}</span>
-                              <span style={{ fontSize:11, color:'#CCAB4A' }}>★</span>
+                              <Star size={11} fill="#CCAB4A" color="#CCAB4A" />
                               <div style={{ flex:1, height:5, background:'rgba(255,255,255,0.1)', borderRadius:100, overflow:'hidden' }}>
                                 <div style={{ height:'100%', width:vendorReviews.length>0?`${(count/vendorReviews.length)*100}%`:'0%', background:'#CCAB4A', borderRadius:100 }} />
                               </div>
@@ -5535,7 +5558,7 @@ const [tab, setTab] = useState('home');
                           <div style={{ flex:1, minWidth:0 }}>
                             <div style={{ fontSize:13.5, fontWeight:700, color:ink }}>{r.consumerName||'Customer'}</div>
                             <div style={{ display:'flex', gap:2, margin:'3px 0' }}>
-                              {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize:13, color:s<=(r.averageRating ?? r.ratings?.overall ?? 0)?'#CCAB4A':'#D1C5BB' }}>★</span>)}
+                              {[1,2,3,4,5].map(s => <Star key={s} size={13} fill={s<=(r.averageRating ?? r.ratings?.overall ?? 0)?'#CCAB4A':'#D1C5BB'} color={s<=(r.averageRating ?? r.ratings?.overall ?? 0)?'#CCAB4A':'#D1C5BB'} />)}
                               <span style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', marginLeft:6 }}>{r.date||r.createdAt ? new Date(r.date||r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''}</span>
                             </div>
                           </div>
@@ -5657,23 +5680,23 @@ const [tab, setTab] = useState('home');
             if (responseTime?.available && responseTime.platformAvgResponseMinutes != null) {
               const mine = responseTime.avgResponseMinutes, plat = responseTime.platformAvgResponseMinutes;
               const fmt = (m) => m < 60 ? `${m}m` : `${(m/60).toFixed(1)}h`;
-              if (mine > plat * 1.3) tips.push({ icon:'⏱️', tone:'warn', text:`Your response time (${fmt(mine)}) is slower than the platform average (${fmt(plat)}) — faster replies correlate with more bookings.` });
-              else if (mine < plat * 0.7) tips.push({ icon:'⚡', tone:'good', text:`You respond faster than most vendors (${fmt(mine)} vs ${fmt(plat)} average) — keep it up.` });
+              if (mine > plat * 1.3) tips.push({ icon:<Clock size={15} />, tone:'warn', text:`Your response time (${fmt(mine)}) is slower than the platform average (${fmt(plat)}) — faster replies correlate with more bookings.` });
+              else if (mine < plat * 0.7) tips.push({ icon:<Zap size={15} />, tone:'good', text:`You respond faster than most vendors (${fmt(mine)} vs ${fmt(plat)} average) — keep it up.` });
             }
-            if (totalGigs >= 5 && convRate < 30) tips.push({ icon:'📉', tone:'warn', text:`Your conversion rate (${convRate}%) is on the lower side — review your pricing, response time, or portfolio.` });
-            if (totalRevenue - totalCollected > 0 && collectionRate < 50) tips.push({ icon:'💸', tone:'warn', text:`₹${(totalRevenue-totalCollected).toLocaleString('en-IN')} is still outstanding from past gigs — worth following up on pending payments.` });
+            if (totalGigs >= 5 && convRate < 30) tips.push({ icon:<TrendingDown size={15} />, tone:'warn', text:`Your conversion rate (${convRate}%) is on the lower side — review your pricing, response time, or portfolio.` });
+            if (totalRevenue - totalCollected > 0 && collectionRate < 50) tips.push({ icon:<Banknote size={15} />, tone:'warn', text:`₹${(totalRevenue-totalCollected).toLocaleString('en-IN')} is still outstanding from past gigs — worth following up on pending payments.` });
             if (pricingInsights?.available && pricingInsights.yourPercentile != null) {
-              if (pricingInsights.yourPercentile < 20) tips.push({ icon:'🔻', tone:'warn', text:`Your price is in the bottom 20% for your category — you may be underpricing compared to the market.` });
-              else if (pricingInsights.yourPercentile > 80) tips.push({ icon:'🔺', tone:'info', text:`Your price is in the top 20% for your category — make sure your portfolio and reviews back up the premium.` });
+              if (pricingInsights.yourPercentile < 20) tips.push({ icon:<ArrowDownRight size={15} />, tone:'warn', text:`Your price is in the bottom 20% for your category — you may be underpricing compared to the market.` });
+              else if (pricingInsights.yourPercentile > 80) tips.push({ icon:<ArrowUpRight size={15} />, tone:'info', text:`Your price is in the top 20% for your category — make sure your portfolio and reviews back up the premium.` });
             }
             if (topTypes.length && totalGigs >= 5) {
               const [topType, topCount] = topTypes[0];
               const share = Math.round((topCount/totalGigs)*100);
-              if (share >= 60) tips.push({ icon:'🎯', tone:'info', text:`${share}% of your business is ${topType} events — consider either doubling down on that niche or diversifying.` });
+              if (share >= 60) tips.push({ icon:<Target size={15} />, tone:'info', text:`${share}% of your business is ${topType} events — consider either doubling down on that niche or diversifying.` });
             }
             if (pricingInsights?.categoryConversion && totalGigs >= 5) {
               const catPct = Math.round(pricingInsights.categoryConversion.conversionRate*100);
-              if (convRate < catPct - 15) tips.push({ icon:'📊', tone:'warn', text:`Your conversion (${convRate}%) is well below the ${catPct}% of ${serviceType} chats that end up paid site-wide — worth checking your pricing or response time against the rest of this tab.` });
+              if (convRate < catPct - 15) tips.push({ icon:<BarChart3 size={15} />, tone:'warn', text:`Your conversion (${convRate}%) is well below the ${catPct}% of ${serviceType} chats that end up paid site-wide — worth checking your pricing or response time against the rest of this tab.` });
             }
 
             const statCard = (label, value, sub, color='#C47A2E') => (
@@ -5697,7 +5720,7 @@ const [tab, setTab] = useState('home');
                         background: t.tone==='warn' ? 'rgba(220,38,38,0.06)' : t.tone==='good' ? 'rgba(22,163,74,0.06)' : 'rgba(196,122,46,0.06)',
                         border: `1.5px solid ${t.tone==='warn' ? 'rgba(220,38,38,0.18)' : t.tone==='good' ? 'rgba(22,163,74,0.18)' : 'rgba(196,122,46,0.18)'}`,
                       }}>
-                        <span style={{ fontSize:16, flexShrink:0 }}>{t.icon}</span>
+                        <span style={{ flexShrink:0, display:'flex' }}>{t.icon}</span>
                         <span style={{ fontSize:12.5, color:ink, lineHeight:1.5, fontWeight:600 }}>{t.text}</span>
                       </div>
                     ))}
@@ -5731,7 +5754,7 @@ const [tab, setTab] = useState('home');
                     more vendors list pricing and more orders get logged, by anyone. */}
                 {pricingInsights && !pricingInsights.available && !pricingInsights.hasOwnPricing && (
                   <div style={{ background:'rgba(196,122,46,0.06)', borderRadius:18, padding:'18px 20px', border:'1.5px dashed rgba(196,122,46,0.3)' }}>
-                    <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:6 }}>💰 Add your pricing</div>
+                    <div style={{ fontSize:14, fontWeight:800, color:ink, marginBottom:6, display:'flex', alignItems:'center', gap:5 }}><IndianRupee size={14} /> Add your pricing</div>
                     <div style={{ fontSize:12.5, color:'rgba(107, 58, 31, 0.7)', marginBottom:12, lineHeight:1.5 }}>Tell us what you typically charge to see how it compares to the market — and help other vendors see real numbers too. This also shows as a package on your public profile.</div>
                     <div style={{ display:'flex', gap:8 }}>
                       <input type="number" min="0" value={quickPriceInput} onChange={e => setQuickPriceInput(e.target.value)}
@@ -5866,7 +5889,7 @@ const [tab, setTab] = useState('home');
                     <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
                       {topSrcs.map(([src, count]) => (
                         <div key={src} style={{ display:'flex', alignItems:'center', gap:6, padding:'7px 14px', borderRadius:100, background:'rgba(196,122,46,0.06)', border:'1.5px solid rgba(196,122,46,0.14)' }}>
-                          <span style={{ fontSize:14 }}>{SOURCE_EMOJI[src] || '📋'}</span>
+                          <span style={{ display:'flex' }}>{SOURCE_EMOJI[src] || <ClipboardList size={14} />}</span>
                           <span style={{ fontSize:12, fontWeight:700, color:ink }}>{src}</span>
                           <span style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', fontVariantNumeric:'tabular-nums' }}>{count}</span>
                         </div>
@@ -5877,7 +5900,7 @@ const [tab, setTab] = useState('home');
 
                 {totalGigs === 0 && (
                   <div style={{ textAlign:'center', padding:'48px 24px', background:'#fff', borderRadius:18, border:'1px solid rgba(196,122,46,0.1)' }}>
-                    <div style={{ fontSize:36, marginBottom:10 }}>📊</div>
+                    <div style={{ marginBottom:10, display:'flex', justifyContent:'center' }}><BarChart3 size={36} /></div>
                     <div style={{ fontSize:15, fontWeight:700, color:ink, marginBottom:6 }}>No data yet</div>
                     <div style={{ fontSize:13, color:'rgba(107, 58, 31, 0.7)' }}>Log your first gig in the Work tab to start seeing insights.</div>
                   </div>
@@ -6007,13 +6030,13 @@ const [tab, setTab] = useState('home');
       )}
 
       {/* Toast */}
-      {toast && <div style={{ position:'fixed', top:16, right:16, zIndex:9999, padding:'12px 20px', borderRadius:12, background:toast.ok?'#166534':'#991B1B', color:'#fff', fontSize:14, fontWeight:600, boxShadow:'0 4px 20px rgba(0,0,0,0.2)' }}>{toast.ok?'✓':'✕'} {toast.msg}</div>}
+      {toast && <div style={{ position:'fixed', top:16, right:16, zIndex:9999, padding:'12px 20px', borderRadius:12, background:toast.ok?'#166534':'#991B1B', color:'#fff', fontSize:14, fontWeight:600, boxShadow:'0 4px 20px rgba(0,0,0,0.2)', display:'flex', alignItems:'center', gap:6 }}>{toast.ok?<Check size={14} />:<X size={14} />} {toast.msg}</div>}
 
       {/* Dispute Modal */}
       {disputeModal && (
         <div style={{ position:'fixed', inset:0, background:'rgba(28,10,4,0.6)', zIndex:2000, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={e => { if (e.target===e.currentTarget) setDisputeModal(null); }}>
           <div style={{ background:'#fff', borderRadius:20, padding:'24px 22px', width:'100%', maxWidth:420, boxShadow:'0 20px 60px rgba(28,10,4,0.25)' }}>
-            <div style={{ fontSize:16, fontWeight:800, color:'#DC2626', marginBottom:4 }}>⚑ Raise a Dispute</div>
+            <div style={{ fontSize:16, fontWeight:800, color:'#DC2626', marginBottom:4, display:'flex', alignItems:'center', gap:6 }}><Flag size={15} /> Raise a Dispute</div>
             <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>Booking: {disputeModal.customerName||'Customer'} · {disputeModal.eventType||''}</div>
             <div style={{ marginBottom:12 }}>
               <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>Reason</label>
@@ -6075,7 +6098,7 @@ const [tab, setTab] = useState('home');
           <div style={{ width:'100%', maxWidth:420, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
             <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}>Add Video / Demo Link</div>
-              <button onClick={() => setMediaModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+              <button onClick={() => setMediaModal(false)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
               <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', lineHeight:1.5 }}>
@@ -6131,7 +6154,7 @@ const [tab, setTab] = useState('home');
                 <div style={{ fontSize:16, fontWeight:800, color:ink }}>Request Payment</div>
                 <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{payReqModal.order?.clientName} · ₹{payReqModal.pendingAmt?.toLocaleString('en-IN')} pending</div>
               </div>
-              <button onClick={() => setPayReqModal(null)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+              <button onClick={() => setPayReqModal(null)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
               <div>
@@ -6235,7 +6258,7 @@ const [tab, setTab] = useState('home');
           <div style={{ width:'100%', maxWidth:440, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
             <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}><span style={{ marginRight:6 }}>{typeConfig.invEmoji}</span>Add {typeConfig.invLabel} Item</div>
-              <button onClick={() => setInvModal(false)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+              <button onClick={() => setInvModal(false)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ padding:'16px 22px 20px', display:'flex', flexDirection:'column', gap:12 }}>
               {(() => {

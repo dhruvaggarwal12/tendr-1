@@ -9,6 +9,10 @@ import {
   OCCASIONS, RECIPIENTS, INTERESTS, CATALOG_ITEMS, CATALOG_CATS,
   COLLECTIONS, BULK_COLLECTIONS, suggestHampers, fmt,
 } from "../../data/giftingData";
+import {
+  Bot, ShoppingBag, Palette, Package, ShoppingBasket, Cake, Gem, Briefcase,
+  Flame, Home as HomeIcon, Flower2, Plane, HandHeart, Heart, Gift,
+} from "lucide-react";
 
 const font = "'Outfit', 'Inter', sans-serif";
 const GOLD = "#C47A2E";
@@ -116,9 +120,9 @@ function HomeView({ setView, setBulk }) {
   const navigate = useNavigate();
 
   const FLOWS = [
-    { id: "ai",          emoji: "🤖", label: "AI Creates My Gift",   sub: "Tell us who & why — we suggest the perfect hamper", badge: "Smart Pick", badgeColor: "#7C3AED" },
-    { id: "collections", emoji: "🛍️", label: "Browse Collections",    sub: "12+ curated hampers for every occasion" },
-    { id: "builder",     emoji: "🎨", label: "Build From Scratch",    sub: "Pick items one by one and we'll box it beautifully" },
+    { id: "ai",          emoji: <Bot size={24} />,        label: "AI Creates My Gift",   sub: "Tell us who & why — we suggest the perfect hamper", badge: "Smart Pick", badgeColor: "#7C3AED" },
+    { id: "collections", emoji: <ShoppingBag size={24} />, label: "Browse Collections",    sub: "12+ curated hampers for every occasion" },
+    { id: "builder",     emoji: <Palette size={24} />,     label: "Build From Scratch",    sub: "Pick items one by one and we'll box it beautifully" },
   ];
 
   const HOW = [
@@ -210,7 +214,7 @@ function HomeView({ setView, setBulk }) {
           onMouseLeave={e => e.currentTarget.style.opacity = "1"}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ fontSize: 28, flexShrink: 0 }}>📦</div>
+            <div style={{ color: "#CCAB4A", flexShrink: 0, display: "flex" }}><Package size={28} /></div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14, fontWeight: 800, color: "#CCAB4A", marginBottom: 4 }}>
                 Bulk Return Gifts
@@ -337,7 +341,7 @@ function AIView({ setView, onSubmit }) {
         <BackBtn onClick={() => setStep(4)} />
         <div style={{ marginBottom: 20, marginTop: 12 }}>
           <div style={{ fontSize: 20, fontWeight: 900, color: DARK, fontFamily: font }}>
-            🤖 AI's Top Picks For You
+            <Bot size={18} style={{ verticalAlign: "-4px" }} /> AI's Top Picks For You
           </div>
           <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginTop: 4 }}>
             Based on: {OCCASIONS.find(o => o.id === form.occasion)?.label} ·
@@ -365,7 +369,7 @@ function AIView({ setView, onSubmit }) {
           border: "1.5px solid rgba(196,122,46,0.4)", background: "transparent",
           color: GOLD, fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font,
           display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-        }}>🧺 Build your own — pick a tokri &amp; fill it yourself</button>
+        }}><ShoppingBasket size={16} /> Build your own — pick a tokri &amp; fill it yourself</button>
       </div>
     );
   }
@@ -483,7 +487,7 @@ function AIView({ setView, onSubmit }) {
             fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font,
             boxShadow: "0 4px 18px rgba(196,122,46,0.35)",
           }}>
-            🤖 Show My Suggestions →
+            <Bot size={16} style={{ verticalAlign: "-3px" }} /> Show My Suggestions →
           </button>
         )}
       </div>
@@ -499,15 +503,15 @@ function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
 
   const occasionFilters = [
     { id: "all", label: "All" },
-    { id: "birthday", label: "🎂 Birthday" },
-    { id: "anniversary", label: "💍 Anniversary" },
-    { id: "corporate", label: "💼 Corporate" },
-    { id: "festival", label: "🪔 Festival" },
-    { id: "housewarming", label: "🏠 Housewarming" },
-    { id: "wellness", label: "🧘 Wellness" },
-    { id: "farewell", label: "✈️ Farewell" },
-    { id: "thank_you", label: "🙏 Thank You" },
-    { id: "just_because", label: "💛 Just Because" },
+    { id: "birthday", label: <><Cake size={13} style={{ verticalAlign: "-2px" }} /> Birthday</> },
+    { id: "anniversary", label: <><Gem size={13} style={{ verticalAlign: "-2px" }} /> Anniversary</> },
+    { id: "corporate", label: <><Briefcase size={13} style={{ verticalAlign: "-2px" }} /> Corporate</> },
+    { id: "festival", label: <><Flame size={13} style={{ verticalAlign: "-2px" }} /> Festival</> },
+    { id: "housewarming", label: <><HomeIcon size={13} style={{ verticalAlign: "-2px" }} /> Housewarming</> },
+    { id: "wellness", label: <><Flower2 size={13} style={{ verticalAlign: "-2px" }} /> Wellness</> },
+    { id: "farewell", label: <><Plane size={13} style={{ verticalAlign: "-2px" }} /> Farewell</> },
+    { id: "thank_you", label: <><HandHeart size={13} style={{ verticalAlign: "-2px" }} /> Thank You</> },
+    { id: "just_because", label: <><Heart size={13} style={{ verticalAlign: "-2px" }} /> Just Because</> },
   ];
 
   const filtered = COLLECTIONS.filter(c =>
@@ -531,8 +535,8 @@ function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
         <BackBtn onClick={() => setView("home")} />
         <div style={{ display: "flex", gap: 0, marginTop: 14, background: "rgba(196,122,46,0.08)", borderRadius: 14, padding: 4 }}>
           {[
-            { label: "🎁 Single Hamper", val: false },
-            { label: "📦 Bulk Return Gifts", val: true },
+            { label: <><Gift size={13} style={{ verticalAlign: "-2px" }} /> Single Hamper</>, val: false },
+            { label: <><Package size={13} style={{ verticalAlign: "-2px" }} /> Bulk Return Gifts</>, val: true },
           ].map(t => (
             <button key={String(t.val)} onClick={() => setBulk(t.val)} style={{
               flex: 1, padding: "10px", borderRadius: 11, border: "none",
@@ -664,7 +668,7 @@ function BuilderView({ setView, onSubmit }) {
     <div style={{ padding: "0 0 120px" }}>
       <div style={{ padding: "0 16px", maxWidth: 560, margin: "0 auto 12px" }}>
         <BackBtn onClick={() => setView("home")} />
-        <div style={{ fontSize: 20, fontWeight: 900, color: DARK, fontFamily: font, marginTop: 10 }}>🎨 Build Your Hamper</div>
+        <div style={{ fontSize: 20, fontWeight: 900, color: DARK, fontFamily: font, marginTop: 10 }}><Palette size={18} style={{ verticalAlign: "-3px" }} /> Build Your Hamper</div>
         <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginTop: 4 }}>Pick items, we box them beautifully</div>
       </div>
 
@@ -693,13 +697,13 @@ function BuilderView({ setView, onSubmit }) {
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4 }}>
                 {qty > 0 ? (
                   <>
-                    <button onClick={() => removeItem(item.id)} style={{
+                    <button className="tap-target" onClick={() => removeItem(item.id)} style={{
                       width: 28, height: 28, borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.35)",
                       background: "#fff", color: GOLD, fontSize: 16, cursor: "pointer", fontFamily: font, fontWeight: 800,
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>−</button>
                     <span style={{ fontSize: 14, fontWeight: 800, color: DARK, fontFamily: font, minWidth: 16, textAlign: "center" }}>{qty}</span>
-                    <button onClick={() => addItem(item)} style={{
+                    <button className="tap-target" onClick={() => addItem(item)} style={{
                       width: 28, height: 28, borderRadius: 8, border: "none",
                       background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff",
                       fontSize: 16, cursor: "pointer", fontFamily: font, fontWeight: 800,
@@ -841,9 +845,9 @@ export default function GiftingHub() {
         }}>
           <div style={{ maxWidth: 560, margin: "0 auto", display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: DARK }}>
-              {view === "ai"          && "🤖 AI Gift Suggester"}
-              {view === "collections" && (isBulk ? "📦 Bulk Return Gifts" : "🛍️ Browse Collections")}
-              {view === "builder"     && "🎨 Build From Scratch"}
+              {view === "ai"          && <><Bot size={15} style={{ verticalAlign: "-3px" }} /> AI Gift Suggester</>}
+              {view === "collections" && (isBulk ? <><Package size={15} style={{ verticalAlign: "-3px" }} /> Bulk Return Gifts</> : <><ShoppingBag size={15} style={{ verticalAlign: "-3px" }} /> Browse Collections</>)}
+              {view === "builder"     && <><Palette size={15} style={{ verticalAlign: "-3px" }} /> Build From Scratch</>}
             </div>
             <button onClick={() => setView("home")} style={{
               marginLeft: "auto", fontSize: 11, color: "rgba(107, 58, 31, 0.7)",

@@ -390,7 +390,7 @@ export function useShortlistFloat() {
                 <div style={{ fontSize: 16, fontWeight: 800, color: INK }}>Your Shortlist</div>
                 <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{totalCount} vendor{totalCount !== 1 ? "s" : ""} across {categories.length} categor{categories.length !== 1 ? "ies" : "y"}</div>
               </div>
-              <button onClick={() => setPanelOpen(false)} style={{ ...btnBase, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>✕</button>
+              <button className="tap-target" onClick={() => setPanelOpen(false)} style={{ ...btnBase, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>✕</button>
             </div>
 
             {/* Vendor list */}
@@ -415,7 +415,7 @@ export function useShortlistFloat() {
                           </div>
                         )}
                       </div>
-                      <button onClick={() => handleRemove(cat, v._id)} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
+                      <button className="tap-target" onClick={() => handleRemove(cat, v._id)} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
                     </div>
                   ))}
                 </div>

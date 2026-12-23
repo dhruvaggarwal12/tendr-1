@@ -475,12 +475,12 @@ export default function CommunityWall() {
             Real experiences, polls, creative ideas, and honest lessons — shared by people who celebrate with Tendr.
           </p>
           <button
-            className="cw-h-3"
+            className="cw-h-3 btn-primary btn-pill"
             onClick={() => {
               if (isStandalone || isLoggedIn) { setFormOpen(v => !v); return; }
               navigate("/login");
             }}
-            style={{ padding: "13px 32px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 6px 24px rgba(196,122,46,0.4)" }}>
+            style={{ padding: "13px 32px", fontSize: 14, fontFamily: font, boxShadow: "0 6px 24px rgba(196,122,46,0.4)" }}>
             {formOpen ? "Close Form" : "+ Share Your Story"}
           </button>
           {!isLoggedIn && !isStandalone && (
@@ -639,7 +639,7 @@ export default function CommunityWall() {
             )}
 
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-              <button type="submit" disabled={uploadingImages} style={{ padding: "11px 28px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 800, cursor: uploadingImages ? "wait" : "pointer", fontFamily: font, opacity: uploadingImages ? 0.7 : 1 }}>
+              <button type="submit" disabled={uploadingImages} className="btn-primary btn-pill" style={{ padding: "11px 28px", fontSize: 13, fontFamily: font, cursor: uploadingImages ? "wait" : "pointer", opacity: uploadingImages ? 0.7 : 1 }}>
                 Post to Wall
               </button>
               <button type="button" onClick={() => setFormOpen(false)} style={{ padding: "11px 20px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
@@ -813,7 +813,8 @@ export default function CommunityWall() {
                           <button
                             onClick={() => handlePollSubmit(postId)}
                             disabled={pollSubmitting[postId]}
-                            style={{ marginTop: 8, padding: "9px 22px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: pollSubmitting[postId] ? "wait" : "pointer", fontFamily: font, boxShadow: "0 3px 12px rgba(196,122,46,0.3)", opacity: pollSubmitting[postId] ? 0.7 : 1 }}>
+                            className="btn-primary btn-pill"
+                            style={{ marginTop: 8, padding: "9px 22px", fontSize: 12, fontFamily: font, boxShadow: "0 3px 12px rgba(196,122,46,0.3)", cursor: pollSubmitting[postId] ? "wait" : "pointer", opacity: pollSubmitting[postId] ? 0.7 : 1 }}>
                             {pollSubmitting[postId] ? "Submitting…" : "Submit Vote ✓"}
                           </button>
                         )}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useInstallPrompt } from "../../hooks/useInstallPrompt";
-import { Paperclip, X as XIcon, Image as ImageIcon, CheckCircle2 } from "lucide-react";
+import { Paperclip, X as XIcon, Image as ImageIcon, CheckCircle2, Lock, Smartphone, Hourglass, MessageCircle, Check, FileText } from "lucide-react";
 import { getBotFlow, buildSummaryMessage } from "../../utils/chatbot";
 import { useSelector, useDispatch } from "react-redux";
 import { io } from "socket.io-client";
@@ -521,7 +521,7 @@ const Chat = () => {
                   color: done ? "#15803d" : active ? "#C47A2E" : "#bbb",
                   padding: "2px 0",
                 }}>
-                  {done ? "✓ " : ""}{label}
+                  {done ? <><CheckCircle2 size={12} style={{ verticalAlign: "-2px" }} /> </> : ""}{label}
                 </span>
                 {i < arr.length - 1 && <span style={{ color: "rgba(196,122,46,0.3)", fontSize: 10 }}>›</span>}
               </div>
@@ -816,8 +816,8 @@ const Chat = () => {
                     if (doc) {
                       return (
                         <div style={{ background: "rgba(196,122,46,0.08)", border: "1.5px solid rgba(196,122,46,0.3)", borderRadius: 12, padding: "12px 14px", minWidth: 180 }}>
-                          <div style={{ fontSize: 10.5, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
-                            📄 {doc.kind?.charAt(0).toUpperCase() + doc.kind?.slice(1)}
+                          <div style={{ fontSize: 10.5, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4, display: "flex", alignItems: "center", gap: 4 }}>
+                            <FileText size={11} /> {doc.kind?.charAt(0).toUpperCase() + doc.kind?.slice(1)}
                           </div>
                           <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E", marginBottom: 8 }}>{doc.label}</div>
                           {doc.dataUri && (
@@ -892,7 +892,7 @@ const Chat = () => {
                   ))}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,rgba(196,122,46,0.1),rgba(204,171,74,0.08))", border: "1.5px solid rgba(196,122,46,0.28)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
-                  <span style={{ fontSize: 22, flexShrink: 0 }}>📲</span>
+                  <span style={{ color: "#C47A2E", flexShrink: 0, display: "flex" }}><Smartphone size={22} /></span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", marginBottom: 2 }}>Install the Tendr App</div>
                     <div style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>Get notified the moment your vendor is confirmed.</div>
@@ -902,9 +902,9 @@ const Chat = () => {
                   </button>
                 </div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8 }}>What happens next</div>
-                {[{ icon: "⏳", text: "WhatsApp confirmation usually within 2–4 hrs" }, { icon: "💬", text: "Once approved, you can message the vendor directly" }, { icon: "✅", text: "Finalise and pay after chatting" }].map((s, i) => (
+                {[{ icon: <Hourglass size={14} />, text: "WhatsApp confirmation usually within 2–4 hrs" }, { icon: <MessageCircle size={14} />, text: "Once approved, you can message the vendor directly" }, { icon: <Check size={14} />, text: "Finalise and pay after chatting" }].map((s, i) => (
                   <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: i < 2 ? 6 : 0 }}>
-                    <span style={{ fontSize: 14, flexShrink: 0 }}>{s.icon}</span>
+                    <span style={{ flexShrink: 0, display: "flex", color: "#6B3A1F" }}>{s.icon}</span>
                     <span style={{ fontSize: 12.5, color: "#6B3A1F", lineHeight: 1.5 }}>{s.text}</span>
                   </div>
                 ))}
@@ -962,6 +962,7 @@ const Chat = () => {
                   <img src={att.url} alt={att.name} style={{ width: "100%", height: 72, objectFit: "cover", borderRadius: 10, border: "1px solid #f0e8dc" }} />
                   <button
                     type="button"
+                    className="tap-target"
                     onClick={() => removePendingAttachment(att.id)}
                     style={{ position: "absolute", top: -6, right: -6, width: 20, height: 20, borderRadius: "50%", background: "#1a1a1a", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                   >
@@ -1034,7 +1035,7 @@ const Chat = () => {
         {/* Locked banner — shown after payment, chat is read-only */}
         {chatLocked && vendorApproved ? (
           <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "10px 16px", background: "#f0fdf4", borderRadius: 12, border: "1.5px solid #bbf7d0" }}>
-            <span style={{ fontSize: 16 }}>🔒</span>
+            <Lock size={16} color="#15803d" />
             <span style={{ fontSize: 13, fontWeight: 600, color: "#15803d", fontFamily: "'Outfit', sans-serif" }}>
               Payment confirmed — this chat is now complete. Check your Upcoming tab for booking details.
             </span>
@@ -1068,7 +1069,7 @@ const Chat = () => {
                 opacity: vendorApproved ? 1 : 0.5,
               }}
             >
-              <span style={{ fontSize: 17 }}>📌</span>
+              <Paperclip size={17} />
             </button>
 
             <input
@@ -1122,7 +1123,7 @@ const Chat = () => {
                 onClick={handleCloseChat}
                 style={{ flexShrink: 0, padding: "9px 14px", borderRadius: 100, border: "1.5px solid #fca5a5", background: "#fff5f5", color: "#c0392b", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", cursor: "pointer", whiteSpace: "nowrap" }}
               >
-                ✕ Close Chat
+                <XIcon size={12} style={{ verticalAlign: "-2px" }} /> Close Chat
               </button>
 
               {/* Chat Completed */}
@@ -1132,7 +1133,7 @@ const Chat = () => {
                 disabled={chatCompleted}
                 style={{ flexShrink: 0, padding: "9px 14px", borderRadius: 100, border: "none", background: chatCompleted ? "#f0fdf4" : "linear-gradient(135deg,#0369a1,#3b82f6)", color: chatCompleted ? "#15803d" : "#fff", fontSize: 12, fontWeight: 700, fontFamily: "'Outfit', sans-serif", cursor: chatCompleted ? "default" : "pointer", whiteSpace: "nowrap" }}
               >
-                {chatCompleted ? "Completed ✓" : "Chat Completed"}
+                {chatCompleted ? <>Completed <Check size={12} style={{ verticalAlign: "-1px" }} /></> : "Chat Completed"}
               </button>
 
               {/* Finalise Vendor — only enabled after Chat Completed */}
@@ -1143,7 +1144,7 @@ const Chat = () => {
                 title={!chatCompleted ? "Mark chat as completed first" : ""}
                 style={{ flexShrink: 0, padding: "10px 16px", borderRadius: 100, border: "none", background: !chatCompleted ? "#e5e7eb" : isThisVendorFinalised ? "linear-gradient(135deg,#15803d,#22c55e)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: !chatCompleted ? "#9ca3af" : "#fff", fontSize: 13, fontWeight: 700, fontFamily: "'Outfit', sans-serif", cursor: !chatCompleted ? "not-allowed" : "pointer", whiteSpace: "nowrap", boxShadow: chatCompleted ? "0 3px 10px rgba(196,122,46,0.3)" : "none", transition: "all 0.2s" }}
               >
-                {isThisVendorFinalised ? "Finalised ✓" : "Finalise Vendor"}
+                {isThisVendorFinalised ? <>Finalised <Check size={12} style={{ verticalAlign: "-1px" }} /></> : "Finalise Vendor"}
               </button>
             </div>
           )}
@@ -1176,6 +1177,7 @@ const Chat = () => {
                 </span>
               </h3>
               <button
+                className="tap-target"
                 onClick={() => setIsSelectedModalOpen(false)}
                 style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 14, color: "#555" }}
               >
@@ -1274,7 +1276,8 @@ function BotTextInput({ onSubmit }) {
       <button
         onClick={() => { if (val.trim()) onSubmit(val.trim()); }}
         disabled={!val.trim()}
-        style={{ padding: "10px 18px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: val.trim() ? "pointer" : "not-allowed", opacity: val.trim() ? 1 : 0.5, fontFamily: font, whiteSpace: "nowrap" }}
+        className="btn-primary btn-pill"
+        style={{ padding: "10px 18px", fontSize: 13, fontFamily: font, whiteSpace: "nowrap", cursor: val.trim() ? "pointer" : "not-allowed", opacity: val.trim() ? 1 : 0.5 }}
       >
         Send →
       </button>

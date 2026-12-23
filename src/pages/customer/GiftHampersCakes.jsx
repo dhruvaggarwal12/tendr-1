@@ -334,9 +334,9 @@ const GiftHampersCakes = () => {
           {/* CTAs */}
           <div style={{ display:"flex", gap:10, flexWrap:"wrap", position:"relative", zIndex:1 }}>
             <button
-              className="gh-btn-gold"
+              className="gh-btn-gold btn-primary btn-pill"
               onClick={() => setQuizOpen(true)}
-              style={{ display:"inline-flex", alignItems:"center", gap:8, background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", fontSize:13.5, fontWeight:700, padding:"12px 26px", borderRadius:100, border:"none", cursor:"pointer", fontFamily:font, boxShadow:"0 6px 22px rgba(196,122,46,0.42)", letterSpacing:"0.02em", transition:"box-shadow 0.18s,transform 0.12s" }}
+              style={{ display:"inline-flex", alignItems:"center", gap:8, fontSize:13.5, padding:"12px 26px", fontFamily:font, boxShadow:"0 6px 22px rgba(196,122,46,0.42)", letterSpacing:"0.02em", transition:"box-shadow 0.18s,transform 0.12s" }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
               Find Your Gift →
@@ -352,7 +352,8 @@ const GiftHampersCakes = () => {
               onClick={startCreateList}
               style={{ display:"inline-flex", alignItems:"center", gap:8, background:"rgba(255,248,236,0.07)", color:"rgba(255,248,236,0.78)", fontSize:13.5, fontWeight:600, padding:"12px 22px", borderRadius:100, border:"1px solid rgba(255,248,236,0.14)", cursor:"pointer", fontFamily:font, transition:"background 0.15s" }}
             >
-              🎁 Start a Shared List
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+              Start a Shared List
             </button>
           </div>
           {/* Meta */}
@@ -609,9 +610,9 @@ const GiftHampersCakes = () => {
         </p>
         <div style={{ display:"flex", gap:14, justifyContent:"center", flexWrap:"wrap" }}>
           <button
-            className="gh-btn-gold"
+            className="gh-btn-gold btn-primary btn-pill"
             onClick={goToChat}
-            style={{ display:"inline-flex", alignItems:"center", gap:8, background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", fontSize:14.5, fontWeight:700, padding:"15px 36px", borderRadius:100, border:"none", cursor:"pointer", fontFamily:font, boxShadow:"0 6px 24px rgba(196,122,46,0.42)", letterSpacing:"0.02em", transition:"box-shadow 0.18s,transform 0.12s" }}
+            style={{ display:"inline-flex", alignItems:"center", gap:8, fontSize:14.5, padding:"15px 36px", fontFamily:font, boxShadow:"0 6px 24px rgba(196,122,46,0.42)", letterSpacing:"0.02em", transition:"box-shadow 0.18s,transform 0.12s" }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Baat Karo →
@@ -655,6 +656,7 @@ const GiftHampersCakes = () => {
 
             {/* Close */}
             <button
+              className="tap-target"
               onClick={closePreview}
               style={{ position: "absolute", top: 12, right: 12, zIndex: 4, width: 34, height: 34, borderRadius: "50%", background: "rgba(255,248,236,0.1)", border: "1px solid rgba(255,248,236,0.1)", color: "#FFF8EC", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
             >
@@ -800,7 +802,7 @@ const GiftHampersCakes = () => {
             )}
 
             <div style={{ padding:"14px 20px", borderTop:"1px solid rgba(44,26,14,0.08)", flexShrink:0 }}>
-              <button onClick={goToChat} style={{ width:"100%", padding:"14px", borderRadius:100, border:"none", background:"linear-gradient(135deg,#C47A2E,#CCAB4A)", color:"#fff", fontSize:14, fontWeight:700, cursor:"pointer", fontFamily:font, display:"flex", alignItems:"center", justifyContent:"center", gap:8, boxShadow:"0 4px 20px rgba(196,122,46,0.38)" }}>
+              <button onClick={goToChat} className="btn-primary btn-pill" style={{ width:"100%", padding:"14px", fontSize:14, fontFamily:font, display:"flex", alignItems:"center", justifyContent:"center", gap:8, boxShadow:"0 4px 20px rgba(196,122,46,0.38)" }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Talk to Our Team{selectedPhotos.length > 0 ? ` · ${selectedPhotos.length} selected` : ""}
               </button>
@@ -829,7 +831,10 @@ const GiftHampersCakes = () => {
       {createListOpen && (
         <div onClick={() => setCreateListOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9500, background: "rgba(20,10,0,0.55)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }}>
           <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 380, background: "#FFFCF5", borderRadius: 20, padding: "26px 24px", boxShadow: "0 24px 70px rgba(0,0,0,0.4)" }}>
-            <div style={{ fontSize: 17, fontWeight: 900, color: "#2C1A0E", marginBottom: 6 }}>🎁 Start a Shared List</div>
+            <div style={{ fontSize: 17, fontWeight: 900, color: "#2C1A0E", marginBottom: 6, display: "flex", alignItems: "center", gap: 7 }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+              Start a Shared List
+            </div>
             <p style={{ fontSize: 12.5, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px", lineHeight: 1.5 }}>
               Give it a name, share the link, and anyone who opens it can add items. Only you can finalize and pay.
             </p>

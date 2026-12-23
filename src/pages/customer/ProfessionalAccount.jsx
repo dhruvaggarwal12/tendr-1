@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { activateProfessionalAccount } from "../../redux/authSlice";
+import { Calendar, Receipt, BarChart3 } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -134,12 +135,12 @@ export default function ProfessionalAccount() {
   // Not registered yet — two cards: start the application, and a preview of
   // what the dashboard it unlocks actually offers (and where it'll show up).
   const preview = DASHBOARD_PREVIEW[pro?.type] || DASHBOARD_PREVIEW.vendor;
-  const typeIcon = pro?.type === "coordinator" ? "🗓️" : "🧾";
+  const typeIcon = pro?.type === "coordinator" ? <Calendar size={36} /> : <Receipt size={36} />;
 
   return (
     <div style={{ ...wrap, flexDirection: "column" }}>
-      <div style={{ textAlign: "center", maxWidth: 480, marginBottom: 26 }}>
-        <div style={{ fontSize: 36, marginBottom: 14 }}>{typeIcon}</div>
+      <div style={{ textAlign: "center", maxWidth: 480, marginBottom: 26, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ marginBottom: 14 }}>{typeIcon}</div>
         <h1 style={{ fontSize: 19, fontWeight: 800, color: ink, margin: "0 0 8px" }}>
           You haven't completed your {info.noun} registration yet
         </h1>
@@ -150,7 +151,7 @@ export default function ProfessionalAccount() {
 
       <div className="pa-cards">
         <div className="pa-card">
-          <div className="pa-card-icon">{typeIcon}</div>
+          <div className="pa-card-icon" style={{ display: "flex", justifyContent: "center" }}>{typeIcon}</div>
           <h3 className="pa-card-title">{info.action}</h3>
           <p className="pa-card-desc">Tell us what you offer — categories, pricing and profile. Usually reviewed within 24–48 hours.</p>
           <button
@@ -164,7 +165,7 @@ export default function ProfessionalAccount() {
           </button>
         </div>
         <div className="pa-card pa-card-muted">
-          <div className="pa-card-icon">📊</div>
+          <div className="pa-card-icon" style={{ display: "flex", justifyContent: "center" }}><BarChart3 size={32} /></div>
           <h3 className="pa-card-title">{preview.title}</h3>
           <p className="pa-card-desc">{preview.desc}</p>
           <p className="pa-card-note">Opens right here, automatically, once you're approved</p>

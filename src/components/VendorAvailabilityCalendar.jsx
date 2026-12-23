@@ -110,6 +110,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
       {/* Month navigation */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
         <button
+          className="tap-target"
           onClick={prevMonth}
           style={{ width: 30, height: 30, borderRadius: 8, border: "1.5px solid rgba(0,0,0,0.1)", background: "#fff", cursor: "pointer", fontSize: 15, lineHeight: 1 }}
         >‹</button>
@@ -118,6 +119,7 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
           {loading && <span style={{ fontSize: 10, color: "#C47A2E", marginLeft: 8 }}>loading…</span>}
         </span>
         <button
+          className="tap-target"
           onClick={nextMonth}
           style={{ width: 30, height: 30, borderRadius: 8, border: "1.5px solid rgba(0,0,0,0.1)", background: "#fff", cursor: "pointer", fontSize: 15, lineHeight: 1 }}
         >›</button>

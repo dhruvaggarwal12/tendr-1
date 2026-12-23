@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Frown, Drama, ClipboardList, Star } from 'lucide-react';
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -33,7 +34,7 @@ export default function LinktreePage() {
 
   if (error || !info) return (
     <div style={{ minHeight: '100vh', background: '#FFFCF5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: font }}>
-      <div style={{ fontSize: 36, marginBottom: 12 }}>😔</div>
+      <div style={{ marginBottom: 12, color: '#2C1A0E' }}><Frown size={36} /></div>
       <div style={{ fontSize: 16, fontWeight: 700, color: '#2C1A0E' }}>Page not found</div>
       <Link to="/" style={{ marginTop: 14, color: '#C47A2E', fontWeight: 700, fontSize: 13, textDecoration: 'none' }}>← Back to Tendr</Link>
     </div>
@@ -50,7 +51,7 @@ export default function LinktreePage() {
         {/* Avatar */}
         {info.photo
           ? <img src={info.photo} alt={info.name} style={{ width: 88, height: 88, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 16px', border: `3px solid ${t.accent}`, boxShadow: `0 0 0 4px ${t.accent}22` }} />
-          : <div style={{ width: 88, height: 88, borderRadius: '50%', background: `${t.accent}22`, border: `3px solid ${t.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38, margin: '0 auto 16px' }}>🎭</div>
+          : <div style={{ width: 88, height: 88, borderRadius: '50%', background: `${t.accent}22`, border: `3px solid ${t.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: t.accent, margin: '0 auto 16px' }}><Drama size={38} /></div>
         }
 
         {/* Name / title / bio */}
@@ -97,14 +98,14 @@ export default function LinktreePage() {
           <Link
             to={`/vendor/${vendorId}?src=direct`}
             style={{ display: 'flex', alignItems: 'center', gap: 14, background: t.card, border: `1.5px solid ${t.accent}33`, borderRadius: 14, padding: '14px 18px', textDecoration: 'none', boxShadow: `0 2px 12px ${t.accent}14` }}>
-            <span style={{ fontSize: 22 }}>📋</span>
+            <span style={{ color: t.text, display: 'flex' }}><ClipboardList size={22} /></span>
             <span style={{ fontSize: 15, fontWeight: 700, color: t.text }}>View Full Profile &amp; Book</span>
             <span style={{ marginLeft: 'auto', fontSize: 16, color: t.accent, opacity: 0.6 }}>→</span>
           </Link>
           <Link
             to={`/vendor/${vendorId}`}
             style={{ display: 'flex', alignItems: 'center', gap: 14, background: `${t.accent}14`, border: `1.5px solid ${t.accent}22`, borderRadius: 14, padding: '14px 18px', textDecoration: 'none' }}>
-            <span style={{ fontSize: 22 }}>🌟</span>
+            <span style={{ color: t.accent, display: 'flex' }}><Star size={22} fill={t.accent} /></span>
             <span style={{ fontSize: 15, fontWeight: 700, color: t.text }}>Book via Tendr Platform</span>
             <span style={{ marginLeft: 'auto', fontSize: 16, color: t.accent, opacity: 0.6 }}>→</span>
           </Link>

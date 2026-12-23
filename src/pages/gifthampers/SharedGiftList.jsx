@@ -196,10 +196,10 @@ function ItemRow({ item, list, token, shareToken, onChanged }) {
       </div>
       {canEdit ? (
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <button disabled={busy} onClick={() => call("PATCH", `/${item._id}`, { quantity: Math.max(1, item.quantity - 1) })}
+          <button className="tap-target" disabled={busy} onClick={() => call("PATCH", `/${item._id}`, { quantity: Math.max(1, item.quantity - 1) })}
             style={{ width: 24, height: 24, borderRadius: 6, border: "1px solid rgba(196,122,46,0.25)", background: "#fff", color: GOLD, cursor: "pointer", fontSize: 14 }}>−</button>
           <span style={{ fontSize: 13, fontWeight: 700, color: INK, minWidth: 16, textAlign: "center" }}>{item.quantity}</span>
-          <button disabled={busy} onClick={() => call("PATCH", `/${item._id}`, { quantity: item.quantity + 1 })}
+          <button className="tap-target" disabled={busy} onClick={() => call("PATCH", `/${item._id}`, { quantity: item.quantity + 1 })}
             style={{ width: 24, height: 24, borderRadius: 6, border: "1px solid rgba(196,122,46,0.25)", background: "#fff", color: GOLD, cursor: "pointer", fontSize: 14 }}>+</button>
         </div>
       ) : (
@@ -207,7 +207,7 @@ function ItemRow({ item, list, token, shareToken, onChanged }) {
       )}
       <span style={{ fontSize: 13, fontWeight: 800, color: GOLD, width: 70, textAlign: "right" }}>₹{item.subtotal.toLocaleString("en-IN")}</span>
       {canEdit && (
-        <button disabled={busy} onClick={() => call("DELETE", `/${item._id}`)}
+        <button className="tap-target" disabled={busy} onClick={() => call("DELETE", `/${item._id}`)}
           style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 13, cursor: "pointer", flexShrink: 0 }}>✕</button>
       )}
     </div>

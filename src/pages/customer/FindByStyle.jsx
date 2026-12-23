@@ -7,6 +7,7 @@ import AuthModal from '../../components/AuthModal';
 import ToolHistoryPanel from '../../components/ToolHistoryPanel';
 import { useToolRunHistory } from '../../hooks/useToolRunHistory';
 import { useChatOverlay } from '../../context/ChatContext';
+import { X, MessageCircle } from 'lucide-react';
 
 const BASE = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -249,13 +250,13 @@ export default function FindByStyle() {
           <div style={{ marginBottom: 28 }}>
             <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', marginBottom: 14, maxHeight: 340, background: '#f5f0ea' }}>
               <img src={preview} alt="uploaded" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', display: 'block' }} />
-              <button onClick={reset} style={{
+              <button className="tap-target" onClick={reset} style={{
                 position: 'absolute', top: 10, right: 10,
                 width: 30, height: 30, borderRadius: '50%',
                 background: 'rgba(0,0,0,0.55)', border: 'none',
                 color: '#fff', fontSize: 14, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}>✕</button>
+              }}><X size={16} /></button>
             </div>
             <button
               onClick={handleSearch}
@@ -293,7 +294,8 @@ export default function FindByStyle() {
             </div>
             <button
               onClick={() => window.location.href = '/search?categories=Decorator'}
-              style={{ padding: '11px 24px', borderRadius: 100, border: 'none', background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: font }}
+              className="btn-primary btn-pill"
+              style={{ padding: '11px 24px', fontSize: 13, fontFamily: font }}
             >
               Browse Decorators →
             </button>
@@ -386,13 +388,13 @@ export default function FindByStyle() {
                 {allPhotos[safeIdx] && (
                   <img src={allPhotos[safeIdx]} alt={v.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 )}
-                <button onClick={() => setQuickViewVendor(null)}
-                  style={{ position: 'absolute', top: 12, right: 12, width: 34, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.55)', border: 'none', color: '#fff', fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+                <button className="tap-target" onClick={() => setQuickViewVendor(null)}
+                  style={{ position: 'absolute', top: 12, right: 12, width: 34, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.55)', border: 'none', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={17} /></button>
                 {allPhotos.length > 1 && (
                   <>
-                    <button onClick={() => setActivePhotoIdx(i => (i - 1 + allPhotos.length) % allPhotos.length)}
+                    <button className="tap-target" onClick={() => setActivePhotoIdx(i => (i - 1 + allPhotos.length) % allPhotos.length)}
                       style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)', width: 30, height: 30, borderRadius: '50%', background: 'rgba(0,0,0,0.5)', border: 'none', color: '#fff', fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
-                    <button onClick={() => setActivePhotoIdx(i => (i + 1) % allPhotos.length)}
+                    <button className="tap-target" onClick={() => setActivePhotoIdx(i => (i + 1) % allPhotos.length)}
                       style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', width: 30, height: 30, borderRadius: '50%', background: 'rgba(0,0,0,0.5)', border: 'none', color: '#fff', fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
                     <div style={{ position: 'absolute', bottom: 8, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 4 }}>
                       {allPhotos.slice(0, 6).map((_, i) => (
@@ -456,12 +458,13 @@ export default function FindByStyle() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <button
                     onClick={() => window.open(`/vendor/${v._id}`, '_blank')}
-                    style={{ width: '100%', padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: '#fff', fontSize: 15, fontWeight: 700, fontFamily: font, cursor: 'pointer', boxShadow: '0 4px 14px rgba(196,122,46,0.3)' }}
+                    className="btn-primary"
+                    style={{ width: '100%', padding: '13px', fontSize: 15, fontFamily: font, boxShadow: '0 4px 14px rgba(196,122,46,0.3)' }}
                   >View Full Profile →</button>
                   <button
                     onClick={() => handleChatClick(v)}
                     style={{ width: '100%', padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', color: '#C47A2E', fontSize: 14, fontWeight: 700, fontFamily: font, cursor: 'pointer' }}
-                  >{token ? '💬 Chat with Vendor' : 'Sign In to Chat'}</button>
+                  >{token ? <><MessageCircle size={14} style={{ verticalAlign: '-2px' }} /> Chat with Vendor</> : 'Sign In to Chat'}</button>
                 </div>
               </div>
             </div>

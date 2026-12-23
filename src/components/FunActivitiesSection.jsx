@@ -20,7 +20,7 @@ function ActivityModal({ activity, onClose, onAddToCart }) {
         <div style={{ position: "relative", height: isMob ? 180 : 240, borderRadius: isMob ? "18px 18px 0 0" : "22px 22px 0 0", overflow: "hidden", flexShrink: 0 }}>
           <img src={activity.image} alt={activity.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 60%, transparent 100%)", pointerEvents: "none" }} />
-          <button onClick={onClose} style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.45)", color: "#fff", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)" }}>×</button>
+          <button className="tap-target" onClick={onClose} style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.45)", color: "#fff", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)" }}>×</button>
           {/* Name + price overlay at bottom */}
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: isMob ? "12px 14px" : "16px 20px", display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 10 }}>
             <h2 style={{ fontSize: isMob ? 18 : 22, fontWeight: 900, color: "#fff", margin: 0, fontFamily: F, textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>{activity.name}</h2>
@@ -202,7 +202,7 @@ export default function FunActivitiesSection({ heading, subheading, activities =
             {activities.length > 3 && (
               <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 10 }}>
                 {["←", "→"].map((dir, i) => (
-                  <button key={dir} onClick={() => scroll(i === 0 ? -1 : 1)}
+                  <button key={dir} className="tap-target" onClick={() => scroll(i === 0 ? -1 : 1)}
                     style={{ width: 34, height: 34, borderRadius: "50%", border: `1.5px solid ${GOLD}30`, background: "#fff", color: GOLD, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F }}>
                     {dir}
                   </button>

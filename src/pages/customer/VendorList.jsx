@@ -18,6 +18,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { getVendors } from "../../apis/vendorApi";
 import CompareModal from "../../components/CompareModal";
+import { X, Sparkles, Palette, Image as ImageIcon, Download } from "lucide-react";
 import Footer from "../../components/Footer.jsx";
 import BasicSpeedDial from "../../components/BasicSpeedDial.jsx";
 import JourneyProgress from "../../components/JourneyProgress";
@@ -577,7 +578,7 @@ const VendorList = () => {
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 20px 10px" }}>
                           <span style={{ fontSize: 15, fontWeight: 800, color: "#2C1A0E" }}>Filters</span>
-                          <button onClick={() => setFiltersOpen(false)} style={{ background: "none", border: "none", fontSize: 20, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", padding: 0 }}>✕</button>
+                          <button onClick={() => setFiltersOpen(false)} style={{ background: "none", border: "none", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", padding: 0, display: "flex" }}><X size={20} /></button>
                         </div>
                       </div>
                       {/* Scrollable filter content */}
@@ -597,7 +598,8 @@ const VendorList = () => {
                       <div style={{ flexShrink: 0, padding: "12px 20px 16px", borderTop: "1.5px solid rgba(196,122,46,0.1)" }}>
                         <button
                           onClick={() => { handleSearch(); setSecondaryFilters(pendingSecondaryFilters); setFiltersOpen(false); }}
-                          style={{ width: "100%", padding: "13px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
+                          className="btn-primary"
+                          style={{ width: "100%", padding: "13px 0", fontSize: 14, fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
                         >
                           Apply Filters
                         </button>
@@ -623,7 +625,7 @@ const VendorList = () => {
             <div className="vendor-hint-strip" style={{ background: "linear-gradient(135deg,rgba(196,122,46,0.12),rgba(204,171,74,0.08))", border: "1.5px solid rgba(196,122,46,0.22)", borderRadius: 12, padding: "10px 14px", marginBottom: 12, fontFamily: "'Outfit', sans-serif" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-6-6 6 6 0 0 0-6 6 4.65 4.65 0 0 0 1.5 3.5c.75.76 1.23 1.52 1.41 2.5"/></svg><span style={{ fontSize: 12, color: "#7A4A1A", fontWeight: 700 }}>How to book:</span></span>
-                <button onClick={() => setShowHint(false)} style={{ background: "rgba(196,122,46,0.1)", border: "none", borderRadius: "50%", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", fontSize: 12, width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+                <button className="tap-target" onClick={() => setShowHint(false)} style={{ background: "rgba(196,122,46,0.1)", border: "none", borderRadius: "50%", color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={11} /></button>
               </div>
               <div style={{ display: "flex", gap: 5, overflowX: "auto", scrollbarWidth: "none" }}>
                 {[{ step: "1", label: "Quick View" }, { step: "→" }, { step: "2", label: "Request to Chat" }, { step: "→" }, { step: "3", label: "Finalise Vendor" }, { step: "→" }, { step: "4", label: "Review & Pay" }].map((item, i) =>
@@ -640,7 +642,7 @@ const VendorList = () => {
           {/* 20-sec tip popup */}
           {showTip && (
             <div style={{ position: "fixed", bottom: "calc(61px + env(safe-area-inset-bottom,0px))", left: "50%", transform: "translateX(-50%)", zIndex: 100010, background: "#FFFCF5", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(44,26,14,0.2)", border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: "'Outfit',sans-serif", maxWidth: 320, width: "90%" }}>
-              <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, lineHeight: 1 }}>✕</button>
+              <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", lineHeight: 1, display: "flex" }}><X size={14} /></button>
               {isNormalFlow ? (
                 <>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C47A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-6-6 6 6 0 0 0-6 6 4.65 4.65 0 0 0 1.5 3.5c.75.76 1.23 1.52 1.41 2.5"/></svg>Compare vendors side by side</div>
@@ -661,17 +663,17 @@ const VendorList = () => {
             <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
               {[
                 {
-                  key: "analyser", label: "AI Tool", title: "Decor Analyser", icon: "✨",
+                  key: "analyser", label: "AI Tool", title: "Decor Analyser", icon: <Sparkles size={11} />,
                   onClick: () => window.open("/decor-analyser", "_blank"),
                   bg: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.22)", labelColor: "#C47A2E", titleColor: "#2C1A0E",
                 },
                 {
-                  key: "style", label: "Find by Style", title: "Match my look", icon: "🎨",
+                  key: "style", label: "Find by Style", title: "Match my look", icon: <Palette size={11} />,
                   onClick: () => navigate("/find-by-style"),
                   bg: "linear-gradient(135deg,#1A0E06 0%,#2C1A0E 100%)", border: "1px solid rgba(204,171,74,0.2)", labelColor: "#CCAB4A", titleColor: "#FFF8EC",
                 },
                 {
-                  key: "gallery", label: "Browse", title: "See Gallery", icon: "🖼️",
+                  key: "gallery", label: "Browse", title: "See Gallery", icon: <ImageIcon size={11} />,
                   onClick: async () => {
                     setGalleryOpen(true);
                     if (galleryPhotos.length > 0) return;
@@ -687,7 +689,7 @@ const VendorList = () => {
               ].map(t => (
                 <button key={t.key} onClick={t.onClick}
                   style={{ flex: "1 1 160px", minWidth: 140, textAlign: "left", padding: "12px 14px", borderRadius: 12, background: t.bg, border: t.border, cursor: "pointer", fontFamily: font }}>
-                  <div style={{ fontSize: 9.5, fontWeight: 700, color: t.labelColor, textTransform: "uppercase", letterSpacing: "0.09em", marginBottom: 4 }}>{t.icon} {t.label}</div>
+                  <div style={{ fontSize: 9.5, fontWeight: 700, color: t.labelColor, textTransform: "uppercase", letterSpacing: "0.09em", marginBottom: 4, display: "flex", alignItems: "center", gap: 3 }}>{t.icon} {t.label}</div>
                   <div style={{ fontSize: 12.5, fontWeight: 700, color: t.titleColor, lineHeight: 1.3 }}>{t.title}</div>
                 </button>
               ))}
@@ -824,6 +826,7 @@ const VendorList = () => {
                 </span>
               </h3>
               <button
+                className="tap-target"
                 onClick={() => setIsSelectedModalOpen(false)}
                 style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 14, color: "#555" }}
               >
@@ -997,8 +1000,8 @@ const VendorList = () => {
             style={{ background: "#FFFCF5", borderRadius: 20, width: "min(92vw,900px)", maxHeight: "85vh", display: "flex", flexDirection: "column", fontFamily: font, boxShadow: "0 32px 80px rgba(0,0,0,0.3)", overflow: "hidden" }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.12)", flexShrink: 0 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>🖼 Decoration Gallery</h3>
-              <button onClick={() => setGalleryOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0, display: "flex", alignItems: "center", gap: 7 }}><ImageIcon size={16} /> Decoration Gallery</h3>
+              <button className="tap-target" onClick={() => setGalleryOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={16} /></button>
             </div>
             <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
               {galleryLoading ? (
@@ -1015,10 +1018,10 @@ const VendorList = () => {
                         download
                         target="_blank"
                         rel="noreferrer"
-                        style={{ position: "absolute", bottom: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, textDecoration: "none" }}
+                        style={{ position: "absolute", bottom: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none" }}
                         title="Download"
                         onClick={e => e.stopPropagation()}
-                      >⬇</a>
+                      ><Download size={14} /></a>
                     </div>
                   ))}
                 </div>

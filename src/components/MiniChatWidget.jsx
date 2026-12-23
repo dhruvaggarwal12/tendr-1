@@ -344,7 +344,8 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
         {!user?._id && (
           <button
             onClick={() => navigate("/login")}
-            style={{ width: "100%", padding: "10px 0", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.3)" }}
+            className="btn-primary btn-pill"
+            style={{ width: "100%", padding: "10px 0", fontSize: 13, fontFamily: font, boxShadow: "0 2px 8px rgba(196,122,46,0.3)" }}
           >
             Sign In to Chat
           </button>
@@ -365,6 +366,7 @@ export default function MiniChatWidget({ onClose, conversationId: existingConvoI
           <button
             onClick={() => sendMessage(input)}
             disabled={!input.trim() || !chatReady}
+            className="tap-target"
             style={{ width: 34, height: 34, borderRadius: "50%", border: "none", background: input.trim() && chatReady ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#e5e7eb", color: "#fff", cursor: input.trim() && chatReady ? "pointer" : "not-allowed", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             ➤
           </button>

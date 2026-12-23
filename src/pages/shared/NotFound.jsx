@@ -58,9 +58,8 @@ export default function NotFound() {
       >
         <button
           onClick={() => navigate("/")}
-          style={{ padding: "13px 32px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, fontFamily: font, cursor: "pointer", boxShadow: "0 4px 16px rgba(196,122,46,0.35)" }}
-          onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
-          onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+          className="btn-primary"
+          style={{ padding: "13px 32px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 16px rgba(196,122,46,0.35)" }}
         >
           ← Back to Home
         </button>

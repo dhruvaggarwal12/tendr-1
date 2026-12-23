@@ -247,7 +247,7 @@ export default function ShortlistReviewPage() {
               <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "12px 0", borderBottom: i < items.length - 1 ? "1px solid rgba(14,165,233,0.1)" : "none" }}>
                 <span style={{ fontSize: 14, color: INK, fontWeight: 600, flex: 1 }}>{itemLabel(cat, it)}</span>
                 {price != null && <span style={{ fontSize: 13, fontWeight: 700, color: GOLD }}>₹{Number(price).toLocaleString("en-IN")}</span>}
-                <button onClick={() => removeItem(cat, it)} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 13, cursor: "pointer", flexShrink: 0 }}>✕</button>
+                <button className="tap-target" onClick={() => removeItem(cat, it)} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 13, cursor: "pointer", flexShrink: 0 }}>✕</button>
               </div>
             );
           })}

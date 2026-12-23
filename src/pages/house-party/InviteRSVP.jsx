@@ -184,9 +184,9 @@ export default function InviteRSVP() {
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
                 <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", flex: 1 }}>How many people, including you?</span>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(255,255,255,0.08)", borderRadius: 10, padding: "4px 10px" }}>
-                  <button onClick={() => setGuestCount(c => Math.max(1, c - 1))} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.15)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>−</button>
+                  <button className="tap-target" onClick={() => setGuestCount(c => Math.max(1, c - 1))} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.15)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>−</button>
                   <span style={{ fontSize: 15, fontWeight: 700, color: "#fff", minWidth: 16, textAlign: "center" }}>{guestCount}</span>
-                  <button onClick={() => setGuestCount(c => Math.min(20, c + 1))} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.15)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>+</button>
+                  <button className="tap-target" onClick={() => setGuestCount(c => Math.min(20, c + 1))} style={{ width: 24, height: 24, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.15)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>+</button>
                 </div>
               </div>
             )}

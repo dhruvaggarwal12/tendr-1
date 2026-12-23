@@ -10,6 +10,7 @@ import SEO, { categoryTitle, categoryDescription } from "../../components/SEO";
 import tendrLogo from "../../assets/logos/tendr-logo-secondary.png";
 import VendorList_ListingPage from "../../components/VendorList_ListingPage";
 import { useBookVendors } from "../../context/BookVendorsContext";
+import { X, Lightbulb, Image as ImageIcon, AlertTriangle, Download } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
@@ -71,7 +72,7 @@ function QuickEventForm({ vendor, onClose, onSubmit }) {
             <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Your Event Details</h2>
             <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Tell us about your event to view {vendor?.name}'s profile</p>
           </div>
-          <button onClick={onClose} style={{ border: "none", background: "#f3f4f6", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", fontSize: 16, color: "#555", lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+          <button className="tap-target" onClick={onClose} style={{ border: "none", background: "#f3f4f6", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", fontSize: 16, color: "#555", lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px 16px" }}>
@@ -302,8 +303,8 @@ export default function TopRatedVendors() {
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "16px 16px 0" }}>
           <div style={{ background: "linear-gradient(135deg,#2C1A0E,#4A2810)", borderRadius: 12, padding: "10px 14px", fontFamily: font, boxShadow: "0 4px 16px rgba(44,26,14,0.18)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-              <span><span style={{ fontSize: 15, marginRight: 5 }}>💡</span><span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>How to book:</span></span>
-              <button onClick={() => setShowHowToBook(false)} style={{ background: "rgba(255,255,255,0.08)", border: "none", borderRadius: "50%", color: "rgba(255,255,255,0.5)", cursor: "pointer", fontSize: 12, width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+              <span style={{ display: "inline-flex", alignItems: "center" }}><Lightbulb size={14} style={{ marginRight: 5 }} /><span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>How to book:</span></span>
+              <button className="tap-target" onClick={() => setShowHowToBook(false)} style={{ background: "rgba(255,255,255,0.08)", border: "none", borderRadius: "50%", color: "rgba(255,255,255,0.5)", cursor: "pointer", width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={12} /></button>
             </div>
             <div style={{ display: "flex", gap: 6, overflowX: "auto", scrollbarWidth: "none" }}>
               {[{ step: "1", label: "Quick View" }, { step: "→" }, { step: "2", label: "Request to Chat" }, { step: "→" }, { step: "3", label: "Finalise Vendor" }, { step: "→" }, { step: "4", label: "Review & Pay" }].map((item, i) =>
@@ -330,7 +331,7 @@ export default function TopRatedVendors() {
               } catch {} finally { setGalleryLoading(false); }
             }}
             style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 100, background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.18)", color: "#C47A2E", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}
-          >🖼 See Gallery</button>
+          ><ImageIcon size={14} /> See Gallery</button>
         </div>
       )}
 
@@ -339,14 +340,14 @@ export default function TopRatedVendors() {
         {/* 20-sec save tip */}
         {showTip && (
           <div style={{ position: "fixed", bottom: "calc(61px + env(safe-area-inset-bottom,0px))", left: "50%", transform: "translateX(-50%)", zIndex: 100010, background: "#FFFCF5", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(44,26,14,0.2)", border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, maxWidth: 320, width: "90%" }}>
-            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", fontSize: 14, lineHeight: 1 }}>✕</button>
-            <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4 }}>💡 Don't lose a great vendor</div>
+            <button onClick={() => setShowTip(false)} style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", lineHeight: 1, display: "flex" }}><X size={14} /></button>
+            <div style={{ fontSize: 14, fontWeight: 800, color: "#2C1A0E", marginBottom: 4, display: "flex", alignItems: "center", gap: 5 }}><Lightbulb size={14} /> Don't lose a great vendor</div>
             <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", lineHeight: 1.5 }}>Tap the <strong>Save button</strong> on any vendor card to bookmark them. Find saved vendors in the floating icon anytime.</div>
           </div>
         )}
         {fetchError ? (
           <div style={{ textAlign: "center", padding: "60px 0" }}>
-            <div style={{ fontSize: 40, marginBottom: 14 }}>⚠️</div>
+            <div style={{ marginBottom: 14, display: "flex", justifyContent: "center" }}><AlertTriangle size={40} /></div>
             <p style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 16, marginBottom: 18 }}>Couldn't load vendors. Please try again.</p>
             <button onClick={loadVendors} style={{ padding: "10px 28px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Try Again</button>
           </div>
@@ -372,7 +373,8 @@ export default function TopRatedVendors() {
             </p>
             <button
               onClick={() => openBookVendors()}
-              style={{ padding: "13px 32px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 16px rgba(196,122,46,0.35)" }}>
+              className="btn-primary"
+              style={{ padding: "13px 32px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 16px rgba(196,122,46,0.35)" }}>
               Browse All Vendors — Start Planning →
             </button>
           </div>
@@ -384,8 +386,8 @@ export default function TopRatedVendors() {
         <div onClick={() => setGalleryOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
           <div onClick={e => e.stopPropagation()} style={{ background: "#FFFCF5", borderRadius: 20, width: "min(92vw,900px)", maxHeight: "85vh", display: "flex", flexDirection: "column", fontFamily: font, boxShadow: "0 24px 80px rgba(0,0,0,0.3)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
-              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>🖼 Decoration Gallery</h3>
-              <button onClick={() => setGalleryOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: 0, display: "flex", alignItems: "center", gap: 7 }}><ImageIcon size={16} /> Decoration Gallery</h3>
+              <button className="tap-target" onClick={() => setGalleryOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={16} /></button>
             </div>
             <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
               {galleryLoading ? (
@@ -397,7 +399,7 @@ export default function TopRatedVendors() {
                   {galleryPhotos.map((url, i) => (
                     <div key={i} style={{ position: "relative", borderRadius: 12, overflow: "hidden", aspectRatio: "4/3" }}>
                       <img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                      <a href={url} download target="_blank" rel="noreferrer" style={{ position: "absolute", bottom: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, textDecoration: "none" }}>⬇</a>
+                      <a href={url} download target="_blank" rel="noreferrer" style={{ position: "absolute", bottom: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none" }}><Download size={14} /></a>
                     </div>
                   ))}
                 </div>

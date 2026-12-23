@@ -10,6 +10,8 @@ import EmailIcon from '@mui/icons-material/Email';
 import EventIcon from '@mui/icons-material/Event';
 import PeopleIcon from '@mui/icons-material/People';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
+import DescriptionIcon from '@mui/icons-material/Description';
+import CloseIcon from '@mui/icons-material/Close';
 import { DOC_MARKER, parseDocMessage, DocBubble, DocComposer } from '../../utils/chatDocs';
 
 const API_BASE = import.meta.env.VITE_BASE_URL;
@@ -429,7 +431,7 @@ const VendorChat = () => {
 
                   {message.type === 'file' && (
                     <a href={message.file?.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 no-underline">
-                      <span>📎</span>
+                      <AttachFileIcon style={{ fontSize: 16 }} />
                       <span className="text-sm truncate max-w-[160px]" style={{ color: isVendor ? '#fff' : '#111' }}>{message.file?.name}</span>
                       <span className="text-xs opacity-75 flex-shrink-0">{formatFileSize(message.file?.size)}</span>
                     </a>
@@ -459,7 +461,7 @@ const VendorChat = () => {
                   className="absolute -top-2 -right-2 bg-black/70 text-white text-sm rounded-full w-8 h-8 flex items-center justify-center"
                   title="Remove"
                 >
-                  ×
+                  <CloseIcon style={{ fontSize: 16 }} />
                 </button>
               </div>
             ))}
@@ -519,7 +521,7 @@ const VendorChat = () => {
             className="p-2 text-gray-400 hover:text-gray-600 transition-colors text-lg disabled:opacity-40"
             title="Attach a file"
           >
-            {uploadingFile ? '…' : '📎'}
+            {uploadingFile ? '…' : <AttachFileIcon style={{ fontSize: 18 }} />}
           </button>
           <button
             type="button"
@@ -527,7 +529,7 @@ const VendorChat = () => {
             className="p-2 text-gray-400 hover:text-gray-600 transition-colors text-lg"
             title="Send a Quote / Invoice / Contract"
           >
-            📄
+            <DescriptionIcon style={{ fontSize: 18 }} />
           </button>
 
           <input

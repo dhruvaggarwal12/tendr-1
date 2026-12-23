@@ -12,7 +12,7 @@ import ListingsNav from "../../components/ListingsNav";
 import CompareModal from "../../components/CompareModal";
 import HamburgerNav from "../../components/HamburgerNav";
 
-import { Star, CheckCircle2, MapPin, Users } from "lucide-react";
+import { Star, CheckCircle2, MapPin, Users, AlertTriangle, Search, Check, X, Mic, Calendar, PartyPopper, BarChart3, Link2, Frown, MessageCircle } from "lucide-react";
 
 import main1 from "../../assets/vendor-details/main-1.avif";
 import main2 from "../../assets/vendor-details/main-2.avif";
@@ -379,11 +379,12 @@ const VendorDetailsPage = () => {
     return (
       <div style={{ minHeight: "100vh", background: "#F8F4EF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit', sans-serif", padding: 24 }}>
         <div style={{ textAlign: "center", maxWidth: 400 }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
+          <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><AlertTriangle size={48} /></div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Couldn't load vendor</h2>
           <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.6 }}>{error}</p>
           <button onClick={() => navigate("/listings")}
-            style={{ padding: "11px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
+            className="btn-primary"
+            style={{ padding: "11px 28px", fontSize: 14, fontFamily: "'Outfit',sans-serif" }}>
             Back to Listings
           </button>
         </div>
@@ -395,11 +396,12 @@ const VendorDetailsPage = () => {
     return (
       <div style={{ minHeight: "100vh", background: "#F8F4EF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Outfit', sans-serif", padding: 24 }}>
         <div style={{ textAlign: "center", maxWidth: 400 }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
+          <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Search size={48} /></div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E", margin: "0 0 8px" }}>Vendor not found</h2>
           <p style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 24px", lineHeight: 1.6 }}>This vendor may have been removed or the link is incorrect.</p>
           <button onClick={() => navigate("/listings")}
-            style={{ padding: "11px 28px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif" }}>
+            className="btn-primary"
+            style={{ padding: "11px 28px", fontSize: 14, fontFamily: "'Outfit',sans-serif" }}>
             Browse Vendors
           </button>
         </div>
@@ -835,13 +837,13 @@ const VendorDetailsPage = () => {
                 {serviceType}
               </span>
               {isPhoneVerified && (
-                <span style={{ fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 100, background: "rgba(22,163,74,0.18)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.35)", fontFamily: font }}>
-                  ✓ Verified
+                <span style={{ fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 100, background: "rgba(22,163,74,0.18)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.35)", fontFamily: font, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <Check size={11} /> Verified
                 </span>
               )}
               {vendor?.isTopRated && (
-                <span style={{ fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 100, background: "rgba(251,191,36,0.15)", color: "#fbbf24", border: "1px solid rgba(251,191,36,0.3)", fontFamily: font }}>
-                  ★ Top Rated
+                <span style={{ fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 100, background: "rgba(251,191,36,0.15)", color: "#fbbf24", border: "1px solid rgba(251,191,36,0.3)", fontFamily: font, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <Star size={11} fill="#fbbf24" /> Top Rated
                 </span>
               )}
             </div>
@@ -855,7 +857,7 @@ const VendorDetailsPage = () => {
             <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "8px 16px", marginBottom: 20 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} style={{ fontSize: 14, color: i < Math.round(rating) ? "#CCAB4A" : "rgba(255,255,255,0.25)", lineHeight: 1 }}>★</span>
+                  <Star key={i} size={14} fill={i < Math.round(rating) ? "#CCAB4A" : "rgba(255,255,255,0.25)"} color={i < Math.round(rating) ? "#CCAB4A" : "rgba(255,255,255,0.25)"} />
                 ))}
                 <span style={{ fontSize: 13, fontWeight: 800, color: "#CCAB4A", marginLeft: 5, fontFamily: font }}>{rating.toFixed(1)}</span>
               </div>
@@ -911,7 +913,7 @@ const VendorDetailsPage = () => {
             <button onClick={handleShare}
               style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: shareCopied ? "rgba(196,122,46,0.08)" : "#fff", color: "#C47A2E", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif", flexShrink: 0, transition: "all 0.2s" }}
               title={shareCopied ? "Link copied!" : "Share vendor"}>
-              {shareCopied ? "✓ Copied!" : (
+              {shareCopied ? <><Check size={14} /> Copied!</> : (
                 <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share</>
               )}
             </button>
@@ -921,10 +923,10 @@ const VendorDetailsPage = () => {
               <MapPin size={14} color="#C47A2E" /> {primaryCity}{stateName ? ", " + stateName : ""}
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, fontWeight: 700, color: "#15803d", background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 100, padding: "3px 10px" }}>
-              ✓ Verified
+              <Check size={12} /> Verified
             </span>
             {yearsOfExperience != null && (
-              <span style={{ fontSize: 14, color: "#6B3A1F" }}>🗓️ {yearsOfExperience} yrs in business</span>
+              <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 14, color: "#6B3A1F" }}><Calendar size={13} /> {yearsOfExperience} yrs in business</span>
             )}
           </div>
         </div>
@@ -934,6 +936,7 @@ const VendorDetailsPage = () => {
           {/* Left arrow — only when multiple items */}
           {galleryItems.length > 1 && (
             <button
+              className="tap-target"
               onClick={() => scrollGallery(-1)}
               style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", zIndex: 10, width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,0.92)", border: "1.5px solid rgba(196,122,46,0.2)", boxShadow: "0 2px 10px rgba(0,0,0,0.14)", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", color: "#C47A2E", fontWeight: 700 }}
             >‹</button>
@@ -989,6 +992,7 @@ const VendorDetailsPage = () => {
           {/* Right arrow — only when multiple items */}
           {galleryItems.length > 1 && (
             <button
+              className="tap-target"
               onClick={() => scrollGallery(1)}
               style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", zIndex: 10, width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,0.92)", border: "1.5px solid rgba(196,122,46,0.2)", boxShadow: "0 2px 10px rgba(0,0,0,0.14)", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", color: "#C47A2E", fontWeight: 700 }}
             >›</button>
@@ -1024,8 +1028,8 @@ const VendorDetailsPage = () => {
             <div style={{ padding: "14px 18px" }}>
               <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
                 <button onClick={handleShare} title={shareCopied ? "Copied!" : "Share"}
-                  style={{ flexShrink: 0, width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: shareCopied ? "rgba(196,122,46,0.08)" : "#fff", color: "#C47A2E", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {shareCopied ? "✓" : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>}
+                  style={{ flexShrink: 0, width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: shareCopied ? "rgba(196,122,46,0.08)" : "#fff", color: "#C47A2E", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {shareCopied ? <Check size={15} /> : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>}
                 </button>
                 {isFromPlanFlow ? (() => {
                   void shortlistTick;
@@ -1036,7 +1040,7 @@ const VendorDetailsPage = () => {
                       onClick={() => { if (!slActive && !myOrderActive && vendor) addToShortlist(vendor.serviceType, vendor); }}
                       style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: myOrderActive ? "rgba(196,122,46,0.08)" : slActive ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: myOrderActive ? "#C47A2E" : slActive ? "#16a34a" : "#fff", fontSize: 14, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: (slActive || myOrderActive) ? "default" : "pointer", boxShadow: (slActive || myOrderActive) ? "none" : "0 3px 12px rgba(196,122,46,0.4)", border: myOrderActive ? "1.5px solid rgba(196,122,46,0.3)" : slActive ? "1.5px solid rgba(34,197,94,0.3)" : "none", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}
                     >
-                      {myOrderActive ? "💬 Already in Chat" : slActive ? "✓ Shortlisted" : "Shortlist Vendor"}
+                      {myOrderActive ? <><MessageCircle size={14} /> Already in Chat</> : slActive ? <><Check size={14} /> Shortlisted</> : "Shortlist Vendor"}
                     </button>
                   );
                 })() : isPerformer ? (
@@ -1044,7 +1048,7 @@ const VendorDetailsPage = () => {
                       onClick={openArtistBookModal}
                       style={{ flex: 1, padding: "12px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: "0 3px 12px rgba(196,122,46,0.4)", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}
                     >
-                      🎤 Book Artist
+                      <Mic size={14} /> Book Artist
                     </button>
                   ) : (() => {
                     void chatReqTick;
@@ -1054,7 +1058,7 @@ const VendorDetailsPage = () => {
                         onClick={openGigHeroChat}
                         style={{ flex: 1, padding: "12px", borderRadius: 10, border: alreadyChatted ? "1.5px solid rgba(34,197,94,0.3)" : "none", background: alreadyChatted ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: alreadyChatted ? "#16a34a" : "#fff", fontSize: 14, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: alreadyChatted ? "none" : "0 3px 12px rgba(196,122,46,0.4)", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}
                       >
-                        {alreadyChatted ? "✓ Already in Chat" : (
+                        {alreadyChatted ? <><Check size={14} /> Already in Chat</> : (
                           <>
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             {!token ? "Sign In to Chat" : "Chat to Book"}
@@ -1106,13 +1110,13 @@ const VendorDetailsPage = () => {
             {/* ── Stats Row ── */}
             <div className="vendor-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 28 }}>
               {[
-                { icon: "✓", value: "Verified", label: "Tendr", sub: "verified vendor", isVerified: true },
-                { icon: "📅", value: yearsOfExperience ?? "—", label: "Years Active", sub: "experience" },
-                { icon: "👥", value: teamSize ?? "—", label: "Team Size", sub: "professionals" },
-                { icon: "🎉", value: totalEventsCompleted ?? "—", label: "Events Done", sub: "completed" },
+                { icon: <Check size={22} />, value: "Verified", label: "Tendr", sub: "verified vendor", isVerified: true },
+                { icon: <Calendar size={22} />, value: yearsOfExperience ?? "—", label: "Years Active", sub: "experience" },
+                { icon: <Users size={22} />, value: teamSize ?? "—", label: "Team Size", sub: "professionals" },
+                { icon: <PartyPopper size={22} />, value: totalEventsCompleted ?? "—", label: "Events Done", sub: "completed" },
               ].map(({ icon, value, label, sub, isVerified }) => (
                 <div key={label} style={{ background: isVerified ? "#f0fdf4" : "#FFFCF5", borderRadius: 16, border: `1.5px solid ${isVerified ? "#bbf7d0" : "rgba(196,122,46,0.16)"}`, padding: "18px 10px", textAlign: "center", boxShadow: "0 2px 10px rgba(44,26,14,0.04)" }}>
-                  <div style={{ fontSize: isVerified ? 22 : 22, marginBottom: 6, color: isVerified ? "#15803d" : undefined, fontWeight: isVerified ? 900 : undefined }}>{icon}</div>
+                  <div style={{ marginBottom: 6, color: isVerified ? "#15803d" : "#6B3A1F", display: "flex", justifyContent: "center" }}>{icon}</div>
                   <div style={{ fontSize: isVerified ? 16 : 24, fontWeight: 900, color: isVerified ? "#15803d" : "#2C1A0E", lineHeight: 1 }}>{value}</div>
                   <div style={{ fontSize: 11, fontWeight: 700, color: isVerified ? "#16a34a" : "#6B3A1F", marginTop: 4 }}>{label}</div>
                   <div style={{ fontSize: 10, color: "#bbb", marginTop: 1 }}>{sub}</div>
@@ -1129,7 +1133,7 @@ const VendorDetailsPage = () => {
               )}
               {vendor?.rankingScore > 0 && (
                 <span style={{ fontSize: 12, fontWeight: 600, padding: "6px 14px", borderRadius: 100, background: "#f5f3ff", color: "#7c3aed", border: "1px solid #ddd6fe", display: "flex", alignItems: "center", gap: 5 }}>
-                  📊 Score: {vendor.rankingScore}/100
+                  <BarChart3 size={12} /> Score: {vendor.rankingScore}/100
                 </span>
               )}
             </div>
@@ -1201,8 +1205,8 @@ const VendorDetailsPage = () => {
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", marginBottom: 6 }}>{title}</div>
                       {bool ? (
-                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 12px", borderRadius: 100, borderColor: raw ? "#86efac" : "#e5e7eb", border: "1.5px solid", background: raw ? "#f0fdf4" : "#f9fafb", color: raw ? "#15803d" : "#6b7280" }}>
-                          {raw ? "✓ Included" : "✗ Not included"}
+                        <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 12px", borderRadius: 100, borderColor: raw ? "#86efac" : "#e5e7eb", border: "1.5px solid", background: raw ? "#f0fdf4" : "#f9fafb", color: raw ? "#15803d" : "#6b7280", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                          {raw ? <><Check size={11} /> Included</> : <><X size={11} /> Not included</>}
                         </span>
                       ) : single ? (
                         <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 12px", borderRadius: 100, background: "#fffbeb", border: "1.5px solid #fde68a", color: "#b45309" }}>{raw}</span>
@@ -1252,7 +1256,7 @@ const VendorDetailsPage = () => {
                     {(vendor?.linktree?.links || []).map(lk => lk.url && (
                       <a key={lk.id} href={lk.url} target="_blank" rel="noopener noreferrer"
                         style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 12, background: "rgba(196,122,46,0.06)", border: "1.5px solid rgba(196,122,46,0.2)", color: "#2C1A0E", fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: font }}>
-                        <span style={{ fontSize: 15 }}>{lk.emoji || "🔗"}</span>
+                        <span style={{ display: "flex" }}>{lk.emoji || <Link2 size={15} />}</span>
                         {lk.label || lk.url}
                       </a>
                     ))}
@@ -1269,12 +1273,12 @@ const VendorDetailsPage = () => {
               {/* Verified document badges */}
               <div style={{ display: "flex", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
                 {[
-                  { label: "GST Verified",    icon: "✓", color: "#15803d", bg: "#f0fdf4", border: "#86efac" },
-                  { label: "PAN Verified",     icon: "✓", color: "#0369a1", bg: "#f0f9ff", border: "#7dd3fc" },
-                  { label: "Aadhaar Verified", icon: "✓", color: "#7c3aed", bg: "#faf5ff", border: "#c4b5fd" },
+                  { label: "GST Verified",    icon: <Check size={10} />, color: "#15803d", bg: "#f0fdf4", border: "#86efac" },
+                  { label: "PAN Verified",     icon: <Check size={10} />, color: "#0369a1", bg: "#f0f9ff", border: "#7dd3fc" },
+                  { label: "Aadhaar Verified", icon: <Check size={10} />, color: "#7c3aed", bg: "#faf5ff", border: "#c4b5fd" },
                 ].map(({ label, icon, color, bg, border }) => (
                   <div key={label} style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", background: bg, border: `1.5px solid ${border}`, borderRadius: 10 }}>
-                    <div style={{ width: 18, height: 18, borderRadius: "50%", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 900, color: "#fff", flexShrink: 0 }}>{icon}</div>
+                    <div style={{ width: 18, height: 18, borderRadius: "50%", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, color: "#fff", flexShrink: 0 }}>{icon}</div>
                     <div>
                       <div style={{ fontSize: 12, fontWeight: 800, color }}>{label}</div>
                       <div style={{ fontSize: 10, color: color, opacity: 0.7 }}>Verified by Tendr</div>
@@ -1308,7 +1312,7 @@ const VendorDetailsPage = () => {
             {/* ── Availability Calendar ── */}
             <div style={{ marginBottom: 28 }}>
               <div style={{ height: 1, background: "rgba(196,122,46,0.1)", marginBottom: 24 }} />
-              <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px", fontFamily: font }}>📅 Availability</h2>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", margin: "0 0 6px", fontFamily: font, display: "flex", alignItems: "center", gap: 7 }}><Calendar size={16} /> Availability</h2>
               <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 16px" }}>
                 2 slots per day — Morning (10AM–2PM) and Evening (4PM–9PM)
               </p>
@@ -1379,8 +1383,8 @@ const VendorDetailsPage = () => {
                 {/* CTA */}
                 <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                   <button onClick={handleShare} title={shareCopied ? "Copied!" : "Share"}
-                    style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: shareCopied ? "rgba(196,122,46,0.08)" : "#fff", color: shareCopied ? "#15803d" : "#C47A2E", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    {shareCopied ? "✓" : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>}
+                    style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: shareCopied ? "rgba(196,122,46,0.08)" : "#fff", color: shareCopied ? "#15803d" : "#C47A2E", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {shareCopied ? <Check size={16} /> : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>}
                   </button>
                   {isFromPlanFlow ? (() => {
                     void shortlistTick;
@@ -1391,7 +1395,7 @@ const VendorDetailsPage = () => {
                         onClick={() => { if (!slActive && !myOrderActive && vendor) addToShortlist(vendor.serviceType, vendor); }}
                         style={{ flex: 1, padding: "14px", borderRadius: 12, border: myOrderActive ? "1.5px solid rgba(196,122,46,0.3)" : slActive ? "1.5px solid rgba(34,197,94,0.3)" : "none", background: myOrderActive ? "rgba(196,122,46,0.08)" : slActive ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: myOrderActive ? "#C47A2E" : slActive ? "#16a34a" : "#fff", fontSize: 15, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: (slActive || myOrderActive) ? "default" : "pointer", boxShadow: (slActive || myOrderActive) ? "none" : "0 4px 16px rgba(196,122,46,0.4)", letterSpacing: "0.01em", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
                       >
-                        {myOrderActive ? "💬 Already in Chat" : slActive ? "✓ Shortlisted" : "Shortlist Vendor"}
+                        {myOrderActive ? <><MessageCircle size={15} /> Already in Chat</> : slActive ? <><Check size={15} /> Shortlisted</> : "Shortlist Vendor"}
                       </button>
                     );
                   })() : (() => {
@@ -1402,7 +1406,7 @@ const VendorDetailsPage = () => {
                         onClick={openGigHeroChat}
                         style={{ flex: 1, padding: "14px", borderRadius: 12, border: alreadyChatted ? "1.5px solid rgba(34,197,94,0.3)" : "none", background: alreadyChatted ? "rgba(34,197,94,0.08)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: alreadyChatted ? "#16a34a" : "#fff", fontSize: 15, fontWeight: 800, fontFamily: "'Outfit',sans-serif", cursor: "pointer", boxShadow: alreadyChatted ? "none" : "0 4px 16px rgba(196,122,46,0.4)", letterSpacing: "0.01em", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
                       >
-                        {alreadyChatted ? "✓ Already in Chat" : (
+                        {alreadyChatted ? <><Check size={15} /> Already in Chat</> : (
                           <>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             {!token ? "Sign In to Chat" : "Chat to Book"}
@@ -1443,13 +1447,13 @@ const VendorDetailsPage = () => {
                 {/* Quick facts */}
                 <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid rgba(196,122,46,0.1)" }}>
                   {[
-                    isPhoneVerified && { icon: "✅", text: "Phone number verified" },
-                    totalEventsCompleted > 0 && { icon: "🎉", text: `${totalEventsCompleted} events completed` },
-                    maxConcurrentEvents && { icon: "📅", text: `Takes up to ${maxConcurrentEvents} events at once` },
-                    vendor?.createdAt && { icon: "🗓️", text: `On Tendr since ${new Date(vendor.createdAt).getFullYear()}` },
+                    isPhoneVerified && { icon: <Check size={13} />, text: "Phone number verified" },
+                    totalEventsCompleted > 0 && { icon: <PartyPopper size={13} />, text: `${totalEventsCompleted} events completed` },
+                    maxConcurrentEvents && { icon: <Calendar size={13} />, text: `Takes up to ${maxConcurrentEvents} events at once` },
+                    vendor?.createdAt && { icon: <Calendar size={13} />, text: `On Tendr since ${new Date(vendor.createdAt).getFullYear()}` },
                   ].filter(Boolean).map((fact, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#6B3A1F", padding: "4px 0" }}>
-                      <span>{fact.icon}</span> {fact.text}
+                      <span style={{ display: "flex" }}>{fact.icon}</span> {fact.text}
                     </div>
                   ))}
                 </div>
@@ -1484,6 +1488,7 @@ const VendorDetailsPage = () => {
                 </span>
               </h3>
               <button
+                className="tap-target"
                 onClick={() => setIsSelectedModalOpen(false)}
                 style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 14, color: "#555" }}
               >
@@ -1669,16 +1674,16 @@ const VendorDetailsPage = () => {
                       style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     />
                     {sv.isTopRated && (
-                      <div style={{ position: "absolute", top: 8, left: 8, background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", borderRadius: 100, padding: "2px 8px", fontSize: 9.5, fontWeight: 800 }}>⭐ Top Rated</div>
+                      <div style={{ position: "absolute", top: 8, left: 8, background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", borderRadius: 100, padding: "2px 8px", fontSize: 9.5, fontWeight: 800, display: "flex", alignItems: "center", gap: 3 }}><Star size={9} fill="#fff" /> Top Rated</div>
                     )}
                   </div>
                   <div style={{ padding: "12px 14px" }}>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: "#2C1A0E", marginBottom: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sv.name}</div>
-                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginBottom: 5 }}>
-                      📍 {sv.address?.city || sv.locations?.[0] || ""}
+                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginBottom: 5, display: "flex", alignItems: "center", gap: 3 }}>
+                      <MapPin size={10} /> {sv.address?.city || sv.locations?.[0] || ""}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                      {svRating > 0 && <span style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E" }}>★ {svRating.toFixed(1)}</span>}
+                      {svRating > 0 && <span style={{ fontSize: 12, fontWeight: 700, color: "#C47A2E", display: "flex", alignItems: "center", gap: 3 }}><Star size={11} fill="#C47A2E" /> {svRating.toFixed(1)}</span>}
                       <span style={{ fontSize: 12, fontWeight: 700, color: "#2C1A0E" }}>{sv.price ? `Starting from ₹${Number(sv.price).toLocaleString("en-IN")}` : "Starting price : Price based on request"}</span>
                     </div>
                   </div>
@@ -1711,7 +1716,7 @@ const VendorDetailsPage = () => {
                 <h2 style={{ fontSize: 17, fontWeight: 800, color: "#2C1A0E", margin: "0 0 4px" }}>Your Event Details</h2>
                 <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>This goes to {vendor.name} — wizard questions follow after</p>
               </div>
-              <button onClick={() => setChatFormOpen(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", padding: 0 }}>✕</button>
+              <button onClick={() => setChatFormOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", padding: 0, display: "flex" }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
@@ -1803,7 +1808,8 @@ const VendorDetailsPage = () => {
                   openDirectVendorRequest(vendorRef, formEventDetails).catch(console.error);
                 }
               }}
-              style={{ width: "100%", marginTop: 18, padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: checkingAvail ? "wait" : "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.3)", opacity: checkingAvail ? 0.7 : 1 }}>
+              className="btn-primary"
+              style={{ width: "100%", marginTop: 18, padding: "13px", fontSize: 14, fontFamily: "'Outfit', sans-serif", boxShadow: "0 4px 14px rgba(196,122,46,0.3)", cursor: checkingAvail ? "wait" : "pointer", opacity: checkingAvail ? 0.7 : 1 }}>
               {checkingAvail ? "Checking availability…" : `Request to Chat with ${vendor.name} →`}
             </button>
           </div>
@@ -1816,7 +1822,7 @@ const VendorDetailsPage = () => {
           onClick={() => setUnavailModal(null)}>
           <div style={{ background: "#FFFCF5", borderRadius: 20, padding: "28px 24px", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 24px 64px rgba(0,0,0,0.25)" }}
             onClick={e => e.stopPropagation()}>
-            <div style={{ fontSize: 28, marginBottom: 10, textAlign: "center" }}>😔</div>
+            <div style={{ marginBottom: 10, display: "flex", justifyContent: "center" }}><Frown size={28} /></div>
             <h2 style={{ fontSize: 18, fontWeight: 800, color: "#2C1A0E", textAlign: "center", margin: "0 0 8px" }}>
               {vendor?.name} is unavailable
             </h2>
@@ -1866,7 +1872,7 @@ const VendorDetailsPage = () => {
                 <div style={{ fontSize: 17, fontWeight: 800, color: '#2C1A0E' }}>Send Enquiry</div>
                 <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', marginTop: 2 }}>Tell us a bit about your event before you chat with {vendor?.name}</div>
               </div>
-              <button onClick={() => setEnquiryOpen(false)} style={{ width: 40, height: 40, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', fontSize: 18, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+              <button onClick={() => setEnquiryOpen(false)} style={{ width: 40, height: 40, borderRadius: 8, border: '1.5px solid rgba(196,122,46,0.2)', background: 'transparent', color: 'rgba(107, 58, 31, 0.7)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={18} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>
@@ -1904,7 +1910,8 @@ const VendorDetailsPage = () => {
                 </div>
                 {enquiryError && <div style={{ fontSize: 12, color: '#dc2626', fontWeight: 600 }}>{enquiryError}</div>}
                 <button onClick={handleEnquirySubmit} disabled={enquiryLoading}
-                  style={{ padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', color: '#fff', fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", boxShadow: '0 4px 16px rgba(196,122,46,0.3)' }}>
+                  className="btn-primary"
+                  style={{ padding: '13px', fontSize: 14, fontFamily: "'Outfit',sans-serif", boxShadow: '0 4px 16px rgba(196,122,46,0.3)' }}>
                   Start Chat →
                 </button>
                 <p style={{ fontSize: 11, color: 'rgba(107, 58, 31, 0.7)', textAlign: 'center', margin: 0, lineHeight: 1.5 }}>

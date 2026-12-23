@@ -55,7 +55,8 @@ const PaymentFailedPage = () => {
             <button
               onClick={handleRetry}
               disabled={retrying}
-              style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: retrying ? "not-allowed" : "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)", opacity: retrying ? 0.7 : 1 }}
+              className="btn-primary"
+              style={{ width: "100%", padding: "13px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)", cursor: retrying ? "not-allowed" : "pointer", opacity: retrying ? 0.7 : 1 }}
             >
               {retrying ? "Redirecting…" : "Try Payment Again →"}
             </button>

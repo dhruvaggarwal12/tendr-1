@@ -4,13 +4,14 @@ import SEO from "../../components/SEO";
 import HamburgerNav from "../../components/HamburgerNav";
 import AuthModal from "../../components/AuthModal.jsx";
 import { useChatOverlay } from "../../context/ChatContext";
+import { Gift, PartyPopper, X, Paperclip, MessageCircle } from "lucide-react";
 
 const font = "'Outfit', sans-serif";
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 const CONFIG = {
 "Gift Hampers": {
-    icon: "🎁",
+    icon: <Gift size="1em" />,
     title: "Gift Hampers",
     subtitle: "Tell us about the occasion, budget, and what kind of hamper you have in mind. We'll curate the perfect gift.",
     suggestions: [
@@ -23,7 +24,7 @@ const CONFIG = {
     seoPath: "/gift-hampers/chat",
   },
   "Occasions": {
-    icon: "🎉",
+    icon: <PartyPopper size="1em" />,
     title: "Plan by Occasions",
     subtitle: "Tell us about your occasion — baby shower, anniversary, birthday, or anything else. We'll connect you with the right vendors.",
     suggestions: [
@@ -218,8 +219,8 @@ export default function ServiceChat({ serviceType }) {
           {refPhotos.length > 0 && (
             <div style={{ marginBottom: 14, padding: "10px 12px", borderRadius: 12, background: "rgba(196,122,46,0.07)", border: "1px dashed rgba(196,122,46,0.35)" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  📎 {refPhotos.length} photo{refPhotos.length > 1 ? "s" : ""} attached
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", display: "flex", alignItems: "center", gap: 4 }}>
+                  <Paperclip size={11} /> {refPhotos.length} photo{refPhotos.length > 1 ? "s" : ""} attached
                 </span>
                 <button
                   onClick={() => { setRefPhotos([]); try { sessionStorage.removeItem("gh_chat_photos"); } catch {} }}
@@ -234,8 +235,8 @@ export default function ServiceChat({ serviceType }) {
                     <img src={p.url} alt={p.name || "reference"} style={{ width: 52, height: 52, objectFit: "cover", borderRadius: 8, display: "block", border: "1.5px solid rgba(196,122,46,0.3)" }} />
                     <button
                       onClick={() => setRefPhotos(prev => prev.filter((_, idx) => idx !== i))}
-                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
-                    >✕</button>
+                      style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", border: "none", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
+                    ><X size={9} /></button>
                     {p.name && (
                       <div style={{ fontSize: 9, color: "#6B3A1F", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
                     )}
@@ -279,7 +280,7 @@ export default function ServiceChat({ serviceType }) {
           disabled={!text.trim() || sending}
           style={{ width: "100%", padding: "14px", borderRadius: 14, border: "none", background: text.trim() && !sending ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "rgba(196,122,46,0.15)", color: text.trim() && !sending ? "#fff" : "rgba(107, 58, 31, 0.7)", fontSize: 16, fontWeight: 800, fontFamily: font, cursor: text.trim() && !sending ? "pointer" : "not-allowed", boxShadow: text.trim() && !sending ? "0 4px 18px rgba(196,122,46,0.35)" : "none", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}
         >
-          <span style={{ fontSize: 20 }}>💬</span>
+          <MessageCircle size={20} />
           {sending ? "Sending…" : !token ? "Sign in & Send →" : "Send →"}
         </button>
 

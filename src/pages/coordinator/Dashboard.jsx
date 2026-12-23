@@ -468,7 +468,7 @@ export default function CoordinatorDashboard() {
                 <>
                   <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(196,122,46,0.1)", display: "flex", alignItems: "center", gap: 10 }}>
                     {/* Back to conversation list — mobile only, since the list is hidden there while a chat is open */}
-                    <button onClick={() => setSelectedChat(null)} className="coord-chat-back-btn" style={{ display: "none", flexShrink: 0, width: 32, height: 32, borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 16, color: ink }}>←</button>
+                    <button onClick={() => setSelectedChat(null)} className="coord-chat-back-btn tap-target" style={{ display: "none", flexShrink: 0, width: 32, height: 32, borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 16, color: ink }}>←</button>
                     <div style={{ width: 32, height: 32, borderRadius: "50%", background: gold, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, color: "#fff" }}>
                       {(selectedChat.clientName || selectedChat.customerName || "C")[0].toUpperCase()}
                     </div>

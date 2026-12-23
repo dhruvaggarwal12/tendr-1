@@ -262,7 +262,7 @@ function IdeaCard({ idea }) {
     <div style={{ background: "#fff", borderRadius: 16, border: "1.5px solid rgba(196,122,46,0.1)", overflow: "hidden", boxShadow: "0 2px 10px rgba(0,0,0,0.04)", fontFamily: font }}>
       <div style={{ position: "relative", height: 180 }}>
         <img src={idea.image} alt={idea.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-        <button onClick={() => setSaved(v => !v)}
+        <button className="tap-target" onClick={() => setSaved(v => !v)}
           style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: "50%", background: "rgba(255,255,255,0.9)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: saved ? "#e05d2e" : "rgba(107, 58, 31, 0.7)" }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
@@ -315,7 +315,7 @@ function NewPostModal({ onClose, onSubmit, authorName }) {
         {/* Header */}
         <div style={{ padding: "18px 22px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
           <div style={{ fontSize: 17, fontWeight: 900, color: BROWN }}>Create a Post</div>
-          <button onClick={onClose} style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: BROWN }}>✕</button>
+          <button className="tap-target" onClick={onClose} style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(44,26,14,0.08)", border: "none", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: BROWN }}>✕</button>
         </div>
         {/* Scrollable body */}
         <div style={{ flex: 1, overflowY: "auto", padding: "18px 22px 8px" }}>
@@ -549,18 +549,14 @@ export default function CelebrationHub() {
         <div className="ch-in-3">
           <button
             onClick={() => setShowNewPost(true)}
+            className="btn-primary"
             style={{
               position: "relative",
               display: "inline-flex", alignItems: "center", gap: 8,
-              padding: "13px 26px", borderRadius: 12, border: "none",
-              background: "linear-gradient(135deg,#C47A2E,#CCAB4A)",
-              color: "#fff", fontSize: 14, fontWeight: 800,
-              cursor: "pointer", fontFamily: font,
+              padding: "13px 26px",
+              fontSize: 14, fontFamily: font,
               boxShadow: "0 4px 18px rgba(196,122,46,0.35)",
-              transition: "opacity 0.2s",
             }}
-            onMouseEnter={e => e.currentTarget.style.opacity = "0.88"}
-            onMouseLeave={e => e.currentTarget.style.opacity = "1"}
           >
             ✍️ Create Post
           </button>

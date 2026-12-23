@@ -3,6 +3,10 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { io as socketIO } from "socket.io-client";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import DescriptionIcon from '@mui/icons-material/Description';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import { DOC_MARKER, parseDocMessage, DocBubble, DocComposer } from "../../utils/chatDocs";
 import ChatSafetyMenu from "../../components/ChatSafetyMenu";
 
@@ -68,7 +72,7 @@ function ConfirmOrderModal({ onConfirm, onClose }) {
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={onClose} style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "transparent", color: "#6B3A1F", fontFamily: font, fontWeight: 700, cursor: "pointer" }}>Cancel</button>
           <button onClick={confirm} disabled={!amount || Number(amount) <= 0 || confirming} style={{ flex: 2, padding: "11px", borderRadius: 10, border: "none", background: (!amount || Number(amount) <= 0) ? "rgba(34,197,94,0.3)" : "#22C55E", color: "#fff", fontFamily: font, fontWeight: 800, cursor: (!amount || Number(amount) <= 0) ? "default" : "pointer" }}>
-            {confirming ? "Confirming…" : "✅ Confirm Order"}
+            {confirming ? "Confirming…" : <><CheckCircleIcon style={{ fontSize: 16, verticalAlign: "-3px" }} /> Confirm Order</>}
           </button>
         </div>
       </div>
@@ -242,7 +246,7 @@ export default function VendorDirectChatPage() {
               ) : fileAtt ? (
                 <a href={fileAtt.url} target="_blank" rel="noopener noreferrer"
                   style={{ display: "flex", alignItems: "center", gap: 8, maxWidth: "72%", padding: "10px 14px", borderRadius: 14, background: isVendor ? GOLD : "#fff", color: isVendor ? "#fff" : INK, fontSize: 13.5, border: isVendor ? "none" : "1px solid rgba(196,122,46,0.15)", textDecoration: "none" }}>
-                  📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileAtt.name}</span>
+                  <AttachFileIcon style={{ fontSize: 15 }} /> <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileAtt.name}</span>
                   <span style={{ opacity: 0.75, fontSize: 11.5, flexShrink: 0 }}>{formatFileSize(fileAtt.size)}</span>
                 </a>
               ) : (
@@ -263,9 +267,9 @@ export default function VendorDirectChatPage() {
       <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", padding: "10px 12px", paddingBottom: "calc(10px + env(safe-area-inset-bottom, 0px))", background: "#fff", display: "flex", gap: 8, alignItems: "center", flexShrink: 0 }}>
         <input ref={fileInputRef} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style={{ display: "none" }}
           onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) uploadAttachment(f); }} />
-        <button onClick={() => fileInputRef.current?.click()} disabled={frozen || uploading} title="Attach a photo or file" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, fontSize: 18, cursor: (frozen || uploading) ? "not-allowed" : "pointer", flexShrink: 0, opacity: (frozen || uploading) ? 0.4 : 1 }}>{uploading ? "…" : "📎"}</button>
-        <button onClick={() => setComposerOpen(true)} disabled={frozen} title="Send a Quote / Invoice / Contract" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, fontSize: 18, cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}>📄</button>
-        <button onClick={() => setConfirmOrderOpen(true)} disabled={frozen} title="Confirm Order" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(34,197,94,0.35)", background: "rgba(34,197,94,0.08)", color: "#16A34A", fontSize: 18, cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}>💰</button>
+        <button onClick={() => fileInputRef.current?.click()} disabled={frozen || uploading} title="Attach a photo or file" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, display: "flex", alignItems: "center", justifyContent: "center", cursor: (frozen || uploading) ? "not-allowed" : "pointer", flexShrink: 0, opacity: (frozen || uploading) ? 0.4 : 1 }}>{uploading ? "…" : <AttachFileIcon style={{ fontSize: 20 }} />}</button>
+        <button onClick={() => setComposerOpen(true)} disabled={frozen} title="Send a Quote / Invoice / Contract" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.06)", color: GOLD, display: "flex", alignItems: "center", justifyContent: "center", cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}><DescriptionIcon style={{ fontSize: 20 }} /></button>
+        <button onClick={() => setConfirmOrderOpen(true)} disabled={frozen} title="Confirm Order" style={{ width: 42, height: 42, borderRadius: 10, border: "1.5px solid rgba(34,197,94,0.35)", background: "rgba(34,197,94,0.08)", color: "#16A34A", display: "flex", alignItems: "center", justifyContent: "center", cursor: frozen ? "not-allowed" : "pointer", flexShrink: 0, opacity: frozen ? 0.4 : 1 }}><AttachMoneyIcon style={{ fontSize: 20 }} /></button>
         <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && sendMessage()} disabled={frozen} placeholder={frozen ? "This conversation is blocked" : "Type a message…"} style={{ flex: 1, padding: "11px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.22)", fontFamily: font, fontSize: 14, outline: "none", opacity: frozen ? 0.5 : 1 }} />
         <button onClick={sendMessage} disabled={!input.trim() || frozen} style={{ width: 42, height: 42, borderRadius: 10, border: "none", background: input.trim() && !frozen ? GOLD : "rgba(196,122,46,0.2)", color: "#fff", fontSize: 16, cursor: input.trim() && !frozen ? "pointer" : "default", flexShrink: 0 }}>↑</button>
       </div>

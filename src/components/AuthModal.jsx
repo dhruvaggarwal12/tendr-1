@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { X } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { clearError, login } from "../redux/authSlice";
 import { fetchEventData } from "../redux/eventPlanningSlice";
@@ -305,7 +306,7 @@ export default function AuthModal({ open, onClose, onSuccess, defaultMode = "log
           <button
             onClick={() => { if (!isBusy) onClose?.(); }}
             style={{ position: "absolute", top: 8, right: 8, width: 40, height: 40, borderRadius: "50%", background: "rgba(44,26,14,0.07)", border: "none", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
-          >✕</button>
+          ><X size={16} /></button>
 
           {/* Logo */}
           <div style={{ textAlign: "center", marginBottom: 12 }}>

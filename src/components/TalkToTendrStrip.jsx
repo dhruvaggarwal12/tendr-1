@@ -17,7 +17,8 @@ export default function TalkToTendrStrip({ onTalk, serviceType }) {
         </div>
         <button
           onClick={onTalk}
-          style={{ padding: "11px 20px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0, boxShadow: "0 3px 12px rgba(196,122,46,0.28)" }}
+          className="btn-primary"
+          style={{ padding: "11px 20px", fontSize: 13, fontFamily: font, whiteSpace: "nowrap", flexShrink: 0, boxShadow: "0 3px 12px rgba(196,122,46,0.28)" }}
         >
           💬 Talk to Tendr Team
         </button>

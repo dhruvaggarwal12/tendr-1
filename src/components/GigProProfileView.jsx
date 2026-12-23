@@ -1099,6 +1099,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
             {reviews.length > 1 && (
               <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:10, marginTop:18 }}>
                 <button
+                  className="tap-target"
                   onClick={() => setReviewIdx(i => Math.max(0, i - 1))}
                   disabled={reviewIdx === 0}
                   style={{ width:28, height:28, borderRadius:"50%", border:`1px solid ${CGOLD_D}`, background:"rgba(244,239,228,0.8)", display:"flex", alignItems:"center", justifyContent:"center", cursor:reviewIdx===0?"default":"pointer", opacity:reviewIdx===0?.3:1, backdropFilter:"blur(8px)", transition:"opacity .15s", flexShrink:0 }}
@@ -1111,6 +1112,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   ))}
                 </div>
                 <button
+                  className="tap-target"
                   onClick={() => setReviewIdx(i => Math.min(reviews.length - 1, i + 1))}
                   disabled={reviewIdx === reviews.length - 1}
                   style={{ width:28, height:28, borderRadius:"50%", border:`1px solid ${CGOLD_D}`, background:"rgba(244,239,228,0.8)", display:"flex", alignItems:"center", justifyContent:"center", cursor:reviewIdx===reviews.length-1?"default":"pointer", opacity:reviewIdx===reviews.length-1?.3:1, backdropFilter:"blur(8px)", transition:"opacity .15s", flexShrink:0 }}

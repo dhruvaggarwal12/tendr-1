@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Capacitor } from "@capacitor/core";
+import { Check } from "lucide-react";
 
 const font = "'Outfit', sans-serif";
 const FD = "'Cormorant Garamond', Georgia, serif";
@@ -211,7 +212,7 @@ export default function VendorPricing() {
 
       {successMsg && (
         <div style={{ background: "#16A34A", color: "#fff", textAlign: "center", padding: "12px", fontFamily: font, fontSize: 14, fontWeight: 600 }}>
-          ✓ {successMsg}
+          <Check size={14} style={{ verticalAlign: "-2px" }} /> {successMsg}
         </div>
       )}
 
@@ -281,7 +282,7 @@ export default function VendorPricing() {
                     boxShadow: plan.highlight && !isCurrent ? "0 4px 16px rgba(196,122,46,0.35)" : "none",
                   }}
                 >
-                  {isCurrent ? "✓ Current plan" : loading ? "..." : plan.cta}
+                  {isCurrent ? <><Check size={13} style={{ verticalAlign: "-2px" }} /> Current plan</> : loading ? "..." : plan.cta}
                 </button>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

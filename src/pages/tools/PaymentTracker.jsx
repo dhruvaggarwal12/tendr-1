@@ -58,7 +58,7 @@ function IntroScreen({ onStart }) {
           <p style={{ fontSize: 16, color: "rgba(107, 58, 31, 0.7)", maxWidth: 480, margin: "0 auto 28px", lineHeight: 1.65 }}>
             Track every advance you pay to vendors — know exactly how much is due, to whom, and by when. Never get surprised at the last minute.
           </p>
-          <button onClick={onStart} style={{ padding: "14px 36px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif", boxShadow: "0 4px 18px rgba(196,122,46,0.35)" }}>
+          <button onClick={onStart} className="btn-primary" style={{ padding: "14px 36px", fontSize: 16, fontFamily: "'Outfit',sans-serif", boxShadow: "0 4px 18px rgba(196,122,46,0.35)" }}>
             Start Tracking →
           </button>
         </div>
@@ -106,7 +106,7 @@ function IntroScreen({ onStart }) {
         </div>
 
         <div style={{ textAlign: "center", marginTop: 36 }}>
-          <button onClick={onStart} style={{ padding: "13px 36px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit',sans-serif", boxShadow: "0 4px 18px rgba(196,122,46,0.35)" }}>
+          <button onClick={onStart} className="btn-primary" style={{ padding: "13px 36px", fontSize: 15, fontFamily: "'Outfit',sans-serif", boxShadow: "0 4px 18px rgba(196,122,46,0.35)" }}>
             Start Tracking →
           </button>
         </div>

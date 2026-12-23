@@ -555,16 +555,11 @@ export default function AboutUs() {
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
             <button
               onClick={() => openBookVendors()}
+              className="btn-primary"
               style={{
-                background: "linear-gradient(135deg, #C47A2E, #CCAB4A)",
-                color: "#fff",
-                border: "none",
-                borderRadius: 12,
                 padding: "15px 32px",
                 fontSize: 16,
-                fontWeight: 700,
                 fontFamily: font,
-                cursor: "pointer",
                 boxShadow: "0 4px 18px rgba(196,122,46,0.45)",
               }}
             >

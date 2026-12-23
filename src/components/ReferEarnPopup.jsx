@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Gift } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { DISCOUNT_PERCENT } from "../utils/referral";
@@ -31,7 +32,7 @@ export default function ReferEarnPopup({ onClose }) {
     return (
       <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9500, background: "rgba(10,4,2,0.72)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }}>
         <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 360, background: "linear-gradient(165deg,#3B1F26 0%,#2A1A18 55%,#20130F 100%)", border: "1.5px solid rgba(217,160,95,0.32)", borderRadius: 24, padding: "28px 24px", textAlign: "center", fontFamily: font }}>
-          <div style={{ fontSize: 32, marginBottom: 10 }}>🎁</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}><Gift size={32} color="#D9A05F" /></div>
           <h3 style={{ fontSize: 17, fontWeight: 800, color: WARM_WHITE, margin: "0 0 8px" }}>Refer &amp; Earn</h3>
           <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6, margin: "0 0 18px" }}>Sign in to get your referral code and start earning.</p>
           <button onClick={() => navigate("/login", { state: { returnTo: "/dashboard#refer-earn" } })}
@@ -62,11 +63,11 @@ export default function ReferEarnPopup({ onClose }) {
         border: "1.5px solid rgba(217,160,95,0.32)",
         borderRadius: 28, padding: "30px 26px 26px", boxShadow: "0 30px 80px rgba(0,0,0,0.55)", textAlign: "center", fontFamily: font,
       }}>
-        <button onClick={onClose} aria-label="Close" style={{ position: "absolute", top: 16, right: 16, width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(217,160,95,0.3)", background: "rgba(217,160,95,0.08)", color: GOLD, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button className="tap-target" onClick={onClose} aria-label="Close" style={{ position: "absolute", top: 16, right: 16, width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(217,160,95,0.3)", background: "rgba(217,160,95,0.08)", color: GOLD, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
           ×
         </button>
 
-        <div style={{ fontSize: 42, marginBottom: 12 }}>🎁</div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><Gift size={42} color="#D9A05F" /></div>
         <h2 style={{ fontSize: 21, fontWeight: 800, color: WARM_WHITE, margin: "0 0 8px" }}>Refer &amp; Earn</h2>
         <p style={{ fontSize: 13.5, color: MUTED, lineHeight: 1.65, margin: "0 0 10px" }}>
           Friends get {DISCOUNT_PERCENT}% off their first Tendr booking when they use your code.

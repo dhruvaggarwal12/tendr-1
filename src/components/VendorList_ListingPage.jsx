@@ -218,7 +218,8 @@ const VendorList_ListingPage = ({
               <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                 <button
                   onClick={() => openBookVendors()}
-                  style={{ padding: "10px 22px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                  className="btn-primary"
+                  style={{ padding: "10px 22px", fontSize: 13, fontFamily: font }}>
                   Plan Your Event →
                 </button>
                 <button
@@ -470,6 +471,7 @@ const VendorList_ListingPage = ({
                       <button
                         onClick={(e) => { e.stopPropagation(); setQuickViewVendor(null); }}
                         aria-label="Close quick view"
+                        className="tap-target"
                         style={{ position: "absolute", top: 10, right: 10, width: 26, height: 26, borderRadius: "50%", border: "none", background: "rgba(196,122,46,0.1)", color: "#C47A2E", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1 }}
                       >✕</button>
 

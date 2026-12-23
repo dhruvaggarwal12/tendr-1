@@ -118,7 +118,7 @@ export default function CategoryGallery() {
                 <a href={p.imageUrl} target="_blank" rel="noopener noreferrer"
                   onClick={e => e.stopPropagation()}
                   style={{ position: "absolute", top: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(0,0,0,0.55)", color: "#fff", fontSize: 12, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", opacity: 0, transition: "opacity 0.2s", zIndex: 2 }}
-                  className="gallery-dl-btn"
+                  className="gallery-dl-btn tap-target"
                   title="Download">⬇</a>
                 {(p.theme || p.caption) && (
                   <div style={{ padding: "8px 12px", background: "#FFFCF5" }}>
@@ -165,7 +165,7 @@ export default function CategoryGallery() {
                 ⬇ Download
               </a>
             </div>
-            <button onClick={() => setLightbox(null)}
+            <button className="tap-target" onClick={() => setLightbox(null)}
               style={{ position: "fixed", top: 20, right: 20, width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,0.15)", border: "1.5px solid rgba(255,255,255,0.3)", color: "#fff", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
               ✕
             </button>

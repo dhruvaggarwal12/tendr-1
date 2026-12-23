@@ -426,7 +426,8 @@ function BotTextInput({ onSubmit, placeholder = "Type your answer…", defaultVa
         style={{ flex: 1, padding: "9px 14px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.3)", fontSize: 13, fontFamily: font, outline: "none", background: "#fff" }}
       />
       <button onClick={() => { if (val.trim()) { onSubmit(val.trim()); setVal(""); } }}
-        style={{ padding: "9px 18px", borderRadius: 100, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+        className="btn-primary btn-pill"
+        style={{ padding: "9px 18px", fontSize: 13, fontFamily: font, whiteSpace: "nowrap" }}>
         Next →
       </button>
     </div>
@@ -1398,6 +1399,7 @@ export default function VendorChatModal() {
             download={`tendr-image-${Date.now()}.jpg`}
             onClick={e => e.stopPropagation()}
             title="Download image"
+            className="tap-target"
             style={{ position: "absolute", bottom: 6, right: 6, width: 26, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", color: "#fff", fontSize: 13 }}
           >
             ⬇
@@ -1420,6 +1422,7 @@ export default function VendorChatModal() {
               download={fileName}
               onClick={e => e.stopPropagation()}
               title="Download PDF"
+              className="tap-target"
               style={{ width: 24, height: 24, borderRadius: "50%", background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", color: "#fff", fontSize: 12, flexShrink: 0 }}
             >
               ⬇
@@ -1636,6 +1639,7 @@ export default function VendorChatModal() {
                 document.dispatchEvent(new CustomEvent("tendr:open-active-chats"));
               }}
               title="Back to all chats"
+              className="tap-target"
               style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
             >‹</button>
           )}
@@ -1656,16 +1660,16 @@ export default function VendorChatModal() {
                 : (vendor?.serviceType || "Service") + " · " + (approved ? "Chat active" : "Awaiting approval")}
             </div>
           </div>
-          <div style={{ display: "flex", gap: 6 }}>
+          <div style={{ display: "flex", gap: 8 }}>
             <button
               onClick={handleMinimize}
               title="Minimise (Esc)"
-              style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 18, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, paddingBottom: 3 }}
+              style={{ width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 18, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, paddingBottom: 3 }}
             >—</button>
             <button
               onClick={handleMinimize}
               title="Minimise chat"
-              style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+              style={{ width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
             >✕</button>
           </div>
         </div>
@@ -1864,7 +1868,8 @@ export default function VendorChatModal() {
               <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
                 {selectedPkg && (
                   <button onClick={() => handlePkgConfirm(selectedPkg)}
-                    style={{ flex: 2, padding: "11px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                    className="btn-primary"
+                    style={{ flex: 2, padding: "11px 0", fontSize: 13, fontFamily: font }}>
                     Continue with {selectedPkg} →
                   </button>
                 )}
@@ -1939,7 +1944,8 @@ export default function VendorChatModal() {
                   <input type="file" multiple accept="image/*" style={{ display: "none" }} onChange={handlePhotoUpload} />
                 </label>
                 <button onClick={() => { setGalleryMode("wizard"); openGallery(); }}
-                  style={{ flex: 2, padding: "10px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                  className="btn-primary"
+                  style={{ flex: 2, padding: "10px 0", fontSize: 13, fontFamily: font }}>
                   🖼️ Choose from Gallery
                 </button>
               </div>
@@ -1956,7 +1962,8 @@ export default function VendorChatModal() {
               <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
                 {selectedRefPhotos.length > 0 && (
                   <button onClick={() => handlePhotoConfirm(selectedRefPhotos)}
-                    style={{ flex: 2, padding: "10px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                    className="btn-primary"
+                    style={{ flex: 2, padding: "10px 0", fontSize: 13, fontFamily: font }}>
                     Send {selectedRefPhotos.length} photo{selectedRefPhotos.length !== 1 ? "s" : ""} →
                   </button>
                 )}
@@ -2256,6 +2263,7 @@ export default function VendorChatModal() {
                         <div style={{ fontSize: 12, color: "rgba(28,9,0,0.5)", marginTop: 2 }}>Results will be sent to chat for decor package suggestions</div>
                       </div>
                       <button onClick={() => setDecorCamOpen(false)}
+                        className="tap-target"
                         style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", cursor: "pointer", fontSize: 16, color: "rgba(107, 58, 31, 0.7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: font }}>×</button>
                     </div>
                     <DecorAnalyzer
@@ -2288,20 +2296,20 @@ export default function VendorChatModal() {
               )}
 
               {/* Message row */}
-              <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 8 }}>
                 {/* Venue photo analyser button */}
                 <button
                   onClick={() => setDecorCamOpen(true)}
                   title="Analyse your venue for decor suggestions"
-                  style={{ width: 34, height: 34, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, cursor: "pointer", flexShrink: 0, border: "none" }}
+                  style={{ width: 38, height: 38, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: "pointer", flexShrink: 0, border: "none" }}
                 >
                   📷
                 </button>
-                <label title="Attach image" style={{ width: 34, height: 34, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
+                <label title="Attach image" style={{ width: 38, height: 38, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
                   📌
                   <input type="file" accept="image/*" style={{ display: "none" }} onChange={(approved && !bookingSubmitted) ? sendImage : undefined} disabled={!approved || bookingSubmitted} />
                 </label>
-                <label title="Attach a file" style={{ width: 34, height: 34, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
+                <label title="Attach a file" style={{ width: 38, height: 38, borderRadius: "50%", background: "#f5f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, cursor: (approved && !bookingSubmitted) ? "pointer" : "not-allowed", flexShrink: 0, opacity: (approved && !bookingSubmitted) ? 1 : 0.4 }}>
                   📎
                   <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" style={{ display: "none" }} onChange={(approved && !bookingSubmitted) ? sendFile : undefined} disabled={!approved || bookingSubmitted} />
                 </label>
@@ -2313,7 +2321,7 @@ export default function VendorChatModal() {
                   disabled={!approved || bookingSubmitted}
                   style={{ flex: 1, padding: "9px 14px", borderRadius: 100, border: `1.5px solid ${(approved && !bookingSubmitted) ? "rgba(196,122,46,0.22)" : "rgba(0,0,0,0.08)"}`, fontSize: 13, fontFamily: font, outline: "none", background: (approved && !bookingSubmitted) ? "#fff" : "#f5f5f5", color: (approved && !bookingSubmitted) ? "inherit" : "#bbb", cursor: (approved && !bookingSubmitted) ? "text" : "not-allowed" }}
                 />
-                <button onClick={sendText} disabled={!text.trim() || !approved || bookingSubmitted}
+                <button className="tap-target" onClick={sendText} disabled={!text.trim() || !approved || bookingSubmitted}
                   style={{ width: 36, height: 36, borderRadius: "50%", border: "none", background: (text.trim() && approved && !bookingSubmitted) ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#e5e7eb", color: "#fff", cursor: (text.trim() && approved && !bookingSubmitted) ? "pointer" : "not-allowed", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   ➤
                 </button>
@@ -2409,7 +2417,8 @@ export default function VendorChatModal() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <button
                     onClick={() => { setShowFinalisePopup(false); closeChat(); router.navigate("/booking/review"); }}
-                    style={{ width: "100%", padding: "12px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
+                    className="btn-primary"
+                    style={{ width: "100%", padding: "12px", fontSize: 14, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
                   >
                     Review & Pay →
                   </button>
@@ -2423,7 +2432,8 @@ export default function VendorChatModal() {
               ) : (
                 <button
                   onClick={() => setShowFinalisePopup(false)}
-                  style={{ width: "100%", padding: "12px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
+                  className="btn-primary"
+                  style={{ width: "100%", padding: "12px", fontSize: 14, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
                 >
                   Got it ✓
                 </button>
@@ -2653,7 +2663,8 @@ export default function VendorChatModal() {
                     setGalleryOpen(false);
                   }
                 }}
-                  style={{ flex: 2, padding: "12px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                  className="btn-primary"
+                  style={{ flex: 2, padding: "12px 0", fontSize: 14, fontFamily: font }}>
                   {galleryMode === "livechat" ? "Send" : "Add"} {gallerySelected.length} photo{gallerySelected.length !== 1 ? "s" : ""} →
                 </button>
               )}

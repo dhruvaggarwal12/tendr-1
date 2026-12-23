@@ -135,7 +135,7 @@ export default function JoinRoom() {
         {/* ── Sticky top bar ── */}
         <div style={{ position:"sticky", top:0, zIndex:10, display:"flex", alignItems:"center", padding:"14px 20px 12px", background:"rgba(13,8,32,0.70)", backdropFilter:"blur(16px)", WebkitBackdropFilter:"blur(16px)", borderBottom:"1px solid rgba(255,255,255,0.06)" }}>
           <button
-            className="jr-btn"
+            className="jr-btn tap-target"
             onClick={() => navigate("/")}
             style={{ width:36, height:36, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.12)", background:"rgba(255,255,255,0.06)", color:"rgba(255,255,255,0.70)", fontSize:18, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", flexShrink:0 }}
           >←</button>

@@ -481,11 +481,11 @@ export default function EquipmentGenerator() {
             <div style={{ background: "#fff", borderRadius: 16, padding: "20px", border: "1.5px solid rgba(196,122,46,0.15)", marginBottom: 16 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", marginBottom: 10 }}>HOW MANY GUESTS?</div>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <button onClick={() => setGuests(g => String(Math.max(10, (Number(g) || 50) - 10)))}
+                <button className="tap-target" onClick={() => setGuests(g => String(Math.max(10, (Number(g) || 50) - 10)))}
                   style={{ width: 38, height: 38, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: gold, fontSize: 20, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>−</button>
                 <input type="number" min="5" max="2000" value={guests} onChange={e => setGuests(e.target.value)} placeholder="50"
                   style={{ flex: 1, textAlign: "center", fontSize: 28, fontWeight: 900, color: ink, border: "none", background: "transparent", fontFamily: font, outline: "none" }} />
-                <button onClick={() => setGuests(g => String((Number(g) || 50) + 10))}
+                <button className="tap-target" onClick={() => setGuests(g => String((Number(g) || 50) + 10))}
                   style={{ width: 38, height: 38, borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: gold, fontSize: 20, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>+</button>
               </div>
               <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "center", marginTop: 6 }}>Expected number of guests</div>
@@ -599,7 +599,7 @@ export default function EquipmentGenerator() {
                         <div key={item.id}
                           style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", borderBottom: idx < section.items.length - 1 ? "1px solid rgba(196,122,46,0.07)" : "none", opacity: checked ? 0.55 : 1 }}>
                           {/* Checkbox */}
-                          <button onClick={() => toggleCheck(item.id)}
+                          <button className="tap-target" onClick={() => toggleCheck(item.id)}
                             style={{ width: 22, height: 22, borderRadius: 6, border: `2px solid ${checked ? "#16a34a" : "rgba(196,122,46,0.35)"}`, background: checked ? "#16a34a" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
                             {checked && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>}
                           </button>

@@ -86,7 +86,7 @@ export default function PhotoWallPage() {
       {lightbox && (
         <div onClick={() => setLightbox(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
           <img src={lightbox.url} alt="" style={{ maxWidth: "100%", maxHeight: "90dvh", borderRadius: 12, objectFit: "contain" }} />
-          <button onClick={() => setLightbox(null)} style={{ position: "absolute", top: 20, right: 20, background: "rgba(255,255,255,0.15)", border: "none", color: "#fff", width: 36, height: 36, borderRadius: "50%", fontSize: 16, cursor: "pointer" }}>✕</button>
+          <button className="tap-target" onClick={() => setLightbox(null)} style={{ position: "absolute", top: 20, right: 20, background: "rgba(255,255,255,0.15)", border: "none", color: "#fff", width: 36, height: 36, borderRadius: "50%", fontSize: 16, cursor: "pointer" }}>✕</button>
           <div style={{ position: "absolute", bottom: 24, color: "rgba(255,255,255,0.6)", fontSize: 13 }}>By {lightbox.uploadedBy}</div>
         </div>
       )}

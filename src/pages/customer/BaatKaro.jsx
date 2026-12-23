@@ -6,6 +6,7 @@ import HamburgerNav from "../../components/HamburgerNav";
 import AuthModal from "../../components/AuthModal.jsx";
 import EventDetailsModal from "../../components/EventDetailsModal.jsx";
 import { useChatOverlay } from "../../context/ChatContext";
+import { X } from "lucide-react";
 
 const font = "'Outfit', sans-serif";
 const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -262,7 +263,7 @@ export default function BaatKaro() {
                     <button
                       onClick={() => setRefPhotos(prev => prev.filter((_, idx) => idx !== i))}
                       style={{ position: "absolute", top: -5, right: -5, width: 16, height: 16, borderRadius: "50%", background: "rgba(107, 58, 31, 0.7)", border: "none", color: "#fff", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
-                    >✕</button>
+                    ><X size={10} /></button>
                     {p.name && (
                       <div style={{ fontSize: 9, color: "#6B3A1F", marginTop: 3, maxWidth: 52, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{p.name}</div>
                     )}

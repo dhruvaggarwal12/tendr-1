@@ -408,7 +408,7 @@ export default function DecorFinder() {
             {/* Cover photo */}
             <div style={{ position: "relative", height: 230, flexShrink: 0 }}>
               <img src={decorQV.photos?.[0]?.imageUrl || "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80"} alt={decorQV.vendorName} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <button onClick={() => setDecorQV(null)} style={{ position: "absolute", top: 12, right: 12, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+              <button className="tap-target" onClick={() => setDecorQV(null)} style={{ position: "absolute", top: 12, right: 12, width: 34, height: 34, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
               {vendorMap[decorQV.vendorId]?.avgReviewScore > 0 && <div style={{ position: "absolute", top: 12, left: 12, background: "rgba(196,122,46,0.92)", color: "#fff", borderRadius: 100, padding: "5px 12px", fontSize: 13, fontWeight: 700 }}>⭐ {vendorMap[decorQV.vendorId].avgReviewScore.toFixed(1)}</div>}
               <span style={{ position: "absolute", bottom: 10, left: 12, fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.9)", color: "#fff", padding: "3px 9px", borderRadius: 20 }}>DECORATOR</span>
             </div>
@@ -431,7 +431,8 @@ export default function DecorFinder() {
               <div style={{ height: 1, background: "rgba(196,122,46,0.1)", margin: "4px 0 18px" }} />
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <button onClick={() => openMiniForm(decorQV, 'profile')}
-                  style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 700, fontFamily: font, cursor: "pointer", boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
+                  className="btn-primary"
+                  style={{ width: "100%", padding: "13px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
                   View Full Profile ↗
                 </button>
                 <button onClick={() => openMiniForm(decorQV, 'chat')}
@@ -496,7 +497,7 @@ export default function DecorFinder() {
             onClick={e => e.stopPropagation()}>
             <div style={{ background: "linear-gradient(135deg,#4A2810,#7A4020)", padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ fontSize: 15, fontWeight: 800, color: "#CCAB4A" }}>{vendorProfile.vendorName}</div>
-              <button onClick={() => setVendorProfile(null)} style={{ background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", fontSize: 14, cursor: "pointer" }}>✕</button>
+              <button className="tap-target" onClick={() => setVendorProfile(null)} style={{ background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", fontSize: 14, cursor: "pointer" }}>✕</button>
             </div>
             {vendorProfile.photos?.length > 0 && (
               <div style={{ display: "flex", gap: 6, padding: "12px 16px 8px", overflowX: "auto" }}>
@@ -536,7 +537,7 @@ export default function DecorFinder() {
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#CCAB4A" }}>Chat with {chatFormVendor.name}</div>
                 <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 2 }}>Share a few details so they can help you better</div>
               </div>
-              <button onClick={() => setChatFormVendor(null)} style={{ background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", width: 30, height: 30, borderRadius: "50%", fontSize: 16, cursor: "pointer" }}>✕</button>
+              <button className="tap-target" onClick={() => setChatFormVendor(null)} style={{ background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", width: 30, height: 30, borderRadius: "50%", fontSize: 16, cursor: "pointer" }}>✕</button>
             </div>
             <div style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
@@ -560,7 +561,8 @@ export default function DecorFinder() {
                   rows={2} style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", resize: "vertical", boxSizing: "border-box" }} />
               </div>
               <button onClick={submitChatForm} disabled={chatFormStep === 1}
-                style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
+                className="btn-primary"
+                style={{ width: "100%", padding: "13px", fontSize: 14, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.3)" }}>
                 Start Chat with {chatFormVendor.name} →
               </button>
             </div>
@@ -725,13 +727,14 @@ export default function DecorFinder() {
                               style={{ width: "100%", height: 200, objectFit: "cover", display: "block", opacity: 0.92, animation: "photoFadeIn 0.3s ease" }} />
                           )}
                           {curPhoto && <a href={curPhoto.imageUrl} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
+                            className="tap-target"
                             style={{ position: "absolute", top: 8, right: 8, width: 26, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.5)", color: "#fff", fontSize: 11, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>⬇</a>}
                         </div>
 
                         {/* Vendor name row WITH arrows — arrows cycle vendors, name opens profile */}
                         <div style={{ display: "flex", alignItems: "center", padding: "10px 14px 6px", gap: 8, borderBottom: "1px solid rgba(196,122,46,0.08)" }}>
                           {vendors.length > 1 && (
-                            <button onClick={goPrev}
+                            <button className="tap-target" onClick={goPrev}
                               style={{ width: 28, height: 28, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>‹</button>
                           )}
                           <div style={{ flex: 1, minWidth: 0 }}>
@@ -750,7 +753,7 @@ export default function DecorFinder() {
                           {vendors.length > 1 && (
                             <>
                               <span style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", flexShrink: 0 }}>{safeIdx + 1}/{vendors.length}</span>
-                              <button onClick={goNext}
+                              <button className="tap-target" onClick={goNext}
                                 style={{ width: 28, height: 28, borderRadius: "50%", border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#C47A2E", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>›</button>
                             </>
                           )}

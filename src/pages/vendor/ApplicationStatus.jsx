@@ -1,36 +1,37 @@
 ﻿import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Hourglass, ClipboardList, CheckCircle2, PartyPopper, XCircle } from "lucide-react";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
 
 const STATUS_INFO = {
   pending: {
-    icon: "⏳",
+    icon: <Hourglass size={32} />,
     title: "Under Review",
     message: "Your application is being reviewed by our team. We typically respond within 24–48 hours.",
     color: "#b45309", bg: "#fffbeb", border: "#fde68a",
   },
   form_sent: {
-    icon: "📋",
+    icon: <ClipboardList size={32} />,
     title: "Form Sent",
     message: "Our team has sent you a Google Form on WhatsApp. Please fill it out to proceed with your registration.",
     color: "#0369a1", bg: "#eff6ff", border: "#bfdbfe",
   },
   approved: {
-    icon: "✅",
+    icon: <CheckCircle2 size={32} />,
     title: "Application Approved!",
     message: "Congratulations! You have been approved by Tendr. Our team will contact you on WhatsApp to complete your onboarding.",
     color: "#15803d", bg: "#f0fdf4", border: "#bbf7d0",
   },
   registered: {
-    icon: "🎉",
+    icon: <PartyPopper size={32} />,
     title: "You're a Tendr Vendor!",
     message: "Welcome to Tendr! You are now fully registered. Check your WhatsApp for your vendor profile details and next steps.",
     color: "#15803d", bg: "#f0fdf4", border: "#bbf7d0",
   },
   rejected: {
-    icon: "❌",
+    icon: <XCircle size={32} />,
     title: "Application Not Approved",
     message: "Unfortunately, we couldn't proceed with your application at this time. Contact us at contact@tendr.co.in or +91-9211668427 for more information.",
     color: "#c0392b", bg: "#fff5f5", border: "#fca5a5",
@@ -148,7 +149,7 @@ export default function ApplicationStatus() {
           {result && statusInfo && (
             <div style={{ marginTop: 24, background: statusInfo.bg, borderRadius: 14, padding: "20px", border: `1.5px solid ${statusInfo.border}` }}>
               <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                <span style={{ fontSize: 32, flexShrink: 0 }}>{statusInfo.icon}</span>
+                <span style={{ flexShrink: 0, color: statusInfo.color, display: "flex" }}>{statusInfo.icon}</span>
                 <div>
                   <h3 style={{ fontSize: 17, fontWeight: 800, color: statusInfo.color, margin: "0 0 8px" }}>{statusInfo.title}</h3>
                   <p style={{ fontSize: 14, color: "#6B3A1F", margin: "0 0 10px", lineHeight: 1.6 }}>{statusInfo.message}</p>

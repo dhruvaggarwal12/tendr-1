@@ -139,8 +139,8 @@ function Modal({ onClose, title, emoji, children, wide }) {
         <div onClick={() => setMinimized(false)} style={{ position: "fixed", left: 12, right: 12, bottom: "calc(12px + env(safe-area-inset-bottom, 0px))", zIndex: 1000, maxWidth: 480, margin: "0 auto", background: "#140e08", borderRadius: 16, padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, boxShadow: "0 8px 28px rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.12)", cursor: "pointer", fontFamily: font }}>
           <span style={{ fontSize: 22, flexShrink: 0 }}>{emoji}</span>
           <span style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#fff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</span>
-          <button onClick={(e) => { e.stopPropagation(); setMinimized(false); }} aria-label="Expand" style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>⌃</button>
-          <button onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close" style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 28, height: 28, borderRadius: "50%", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+          <button onClick={(e) => { e.stopPropagation(); setMinimized(false); }} aria-label="Expand" style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>⌃</button>
+          <button onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close" style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
         </div>
       )}
 
@@ -1303,7 +1303,7 @@ function BillSplitter({ onClose }) {
               {receiptImg && (
                 <div style={{ position: "relative", marginBottom: 10 }}>
                   <img src={receiptImg} alt="receipt" style={{ width: "100%", maxHeight: 130, objectFit: "cover", borderRadius: 10 }} />
-                  <button onClick={() => setReceiptImg(null)} style={{ position: "absolute", top: 5, right: 5, background: "rgba(0,0,0,0.55)", border: "none", borderRadius: "50%", width: 22, height: 22, color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                  <button className="tap-target" onClick={() => setReceiptImg(null)} style={{ position: "absolute", top: 5, right: 5, background: "rgba(0,0,0,0.55)", border: "none", borderRadius: "50%", width: 22, height: 22, color: "#fff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
                 </div>
               )}
 
@@ -2254,7 +2254,7 @@ function TwoTruthsLieLive({ room, myName, isHost, dispatch, players }) {
           <>
             {stmts.map((s, i) => (
               <div key={i} style={{ display: "flex", gap: 8, marginBottom: 8, alignItems: "center" }}>
-                <button onClick={() => setLieIdx(i)} style={{ flexShrink: 0, width: 36, height: 36, borderRadius: 8, border: `1.5px solid ${lieIdx === i ? "#EF4444" : "rgba(255,255,255,0.15)"}`, background: lieIdx === i ? "rgba(239,68,68,0.2)" : "transparent", color: lieIdx === i ? "#f87171" : "rgba(255,255,255,0.3)", fontSize: 10, fontWeight: 800, cursor: "pointer" }}>{lieIdx === i ? "LIE" : ""}</button>
+                <button className="tap-target" onClick={() => setLieIdx(i)} style={{ flexShrink: 0, width: 36, height: 36, borderRadius: 8, border: `1.5px solid ${lieIdx === i ? "#EF4444" : "rgba(255,255,255,0.15)"}`, background: lieIdx === i ? "rgba(239,68,68,0.2)" : "transparent", color: lieIdx === i ? "#f87171" : "rgba(255,255,255,0.3)", fontSize: 10, fontWeight: 800, cursor: "pointer" }}>{lieIdx === i ? "LIE" : ""}</button>
                 <input value={s} onChange={e => setStmts(a => a.map((x, j) => j === i ? e.target.value : x))} placeholder={`Statement ${i + 1}`} style={{ ...inp, flex: 1 }} />
               </div>
             ))}
@@ -4012,9 +4012,9 @@ function GuestListModal({ onClose }) {
                   {/* RSVP badge */}
                   <div style={{ fontSize:10, fontWeight:800, color:rsvpColor, background:`${rsvpColor}15`, border:`1px solid ${rsvpColor}40`, padding:'3px 8px', borderRadius:100, flexShrink:0 }}>{rsvpLabel}</div>
                   {/* RSVP toggles */}
-                  <div style={{ display:'flex', gap:4 }}>
+                  <div style={{ display:'flex', gap:6 }}>
                     {[['✓','yes','#22c55e'],['?','maybe','#f59e0b'],['✗','no','#ef4444']].map(([lbl,val,color]) => (
-                      <button key={val} onClick={()=>setRsvp(g.id,g.rsvp===val?'pending':val)} style={{ width:26, height:26, borderRadius:8, border:`1.5px solid ${g.rsvp===val?color:'rgba(255,255,255,0.1)'}`, background:g.rsvp===val?color+'22':'transparent', color:g.rsvp===val?color:'rgba(255,255,255,0.3)', fontSize:11, fontWeight:800, cursor:'pointer', fontFamily:font, padding:0, display:'flex', alignItems:'center', justifyContent:'center' }}>{lbl}</button>
+                      <button key={val} onClick={()=>setRsvp(g.id,g.rsvp===val?'pending':val)} style={{ width:30, height:30, borderRadius:8, border:`1.5px solid ${g.rsvp===val?color:'rgba(255,255,255,0.1)'}`, background:g.rsvp===val?color+'22':'transparent', color:g.rsvp===val?color:'rgba(255,255,255,0.3)', fontSize:12, fontWeight:800, cursor:'pointer', fontFamily:font, padding:0, display:'flex', alignItems:'center', justifyContent:'center' }}>{lbl}</button>
                     ))}
                   </div>
                   <button onClick={()=>save(guests.filter(x=>x.id!==g.id))} style={{ background:'none', border:'none', color:'rgba(255,255,255,0.15)', cursor:'pointer', fontSize:18, lineHeight:1, padding:'0 2px', marginLeft:2 }}>×</button>

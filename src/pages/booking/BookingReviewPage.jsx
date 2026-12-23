@@ -154,7 +154,7 @@ function TnCModal({ onClose, vendorTypes }) {
             <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E" }}>Terms & Conditions</div>
             <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>Please read before confirming your booking</div>
           </div>
-          <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(201,135,58,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+          <button className="tap-target" onClick={onClose} style={{ width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(201,135,58,0.2)", background: "transparent", color: "rgba(107, 58, 31, 0.7)", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
         </div>
 
         {/* Scrollable content */}
@@ -285,7 +285,7 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
             <div style={{ position: "relative", height: 200, flexShrink: 0 }}>
               <img src={paxModal.item.image} alt={paxModal.item.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(28,10,4,0.7) 0%, transparent 50%)" }} />
-              <button onClick={() => setPaxModal(null)}
+              <button className="tap-target" onClick={() => setPaxModal(null)}
                 style={{ position: "absolute", top: 12, right: 12, width: 32, height: 32, borderRadius: "50%", border: "none", background: "rgba(28,10,4,0.6)", color: "#fff", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)" }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>

@@ -321,7 +321,7 @@ export default function TimelineBuilder() {
                       {/* Card */}
                       <div style={{ flex: 1, background: slot.done ? "rgba(34,197,94,0.04)" : "#FFFCF7", borderRadius: 12, padding: "12px 16px", border: `1.5px solid ${slot.done ? "rgba(34,197,94,0.25)" : "rgba(196,122,46,0.14)"}`, opacity: slot.done ? 0.7 : 1 }}>
                         <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                          <button onClick={() => toggleSlot(slot.id)}
+                          <button className="tap-target" onClick={() => toggleSlot(slot.id)}
                             style={{ width: 36, height: 36, borderRadius: 8, border: `2px solid ${slot.done ? "#22c55e" : "rgba(196,122,46,0.4)"}`, background: slot.done ? "#22c55e" : "#fff", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0, marginTop: 1 }}>
                             {slot.done ? "✓" : ""}
                           </button>
@@ -337,7 +337,7 @@ export default function TimelineBuilder() {
                               style={{ border: "none", outline: "none", fontSize: 12, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, background: "transparent" }}
                             />
                           </div>
-                          <button onClick={() => deleteSlot(slot.id)}
+                          <button className="tap-target" onClick={() => deleteSlot(slot.id)}
                             style={{ fontSize: 14, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "1.5px solid rgba(239,68,68,0.15)", background: "transparent", color: "#ef4444", cursor: "pointer", flexShrink: 0 }}>✕</button>
                         </div>
                       </div>
@@ -398,7 +398,7 @@ export default function TimelineBuilder() {
                   <div style={{ position: "absolute", left: -26, top: 14, width: 14, height: 14, borderRadius: "50%", background: event.checked ? "#22c55e" : "#C47A2E", border: "2.5px solid #F8F4EF", boxShadow: `0 0 0 3px ${event.checked ? "rgba(34,197,94,0.2)" : "rgba(196,122,46,0.2)"}` }} />
                   <div style={{ background: "#FFFCF7", borderRadius: 14, padding: "14px 18px", border: `1.5px solid ${event.checked ? "rgba(34,197,94,0.3)" : "rgba(196,122,46,0.14)"}`, opacity: event.checked ? 0.65 : 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <label style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, flexShrink: 0, cursor: "pointer", marginLeft: -9 }}>
+                      <label className="tap-target" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, flexShrink: 0, cursor: "pointer", marginLeft: -9 }}>
                         <input type="checkbox" checked={event.checked} onChange={() => toggleCheckbox(event.id)} style={{ width: 18, height: 18, accentColor: "#C47A2E", flexShrink: 0, cursor: "pointer" }} />
                       </label>
                       <div>
@@ -469,6 +469,7 @@ export default function TimelineBuilder() {
                               />
                             </div>
                             <button
+                              className="tap-target"
                               onClick={() => deleteEvent(event.id)}
                               style={{ fontSize: 15, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "1.5px solid rgba(239,68,68,0.2)", background: "transparent", color: "#ef4444", cursor: "pointer", flexShrink: 0 }}
                             >✕</button>

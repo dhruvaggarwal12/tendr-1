@@ -118,7 +118,7 @@ function SavedVendorsInline({ asStrip = false }) {
             onClick={(e) => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderBottom: "1px solid #f0e8dc" }}>
               <h3 style={{ fontSize: 17, fontWeight: 700, color: "#2C1A0E", margin: 0 }}>Compare Vendors <span style={{ fontSize: 13, fontWeight: 500, color: "rgba(107, 58, 31, 0.7)" }}>({compareSelected.length})</span></h3>
-              <button onClick={() => setOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18 }}>×</button>
+              <button className="tap-target" onClick={() => setOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 18 }}>×</button>
             </div>
             <div style={{ overflowY: "auto", padding: "12px 24px", flex: 1 }}>
               {compareSelected.map((v) => (
@@ -849,7 +849,7 @@ const Navbar = ({
               </div>
             ) : (
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button type="button" onClick={() => goToListYourService(navigate, { user, token })} style={{ fontSize: 13, fontWeight: 700, color: "#fff", padding: "9px 20px", borderRadius: 100, border: "none", cursor: "pointer", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", boxShadow: "0 3px 12px rgba(196,122,46,0.28)", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font, display: "flex", alignItems: "center", gap: 6 }}
+                <button type="button" onClick={() => goToListYourService(navigate, { user, token })} className="btn-primary btn-pill" style={{ fontSize: 13, padding: "9px 20px", boxShadow: "0 3px 12px rgba(196,122,46,0.28)", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font, display: "flex", alignItems: "center", gap: 6 }}
                   onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 4px 16px rgba(196,122,46,0.42)"; e.currentTarget.style.opacity = "0.92"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 3px 12px rgba(196,122,46,0.28)"; e.currentTarget.style.opacity = "1"; }}
                 >List Your Service <span style={{ fontSize: 14 }}>→</span></button>

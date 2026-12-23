@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { Calendar, Tag, Star, IndianRupee, ClipboardList, Check, X, Mail } from "lucide-react";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 const gold   = "#C47A2E";
@@ -320,13 +321,13 @@ export default function CoordinatorDemoDash() {
               {/* Quick stats */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16, marginBottom: 28 }}>
                 {[
-                  { icon: "📅", label: "Active Events", value: "4", sub: "2 in progress" },
-                  { icon: "🏷️", label: "Vendor Network", value: PROFILE.vendorNetwork.toString(), sub: "across 12 categories" },
-                  { icon: "⭐", label: "Rating",          value: `${PROFILE.rating}`, sub: `${PROFILE.reviewCount} reviews` },
-                  { icon: "💰", label: "Revenue (Sep)",   value: fmt(MONTHLY.at(-1).revenue), sub: `${fmt(MONTHLY.at(-1).revenue - MONTHLY.at(-1).expenses)} net` },
+                  { icon: <Calendar size={24} />, label: "Active Events", value: "4", sub: "2 in progress" },
+                  { icon: <Tag size={24} />, label: "Vendor Network", value: PROFILE.vendorNetwork.toString(), sub: "across 12 categories" },
+                  { icon: <Star size={24} />, label: "Rating",          value: `${PROFILE.rating}`, sub: `${PROFILE.reviewCount} reviews` },
+                  { icon: <IndianRupee size={24} />, label: "Revenue (Sep)",   value: fmt(MONTHLY.at(-1).revenue), sub: `${fmt(MONTHLY.at(-1).revenue - MONTHLY.at(-1).expenses)} net` },
                 ].map((s, i) => (
                   <div key={i} style={{ background: "#fff", borderRadius: 14, padding: "18px 20px", border: "1px solid rgba(196,122,46,0.1)", boxShadow: "0 2px 8px rgba(28,10,4,0.04)" }}>
-                    <div style={{ fontSize: 24, marginBottom: 6 }}>{s.icon}</div>
+                    <div style={{ marginBottom: 6, color: gold }}>{s.icon}</div>
                     <div style={{ fontSize: 26, fontWeight: 800, color: ink, lineHeight: 1 }}>{s.value}</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: ink, marginTop: 4 }}>{s.label}</div>
                     <div style={{ fontSize: 11, color: muted, marginTop: 2 }}>{s.sub}</div>
@@ -346,7 +347,7 @@ export default function CoordinatorDemoDash() {
                     const st = STATUS_CFG[ev.status] || { bg: "#f3f4f6", color: "#6B7280" };
                     return (
                       <div key={ev.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: "1px solid rgba(196,122,46,0.07)" }}>
-                        <div style={{ width: 40, height: 40, borderRadius: 10, background: parch, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 18 }}>📋</div>
+                        <div style={{ width: 40, height: 40, borderRadius: 10, background: parch, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: gold }}><ClipboardList size={18} /></div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 13.5, fontWeight: 700, color: ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{ev.client}</div>
                           <div style={{ fontSize: 11, color: muted }}>{ev.type} · {ev.venue}</div>
@@ -483,7 +484,7 @@ export default function CoordinatorDemoDash() {
                       <span style={{ fontSize: 10, color: muted }}>· {v.city}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: muted, marginBottom: 10 }}>
-                      <span>⭐ {v.rating}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><Star size={11} fill={gold} color={gold} /> {v.rating}</span>
                       <span>{v.events} events together</span>
                     </div>
                     <a href={`tel:${v.phone}`} style={{ display: "block", textAlign: "center", padding: "7px", borderRadius: 8, background: parch, color: ink, fontSize: 12, fontWeight: 600, textDecoration: "none", fontFamily: font }}>{v.phone}</a>
@@ -511,8 +512,8 @@ export default function CoordinatorDemoDash() {
                   {timeline.map((t, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 16 }}>
                       <div style={{ fontSize: 11, fontWeight: 700, color: muted, width: 42, textAlign: "right", paddingTop: 2, flexShrink: 0 }}>{t.time}</div>
-                      <button onClick={() => toggleTimeline(i)} style={{ width: 20, height: 20, borderRadius: "50%", border: `2px solid ${TL_COLORS[t.cat] || gold}`, background: t.done ? (TL_COLORS[t.cat] || gold) : "#fff", cursor: "pointer", flexShrink: 0, marginTop: 1, position: "relative", zIndex: 1 }}>
-                        {t.done && <span style={{ color: "#fff", fontSize: 11, position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }}>✓</span>}
+                      <button className="tap-target" onClick={() => toggleTimeline(i)} style={{ width: 20, height: 20, borderRadius: "50%", border: `2px solid ${TL_COLORS[t.cat] || gold}`, background: t.done ? (TL_COLORS[t.cat] || gold) : "#fff", cursor: "pointer", flexShrink: 0, marginTop: 1, position: "relative", zIndex: 1 }}>
+                        {t.done && <span style={{ color: "#fff", position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", display: "flex" }}><Check size={11} /></span>}
                       </button>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: 13.5, fontWeight: t.done ? 500 : 700, color: t.done ? muted : ink, textDecoration: t.done ? "line-through" : "none" }}>{t.label}</div>
@@ -648,7 +649,9 @@ export default function CoordinatorDemoDash() {
                       <div style={{ fontSize: 14, fontWeight: 700, color: ink }}>{r.name}</div>
                       <div style={{ fontSize: 12, color: muted }}>{r.event}</div>
                     </div>
-                    <div style={{ fontSize: 13, color: gold }}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</div>
+                    <div style={{ display: "flex", gap: 1, color: gold }}>
+                      {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} fill={i < r.rating ? gold : "none"} />)}
+                    </div>
                   </div>
                   <p style={{ fontSize: 13, color: ink, lineHeight: 1.55, fontStyle: "italic", margin: "0 0 10px" }}>"{r.text}"</p>
                   {r.response ? (
@@ -729,7 +732,7 @@ export default function CoordinatorDemoDash() {
 
               {transfers.length === 0 ? (
                 <div style={{ background: "#fff", borderRadius: 16, padding: "48px 28px", textAlign: "center", border: "1px solid rgba(196,122,46,0.1)" }}>
-                  <div style={{ fontSize: 36, marginBottom: 12 }}>📬</div>
+                  <div style={{ marginBottom: 12, color: muted, display: "flex", justifyContent: "center" }}><Mail size={36} /></div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: ink, marginBottom: 6 }}>No transfers yet</div>
                   <div style={{ fontSize: 13, color: muted }}>When a vendor transfers a booking to you, it will appear here. Try going to a <strong>Service Vendor Dashboard</strong> and clicking "Transfer to Coordinator" on a booking.</div>
                 </div>
@@ -760,12 +763,12 @@ export default function CoordinatorDemoDash() {
                             </div>
                             {isPending && (
                               <div style={{ display: "flex", gap: 8 }}>
-                                <button onClick={() => acceptTransfer(t.id, t.vendorType)} style={{ padding: "7px 16px", borderRadius: 100, background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", border: "none", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Accept</button>
+                                <button onClick={() => acceptTransfer(t.id, t.vendorType)} className="btn-primary btn-pill" style={{ padding: "7px 16px", fontSize: 12, fontFamily: font }}>Accept</button>
                                 <button onClick={() => declineTransfer(t.id, t.vendorType)} style={{ padding: "7px 16px", borderRadius: 100, background: "#FEF2F2", border: "1.5px solid #FECACA", color: "#DC2626", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>Decline</button>
                               </div>
                             )}
-                            {isAccepted && <div style={{ fontSize: 12, color: "#16A34A", fontWeight: 600 }}>✓ Added to your events</div>}
-                            {!isPending && !isAccepted && <div style={{ fontSize: 12, color: "#DC2626", fontWeight: 600 }}>✗ Declined</div>}
+                            {isAccepted && <div style={{ fontSize: 12, color: "#16A34A", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}><Check size={12} /> Added to your events</div>}
+                            {!isPending && !isAccepted && <div style={{ fontSize: 12, color: "#DC2626", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}><X size={12} /> Declined</div>}
                           </div>
                         </div>
                       </div>
