@@ -696,6 +696,29 @@ button.btn-text {
   color: #2C1A0E !important;
 }
 
+/* Pill modifier — stack with .btn-primary/.btn-ghost for fully-rounded buttons */
+.btn-primary.btn-pill,
+.btn-ghost.btn-pill {
+  border-radius: 999px !important;
+}
+
+/* ── Minimum tap-target hit-area ──
+   Expands a small icon button's clickable area to 44×44 via an invisible
+   absolutely-positioned pseudo-element, without changing its visual size
+   or affecting layout flow. Apply to any button/control smaller than 44px. */
+.tap-target {
+  position: relative;
+}
+.tap-target::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
+
 @keyframes tendr-pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
 
 @keyframes confetti-fall {
@@ -788,7 +811,10 @@ body {
 
 /* ── Page-level overhead light source ──
    Creates the "everything is under glass" feel.
-   Fixed, pointer-events: none so nothing is blocked. */
+   Fixed, pointer-events: none so nothing is blocked.
+   mix-blend-mode keeps this readable over dark sections (it lightens
+   instead of flattening into a milky haze) without needing per-section
+   opt-outs — same gradient works over both light and dark backgrounds. */
 body::before {
   content: '';
   position: fixed;
@@ -805,6 +831,7 @@ body::before {
     radial-gradient(ellipse 50% 30% at 85% 0%,
       rgba(255, 255, 255, 0.08) 0%,
       transparent 60%);
+  mix-blend-mode: soft-light;
   pointer-events: none;
   z-index: 9999;
 }
@@ -826,6 +853,7 @@ button::after {
     rgba(255, 255, 255, 0.10) 55%,
     transparent 100%
   );
+  mix-blend-mode: soft-light;
   pointer-events: none;
   border-radius: inherit;
   z-index: 1;
