@@ -50,68 +50,68 @@ const NAV_COLORS = {
 
 const NAV_ICONS = {
   Home: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? color : "none"} stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? color : "none"} stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/>
       <polyline points="9 21 9 12 15 12 15 21"/>
     </svg>
   ),
   Browse: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2.2" strokeLinecap="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2.2" strokeLinecap="round">
       <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
     </svg>
   ),
   "Book Vendors": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/>
     </svg>
   ),
   "Plan an Occasion": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   Plan: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   "My Event": (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2"/>
       <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
       <line x1="3" y1="10" x2="21" y2="10"/>
     </svg>
   ),
   Chats: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
     </svg>
   ),
   Profile: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
       <circle cx="12" cy="7" r="4"/>
     </svg>
   ),
   Menu: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <line x1="4" y1="6" x2="20" y2="6"/>
       <line x1="4" y1="12" x2="20" y2="12"/>
       <line x1="4" y1="18" x2="20" y2="18"/>
     </svg>
   ),
   Tools: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="3" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/>
       <rect x="2" y="11" width="6" height="6" rx="1"/><rect x="9" y="11" width="6" height="6" rx="1"/><rect x="16" y="11" width="6" height="6" rx="1"/>
     </svg>
   ),
   Tips: (on, color) => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? color : "rgba(255,247,237,0.72)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 2a7 7 0 015.29 11.56l-.01.01A4.98 4.98 0 0015 17v1H9v-1a4.98 4.98 0 00-2.28-3.43A7 7 0 0112 2z"/>
       <line x1="9" y1="21" x2="15" y2="21"/>
     </svg>
@@ -178,7 +178,7 @@ function BottomNavInner() {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--mobile-nav-clearance",
-      navCollapsed ? "calc(46px + env(safe-area-inset-bottom, 0px))" : "calc(62px + env(safe-area-inset-bottom, 0px))"
+      navCollapsed ? "calc(44px + env(safe-area-inset-bottom, 0px))" : "calc(82px + env(safe-area-inset-bottom, 0px))"
     );
   }, [navCollapsed]);
 
@@ -287,7 +287,7 @@ function BottomNavInner() {
         <>
           <div onClick={() => setMyEventModal(null)} style={{ position:'fixed',inset:0,background:'rgba(0,0,0,0.45)',zIndex:99993,pointerEvents:'auto' }} />
           <div style={{
-            position:'fixed', bottom:'calc(54px + env(safe-area-inset-bottom,0px))',
+            position:'fixed', bottom:'calc(82px + env(safe-area-inset-bottom,0px))',
             left:16, right:16, zIndex:99994, pointerEvents:'auto',
             background:'#FFFCF5', borderRadius:20,
             boxShadow:'0 -8px 40px rgba(44,26,14,0.22)',
@@ -363,7 +363,7 @@ function BottomNavInner() {
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 380, damping: 30, mass: 0.8 }}
             style={{
-            position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0,
+            position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0,
             zIndex: 99992, pointerEvents: "auto",
             background: "#FFFCF5",
             borderRadius: "20px 20px 0 0",
@@ -412,7 +412,7 @@ function BottomNavInner() {
             onClick={() => setPlanOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="plan-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -453,7 +453,7 @@ function BottomNavInner() {
             onClick={() => setProductsOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="products-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -498,7 +498,7 @@ function BottomNavInner() {
             onClick={() => setTipsOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="tips-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 24px", fontFamily: font, borderTop: "1px solid rgba(196,122,46,0.2)" }}>
+            style={{ position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 24px", fontFamily: font, borderTop: "1px solid rgba(196,122,46,0.2)" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -549,7 +549,7 @@ function BottomNavInner() {
             onClick={() => setProfileOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="profile-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -602,7 +602,7 @@ function BottomNavInner() {
             onClick={() => setMenuOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="menu-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(82px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -660,18 +660,18 @@ function BottomNavInner() {
         data-tour="mobile-bottom-nav"
         style={{
           position: "fixed",
-          bottom: 0, left: 0, right: 0,
+          bottom: "calc(14px + env(safe-area-inset-bottom, 0px))", left: 16, right: 16,
           zIndex: 99990,
-          height: "calc(50px + env(safe-area-inset-bottom, 0px))",
-          paddingBottom: "env(safe-area-inset-bottom, 0px)",
-          background: "rgba(255,252,245,0.4)",
-          backdropFilter: "blur(10px) saturate(140%)",
-          WebkitBackdropFilter: "blur(10px) saturate(140%)",
-          borderTop: "1px solid rgba(196,122,46,0.18)",
-          boxShadow: "0 -2px 16px rgba(139,69,19,0.1)",
+          height: 58,
+          borderRadius: 30,
+          background: "rgba(26,15,6,0.55)",
+          backdropFilter: "blur(20px) saturate(160%)",
+          WebkitBackdropFilter: "blur(20px) saturate(160%)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          boxShadow: "0 12px 32px rgba(10,6,2,0.35)",
           display: "flex",
-          alignItems: "flex-start",
-          transform: (visible && !navCollapsed) ? "translateY(0)" : "translateY(100%)",
+          alignItems: "center",
+          transform: (visible && !navCollapsed) ? "translateY(0)" : "translateY(150%)",
           transition: "transform 0.22s ease",
           pointerEvents: (visible && !navCollapsed) ? "auto" : "none",
           fontFamily: font,
@@ -752,7 +752,7 @@ function BottomNavInner() {
               </div>
               <span style={{
                 fontSize: 8.5, fontWeight: isOn ? 700 : 500,
-                color: isOn ? navColor.active : "rgba(107, 58, 31, 0.7)",
+                color: isOn ? navColor.active : "rgba(255,247,237,0.72)",
                 lineHeight: 1.15, letterSpacing: "0.01em",
                 transition: "color 0.18s, font-weight 0.18s",
                 minHeight: 15, display: "flex", alignItems: "center", justifyContent: "center",
