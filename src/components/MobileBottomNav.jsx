@@ -178,7 +178,7 @@ function BottomNavInner() {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--mobile-nav-clearance",
-      navCollapsed ? "calc(46px + env(safe-area-inset-bottom, 0px))" : "calc(66px + env(safe-area-inset-bottom, 0px))"
+      navCollapsed ? "calc(46px + env(safe-area-inset-bottom, 0px))" : "calc(62px + env(safe-area-inset-bottom, 0px))"
     );
   }, [navCollapsed]);
 
@@ -363,7 +363,7 @@ function BottomNavInner() {
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 380, damping: 30, mass: 0.8 }}
             style={{
-            position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0,
+            position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0,
             zIndex: 99992, pointerEvents: "auto",
             background: "#FFFCF5",
             borderRadius: "20px 20px 0 0",
@@ -412,7 +412,7 @@ function BottomNavInner() {
             onClick={() => setPlanOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="plan-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -453,7 +453,7 @@ function BottomNavInner() {
             onClick={() => setProductsOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="products-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -498,7 +498,7 @@ function BottomNavInner() {
             onClick={() => setTipsOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="tips-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 24px", fontFamily: font, borderTop: "1px solid rgba(196,122,46,0.2)" }}>
+            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 24px", fontFamily: font, borderTop: "1px solid rgba(196,122,46,0.2)" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -549,7 +549,7 @@ function BottomNavInner() {
             onClick={() => setProfileOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="profile-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -602,7 +602,7 @@ function BottomNavInner() {
             onClick={() => setMenuOpen(false)}
             style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 99991, pointerEvents: "auto" }} />
           <motion.div key="menu-sheet" initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }} transition={{ type:"spring", stiffness:380, damping:30, mass:0.8 }}
-            style={{ position: "fixed", bottom: "calc(54px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
+            style={{ position: "fixed", bottom: "calc(50px + env(safe-area-inset-bottom, 0px))", left: 0, right: 0, zIndex: 99992, pointerEvents: "auto", background: "#FFFCF5", borderRadius: "20px 20px 0 0", boxShadow: "0 -6px 32px rgba(139,69,19,0.18)", padding: "10px 20px 20px", fontFamily: font }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
               <div style={{ width: 36, height: 4, borderRadius: 2, background: "rgba(196,122,46,0.25)" }} />
             </div>
@@ -662,13 +662,13 @@ function BottomNavInner() {
           position: "fixed",
           bottom: 0, left: 0, right: 0,
           zIndex: 99990,
-          height: "calc(54px + env(safe-area-inset-bottom, 0px))",
+          height: "calc(50px + env(safe-area-inset-bottom, 0px))",
           paddingBottom: "env(safe-area-inset-bottom, 0px)",
-          background: "rgba(255,252,245,0.96)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-          borderTop: "1.5px solid rgba(196,122,46,0.28)",
-          boxShadow: "0 -4px 24px rgba(139,69,19,0.16)",
+          background: "rgba(255,252,245,0.4)",
+          backdropFilter: "blur(10px) saturate(140%)",
+          WebkitBackdropFilter: "blur(10px) saturate(140%)",
+          borderTop: "1px solid rgba(196,122,46,0.18)",
+          boxShadow: "0 -2px 16px rgba(139,69,19,0.1)",
           display: "flex",
           alignItems: "flex-start",
           transform: (visible && !navCollapsed) ? "translateY(0)" : "translateY(100%)",
@@ -717,7 +717,7 @@ function BottomNavInner() {
                 alignItems: "center", justifyContent: "center",
                 gap: 1, border: "none",
                 background: isOn ? navColor.bg : "transparent",
-                cursor: "pointer", padding: "4px 0 3px",
+                cursor: "pointer", padding: "3px 0 2px",
                 position: "relative",
                 WebkitTapHighlightColor: "transparent",
                 outline: "none", fontFamily: font,
@@ -728,7 +728,7 @@ function BottomNavInner() {
               {/* Active bar at top */}
               <div style={{
                 position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)",
-                width: isOn ? 26 : 0, height: 2.5, borderRadius: "0 0 6px 6px",
+                width: isOn ? 22 : 0, height: 2.5, borderRadius: "0 0 6px 6px",
                 background: navColor.active,
                 boxShadow: isOn ? `0 2px 8px ${navColor.shadow}` : "none",
                 transition: "width 0.22s cubic-bezier(0.4,0,0.2,1), box-shadow 0.22s",
@@ -736,11 +736,11 @@ function BottomNavInner() {
               {/* Icon wrapper with colored glow ring when active */}
               <div style={{
                 position: "relative",
-                padding: isOn ? "3px 5px" : "0",
-                borderRadius: 9,
+                padding: isOn ? "2px 4px" : "0",
+                borderRadius: 8,
                 background: isOn ? `${navColor.active}18` : "transparent",
                 transition: "all 0.18s",
-                transform: "scale(0.82)",
+                transform: "scale(0.66)",
               }}>
                 {Icon(isOn, navColor.active)}
                 {hasProductsSaved && (
@@ -751,18 +751,18 @@ function BottomNavInner() {
                 )}
               </div>
               <span style={{
-                fontSize: 9.5, fontWeight: isOn ? 700 : 500,
+                fontSize: 8.5, fontWeight: isOn ? 700 : 500,
                 color: isOn ? navColor.active : "rgba(107, 58, 31, 0.7)",
                 lineHeight: 1.15, letterSpacing: "0.01em",
                 transition: "color 0.18s, font-weight 0.18s",
-                minHeight: 18, display: "flex", alignItems: "center", justifyContent: "center",
+                minHeight: 15, display: "flex", alignItems: "center", justifyContent: "center",
                 textAlign: "center", maxWidth: "100%", padding: "0 2px",
               }}>
                 {label}
               </span>
               {/* Active dot below label */}
               <div style={{
-                width: isOn ? 4 : 0, height: 4, borderRadius: "50%",
+                width: isOn ? 3.5 : 0, height: 3.5, borderRadius: "50%",
                 background: navColor.active,
                 marginTop: 2,
                 transition: "width 0.22s cubic-bezier(0.4,0,0.2,1)",

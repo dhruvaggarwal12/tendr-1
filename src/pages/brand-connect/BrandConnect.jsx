@@ -10,6 +10,8 @@ import {
 import { BC } from "../../data/brandConnectTheme";
 import { OCCASIONS } from "../../data/occasions";
 import tendrLogo from "../../assets/logos/tendr-logo-secondary.png";
+import dholPlayerPhoto from "../../assets/fun-activities/dhol-player.jpeg";
+import gameCoordinatorPhoto from "../../assets/fun-activities/game-coordinator.jpeg";
 import CelebrationListingForm from "./CelebrationListingForm";
 import BrandRegistrationForm from "./BrandRegistrationForm";
 
@@ -26,7 +28,6 @@ const NAV_LINKS = [
   { label: "For Brands", id: "bc-how", tab: "brands", icon: Store },
   { label: "For Hosts", id: "bc-how", tab: "hosts", icon: PartyPopper },
   { label: "FAQs", id: "bc-faq", icon: HelpCircle },
-  { label: "My Activity", id: "bc-activity", icon: UserRound },
 ];
 
 const BRAND_STEPS = [
@@ -129,58 +130,68 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
   const back = onBack || (() => navigate("/"));
 
   return (
-    <div style={{ position: "sticky", top: 0, zIndex: 500, background: "rgba(243,247,244,0.95)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${BC.accentBorder}` }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "14px 24px", display: "flex", alignItems: "center", gap: 20 }}>
-        {/* Desktop logo block — hidden below 960px, replaced by the mobile back button */}
-        <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, cursor: "pointer" }} onClick={() => goTo("bc-hero")}>
-          <img src={tendrLogo} alt="Tendr" style={{ height: 28, objectFit: "contain" }} />
-          <span style={{ width: 1, height: 18, background: BC.accentBorder }} />
-          <span style={{ fontFamily: serif, fontSize: 18, color: BC.accent, fontWeight: 400 }}>Brand Connect</span>
+    <div style={{ position: "sticky", top: 0, zIndex: 500 }}>
+      {/* Row 1: back + wordmark on the left, CTAs + profile on the right */}
+      <div style={{ background: "rgba(243,247,244,0.97)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${BC.accentBorder}` }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "14px 24px", display: "flex", alignItems: "center", gap: 20 }}>
+          {/* Desktop left: back-to-Tendr + logo — hidden below 960px, replaced by the mobile back button */}
+          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 16, flexShrink: 0 }}>
+            <button onClick={back}
+              style={{ display: "flex", alignItems: "center", gap: 5, background: "transparent", border: "none", color: "#C47A2E", fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+              <ArrowLeft size={14} /> Back to Tendr
+            </button>
+            <span style={{ width: 1, height: 18, background: BC.accentBorder }} />
+            <div style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }} onClick={() => goTo("bc-hero")}>
+              <img src={tendrLogo} alt="Tendr" style={{ height: 28, objectFit: "contain" }} />
+              <span style={{ fontFamily: serif, fontSize: 18, color: BC.accent, fontWeight: 400 }}>Brand Connect</span>
+            </div>
+          </div>
+
+          {/* Mobile back button — shown only below 960px, sits on the left */}
+          <button className="bc-mobile-back" onClick={back}
+            style={{ display: "none", alignItems: "center", gap: 5, background: "transparent", border: "none", color: "#C47A2E", fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0 }}>
+            <ArrowLeft size={14} /> Back to Tendr
+          </button>
+
+          {/* Desktop right: List Your Brand / List Your Celebration / profile icon — hidden below 960px */}
+          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0, marginLeft: "auto" }}>
+            <button onClick={onListCelebration}
+              style={{ background: "#fff", color: BC.ink, fontSize: 13, fontWeight: 700, padding: "9px 16px", borderRadius: 100, border: "1.5px solid rgba(22,40,31,0.16)", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+              List Your Celebration
+            </button>
+            <button onClick={onListBrand}
+              style={{ background: BC.gradient, color: "#fff", fontSize: 13, fontWeight: 700, padding: "9px 16px", borderRadius: 100, border: "none", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+              List Your Brand
+            </button>
+            <button onClick={() => goTo("bc-activity")} aria-label="My Activity"
+              style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(22,40,31,0.06)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: BC.ink, flexShrink: 0 }}>
+              <UserRound size={18} />
+            </button>
+          </div>
+
+          {/* Mobile right group: Brand Connect wordmark + hamburger — shown only below 960px, sits on the right */}
+          <div className="bc-mobile-right" style={{ display: "none", alignItems: "center", gap: 10, marginLeft: "auto", flexShrink: 0 }}>
+            <span onClick={() => goTo("bc-hero")} style={{ fontFamily: serif, fontSize: 15, color: BC.accent, fontWeight: 400, cursor: "pointer", whiteSpace: "nowrap" }}>Brand Connect</span>
+            <button onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu"
+              style={{ background: "rgba(22,40,31,0.06)", border: "none", borderRadius: 10, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: BC.ink, flexShrink: 0 }}>
+              {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
+          </div>
         </div>
+      </div>
 
-        {/* Mobile back button — shown only below 960px, sits on the left */}
-        <button className="bc-mobile-back" onClick={back}
-          style={{ display: "none", alignItems: "center", gap: 5, background: "transparent", border: "none", color: "#C47A2E", fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0 }}>
-          <ArrowLeft size={14} /> Back to Tendr
-        </button>
-
-        {/* Desktop nav links — hidden below 960px, replaced by the hamburger menu.
-            marginLeft pushes this group away from the logo so the two don't crowd each other. */}
-        <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flex: 1, minWidth: 0, marginLeft: 36 }}>
+      {/* Row 2: nav links, desktop only, glossy strip */}
+      <div className="bc-desktop-links" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(233,242,237,0.6) 100%)", backdropFilter: "blur(16px) saturate(160%)", borderBottom: `1px solid ${BC.accentBorder}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.7)" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
           {NAV_LINKS.map((l) => {
             const active = activeId === l.id;
             const Icon = l.icon;
             return (
               <button key={l.label} onClick={() => goTo(l.id, l.tab)}
-                style={{ display: "flex", alignItems: "center", gap: 7, background: active ? BC.accentPale : "transparent", border: "none", borderRadius: 10, color: active ? BC.accent : BC.ink, opacity: active ? 1 : 0.68, fontSize: 14.5, fontWeight: active ? 700 : 500, padding: "9px 14px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "background 0.15s, opacity 0.15s" }}
-              >{Icon && <Icon size={16} />}{l.label}</button>
+                style={{ display: "flex", alignItems: "center", gap: 7, background: active ? BC.accentPale : "transparent", border: "none", borderRadius: 10, color: active ? BC.accent : BC.ink, opacity: active ? 1 : 0.68, fontSize: 14, fontWeight: active ? 700 : 500, padding: "8px 13px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "background 0.15s, opacity 0.15s" }}
+              >{Icon && <Icon size={15} />}{l.label}</button>
             );
           })}
-        </div>
-
-        <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-          <button onClick={onListCelebration}
-            style={{ background: "#fff", color: BC.ink, fontSize: 12.5, fontWeight: 700, padding: "8px 14px", borderRadius: 100, border: "1.5px solid rgba(22,40,31,0.16)", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
-            List Celebration
-          </button>
-          <button onClick={onListBrand}
-            style={{ background: BC.gradient, color: "#fff", fontSize: 12.5, fontWeight: 700, padding: "8px 14px", borderRadius: 100, border: "none", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
-            List Brand
-          </button>
-          <button onClick={back}
-            style={{ display: "flex", alignItems: "center", gap: 5, background: "transparent", border: "none", color: "#C47A2E", fontSize: 12.5, fontWeight: 700, padding: "8px 4px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}
-          >
-            <ArrowLeft size={13} /> Tendr
-          </button>
-        </div>
-
-        {/* Mobile right group: Brand Connect wordmark + hamburger — shown only below 960px, sits on the right */}
-        <div className="bc-mobile-right" style={{ display: "none", alignItems: "center", gap: 10, marginLeft: "auto", flexShrink: 0 }}>
-          <span onClick={() => goTo("bc-hero")} style={{ fontFamily: serif, fontSize: 15, color: BC.accent, fontWeight: 400, cursor: "pointer", whiteSpace: "nowrap" }}>Brand Connect</span>
-          <button onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu"
-            style={{ background: "rgba(22,40,31,0.06)", border: "none", borderRadius: 10, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: BC.ink, flexShrink: 0 }}>
-            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
         </div>
       </div>
 
@@ -196,14 +207,18 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
               </button>
             );
           })}
+          <button onClick={() => goTo("bc-activity")}
+            style={{ display: "flex", alignItems: "center", gap: 10, textAlign: "left", background: "transparent", border: "none", borderLeft: activeId === "bc-activity" ? `3px solid ${BC.accent}` : "3px solid transparent", color: BC.ink, opacity: activeId === "bc-activity" ? 1 : 0.7, fontSize: 15, fontWeight: activeId === "bc-activity" ? 700 : 500, padding: "12px 9px", cursor: "pointer", fontFamily: font }}>
+            <UserRound size={17} /> My Activity
+          </button>
           <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
             <button onClick={() => { setMobileOpen(false); onListCelebration?.(); }}
               style={{ flex: 1, background: "#fff", color: BC.ink, fontSize: 13, fontWeight: 700, padding: "11px 0", borderRadius: 100, border: "1.5px solid rgba(22,40,31,0.16)", cursor: "pointer", fontFamily: font }}>
-              List Celebration
+              List Your Celebration
             </button>
             <button onClick={() => { setMobileOpen(false); onListBrand?.(); }}
               style={{ flex: 1, background: BC.gradient, color: "#fff", fontSize: 13, fontWeight: 700, padding: "11px 0", borderRadius: 100, border: "none", cursor: "pointer", fontFamily: font }}>
-              List Brand
+              List Your Brand
             </button>
           </div>
         </div>
@@ -223,7 +238,7 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
 function Hero({ onSetHowTab }) {
   const goToHow = (tab) => { onSetHowTab?.(tab); scrollToId("bc-how"); };
   return (
-    <section id="bc-hero" style={{ position: "relative", padding: "80px 24px 76px", overflow: "hidden", background: `linear-gradient(180deg, ${BC.cream} 0%, #fff 100%)` }}>
+    <section id="bc-hero" style={{ position: "relative", padding: "72px 24px 48px", overflow: "hidden", background: `linear-gradient(180deg, ${BC.cream} 0%, #fff 100%)` }}>
       <div aria-hidden style={{ position: "absolute", top: -120, right: -120, width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(31,111,92,0.14) 0%, transparent 70%)", pointerEvents: "none" }} />
       <div aria-hidden style={{ position: "absolute", bottom: -100, left: -100, width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(196,122,46,0.08) 0%, transparent 70%)", pointerEvents: "none" }} />
       <div style={{ maxWidth: 780, margin: "0 auto", position: "relative", textAlign: "center" }}>
@@ -237,7 +252,7 @@ function Hero({ onSetHowTab }) {
           Where Brands Become Part of Life's Celebrations.
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.16 }}
-          style={{ fontSize: 17.5, color: "rgba(22,40,31,0.68)", lineHeight: 1.75, maxWidth: 600, margin: "0 auto 38px" }}>
+          style={{ fontSize: 17.5, color: "rgba(22,40,31,0.74)", lineHeight: 1.75, maxWidth: 600, margin: "0 auto 32px" }}>
           Connect with real people through meaningful celebrations. Discover emerging brands, experience new products and create memorable moments — through Tendr Brand Connect.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.24 }}
@@ -251,7 +266,7 @@ function Hero({ onSetHowTab }) {
             <PartyPopper size={17} /> I'm Hosting a Celebration
           </button>
         </motion.div>
-        <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.45)", marginTop: 24 }}>Now live in Delhi NCR · more cities coming soon</p>
+        <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.55)", marginTop: 16 }}>Now live in Delhi NCR · more cities coming soon</p>
       </div>
     </section>
   );
@@ -266,18 +281,10 @@ function WhatIs() {
     { icon: <Star size={21} />, label: "Feedback & Engagement" },
   ];
   return (
-    <section style={{ padding: "72px 24px", background: "#fff", position: "relative", overflow: "hidden" }}>
-      <motion.div aria-hidden animate={{ y: [0, -12, 0], rotate: [0, 6, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "12%", left: "6%", color: "rgba(31,111,92,0.08)", pointerEvents: "none" }}>
-        <Handshake size={48} />
-      </motion.div>
-      <motion.div aria-hidden animate={{ y: [0, 10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-        style={{ position: "absolute", bottom: "10%", right: "7%", color: "rgba(196,122,46,0.1)", pointerEvents: "none" }}>
-        <Sparkles size={40} />
-      </motion.div>
+    <section style={{ padding: "64px 24px 72px", background: "#fff", position: "relative", overflow: "hidden" }}>
       <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center", position: "relative" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(1.9rem,3.6vw,2.6rem)", color: BC.ink, fontWeight: 400, margin: "0 0 16px" }}>What is Tendr Brand Connect?</h2>
-        <p style={{ fontSize: 17, color: "rgba(22,40,31,0.65)", lineHeight: 1.75, maxWidth: 660, margin: "0 auto 46px" }}>
+        <p style={{ fontSize: 17, color: "rgba(22,40,31,0.72)", lineHeight: 1.75, maxWidth: 660, margin: "0 auto 46px" }}>
           Brand Connect brings brands into genuine social experiences — real celebrations, real guests — rather than relying only on conventional digital advertising. It's a chance to be part of a celebration, not a promise of guaranteed sales, conversions or customer acquisition.
         </p>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap", overflowX: "auto" }}>
@@ -299,6 +306,21 @@ function WhatIs() {
   );
 }
 
+function PhotoBand() {
+  return (
+    <section style={{ position: "relative", height: "clamp(320px,42vw,460px)", overflow: "hidden", background: BC.dark }}>
+      <img src={dholPlayerPhoto} alt="Guests dancing together at a real celebration"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%" }} />
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,21,18,0.55) 0%, rgba(10,21,18,0.35) 40%, rgba(10,21,18,0.85) 100%)" }} />
+      <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", textAlign: "center", padding: "0 24px 40px" }}>
+        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: "clamp(1.5rem,3vw,2.1rem)", color: "#F3F7F4", margin: 0, maxWidth: 620, textWrap: "balance" }}>
+          Real celebrations. Real guests. Real moments worth being part of.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 const COLLAB_ITEMS = [
   { who: "Brands", icon: Store, text: "List more than one product, each matched on its own" },
   { who: "Brands", icon: Calendar, text: "Select suitable occasions & specify sample quantities" },
@@ -312,7 +334,7 @@ function CollaborationModels() {
     <div style={{ maxWidth: 940, margin: "0 auto" }}>
       <div className="bc-collab-grid" style={{ display: "grid", gridTemplateColumns: "minmax(240px,340px) 1fr", background: "#fff", border: `1px solid ${BC.accentBorder}`, borderRadius: 20, overflow: "hidden" }}>
         {/* Left identity panel */}
-        <div style={{ background: BC.gradient, padding: "40px 34px", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+        <div style={{ backgroundImage: `linear-gradient(145deg, rgba(31,111,92,0.92), rgba(61,148,132,0.88)), url(${gameCoordinatorPhoto})`, backgroundSize: "cover", backgroundPosition: "center", padding: "40px 34px", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
           <div aria-hidden style={{ position: "absolute", top: -40, right: -40, width: 170, height: 170, borderRadius: "50%", background: "rgba(255,255,255,0.08)" }} />
           <div aria-hidden style={{ position: "absolute", bottom: -30, left: -20, width: 110, height: 110, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
           <Gift size={36} color="#fff" style={{ marginBottom: 20, position: "relative" }} />
@@ -338,7 +360,7 @@ function CollaborationModels() {
               </div>
             );
           })}
-          <p style={{ fontSize: 13, color: "rgba(22,40,31,0.45)", marginTop: 18, lineHeight: 1.6 }}>Complimentary products don't mean every part of coordination or activation is necessarily free.</p>
+          <p style={{ fontSize: 13, color: "rgba(22,40,31,0.58)", marginTop: 18, lineHeight: 1.6 }}>Complimentary products don't mean every part of coordination or activation is necessarily free.</p>
         </div>
       </div>
       <style>{`
@@ -353,18 +375,14 @@ function CollaborationModels() {
 function ExploreBrandsSection({ onListBrand }) {
   return (
     <section id="bc-brands" style={{ padding: "76px 24px", background: BC.cream, position: "relative", overflow: "hidden" }}>
-      <motion.div aria-hidden animate={{ y: [0, -14, 0] }} transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "6%", right: "8%", color: "rgba(31,111,92,0.09)", pointerEvents: "none" }}>
-        <Store size={56} />
-      </motion.div>
       <div style={{ maxWidth: 1080, margin: "0 auto 40px", textAlign: "center", position: "relative" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(1.9rem,3.6vw,2.6rem)", color: BC.ink, fontWeight: 400, margin: "0 0 14px" }}>Explore Brands</h2>
-        <p style={{ fontSize: 16.5, color: "rgba(22,40,31,0.6)", maxWidth: 580, margin: "0 auto", lineHeight: 1.6 }}>How brands bring products into real celebrations.</p>
+        <p style={{ fontSize: 16.5, color: "rgba(22,40,31,0.68)", maxWidth: 580, margin: "0 auto", lineHeight: 1.6 }}>How brands bring products into real celebrations.</p>
       </div>
       <CollaborationModels />
 
       <div style={{ maxWidth: 1080, margin: "48px auto 0", position: "relative" }}>
-        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.4)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
+        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.52)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
         <div style={{ maxWidth: 440, margin: "0 auto", background: "#fff", border: `1px solid ${BC.accentBorder}`, borderRadius: 16, padding: 22, boxShadow: "0 8px 28px rgba(22,40,31,0.06)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
             <div style={{ width: 44, height: 44, borderRadius: 10, background: BC.ink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 16 }}>LB</div>
@@ -373,10 +391,10 @@ function ExploreBrandsSection({ onListBrand }) {
                 <span style={{ fontSize: 16, fontWeight: 700, color: BC.ink }}>Little Bloom Co.</span>
                 <ShieldCheck size={14} style={{ color: BC.accent }} />
               </div>
-              <span style={{ fontSize: 12.5, color: "rgba(22,40,31,0.5)" }}>Home fragrance & candles</span>
+              <span style={{ fontSize: 12.5, color: "rgba(22,40,31,0.68)" }}>Home fragrance & candles</span>
             </div>
           </div>
-          <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.6)", lineHeight: 1.6, margin: "0 0 14px" }}>Hand-poured soy candles & reed diffusers, sized for housewarmings and get-togethers.</p>
+          <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", lineHeight: 1.6, margin: "0 0 14px" }}>Hand-poured soy candles & reed diffusers, sized for housewarmings and get-togethers.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
             {["Sampling", "Housewarming", "Get-Together", "Delhi NCR"].map((t) => (
               <span key={t} style={{ fontSize: 11.5, fontWeight: 600, color: BC.ink, background: "rgba(22,40,31,0.06)", borderRadius: 100, padding: "4px 10px" }}>{t}</span>
@@ -405,7 +423,7 @@ function ExploreCelebrationsSection({ onListCelebration }) {
     <section id="bc-celebrations" style={{ padding: "76px 0", background: "#fff" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto 40px", padding: "0 24px", textAlign: "center" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(1.9rem,3.6vw,2.6rem)", color: BC.ink, fontWeight: 400, margin: "0 0 14px" }}>Explore Celebrations</h2>
-        <p style={{ fontSize: 16.5, color: "rgba(22,40,31,0.6)", maxWidth: 580, margin: "0 auto", lineHeight: 1.6 }}>Brand Connect supports every occasion already on Tendr.</p>
+        <p style={{ fontSize: 16.5, color: "rgba(22,40,31,0.68)", maxWidth: 580, margin: "0 auto", lineHeight: 1.6 }}>Brand Connect supports every occasion already on Tendr.</p>
       </div>
 
       {/* Moving strip of occasion names — a continuous ticker instead of a static grid */}
@@ -429,7 +447,7 @@ function ExploreCelebrationsSection({ onListCelebration }) {
       `}</style>
 
       <div style={{ maxWidth: 1080, margin: "48px auto 0", padding: "0 24px" }}>
-        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.4)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
+        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.52)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
         <div style={{ maxWidth: 440, margin: "0 auto", background: BC.cream, border: "1px solid rgba(22,40,31,0.08)", borderRadius: 16, padding: 22 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <PartyPopper size={18} style={{ color: BC.accent }} />
@@ -437,9 +455,9 @@ function ExploreCelebrationsSection({ onListCelebration }) {
             <span style={{ marginLeft: "auto", fontSize: 11.5, fontWeight: 700, color: "#16a34a", background: "rgba(22,163,74,0.1)", borderRadius: 100, padding: "4px 10px" }}>Verified host</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.6)", display: "flex", alignItems: "center", gap: 6 }}><Calendar size={13} /> 14 Jan 2027</span>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.6)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} /> Noida, Sector 62</span>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.6)", display: "flex", alignItems: "center", gap: 6 }}><Users size={13} /> ~35 guests · Adults</span>
+            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Calendar size={13} /> 14 Jan 2027</span>
+            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} /> Noida, Sector 62</span>
+            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Users size={13} /> ~35 guests · Adults</span>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
             {["Complimentary Sampling", "Home fragrance", "Pooja essentials"].map((t) => (
@@ -469,17 +487,11 @@ function HowAndBenefits({ tab, setTab, onListBrand, onListCelebration }) {
   const dark = tab === "hosts";
   const steps = tab === "brands" ? BRAND_STEPS : HOST_STEPS;
   const benefits = tab === "brands" ? BRAND_BENEFITS : HOST_BENEFITS;
+  const [activeStep, setActiveStep] = useState(0);
+  useEffect(() => { setActiveStep(0); }, [tab]);
   return (
     <section id="bc-how" style={{ padding: "80px 24px", background: dark ? BC.dark : "#fff", position: "relative", overflow: "hidden", transition: "background 0.4s ease" }}>
       <div aria-hidden style={{ position: "absolute", top: "-12%", right: "-8%", width: 420, height: 420, borderRadius: "50%", background: dark ? "radial-gradient(circle, rgba(61,148,132,0.2) 0%, transparent 70%)" : "radial-gradient(circle, rgba(31,111,92,0.08) 0%, transparent 70%)", pointerEvents: "none", transition: "background 0.4s ease" }} />
-      <motion.div aria-hidden animate={{ y: [0, -16, 0] }} transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "10%", left: "5%", color: dark ? "rgba(255,255,255,0.09)" : "rgba(31,111,92,0.09)", pointerEvents: "none" }}>
-        <Sparkles size={60} />
-      </motion.div>
-      <motion.div aria-hidden animate={{ y: [0, 14, 0] }} transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-        style={{ position: "absolute", bottom: "8%", right: "6%", color: dark ? "rgba(255,255,255,0.08)" : "rgba(196,122,46,0.12)", pointerEvents: "none" }}>
-        <Gift size={52} />
-      </motion.div>
 
       <div style={{ maxWidth: 1080, margin: "0 auto", position: "relative" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(2rem,3.8vw,2.7rem)", color: dark ? "#F3F7F4" : BC.ink, fontWeight: 400, margin: "0 0 14px", textAlign: "center" }}>How It Works &amp; What You Get</h2>
@@ -500,14 +512,22 @@ function HowAndBenefits({ tab, setTab, onListBrand, onListCelebration }) {
           <div>
             <p style={{ fontSize: 13, fontWeight: 700, color: dark ? BC.accentLight : BC.accent, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 20px" }}>How it works</p>
             <div style={{ position: "relative" }}>
-              <div aria-hidden style={{ position: "absolute", left: 15, top: 6, bottom: 6, width: 2, background: dark ? "rgba(255,255,255,0.12)" : "rgba(22,40,31,0.1)" }} />
-              {steps.map((s, i) => (
-                <motion.div key={s} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.35, delay: i * 0.05 }}
-                  style={{ display: "flex", alignItems: "flex-start", gap: 16, position: "relative", paddingBottom: i < steps.length - 1 ? 26 : 0 }}>
-                  <span style={{ width: 32, height: 32, borderRadius: "50%", background: dark ? "rgba(255,255,255,0.1)" : "rgba(22,40,31,0.06)", color: dark ? "#F3F7F4" : BC.ink, fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative", zIndex: 1 }}>{i + 1}</span>
-                  <span style={{ fontSize: 16.5, color: dark ? "rgba(243,247,244,0.88)" : BC.ink, paddingTop: 5, lineHeight: 1.5 }}>{s}</span>
-                </motion.div>
-              ))}
+              {steps.map((s, i) => {
+                const reached = i <= activeStep;
+                const connectorReached = i < activeStep;
+                return (
+                  <motion.div key={s} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.6 }}
+                    onViewportEnter={() => setActiveStep((a) => Math.max(a, i))}
+                    transition={{ duration: 0.35, delay: i * 0.05 }}
+                    style={{ display: "flex", alignItems: "flex-start", gap: 16, position: "relative", paddingBottom: i < steps.length - 1 ? 26 : 0 }}>
+                    {i < steps.length - 1 && (
+                      <div aria-hidden style={{ position: "absolute", left: 15, top: 32, bottom: 0, width: 2, background: connectorReached ? BC.accent : (dark ? "rgba(255,255,255,0.12)" : "rgba(22,40,31,0.1)"), transition: "background 0.4s ease" }} />
+                    )}
+                    <span style={{ width: 32, height: 32, borderRadius: "50%", background: reached ? BC.gradient : (dark ? "rgba(255,255,255,0.1)" : "rgba(22,40,31,0.06)"), color: reached ? "#fff" : (dark ? "#F3F7F4" : BC.ink), fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative", zIndex: 1, transition: "background 0.35s ease, color 0.35s ease" }}>{i + 1}</span>
+                    <span style={{ fontSize: 16.5, color: dark ? "rgba(243,247,244,0.88)" : BC.ink, paddingTop: 5, lineHeight: 1.5, fontWeight: reached ? 600 : 400 }}>{s}</span>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 
@@ -543,13 +563,9 @@ function HowAndBenefits({ tab, setTab, onListBrand, onListCelebration }) {
 function MyActivity() {
   return (
     <section id="bc-activity" style={{ padding: "76px 24px", background: BC.cream, position: "relative", overflow: "hidden" }}>
-      <motion.div aria-hidden animate={{ y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "10%", right: "9%", color: "rgba(31,111,92,0.08)", pointerEvents: "none" }}>
-        <UserRound size={48} />
-      </motion.div>
       <div style={{ maxWidth: 820, margin: "0 auto", position: "relative" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(1.9rem,3.6vw,2.6rem)", color: BC.ink, fontWeight: 400, margin: "0 0 12px", textAlign: "center" }}>My Activity</h2>
-        <p style={{ fontSize: 15.5, color: "rgba(22,40,31,0.6)", textAlign: "center", maxWidth: 500, margin: "0 auto 36px", lineHeight: 1.6 }}>Signed in with your existing Tendr account. Nothing to show yet — list a brand or celebration to start tracking it here.</p>
+        <p style={{ fontSize: 15.5, color: "rgba(22,40,31,0.68)", textAlign: "center", maxWidth: 500, margin: "0 auto 36px", lineHeight: 1.6 }}>Signed in with your existing Tendr account. Nothing to show yet — list a brand or celebration to start tracking it here.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: 18 }}>
           {[
             { label: "My Brand", items: ["Product listings", "Collaboration requests", "Upcoming & completed activations", "Activation reports"] },
@@ -557,7 +573,7 @@ function MyActivity() {
           ].map((c) => (
             <div key={c.label} style={{ background: "#fff", border: "1px solid rgba(22,40,31,0.12)", borderRadius: 16, padding: "24px 24px" }}>
               <p style={{ fontSize: 16, fontWeight: 700, color: BC.ink, margin: "0 0 14px" }}>{c.label}</p>
-              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, color: "rgba(22,40,31,0.55)", lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, color: "rgba(22,40,31,0.65)", lineHeight: 1.9 }}>
                 {c.items.map((it) => <li key={it}>{it}</li>)}
               </ul>
             </div>
@@ -572,10 +588,6 @@ function FAQ() {
   const [open, setOpen] = useState(0);
   return (
     <section id="bc-faq" style={{ padding: "76px 24px", background: "#fff", position: "relative", overflow: "hidden" }}>
-      <motion.div aria-hidden animate={{ y: [0, -10, 0] }} transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "8%", left: "7%", color: "rgba(31,111,92,0.08)", pointerEvents: "none" }}>
-        <HelpCircle size={46} />
-      </motion.div>
       <div style={{ maxWidth: 740, margin: "0 auto", position: "relative" }}>
         <h2 style={{ fontFamily: serif, fontSize: "clamp(1.9rem,3.6vw,2.6rem)", color: BC.ink, fontWeight: 400, margin: "0 0 32px", textAlign: "center" }}>Frequently Asked Questions</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
@@ -646,20 +658,32 @@ export default function BrandConnect() {
 
       <AnimatePresence>{showIntro && <IntroOverlay />}</AnimatePresence>
 
-      <BCNav onBack={goBack} onListBrand={openBrand} onListCelebration={openCelebration} onSetHowTab={setHowTab} />
-      <Hero onSetHowTab={setHowTab} />
-      <WhatIs />
-      <ExploreBrandsSection onListBrand={openBrand} />
-      <ExploreCelebrationsSection onListCelebration={openCelebration} />
-      <HowAndBenefits tab={howTab} setTab={setHowTab} onListBrand={openBrand} onListCelebration={openCelebration} />
-      <MyActivity />
-      <FAQ />
-      <ClosingCTA onListBrand={openBrand} onListCelebration={openCelebration} onBack={goBack} />
+      {/* Scaled down on mobile only — everything here was sized for desktop and
+          reads too large on a phone, so the whole page shrinks a bit as a block
+          rather than every font-size/icon-size being hand-tuned per breakpoint. */}
+      <div className="bc-mobile-scale">
+        <BCNav onBack={goBack} onListBrand={openBrand} onListCelebration={openCelebration} onSetHowTab={setHowTab} />
+        <Hero onSetHowTab={setHowTab} />
+        <WhatIs />
+        <PhotoBand />
+        <ExploreBrandsSection onListBrand={openBrand} />
+        <ExploreCelebrationsSection onListCelebration={openCelebration} />
+        <HowAndBenefits tab={howTab} setTab={setHowTab} onListBrand={openBrand} onListCelebration={openCelebration} />
+        <MyActivity />
+        <FAQ />
+        <ClosingCTA onListBrand={openBrand} onListCelebration={openCelebration} onBack={goBack} />
+      </div>
 
       <AnimatePresence>
         {modal === "brand" && <BrandRegistrationForm onClose={() => setModal(null)} />}
         {modal === "celebration" && <CelebrationListingForm onClose={() => setModal(null)} />}
       </AnimatePresence>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .bc-mobile-scale { transform: scale(0.88); transform-origin: top center; width: 113.64%; margin-left: -6.82%; }
+        }
+      `}</style>
     </div>
   );
 }
