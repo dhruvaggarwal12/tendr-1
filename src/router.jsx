@@ -82,16 +82,22 @@ const fadeVariants = {
 // if a fixed modal/sheet/sidebar renders oddly for an instant during
 // navigation, that's this tradeoff, not a separate bug.
 const slideVariants = {
-  enter: (direction) => ({ x: direction === "back" ? "-100%" : "100%" }),
-  center: { x: 0 },
-  exit: (direction) => ({ x: direction === "back" ? "100%" : "-100%" }),
+  enter: (c) => (c.variant === "sheet" ? { x: 0, y: "100%" } : { x: c.direction === "back" ? "-100%" : "100%", y: 0 }),
+  center: { x: 0, y: 0 },
+  exit: (c) => (c.variant === "sheet" ? { x: 0, y: "100%" } : { x: c.direction === "back" ? "100%" : "-100%", y: 0 }),
 };
+
+// Brand Connect rises in like a sheet laid over Tendr rather than sliding
+// in sideways like an ordinary page swap — matches its "separate space"
+// positioning (own nav, own back-to-Tendr link) better than the default.
+const SHEET_ROUTES = ["/brand-connect"];
 
 function PageTransition() {
   const { pathname } = useLocation();
   const navigationType = useNavigationType(); // "POP" (back/forward buttons) | "PUSH" | "REPLACE"
   const isMobileOrTablet = useIsMobileOrTablet();
   const direction = navigationType === "POP" ? "back" : "forward";
+  const variant = SHEET_ROUTES.some((p) => pathname.startsWith(p)) ? "sheet" : "default";
 
   if (!isMobileOrTablet) {
     return (
@@ -112,15 +118,17 @@ function PageTransition() {
 
   return (
     <div style={{ position: "relative", overflowX: "hidden", width: "100%" }}>
-      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+      <AnimatePresence mode="popLayout" initial={false} custom={{ direction, variant }}>
         <motion.div
           key={pathname}
-          custom={direction}
+          custom={{ direction, variant }}
           variants={slideVariants}
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          transition={variant === "sheet"
+            ? { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         >
           <Outlet />
         </motion.div>
