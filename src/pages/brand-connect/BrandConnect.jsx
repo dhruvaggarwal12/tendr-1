@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Sparkles, Sparkle, Store, Gift, Users, Calendar, MapPin, ArrowRight, ArrowLeft,
   ChevronDown, Check, ShieldCheck, Star, PartyPopper, Handshake, Package,
-  Menu, X, Home, Compass, ListChecks, HelpCircle, UserRound,
+  Menu, X, Home, Compass, HelpCircle, UserRound,
 } from "lucide-react";
 import { BC } from "../../data/brandConnectTheme";
 import { OCCASIONS } from "../../data/occasions";
@@ -42,13 +42,16 @@ const HERO_BLOBS = [
   { bottom: "-14%", right: "-8%", size: 360, radius: "42% 58% 35% 65% / 55% 40% 60% 45%", tint: "linear-gradient(135deg, rgba(196,122,46,0.14), rgba(250,250,247,0.4))" },
 ];
 
+// "For Brands" / "For Hosts" both point at the How It Works section and
+// just pick its tab — no separate plain "How It Works" entry alongside
+// them, since all three sharing one target id made every one of them
+// light up together whenever that section was in view (see `active` below).
 const NAV_LINKS = [
   { label: "Home", id: "bc-hero", icon: Home },
   { label: "Explore Brands", id: "bc-brands", icon: Store },
   { label: "Explore Celebrations", id: "bc-celebrations", icon: Compass },
-  { label: "How It Works", id: "bc-how", icon: ListChecks },
-  { label: "For Brands", id: "bc-how", tab: "brands", icon: Store },
-  { label: "For Hosts", id: "bc-how", tab: "hosts", icon: PartyPopper },
+  { label: "For Brands", id: "bc-how", tab: "brands", icon: Store, group: "how" },
+  { label: "For Hosts", id: "bc-how", tab: "hosts", icon: PartyPopper, group: "how" },
   { label: "FAQs", id: "bc-faq", icon: HelpCircle },
 ];
 
@@ -120,7 +123,7 @@ function IntroOverlay() {
   );
 }
 
-function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
+function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab, howTab }) {
   const navigate = useNavigate();
   const [activeId, setActiveId] = useState("bc-hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -128,7 +131,8 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
   activeIdRef.current = activeId;
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
+    const uniqueIds = [...new Set(NAV_LINKS.map((l) => l.id))];
+    const sections = uniqueIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (sections.length === 0) return;
 
     const visible = new Map();
@@ -203,16 +207,24 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
         </div>
       </div>
 
-      {/* Row 2: nav links, desktop only, glossy strip */}
+      {/* Row 2: nav links, desktop only, glossy strip. "For Brands"/"For Hosts"
+          share bc-how with the rest of that section's tab state, so a link
+          is only treated as active when BOTH its target section is in view
+          AND (for the tab pair) its own tab is the one currently selected —
+          otherwise both would light up together any time bc-how is visible. */}
       <div className="bc-desktop-links" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(233,242,237,0.6) 100%)", backdropFilter: "blur(16px) saturate(160%)", borderBottom: `1px solid ${BC.accentBorder}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.7)" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-          {NAV_LINKS.map((l) => {
-            const active = activeId === l.id;
+          {NAV_LINKS.map((l, i) => {
+            const active = activeId === l.id && (!l.tab || l.tab === howTab);
             const Icon = l.icon;
+            const divider = l.group === "how" && NAV_LINKS[i - 1]?.group !== "how";
             return (
-              <button key={l.label} onClick={() => goTo(l.id, l.tab)}
-                style={{ display: "flex", alignItems: "center", gap: 7, background: active ? BC.accentPale : "transparent", border: "none", borderRadius: 10, color: active ? BC.accent : BC.ink, opacity: active ? 1 : 0.68, fontSize: 14, fontWeight: active ? 700 : 500, padding: "8px 13px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "background 0.15s, opacity 0.15s" }}
-              >{Icon && <Icon size={15} />}{l.label}</button>
+              <React.Fragment key={l.label}>
+                {divider && <span aria-hidden style={{ width: 1, height: 18, background: "rgba(22,40,31,0.14)", margin: "0 4px", flexShrink: 0 }} />}
+                <button className="bc-nav-link" onClick={() => goTo(l.id, l.tab)}
+                  style={{ display: "flex", alignItems: "center", gap: 7, background: active ? BC.accentPale : "transparent", border: "none", borderRadius: 10, color: active ? BC.accent : BC.ink, opacity: active ? 1 : 0.68, fontSize: 14, fontWeight: active ? 700 : 500, padding: "8px 13px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", transition: "background 0.15s, opacity 0.15s" }}
+                >{Icon && <Icon size={15} />}{l.label}</button>
+              </React.Fragment>
             );
           })}
         </div>
@@ -221,7 +233,7 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
       {mobileOpen && (
         <div className="bc-mobile-panel" style={{ borderTop: `1px solid ${BC.accentBorder}`, background: "#fff", padding: "10px 16px 16px", display: "flex", flexDirection: "column", gap: 2 }}>
           {NAV_LINKS.map((l) => {
-            const active = activeId === l.id;
+            const active = activeId === l.id && (!l.tab || l.tab === howTab);
             const Icon = l.icon;
             return (
               <button key={l.label} onClick={() => goTo(l.id, l.tab)}
@@ -248,6 +260,7 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
       )}
 
       <style>{`
+        .bc-nav-link:hover { background: rgba(22,40,31,0.045); }
         @media (max-width: 960px) {
           .bc-desktop-links { display: none !important; }
           .bc-mobile-back { display: flex !important; }
@@ -347,6 +360,23 @@ function WhatIs() {
     { icon: <Package size={21} />, label: "Product Discovery" },
     { icon: <Star size={21} />, label: "Feedback & Engagement" },
   ];
+  const trackRef = useRef(null);
+  const [activeStep, setActiveStep] = useState(0);
+
+  // On mobile this row becomes a one-slide-per-screen swipeable carousel
+  // (CSS below), so scrollLeft / track width is already a clean step index.
+  const onTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.clientWidth === 0) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    setActiveStep(Math.max(0, Math.min(steps.length - 1, idx)));
+  };
+  const goToStep = (i) => {
+    const next = Math.max(0, Math.min(steps.length - 1, i));
+    setActiveStep(next);
+    trackRef.current?.children[next]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  };
+
   return (
     <section style={{ padding: "64px 24px 72px", background: "#fff", position: "relative", overflow: "hidden" }}>
       <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center", position: "relative" }}>
@@ -354,25 +384,64 @@ function WhatIs() {
         <p className="bc-text-md" style={{ fontSize: 17, color: "rgba(22,40,31,0.72)", lineHeight: 1.75, maxWidth: 660, margin: "0 auto 46px" }}>
           Brand Connect brings brands into genuine social experiences — real celebrations, real guests — rather than relying only on conventional digital advertising. It's a chance to be part of a celebration, not a promise of guaranteed sales, conversions or customer acquisition.
         </p>
-        <div className="bc-whatis-row" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap", overflowX: "auto" }}>
-          {steps.map((s, i) => {
-            const featured = i === 1;
-            return (
-              <React.Fragment key={s.label}>
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, minWidth: 108 }}>
-                  <div style={{ width: 60, height: 60, borderRadius: 16, background: featured ? BC.accentPale : "rgba(22,40,31,0.05)", border: `1px solid ${featured ? BC.accentBorder : "rgba(22,40,31,0.1)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: featured ? BC.accent : BC.ink }}>{s.icon}</div>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: BC.ink, textAlign: "center" }}>{s.label}</span>
-                </div>
-                {i < steps.length - 1 && <ArrowRight className="bc-whatis-arrow" size={18} style={{ color: "rgba(22,40,31,0.25)", flexShrink: 0, marginBottom: 24 }} />}
-              </React.Fragment>
-            );
-          })}
+        <div className="bc-whatis-carousel" style={{ position: "relative" }}>
+          <button className="bc-whatis-nav bc-whatis-prev" onClick={() => goToStep(activeStep - 1)} disabled={activeStep === 0} aria-label="Previous step">
+            <ArrowLeft size={20} />
+          </button>
+          <div className="bc-whatis-row" ref={trackRef} onScroll={onTrackScroll}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap", overflowX: "auto" }}>
+            {steps.map((s, i) => {
+              const featured = i === 1;
+              return (
+                <React.Fragment key={s.label}>
+                  <div className="bc-whatis-slide" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, minWidth: 108 }}>
+                    <div className="bc-whatis-icon" style={{ width: 60, height: 60, borderRadius: 16, background: featured ? BC.accentPale : "rgba(22,40,31,0.05)", border: `1px solid ${featured ? BC.accentBorder : "rgba(22,40,31,0.1)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: featured ? BC.accent : BC.ink }}>{s.icon}</div>
+                    <span className="bc-whatis-label" style={{ fontSize: 13.5, fontWeight: 600, color: BC.ink, textAlign: "center" }}>{s.label}</span>
+                  </div>
+                  {i < steps.length - 1 && <ArrowRight className="bc-whatis-arrow" size={18} style={{ color: "rgba(22,40,31,0.25)", flexShrink: 0, marginBottom: 24 }} />}
+                </React.Fragment>
+              );
+            })}
+          </div>
+          <button className="bc-whatis-nav bc-whatis-next" onClick={() => goToStep(activeStep + 1)} disabled={activeStep === steps.length - 1} aria-label="Next step">
+            <ArrowRight size={20} />
+          </button>
+        </div>
+        <div className="bc-whatis-dots">
+          {steps.map((_, i) => (
+            <button key={i} className="bc-whatis-dot" aria-label={`Go to step ${i + 1}`} data-active={i === activeStep} onClick={() => goToStep(i)} />
+          ))}
         </div>
       </div>
       <style>{`
-        @media (max-width: 560px) {
-          .bc-whatis-row { flex-direction: column !important; }
-          .bc-whatis-arrow { transform: rotate(90deg); margin-bottom: 0 !important; }
+        .bc-whatis-nav, .bc-whatis-dots { display: none; }
+        @media (max-width: 640px) {
+          .bc-whatis-row {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 6px 0 2px;
+          }
+          .bc-whatis-row::-webkit-scrollbar { display: none; }
+          .bc-whatis-slide { flex: 0 0 100% !important; scroll-snap-align: center; min-width: 0 !important; }
+          .bc-whatis-arrow { display: none !important; }
+          .bc-page .bc-whatis-icon { width: 96px !important; height: 96px !important; border-radius: 24px !important; }
+          .bc-page .bc-whatis-icon svg { transform: scale(1.9) !important; }
+          .bc-whatis-label { font-size: 17px !important; }
+          .bc-whatis-nav {
+            display: flex !important; position: absolute; top: 48px; z-index: 2;
+            width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.92); border: 1px solid rgba(22,40,31,0.12); color: ${BC.ink};
+            cursor: pointer; box-shadow: 0 4px 12px rgba(22,40,31,0.1);
+          }
+          .bc-whatis-nav:disabled { opacity: 0.35; cursor: default; }
+          .bc-whatis-prev { left: -4px; }
+          .bc-whatis-next { right: -4px; }
+          .bc-whatis-dots { display: flex !important; justify-content: center; gap: 7px; margin-top: 16px; }
+          .bc-whatis-dot { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: rgba(22,40,31,0.18); cursor: pointer; }
+          .bc-whatis-dot[data-active="true"] { background: ${BC.accent}; width: 18px; border-radius: 4px; }
         }
       `}</style>
     </section>
@@ -401,12 +470,26 @@ function PhotoBand() {
   );
 }
 
-const COLLAB_ITEMS = [
-  { who: "Brands", icon: Store, text: "List more than one product, each matched on its own" },
-  { who: "Brands", icon: Calendar, text: "Select suitable occasions & specify sample quantities" },
-  { who: "Brands", icon: Star, text: "Receive voluntary guest feedback & consent-based photos" },
-  { who: "Hosts", icon: PartyPopper, text: "Discover emerging brands & introduce guests to new products" },
-  { who: "Hosts", icon: Gift, text: "Receive complimentary products, subject to approval and availability" },
+// Grouped by who it's for — one "Brands"/"Hosts" header per group instead of
+// repeating that label on every row, which also shortens the whole panel
+// (several rows' worth of vertical space, most noticeable once this stacks
+// under the photo panel on mobile).
+const COLLAB_GROUPS = [
+  {
+    who: "Brands",
+    items: [
+      { icon: Store, text: "List more than one product, each matched on its own" },
+      { icon: Calendar, text: "Select suitable occasions & specify sample quantities" },
+      { icon: Star, text: "Receive voluntary guest feedback & consent-based photos" },
+    ],
+  },
+  {
+    who: "Hosts",
+    items: [
+      { icon: PartyPopper, text: "Discover emerging brands & introduce guests to new products" },
+      { icon: Gift, text: "Receive complimentary products, subject to approval and availability" },
+    ],
+  },
 ];
 
 function CollaborationModels() {
@@ -426,21 +509,24 @@ function CollaborationModels() {
           </p>
         </div>
 
-        {/* Right: flowing icon list, not a boxed grid */}
-        <div style={{ padding: "36px 36px 30px" }}>
-          {COLLAB_ITEMS.map((it, i) => {
-            const Icon = it.icon;
-            return (
-              <div key={it.text} style={{ display: "flex", gap: 16, alignItems: "flex-start", padding: "15px 0", borderBottom: i < COLLAB_ITEMS.length - 1 ? "1px dashed rgba(22,40,31,0.1)" : "none" }}>
-                <div style={{ width: 38, height: 38, borderRadius: 10, background: "rgba(22,40,31,0.05)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: BC.accent }}><Icon size={18} /></div>
-                <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: BC.accent, textTransform: "uppercase", letterSpacing: "0.08em" }}>{it.who}</span>
-                  <p style={{ margin: "3px 0 0", fontSize: 16, color: BC.ink, lineHeight: 1.5 }}>{it.text}</p>
-                </div>
-              </div>
-            );
-          })}
-          <p style={{ fontSize: 13, color: "rgba(22,40,31,0.58)", marginTop: 18, lineHeight: 1.6 }}>Complimentary products don't mean every part of coordination or activation is necessarily free.</p>
+        {/* Right: one labeled group per side (Brands, Hosts), not a flat
+            list repeating the label on every row */}
+        <div style={{ padding: "26px 30px 20px" }}>
+          {COLLAB_GROUPS.map((g, gi) => (
+            <div key={g.who} style={{ marginBottom: gi < COLLAB_GROUPS.length - 1 ? 14 : 0, paddingBottom: gi < COLLAB_GROUPS.length - 1 ? 14 : 0, borderBottom: gi < COLLAB_GROUPS.length - 1 ? `1px solid ${BC.accentBorder}` : "none" }}>
+              <p style={{ margin: "0 0 6px", fontSize: 11, fontWeight: 700, color: BC.accent, textTransform: "uppercase", letterSpacing: "0.08em" }}>{g.who}</p>
+              {g.items.map((it, i) => {
+                const Icon = it.icon;
+                return (
+                  <div key={it.text} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "9px 0", borderBottom: i < g.items.length - 1 ? "1px dashed rgba(22,40,31,0.1)" : "none" }}>
+                    <div style={{ width: 32, height: 32, borderRadius: 9, background: "rgba(22,40,31,0.05)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: BC.accent }}><Icon size={16} /></div>
+                    <p style={{ margin: 0, fontSize: 14.5, color: BC.ink, lineHeight: 1.45 }}>{it.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+          <p style={{ fontSize: 12, color: "rgba(22,40,31,0.55)", marginTop: 14, lineHeight: 1.55 }}>Complimentary products don't mean every part of coordination or activation is necessarily free.</p>
         </div>
       </div>
       <style>{`
@@ -762,7 +848,7 @@ export default function BrandConnect() {
           finishing off-screen behind the overlay before anyone sees it. */}
       {!showIntro && (
         <>
-          <BCNav onBack={goBack} onListBrand={openBrand} onListCelebration={openCelebration} onSetHowTab={setHowTab} />
+          <BCNav onBack={goBack} onListBrand={openBrand} onListCelebration={openCelebration} onSetHowTab={setHowTab} howTab={howTab} />
           <Hero onSetHowTab={setHowTab} />
           <WhatIs />
           <PhotoBand />
@@ -786,6 +872,15 @@ export default function BrandConnect() {
           left a reserved, unscrollable gap at the bottom of the page equal
           to the shrink amount, since transforms don't affect layout flow). */}
       <style>{`
+        /* The nav is sticky, not fixed-above-content, so a plain
+           scrollIntoView lands each section's heading right behind it —
+           looking like the link scrolled to the wrong spot. Reserve space
+           for the nav's actual height (two rows on desktop, one on mobile,
+           where row 2 is hidden) so the heading clears it. */
+        .bc-page section[id^="bc-"] { scroll-margin-top: 128px; }
+        @media (max-width: 960px) {
+          .bc-page section[id^="bc-"] { scroll-margin-top: 76px; }
+        }
         @media (max-width: 640px) {
           .bc-page svg { transform: scale(0.85); }
           .bc-text-md { font-size: 14px !important; }
