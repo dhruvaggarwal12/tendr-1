@@ -13,6 +13,7 @@ import CatererMenuEditor from "./CatererMenuEditor";
 import PeopleHubTab from "./PeopleHubTab";
 import ReferralsTab from "./ReferralsTab";
 import BookingsBoard from "./BookingsBoard";
+import BrandConnectAdminPanel from "./BrandConnectAdminPanel";
 import { io } from "socket.io-client";
 import EastIcon from "@mui/icons-material/East";
 
@@ -1040,6 +1041,7 @@ const AdminDashboard = () => {
   };
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [brandConnectMode, setBrandConnectMode] = useState(false);
   const [siteIsLive, setSiteIsLive] = useState(null); // null = loading, true/false = fetched
   const [launchSequenceActive, setLaunchSequenceActive] = useState(false);
   const [launchLoading, setLaunchLoading] = useState(false);
@@ -1985,6 +1987,10 @@ const AdminDashboard = () => {
     </div>
   );
 
+  if (brandConnectMode) {
+    return <BrandConnectAdminPanel token={token} onBack={() => setBrandConnectMode(false)} />;
+  }
+
   return (
     <>
     <style>{`
@@ -2001,8 +2007,17 @@ const AdminDashboard = () => {
     `}</style>
     <div className="flex flex-col h-screen">
       {/* Navbar */}
-      <div className="navbar bg-white border-b-2 border-[#CCAB4A]">
-        <Dashboards_Nav />
+      <div className="navbar bg-white border-b-2 border-[#CCAB4A] flex items-center justify-between">
+        <div className="flex-1">
+          <Dashboards_Nav />
+        </div>
+        <button
+          onClick={() => setBrandConnectMode(true)}
+          className="flex items-center gap-2 mr-4 px-4 py-2 rounded-full text-sm font-bold text-white flex-shrink-0"
+          style={{ background: "linear-gradient(135deg,#1F6F5C,#3D9484)", fontFamily: "'Outfit', sans-serif" }}
+        >
+          <Handshake size={16} /> Brand Connect
+        </button>
       </div>
 
       {/* Main content below navbar */}

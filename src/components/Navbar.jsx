@@ -15,6 +15,8 @@ import ReferEarnPopup from "./ReferEarnPopup";
 import DeleteAccountModal from "./DeleteAccountModal";
 import tendrLogo from "../assets/logos/tendr-logo-secondary.png";
 import tendrIcon from "../assets/logos/tendr.png";
+import { Handshake } from "lucide-react";
+import { BC } from "../data/brandConnectTheme";
 
 const SEARCH_SUGGESTIONS = [
   { text: "Photographers in Delhi" },
@@ -662,12 +664,34 @@ const Navbar = ({
             <span style={{ fontSize: 12, fontFamily: font, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
           </button>
 
+          {/* Brand Connect — mobile icon button, between search and burger */}
+          <button
+            onClick={() => navigate("/brand-connect")}
+            aria-label="Tendr Brand Connect"
+            title="Tendr Brand Connect"
+            className="mobile-brand-connect-btn"
+            style={{ display: "none", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: BC.accentPale, border: `1.5px solid ${BC.accentBorder}`, color: BC.accent, cursor: "pointer", flexShrink: 0, marginRight: 4 }}
+          >
+            <Handshake size={16} />
+          </button>
+
           {/* ── Right action cluster (desktop) ── */}
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }} className="desktop-nav">
           <div style={{ width: 1, height: 20, background: "rgba(139,69,19,0.16)", flexShrink: 0 }} />
 
           {/* Right cluster: conditional buttons + profile — always together */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+
+            {/* Brand Connect — prominent entry point to the Brand Connect sub-platform */}
+            <button
+              onClick={() => navigate("/brand-connect")}
+              title="Tendr Brand Connect"
+              style={{ display: "flex", alignItems: "center", gap: 6, background: BC.accentPale, border: `1.5px solid ${BC.accentBorder}`, color: BC.accent, fontSize: 12.5, fontWeight: 700, padding: "8px 13px", borderRadius: 100, cursor: "pointer", fontFamily: font, flexShrink: 0, whiteSpace: "nowrap", transition: "background 0.2s" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(31,111,92,0.14)")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = BC.accentPale)}
+            >
+              <Handshake size={14} /> Brand Connect
+            </button>
 
             {/* Refer & Earn — persistent entry point; popup itself checks signed-in state
                 and shows a "Sign In" prompt instead of the referral code when it isn't. */}
@@ -1141,6 +1165,7 @@ const Navbar = ({
           .desktop-search { display: block !important; }
           .mobile-search-bar { display: none !important; }
           .mobile-plan-btn { display: none !important; }
+          .mobile-brand-connect-btn { display: none !important; }
         }
         @media (max-width: 767px) {
           .desktop-nav { display: none !important; }
@@ -1148,6 +1173,7 @@ const Navbar = ({
           .burger-btn-custom { display: none !important; }
           .mobile-search-bar { display: flex !important; }
           .mobile-plan-btn { display: flex !important; align-items: center; }
+          .mobile-brand-connect-btn { display: flex !important; }
           .nav-announcement { display: none !important; }
           .navbar-main-bar img { height: 28px !important; }
           .navbar-main-bar { padding: 0 12px !important; height: 60px !important; }

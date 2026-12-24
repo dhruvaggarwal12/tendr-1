@@ -382,6 +382,7 @@ const CustomTemplateRequest = lazy(() => import("./pages/invitation/CustomTempla
 const InvitationStudio     = lazy(() => import("./pages/invitation/InvitationStudio.jsx"));
 const StudioCustomizer     = lazy(() => import("./pages/invitation/StudioCustomizer.jsx"));
 const OccasionHub         = lazy(() => import("./pages/occasion-hub/OccasionHub.jsx"));
+const BrandConnect        = lazy(() => import("./pages/brand-connect/BrandConnect.jsx"));
 const JoinRoom            = lazy(() => import("./pages/JoinRoom.jsx"));
 const PujaKits            = lazy(() => import("./pages/puja-kits/PujaKits.jsx"));
 const PartyRoomPage       = lazy(() => import("./pages/party-room/PartyRoomPage.jsx"));
@@ -412,6 +413,11 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "/brand-connect",
+    element: <BrandConnect />,
     errorElement: <ErrorPage />
   },
   {

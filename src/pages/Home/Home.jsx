@@ -44,7 +44,8 @@ import { usePriceEstimator } from "../../context/PriceEstimatorContext";
 import { FUN_ACTIVITIES } from "../../data/funActivitiesData";
 import { OCCASIONS } from "../../data/occasions";
 import { PARTY_PLACES } from "../../data/partyPlaces";
-import { Gift, PartyPopper, Star, X, Check, Gamepad2, Zap } from "lucide-react";
+import { Gift, PartyPopper, Star, X, Check, Gamepad2, Zap, Handshake } from "lucide-react";
+import { BC } from "../../data/brandConnectTheme";
 
 const FunActivitiesLazy = React.lazy(() => import("../../components/FunActivitiesSection"));
 
@@ -2349,6 +2350,44 @@ const Home = () => {
               <button onClick={() => navigate("/gift-hampers-cakes?quiz=true")}
                 style={{ background: "transparent", color: "rgba(204,171,74,0.75)", fontSize: 13, fontWeight: 600, padding: 0, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", textDecoration: "underline", textDecorationColor: "rgba(204,171,74,0.3)", textUnderlineOffset: "4px", display: "inline-flex", alignItems: "center", gap: 5 }}>
                 <Gift size={13} /> Find Your Gift
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Tendr Brand Connect ── */}
+      <section data-tour="brand-connect-section" style={{ position: "relative", padding: "72px 24px 80px", fontFamily: "'Outfit', sans-serif", overflow: "hidden", background: BC.dark }}>
+        {/* Background image */}
+        <div style={{ position: "absolute", inset: 0, backgroundImage: "url('https://images.unsplash.com/photo-1513682121497-80211f36a7d3?w=1600&auto=format&q=70')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.35 }} />
+        {/* Dark overlay */}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(10,21,18,0.88) 0%,rgba(10,21,18,0.82) 55%,rgba(10,21,18,0.93) 100%)" }} />
+        {/* Teal shimmer blobs */}
+        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle at 20% 40%,rgba(31,111,92,0.22),transparent 45%), radial-gradient(circle at 80% 65%,rgba(61,148,132,0.16),transparent 40%)", pointerEvents: "none" }} />
+        <div style={{ maxWidth: 680, margin: "0 auto", position: "relative" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
+            <div style={{ display:"flex", alignItems:"center", gap:10, margin:"0 0 20px" }}>
+              <div style={{ width:28, height:1.5, background: BC.accentLight, flexShrink:0 }} />
+              <span style={{ fontSize:12, fontWeight:700, color: BC.accentLight, letterSpacing:"0.12em", textTransform:"uppercase" }}>New · Tendr Brand Connect</span>
+            </div>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem,4vw,3.4rem)", fontWeight: 500, color: "#F3F7F4", margin: "0 0 20px", lineHeight: 1.08, letterSpacing: "-0.01em" }}>
+              Where brands become<br />part of the celebration.
+            </h2>
+            <p style={{ fontSize: 16, color: "rgba(243,247,244,0.65)", margin: "0 0 38px", lineHeight: 1.75, maxWidth: 480 }}>
+              Discover emerging brands offering complimentary samples and curated party packs for your celebration — or bring your own brand into real Delhi NCR celebrations.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+              <button
+                onClick={() => navigate("/brand-connect")}
+                style={{ background: BC.gradient, color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 28px", borderRadius: 8, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", letterSpacing: "0.01em", display: "inline-flex", alignItems: "center", gap: 8 }}
+              ><Handshake size={15} /> Explore Brand Connect →</button>
+              <button onClick={() => navigate("/brand-connect")}
+                style={{ background: "transparent", color: BC.accentLight, fontSize: 13, fontWeight: 600, padding: 0, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", textDecoration: "underline", textDecorationColor: "rgba(61,148,132,0.4)", textUnderlineOffset: "4px" }}>
+                List your brand or celebration
               </button>
             </div>
           </motion.div>
