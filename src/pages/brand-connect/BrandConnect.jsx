@@ -6,13 +6,13 @@ import {
   Sparkles, Sparkle, Store, Gift, Users, Calendar, MapPin, ArrowRight, ArrowLeft,
   ChevronDown, Check, ShieldCheck, Star, PartyPopper, Handshake, Package,
   Menu, X, Home, Compass, ListChecks, HelpCircle, UserRound,
-  FlaskConical, SprayCan, Droplet, Flower2, Ribbon,
 } from "lucide-react";
 import { BC } from "../../data/brandConnectTheme";
 import { OCCASIONS } from "../../data/occasions";
 import tendrLogo from "../../assets/logos/tendr-logo-secondary.png";
 import dholPlayerPhoto from "../../assets/fun-activities/dhol-player.jpeg";
 import gameCoordinatorPhoto from "../../assets/fun-activities/game-coordinator.jpeg";
+import celebrationKitPhoto from "../../assets/ui/celebration-kit.jpeg";
 import CelebrationListingForm from "./CelebrationListingForm";
 import BrandRegistrationForm from "./BrandRegistrationForm";
 
@@ -26,26 +26,20 @@ const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavio
 // crisp and cheap at any viewport size.
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
-// Hero decorative elements — "products" float on the left, "celebration"
-// props float on the right, leaving the centered headline/CTA column
-// untouched. Desktop gets the full organic cluster; mobile gets a smaller
-// subset tucked into the corners (see HERO_DECOR_MOBILE below).
-const HERO_DECOR_DESKTOP = [
-  { Icon: FlaskConical, side: "left", top: "16%", pos: "7%", size: 52, rotate: -14, color: BC.accent, float: true, delay: 0 },
-  { Icon: SprayCan, side: "left", top: "40%", pos: "3%", size: 44, rotate: 9, color: "#C47A2E", float: false, delay: 0.4 },
-  { Icon: Package, side: "left", top: "64%", pos: "9%", size: 58, rotate: -7, color: BC.accent, float: true, delay: 0.8 },
-  { Icon: Droplet, side: "left", top: "85%", pos: "15%", size: 36, rotate: 15, color: "#C47A2E", float: false, delay: 1.2 },
-  { Icon: Gift, side: "right", top: "15%", pos: "7%", size: 56, rotate: 13, color: BC.accent, float: true, delay: 0.2 },
-  { Icon: Flower2, side: "right", top: "39%", pos: "3%", size: 46, rotate: -11, color: "#C47A2E", float: false, delay: 0.6 },
-  { Icon: Ribbon, side: "right", top: "63%", pos: "10%", size: 42, rotate: 8, color: BC.accent, float: true, delay: 1 },
-  { Icon: Sparkle, side: "right", top: "85%", pos: "16%", size: 32, rotate: -13, color: "#C47A2E", float: false, delay: 1.4 },
-];
-
-const HERO_DECOR_MOBILE = [
-  { Icon: FlaskConical, side: "left", top: "6%", pos: "-4%", size: 34, rotate: -12, color: BC.accent },
-  { Icon: Gift, side: "right", top: "6%", pos: "-4%", size: 36, rotate: 12, color: "#C47A2E" },
-  { Icon: Sparkle, side: "left", top: "90%", pos: "-5%", size: 28, rotate: -10, color: "#C47A2E" },
-  { Icon: Flower2, side: "right", top: "90%", pos: "-5%", size: 30, rotate: 10, color: BC.accent },
+// Hero periphery — soft abstract organic gradient shapes plus a faded,
+// edge-cropped glimpse of a real Tendr product/gift photo on each side.
+// Replaces the earlier scattered decorative icon silhouettes (gift boxes,
+// bottles, flowers, ribbons), which read as playful/childish rather than
+// premium editorial. Shapes use asymmetric border-radius for an organic
+// (not perfectly circular) silhouette; the photo is masked with a radial
+// fade so it blends into the cream background instead of sitting in a
+// rectangular frame. Mobile gets the same elements, just smaller and
+// pushed further off-canvas (see the clamp()s and media query below) —
+// not a separate composition, to keep this simple and avoid obstructing
+// the headline on narrow screens.
+const HERO_BLOBS = [
+  { top: "-10%", left: "-10%", size: 380, radius: "58% 42% 65% 35% / 45% 60% 40% 55%", tint: "linear-gradient(135deg, rgba(31,111,92,0.16), rgba(239,245,241,0.45))" },
+  { bottom: "-14%", right: "-8%", size: 360, radius: "42% 58% 35% 65% / 55% 40% 60% 45%", tint: "linear-gradient(135deg, rgba(196,122,46,0.14), rgba(250,250,247,0.4))" },
 ];
 
 const NAV_LINKS = [
@@ -162,18 +156,18 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
       {/* Row 1: back + wordmark on the left, CTAs + profile on the right */}
       <div style={{ background: "rgba(243,247,244,0.97)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${BC.accentBorder}` }}>
         <div className="bc-nav-row1" style={{ maxWidth: 1280, margin: "0 auto", padding: "14px 24px", display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 20 }}>
-          {/* Desktop left: back-to-Tendr only — hidden below 960px, replaced by the mobile back button */}
-          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", justifySelf: "start" }}>
+          {/* Desktop left: logo + back-to-Tendr together — hidden below 960px, replaced by the mobile back button */}
+          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 10, justifySelf: "start" }}>
+            <img src={tendrLogo} alt="Tendr" style={{ height: 26, objectFit: "contain", flexShrink: 0 }} />
             <button onClick={back}
               style={{ display: "flex", alignItems: "center", gap: 5, background: "transparent", border: "none", color: "#C47A2E", fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
               <ArrowLeft size={14} /> Back to Tendr
             </button>
           </div>
 
-          {/* Desktop center: logo + wordmark, true-centered regardless of how wide the side groups are — hidden below 960px */}
-          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", justifySelf: "center" }} onClick={() => goTo("bc-hero")}>
-            <img src={tendrLogo} alt="Tendr" style={{ height: 28, objectFit: "contain" }} />
-            <span style={{ fontFamily: serif, fontSize: 18, color: BC.accent, fontWeight: 400 }}>Brand Connect</span>
+          {/* Desktop center: "Brand Connect" wordmark alone, true-centered regardless of how wide the side groups are, bold and large — hidden below 960px */}
+          <div className="bc-desktop-links" style={{ display: "flex", alignItems: "center", cursor: "pointer", justifySelf: "center" }} onClick={() => goTo("bc-hero")}>
+            <span style={{ fontFamily: serif, fontSize: 24, color: BC.accent, fontWeight: 700 }}>Brand Connect</span>
           </div>
 
           {/* Mobile back button — shown only below 960px, sits on the left */}
@@ -265,30 +259,34 @@ function BCNav({ onBack, onListBrand, onListCelebration, onSetHowTab }) {
   );
 }
 
-function HeroDecorItem({ d, i }) {
-  const reduceMotion = useReducedMotion();
-  const Icon = d.Icon;
-  const content = <Icon size={d.size} strokeWidth={1.1} />;
-  const baseStyle = {
-    position: "absolute", top: d.top, [d.side]: d.pos,
-    color: d.color, opacity: 0.16,
-    filter: "drop-shadow(0 6px 14px rgba(22,40,31,0.1))",
-  };
-  if (!d.float || reduceMotion) return <div aria-hidden style={{ ...baseStyle, transform: `rotate(${d.rotate}deg)` }}>{content}</div>;
+function HeroBlob({ b }) {
   return (
-    <motion.div aria-hidden style={baseStyle}
-      animate={{ y: [0, -12, 0], rotate: [d.rotate, d.rotate + 4, d.rotate] }}
-      transition={{ duration: 6 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: d.delay }}>
-      {content}
-    </motion.div>
+    <div aria-hidden style={{ position: "absolute", top: b.top, bottom: b.bottom, left: b.left, right: b.right, width: "clamp(180px, 30vw, " + b.size + "px)", aspectRatio: "1/1", borderRadius: b.radius, background: b.tint, pointerEvents: "none" }} />
   );
 }
 
-function HeroDecorLayer({ items, className }) {
+// A faded, edge-cropped glimpse of a real Tendr celebration-kit photo (gift
+// box, ribbon, balloons) — masked with a radial fade so it reads as a soft
+// peripheral presence blending into the cream ground, not a photo in a box.
+function HeroPeripheralPhoto({ side }) {
+  const reduceMotion = useReducedMotion();
+  const mask = "radial-gradient(ellipse 60% 65% at 50% 50%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 55%, transparent 78%)";
   return (
-    <div aria-hidden className={className} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {items.map((d, i) => <HeroDecorItem key={i} d={d} i={i} />)}
-    </div>
+    <motion.div
+      aria-hidden
+      className={`bc-hero-photo bc-hero-photo-${side}`}
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+      style={{
+        position: "absolute", top: "50%", [side]: "-9%", transform: "translateY(-50%)",
+        width: "clamp(160px, 24vw, 380px)", aspectRatio: "1/1",
+        backgroundImage: `url(${celebrationKitPhoto})`, backgroundSize: "cover",
+        backgroundPosition: side === "left" ? "22% 45%" : "78% 55%",
+        WebkitMaskImage: mask, maskImage: mask,
+        filter: "saturate(0.8)", pointerEvents: "none",
+      }}
+    />
   );
 }
 
@@ -297,10 +295,11 @@ function Hero({ onSetHowTab }) {
   return (
     <section id="bc-hero" style={{ position: "relative", padding: "72px 24px 48px", overflow: "hidden", background: `linear-gradient(180deg, ${BC.cream} 0%, #fff 100%)` }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: GRAIN_BG, opacity: 0.035, mixBlendMode: "multiply", pointerEvents: "none" }} />
-      <div aria-hidden style={{ position: "absolute", top: -120, right: -120, width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(31,111,92,0.14) 0%, transparent 70%)", pointerEvents: "none" }} />
-      <div aria-hidden style={{ position: "absolute", bottom: -100, left: -100, width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(196,122,46,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
-      <HeroDecorLayer items={HERO_DECOR_DESKTOP} className="bc-hero-decor-d" />
-      <HeroDecorLayer items={HERO_DECOR_MOBILE} className="bc-hero-decor-m" />
+      {HERO_BLOBS.map((b, i) => <HeroBlob key={i} b={b} />)}
+      <div aria-hidden style={{ position: "absolute", top: -120, right: -120, width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(31,111,92,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <div aria-hidden style={{ position: "absolute", bottom: -100, left: -100, width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(196,122,46,0.08) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <HeroPeripheralPhoto side="left" />
+      <HeroPeripheralPhoto side="right" />
       <div style={{ maxWidth: 780, margin: "0 auto", position: "relative", textAlign: "center" }}>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: BC.accentPale, border: `1px solid ${BC.accentBorder}`, color: BC.accent, fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", padding: "7px 18px", borderRadius: 100, marginBottom: 24 }}>
@@ -330,10 +329,10 @@ function Hero({ onSetHowTab }) {
         <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.55)", marginTop: 16 }}>Now live in Delhi NCR · more cities coming soon</p>
       </div>
       <style>{`
-        .bc-hero-decor-m { display: none; }
-        @media (max-width: 720px) {
-          .bc-hero-decor-d { display: none; }
-          .bc-hero-decor-m { display: block; }
+        @media (max-width: 640px) {
+          .bc-hero-photo { width: clamp(110px, 32vw, 180px) !important; opacity: 0.6 !important; }
+          .bc-hero-photo-left { top: auto !important; bottom: -6% !important; transform: none !important; left: -14% !important; }
+          .bc-hero-photo-right { top: -6% !important; bottom: auto !important; transform: none !important; right: -14% !important; }
         }
       `}</style>
     </section>
@@ -390,11 +389,11 @@ function PhotoBand() {
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 42%" }} />
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,21,18,0.4) 0%, rgba(10,21,18,0.22) 45%, rgba(10,21,18,0.82) 100%)" }} />
-      <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", textAlign: "center", padding: "0 24px 36px" }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(243,247,244,0.75)", marginBottom: 10 }}>
-          <Sparkle size={12} /> Brand Connect, in the wild
+      <div style={{ position: "relative", height: "100%", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px" }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(243,247,244,0.8)", marginBottom: 14 }}>
+          <Sparkle size={13} /> Brand Connect, in the wild
         </span>
-        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: "clamp(1.5rem,3vw,2.1rem)", color: "#F3F7F4", margin: 0, maxWidth: 620, textWrap: "balance" }}>
+        <p style={{ fontFamily: serif, fontWeight: 400, fontSize: "clamp(1.9rem,4.2vw,2.8rem)", color: "#F3F7F4", margin: "0 auto", maxWidth: 680, textWrap: "balance", lineHeight: 1.25 }}>
           Real celebrations. Real guests. Real moments worth being part of.
         </p>
       </div>
@@ -464,32 +463,6 @@ function ExploreBrandsSection({ onListBrand }) {
       </div>
       <CollaborationModels />
 
-      <div style={{ maxWidth: 1080, margin: "48px auto 0", position: "relative" }}>
-        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.52)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
-        <div style={{ maxWidth: 440, margin: "0 auto", background: "#fff", border: `1px solid ${BC.accentBorder}`, borderRadius: 16, padding: 22, boxShadow: "0 8px 28px rgba(22,40,31,0.06)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-            <div style={{ width: 44, height: 44, borderRadius: 10, background: BC.ink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 16 }}>LB</div>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                <span style={{ fontSize: 16, fontWeight: 700, color: BC.ink }}>Little Bloom Co.</span>
-                <ShieldCheck size={14} style={{ color: BC.accent }} />
-              </div>
-              <span style={{ fontSize: 12.5, color: "rgba(22,40,31,0.68)" }}>Home fragrance & candles</span>
-            </div>
-          </div>
-          <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", lineHeight: 1.6, margin: "0 0 14px" }}>Hand-poured soy candles & reed diffusers, sized for housewarmings and get-togethers.</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
-            {["Sampling", "Housewarming", "Get-Together", "Delhi NCR"].map((t) => (
-              <span key={t} style={{ fontSize: 11.5, fontWeight: 600, color: BC.ink, background: "rgba(22,40,31,0.06)", borderRadius: 100, padding: "4px 10px" }}>{t}</span>
-            ))}
-          </div>
-          <div style={{ display: "flex", gap: 8 }}>
-            <button disabled style={{ flex: 1, background: "transparent", border: "1px solid rgba(22,40,31,0.16)", color: BC.ink, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>View Brand</button>
-            <button disabled style={{ flex: 1, background: BC.accentPale, border: "none", color: BC.accent, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>Request Collaboration</button>
-          </div>
-        </div>
-      </div>
-
       <div style={{ textAlign: "center", marginTop: 44, position: "relative" }}>
         <button onClick={onListBrand}
           style={{ background: BC.gradient, color: "#fff", fontSize: 15.5, fontWeight: 700, padding: "14px 28px", borderRadius: 10, border: "none", cursor: "pointer", fontFamily: font, display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -529,28 +502,6 @@ function ExploreCelebrationsSection({ onListCelebration }) {
         @media (prefers-reduced-motion: reduce) { .bc-marquee-track { animation: none; } }
       `}</style>
 
-      <div style={{ maxWidth: 1080, margin: "48px auto 0", padding: "0 24px" }}>
-        <p style={{ fontSize: 12.5, fontWeight: 700, color: "rgba(22,40,31,0.52)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>Illustrative example — not a live listing</p>
-        <div style={{ maxWidth: 440, margin: "0 auto", background: BC.cream, border: "1px solid rgba(22,40,31,0.08)", borderRadius: 16, padding: 22 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-            <PartyPopper size={18} style={{ color: BC.accent }} />
-            <span style={{ fontSize: 16, fontWeight: 700, color: BC.ink }}>Housewarming</span>
-            <span style={{ marginLeft: "auto", fontSize: 11.5, fontWeight: 700, color: "#16a34a", background: "rgba(22,163,74,0.1)", borderRadius: 100, padding: "4px 10px" }}>Verified host</span>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Calendar size={13} /> 14 Jan 2027</span>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} /> Noida, Sector 62</span>
-            <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Users size={13} /> ~35 guests · Adults</span>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
-            {["Complimentary Sampling", "Home fragrance", "Pooja essentials"].map((t) => (
-              <span key={t} style={{ fontSize: 11.5, fontWeight: 600, color: BC.ink, background: "rgba(22,40,31,0.06)", borderRadius: 100, padding: "4px 10px" }}>{t}</span>
-            ))}
-          </div>
-          <button disabled style={{ width: "100%", background: BC.accentPale, border: "none", color: BC.accent, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>Express Interest</button>
-        </div>
-      </div>
-
       <div style={{ textAlign: "center", marginTop: 44 }}>
         <button onClick={onListCelebration}
           style={{ background: "#fff", color: BC.ink, fontSize: 15.5, fontWeight: 700, padding: "14px 28px", borderRadius: 10, border: "1.5px solid rgba(22,40,31,0.18)", cursor: "pointer", fontFamily: font, display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -562,6 +513,69 @@ function ExploreCelebrationsSection({ onListCelebration }) {
 }
 
 const BENEFIT_ICONS = [Users, Sparkles, ShieldCheck, Package, Star, Gift, Handshake, Check];
+
+// The two illustrative example cards (a sample brand listing, a sample
+// celebration listing) used to sit as their own heavy blocks at the end of
+// Explore Brands / Explore Celebrations — two separate sections' worth of
+// space for what's just a mockup screenshot. Merged into one card that
+// lives inside How It Works & What You Get instead, swapping with the same
+// Brands/Hosts tab that already drives the rest of that section.
+function IllustrativeExampleCard({ tab, dark }) {
+  return (
+    <div style={{ maxWidth: 1080, margin: "54px auto 0", position: "relative" }}>
+      <p style={{ fontSize: 12.5, fontWeight: 700, color: dark ? "rgba(243,247,244,0.55)" : "rgba(22,40,31,0.52)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 14, textAlign: "center" }}>
+        Illustrative example — not a live listing
+      </p>
+      <AnimatePresence mode="wait">
+        {tab === "brands" ? (
+          <motion.div key="brand-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
+            style={{ maxWidth: 440, margin: "0 auto", background: "#fff", border: `1px solid ${BC.accentBorder}`, borderRadius: 16, padding: 22, boxShadow: "0 8px 28px rgba(22,40,31,0.06)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <div style={{ width: 44, height: 44, borderRadius: 10, background: BC.ink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 16 }}>LB</div>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: BC.ink }}>Little Bloom Co.</span>
+                  <ShieldCheck size={14} style={{ color: BC.accent }} />
+                </div>
+                <span style={{ fontSize: 12.5, color: "rgba(22,40,31,0.68)" }}>Home fragrance & candles</span>
+              </div>
+            </div>
+            <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", lineHeight: 1.6, margin: "0 0 14px" }}>Hand-poured soy candles & reed diffusers, sized for housewarmings and get-togethers.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
+              {["Sampling", "Housewarming", "Get-Together", "Delhi NCR"].map((t) => (
+                <span key={t} style={{ fontSize: 11.5, fontWeight: 600, color: BC.ink, background: "rgba(22,40,31,0.06)", borderRadius: 100, padding: "4px 10px" }}>{t}</span>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 8 }}>
+              <button disabled style={{ flex: 1, background: "transparent", border: "1px solid rgba(22,40,31,0.16)", color: BC.ink, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>View Brand</button>
+              <button disabled style={{ flex: 1, background: BC.accentPale, border: "none", color: BC.accent, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>Request Collaboration</button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key="celebration-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
+            style={{ maxWidth: 440, margin: "0 auto", background: "#fff", border: "1px solid rgba(22,40,31,0.1)", borderRadius: 16, padding: 22, boxShadow: "0 8px 28px rgba(22,40,31,0.06)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+              <PartyPopper size={18} style={{ color: BC.accent }} />
+              <span style={{ fontSize: 16, fontWeight: 700, color: BC.ink }}>Housewarming</span>
+              <span style={{ marginLeft: "auto", fontSize: 11.5, fontWeight: 700, color: "#16a34a", background: "rgba(22,163,74,0.1)", borderRadius: 100, padding: "4px 10px" }}>Verified host</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 16 }}>
+              <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Calendar size={13} /> 14 Jan 2027</span>
+              <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} /> Noida, Sector 62</span>
+              <span style={{ fontSize: 13.5, color: "rgba(22,40,31,0.68)", display: "flex", alignItems: "center", gap: 6 }}><Users size={13} /> ~35 guests · Adults</span>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
+              {["Complimentary Sampling", "Home fragrance", "Pooja essentials"].map((t) => (
+                <span key={t} style={{ fontSize: 11.5, fontWeight: 600, color: BC.ink, background: "rgba(22,40,31,0.06)", borderRadius: 100, padding: "4px 10px" }}>{t}</span>
+              ))}
+            </div>
+            <button disabled style={{ width: "100%", background: BC.accentPale, border: "none", color: BC.accent, fontSize: 13.5, fontWeight: 700, padding: "10px 0", borderRadius: 8, fontFamily: font, cursor: "default", opacity: 0.6 }}>Express Interest</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 // Merges the old separate "How It Works" + "Benefits for Brands/Hosts" sections
 // into one: a shared Brands/Hosts tab drives both a left-side process timeline
@@ -631,6 +645,8 @@ function HowAndBenefits({ tab, setTab, onListBrand, onListCelebration }) {
             </div>
           </div>
         </div>
+
+        <IllustrativeExampleCard tab={tab} dark={dark} />
 
         <div style={{ textAlign: "center", marginTop: 50 }}>
           <button onClick={tab === "brands" ? onListBrand : onListCelebration}

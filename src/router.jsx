@@ -1,6 +1,6 @@
 import { createBrowserRouter, Outlet, ScrollRestoration, Navigate, useLocation, useSearchParams, useNavigate, useNavigationType } from "react-router-dom";
 import { lazy, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import DashboardIntroPopup from "./components/DashboardIntroPopup";
 import CoordinatorIntroPopup from "./components/CoordinatorIntroPopup";
@@ -11,6 +11,7 @@ import { fetchEventData } from "./redux/eventPlanningSlice";
 import { syncProgressOnLogin } from "./utils/progressSync";
 import { useChatOverlay } from "./context/ChatContext";
 import useIsMobileOrTablet from "./hooks/useIsMobileOrTablet";
+import { BC } from "./data/brandConnectTheme";
 
 function AppInit() {
   const dispatch = useDispatch();
@@ -82,37 +83,93 @@ const fadeVariants = {
 // if a fixed modal/sheet/sidebar renders oddly for an instant during
 // navigation, that's this tradeoff, not a separate bug.
 const slideVariants = {
-  enter: (c) => (c.variant === "sheet" ? { x: 0, y: "100%" } : { x: c.direction === "back" ? "-100%" : "100%", y: 0 }),
-  center: { x: 0, y: 0 },
-  exit: (c) => (c.variant === "sheet" ? { x: 0, y: "100%" } : { x: c.direction === "back" ? "100%" : "-100%", y: 0 }),
+  enter: (c) => (c.variant === "sheet" ? { opacity: 0 } : { x: c.direction === "back" ? "-100%" : "100%", y: 0 }),
+  center: { x: 0, y: 0, opacity: 1 },
+  exit: (c) => (c.variant === "sheet" ? { opacity: 0 } : { x: c.direction === "back" ? "100%" : "-100%", y: 0 }),
 };
 
-// Brand Connect rises in like a sheet laid over Tendr rather than sliding
-// in sideways like an ordinary page swap — matches its "separate space"
-// positioning (own nav, own back-to-Tendr link) better than the default.
+// Brand Connect is a separate "space" from the rest of Tendr (own nav, own
+// back-to-Tendr link) — entering/leaving it plays a camera-shutter iris
+// wipe (see ShutterOverlay) instead of the ordinary slide/fade, so the page
+// content itself just needs a plain cross-fade underneath that wipe.
 const SHEET_ROUTES = ["/brand-connect"];
+const isSheetPath = (p) => SHEET_ROUTES.some((r) => p.startsWith(r));
+
+// A full-screen iris wipe: a circular mask closes in from the edges to fully
+// cover the screen, then opens back out — "shutter closing and opening" —
+// with a spinning aperture ring for the "round and round" motion while the
+// screen is covered. One-shot: mounts on navigation in/out of a sheet route,
+// unmounts itself via onAnimationComplete once the sequence finishes.
+function ShutterOverlay({ onDone }) {
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (!reduceMotion) return;
+    onDone?.();
+  }, [reduceMotion, onDone]);
+  if (reduceMotion) return null;
+  return (
+    <motion.div
+      aria-hidden
+      style={{
+        position: "fixed", inset: 0, zIndex: 9000, pointerEvents: "none",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        background: `radial-gradient(circle, ${BC.accentLight} 0%, ${BC.dark} 78%)`,
+      }}
+      initial={{ clipPath: "circle(0% at 50% 50%)" }}
+      animate={{ clipPath: ["circle(0% at 50% 50%)", "circle(75% at 50% 50%)", "circle(0% at 50% 50%)"] }}
+      transition={{ duration: 0.7, times: [0, 0.48, 1], ease: "easeInOut" }}
+      onAnimationComplete={onDone}
+    >
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 0.7, ease: "linear" }}
+        style={{
+          width: 64, height: 64, borderRadius: "50%",
+          border: "3px solid rgba(255,255,255,0.18)",
+          borderTopColor: "rgba(255,255,255,0.9)",
+          borderRightColor: "#C47A2E",
+        }}
+      />
+    </motion.div>
+  );
+}
 
 function PageTransition() {
   const { pathname } = useLocation();
   const navigationType = useNavigationType(); // "POP" (back/forward buttons) | "PUSH" | "REPLACE"
   const isMobileOrTablet = useIsMobileOrTablet();
   const direction = navigationType === "POP" ? "back" : "forward";
-  const variant = SHEET_ROUTES.some((p) => pathname.startsWith(p)) ? "sheet" : "default";
+  const variant = isSheetPath(pathname) ? "sheet" : "default";
+
+  const prevPathRef = useRef(pathname);
+  const [shutterKey, setShutterKey] = useState(null);
+  useEffect(() => {
+    const prev = prevPathRef.current;
+    if (prev !== pathname && (isSheetPath(prev) || isSheetPath(pathname))) {
+      setShutterKey(`${prev}->${pathname}-${Date.now()}`);
+    }
+    prevPathRef.current = pathname;
+  }, [pathname]);
+
+  const shutter = shutterKey && <ShutterOverlay key={shutterKey} onDone={() => setShutterKey(null)} />;
 
   if (!isMobileOrTablet) {
     return (
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={pathname}
-          variants={fadeVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <Outlet />
-        </motion.div>
-      </AnimatePresence>
+      <>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={pathname}
+            variants={fadeVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
+        {shutter}
+      </>
     );
   }
 
@@ -127,12 +184,13 @@ function PageTransition() {
           animate="center"
           exit="exit"
           transition={variant === "sheet"
-            ? { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+            ? { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
             : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         >
           <Outlet />
         </motion.div>
       </AnimatePresence>
+      {shutter}
     </div>
   );
 }
