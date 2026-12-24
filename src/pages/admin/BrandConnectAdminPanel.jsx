@@ -3,8 +3,8 @@ import {
   ArrowLeft, PartyPopper, Store, Wallet, FileText, Sparkles, Check, X, Plus,
 } from "lucide-react";
 import {
-  listCelebrations, getCelebrationMatches, allocateBrandToCelebration,
-  listBrands, updateBrandStatus,
+  listCelebrations, getCelebrationMatches, allocateProductToCelebration,
+  listBrands, updateBrandStatus, updateProductStatus,
   listCollaborations, updateCollaborationStatus,
   listInvoices, createInvoice, updateInvoice,
   getReportsSummary,
@@ -61,7 +61,7 @@ function StatTile({ label, value }) {
 // ---------------------------------------------------------------------------
 
 function getCelebrationTag(c) {
-  if (!c.allocatedBrand) return "unallocated";
+  if (!c.allocatedProduct) return "unallocated";
   const today = new Date().toISOString().slice(0, 10);
   if (c.date < today) return "completed";
   if (c.date === today) return "ongoing";
@@ -120,14 +120,14 @@ function CelebrationsTab({ token }) {
     }
   };
 
-  const allocate = async (celebrationId, brandId) => {
-    setAllocatingId(brandId);
+  const allocate = async (celebrationId, productId) => {
+    setAllocatingId(productId);
     try {
-      await allocateBrandToCelebration(token, celebrationId, brandId);
+      await allocateProductToCelebration(token, celebrationId, productId);
       setMatchesFor(null);
       await load();
     } catch (err) {
-      alert(err.message || "Failed to allocate brand");
+      alert(err.message || "Failed to allocate product");
     } finally {
       setAllocatingId(null);
     }
@@ -175,7 +175,6 @@ function CelebrationsTab({ token }) {
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0" }}>
-                  <Badge>{c.collaborationType}</Badge>
                   <Badge>Ref {c.reference}</Badge>
                   <Badge>{c.status}</Badge>
                 </div>
@@ -184,9 +183,9 @@ function CelebrationsTab({ token }) {
                   Host: {c.hostName} · {c.hostPhone}{c.hostEmail ? ` · ${c.hostEmail}` : ""}
                 </p>
 
-                {c.allocatedBrand ? (
+                {c.allocatedProduct ? (
                   <div style={{ background: "rgba(31,111,92,0.06)", borderRadius: 10, padding: "8px 10px" }}>
-                    <p style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, margin: "0 0 6px" }}>Allocated: {c.allocatedBrand.brandName}</p>
+                    <p style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, margin: "0 0 6px" }}>Allocated: {c.allocatedProduct.productName} by {c.allocatedProduct.brandId?.brandName}</p>
                     {collab && (
                       <select value={collab.status} onChange={(e) => changeCollabStatus(collab._id, c._id, e.target.value)}
                         style={{ fontSize: 12, padding: "5px 8px", borderRadius: 7, border: "1px solid rgba(22,40,31,0.18)", fontFamily: font }}>
@@ -206,17 +205,17 @@ function CelebrationsTab({ token }) {
                     {matchLoading ? (
                       <p style={{ fontSize: 12, color: "rgba(22,40,31,0.5)" }}>Scanning verified brands…</p>
                     ) : matches.length === 0 ? (
-                      <p style={{ fontSize: 12, color: "rgba(22,40,31,0.5)" }}>No verified brand currently matches this celebration's city/category/occasion.</p>
+                      <p style={{ fontSize: 12, color: "rgba(22,40,31,0.5)" }}>No verified product currently matches this celebration's city/category/occasion/guest count.</p>
                     ) : (
-                      matches.map(({ brand, score }) => (
-                        <div key={brand._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid rgba(22,40,31,0.05)" }}>
+                      matches.map(({ brand, product, score }) => (
+                        <div key={product._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid rgba(22,40,31,0.05)" }}>
                           <div>
-                            <p style={{ fontSize: 12.5, fontWeight: 700, margin: 0 }}>{brand.brandName}</p>
+                            <p style={{ fontSize: 12.5, fontWeight: 700, margin: 0 }}>{product.productName} <span style={{ fontWeight: 500, color: "rgba(22,40,31,0.5)" }}>— {brand.brandName}</span></p>
                             <p style={{ fontSize: 11, color: "rgba(22,40,31,0.5)", margin: 0 }}>{brand.businessCity} · score {score}</p>
                           </div>
-                          <button onClick={() => allocate(c._id, brand._id)} disabled={allocatingId === brand._id}
+                          <button onClick={() => allocate(c._id, product._id)} disabled={allocatingId === product._id}
                             style={{ fontSize: 11.5, fontWeight: 700, padding: "5px 11px", borderRadius: 100, cursor: "pointer", fontFamily: font, border: "none", background: ACCENT_LIGHT, color: "#fff" }}>
-                            {allocatingId === brand._id ? "Allocating…" : "Allocate"}
+                            {allocatingId === product._id ? "Allocating…" : "Allocate"}
                           </button>
                         </div>
                       ))
@@ -241,6 +240,35 @@ const BRAND_STATUS_META = {
   verified: { color: "#15803D", bg: "rgba(21,128,61,0.1)" },
   rejected: { color: "#B91C1C", bg: "rgba(185,28,28,0.1)" },
 };
+
+function ProductCard({ product, savingId, onSetStatus }) {
+  const meta = BRAND_STATUS_META[product.status] || BRAND_STATUS_META.pending;
+  return (
+    <div style={{ background: "rgba(31,111,92,0.04)", border: "1px solid rgba(22,40,31,0.08)", borderRadius: 10, padding: "10px 12px", marginBottom: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, margin: 0, color: "#16281F" }}>{product.productName}</p>
+        <Badge color={meta.color} bg={meta.bg}>{product.status}</Badge>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, margin: "6px 0" }}>
+        {(product.productCategories || []).map((cat) => <Badge key={cat}>{cat}</Badge>)}
+        {(product.guestRanges || []).map((g) => <Badge key={g} color={ACCENT} bg="rgba(31,111,92,0.08)">{g}</Badge>)}
+        {product.worksForGetTogether && <Badge color={ACCENT} bg="rgba(31,111,92,0.08)">Get-togethers OK</Badge>}
+      </div>
+      {product.status === "pending" && (
+        <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
+          <button onClick={() => onSetStatus(product._id, "verified")} disabled={savingId === product._id}
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, fontSize: 11.5, fontWeight: 700, padding: "6px 0", borderRadius: 100, cursor: "pointer", fontFamily: font, border: "none", background: "#15803D", color: "#fff" }}>
+            <Check size={12} /> Verify
+          </button>
+          <button onClick={() => onSetStatus(product._id, "rejected")} disabled={savingId === product._id}
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, fontSize: 11.5, fontWeight: 700, padding: "6px 0", borderRadius: 100, cursor: "pointer", fontFamily: font, border: "1.5px solid #B91C1C", background: "#fff", color: "#B91C1C" }}>
+            <X size={12} /> Reject
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function BrandsTab({ token }) {
   const [brands, setBrands] = useState([]);
@@ -275,6 +303,18 @@ function BrandsTab({ token }) {
     }
   };
 
+  const setProductStatus = async (productId, status) => {
+    setSavingId(productId);
+    try {
+      await updateProductStatus(token, productId, status);
+      await load();
+    } catch (err) {
+      alert(err.message || "Failed to update product status");
+    } finally {
+      setSavingId(null);
+    }
+  };
+
   const filtered = filter === "all" ? brands : brands.filter((b) => b.status === filter);
 
   return (
@@ -301,16 +341,12 @@ function BrandsTab({ token }) {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                   <div>
                     <p style={{ fontFamily: serif, fontSize: 17, margin: "0 0 2px", color: "#16281F" }}>{b.brandName}</p>
-                    <p style={{ fontSize: 12, color: "rgba(22,40,31,0.55)", margin: 0 }}>{b.businessCity} · {b.collaborationType}</p>
+                    <p style={{ fontSize: 12, color: "rgba(22,40,31,0.55)", margin: 0 }}>{b.businessCity} · {(b.products || []).length} product{(b.products || []).length === 1 ? "" : "s"}</p>
                   </div>
                   <Badge color={meta.color} bg={meta.bg}>{b.status}</Badge>
                 </div>
 
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, margin: "10px 0" }}>
-                  {(b.productCategories || []).map((cat) => <Badge key={cat}>{cat}</Badge>)}
-                </div>
-
-                <p style={{ fontSize: 12, color: "rgba(22,40,31,0.6)", margin: "0 0 10px" }}>
+                <p style={{ fontSize: 12, color: "rgba(22,40,31,0.6)", margin: "10px 0" }}>
                   {b.contactPerson ? `${b.contactPerson} · ` : ""}{b.businessEmail} · {b.phone}
                 </p>
 
@@ -332,6 +368,15 @@ function BrandsTab({ token }) {
                     <p style={{ fontSize: 15, fontWeight: 800, color: ACCENT, margin: 0 }}>₹{b.stats?.totalPaid ?? 0}</p>
                   </div>
                 </div>
+
+                {(b.products || []).length > 0 && (
+                  <div style={{ marginBottom: 12 }}>
+                    <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(22,40,31,0.5)", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 8px" }}>Products</p>
+                    {b.products.map((product) => (
+                      <ProductCard key={product._id} product={product} savingId={savingId} onSetStatus={setProductStatus} />
+                    ))}
+                  </div>
+                )}
 
                 {b.status === "pending" && (
                   <>
@@ -377,7 +422,7 @@ function ReportsTab({ token }) {
   if (loading) return <EmptyState>Loading report…</EmptyState>;
   if (!summary) return <EmptyState>Couldn't load the report. Try reopening this tab.</EmptyState>;
 
-  const categoryEntries = Object.entries(summary.brandsByCategory || {}).sort((a, b) => b[1] - a[1]);
+  const categoryEntries = Object.entries(summary.productsByCategory || {}).sort((a, b) => b[1] - a[1]);
   const maxCategory = categoryEntries.length ? categoryEntries[0][1] : 1;
 
   return (
@@ -386,6 +431,7 @@ function ReportsTab({ token }) {
         <StatTile label="Total Events" value={summary.totalEvents} />
         <StatTile label="Upcoming Events" value={summary.upcomingEvents} />
         <StatTile label="Total Brands" value={summary.totalBrands} />
+        <StatTile label="Total Products" value={summary.totalProducts} />
         <StatTile label="Total Collaborations" value={summary.totalCollaborations} />
         <StatTile label="Completed Collaborations" value={summary.completedCollaborations} />
         <StatTile label="Total Earnings" value={`₹${summary.totalEarnings.toLocaleString("en-IN")}`} />
@@ -393,9 +439,9 @@ function ReportsTab({ token }) {
       </div>
 
       <Card>
-        <p style={{ fontFamily: serif, fontSize: 16, margin: "0 0 12px", color: "#16281F" }}>Verified brands by category</p>
+        <p style={{ fontFamily: serif, fontSize: 16, margin: "0 0 12px", color: "#16281F" }}>Verified products by category</p>
         {categoryEntries.length === 0 ? (
-          <EmptyState>No verified brands yet.</EmptyState>
+          <EmptyState>No verified products yet.</EmptyState>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {categoryEntries.map(([cat, count]) => (

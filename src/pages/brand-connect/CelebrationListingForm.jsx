@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { X, Check, ArrowLeft, ArrowRight, PartyPopper } from "lucide-react";
 import { BC } from "../../data/brandConnectTheme";
 import { OCCASIONS } from "../../data/occasions";
-import { CITIES, PRODUCT_CATEGORIES, AGE_GROUPS, COLLAB_OPTIONS } from "../../data/brandConnectFormOptions";
+import { CITIES, PRODUCT_CATEGORIES, AGE_GROUPS } from "../../data/brandConnectFormOptions";
 import { submitCelebrationListing } from "../../apis/brandConnectApi";
 
 const font = "'Outfit', sans-serif";
 const serif = "'DM Serif Display', Georgia, serif";
 const WEB3FORMS_KEY = "b6e1a881-5d38-4228-bfc4-379df27385c0";
-const DRAFT_KEY = "tendr_bc_celebration_draft_v1";
+const DRAFT_KEY = "tendr_bc_celebration_draft_v2";
 
 const VENUE_TYPES = ["Home / Apartment", "Garden / Lawn", "Restaurant", "Rooftop / Terrace", "Community Centre", "Outdoor / Open Air"];
 const DIETARY = ["Vegetarian", "Non-Vegetarian", "Vegan", "Jain", "No restrictions"];
@@ -23,18 +23,16 @@ const STEP_META = [
   { n: 1, label: "Celebration" },
   { n: 2, label: "Location" },
   { n: 3, label: "Audience" },
-  { n: 4, label: "Collaboration" },
-  { n: 5, label: "Products" },
-  { n: 6, label: "Responsibilities" },
-  { n: 7, label: "Host Details" },
-  { n: 8, label: "Review" },
+  { n: 4, label: "Products" },
+  { n: 5, label: "Responsibilities" },
+  { n: 6, label: "Host Details" },
+  { n: 7, label: "Review" },
 ];
 
 const emptyForm = {
   occasion: "", title: "", date: "", startTime: "", duration: "", guestCount: "", description: "",
   city: "", locality: "", pin: "", venueType: "", venueBooked: "", indoorOutdoor: "",
   ageGroups: [], adults: "", children: "", gatheringType: "", dietary: [], restrictions: "",
-  collaborationType: "", estimatedBudget: "", requiredQuantity: "", customisation: "", deliveryDate: "",
   productCategories: [], openToRecommendations: false, excludedProducts: "",
   responsibilitiesAck: false,
   hostName: "", hostPhone: "", hostEmail: "",
@@ -119,19 +117,14 @@ export default function CelebrationListingForm({ onClose }) {
   const update = (patch) => setForm((f) => ({ ...f, ...patch }));
   const toggleArray = (key, value) => setForm((f) => ({ ...f, [key]: f[key].includes(value) ? f[key].filter((v) => v !== value) : [...f[key], value] }));
 
-  const needsResponsibilities = form.collaborationType !== "packs";
-  const needsPackDetails = form.collaborationType === "packs" || form.collaborationType === "both";
-  const STEP_SEQUENCE = [1, 2, 3, 4, 5, ...(needsResponsibilities ? [6] : []), 7, 8];
-
-  useEffect(() => { if (step === 6 && !needsResponsibilities) setStep(7); }, [needsResponsibilities, step]);
+  const STEP_SEQUENCE = [1, 2, 3, 4, 5, 6, 7];
 
   const canProceed = () => {
     switch (step) {
       case 1: return !!(form.occasion && form.date && form.guestCount);
       case 2: return !!(form.city && form.venueType);
-      case 4: return !!form.collaborationType;
-      case 6: return !!form.responsibilitiesAck;
-      case 7: return !!(form.hostName && form.hostPhone);
+      case 5: return !!form.responsibilitiesAck;
+      case 6: return !!(form.hostName && form.hostPhone);
       default: return true;
     }
   };
@@ -173,12 +166,6 @@ export default function CelebrationListingForm({ onClose }) {
             `— Audience —`,
             `Age groups: ${form.ageGroups.join(", ")}`, `Adults: ${form.adults}`, `Children: ${form.children}`,
             `Gathering type: ${form.gatheringType}`, `Dietary: ${form.dietary.join(", ")}`, `Restrictions: ${form.restrictions}`,
-            `— Collaboration —`,
-            `Type: ${form.collaborationType}`,
-            needsPackDetails ? `Estimated budget: ${form.estimatedBudget}` : "",
-            needsPackDetails ? `Required quantity: ${form.requiredQuantity}` : "",
-            needsPackDetails ? `Customisation: ${form.customisation}` : "",
-            needsPackDetails ? `Required delivery date: ${form.deliveryDate}` : "",
             `— Products —`,
             `Categories: ${form.productCategories.join(", ")}`, `Open to recommendations: ${form.openToRecommendations ? "Yes" : "No"}`,
             `Excluded: ${form.excludedProducts}`,
@@ -294,22 +281,6 @@ export default function CelebrationListingForm({ onClose }) {
 
               {step === 4 && (
                 <>
-                  <Field label="Collaboration preference" required><ChipGroup options={COLLAB_OPTIONS} value={form.collaborationType} onToggle={(v) => update({ collaborationType: v })} getKey={(o) => o.id} getLabel={(o) => o.label} /></Field>
-                  {needsPackDetails && (
-                    <>
-                      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                        <Field label="Estimated budget (₹)" half><input type="number" min="0" value={form.estimatedBudget} onChange={(e) => update({ estimatedBudget: e.target.value })} style={inputStyle} /></Field>
-                        <Field label="Required quantity" half><input type="number" min="1" value={form.requiredQuantity} onChange={(e) => update({ requiredQuantity: e.target.value })} style={inputStyle} /></Field>
-                      </div>
-                      <Field label="Customisation requirements"><textarea rows={2} value={form.customisation} onChange={(e) => update({ customisation: e.target.value })} style={{ ...inputStyle, resize: "vertical" }} /></Field>
-                      <Field label="Required delivery date"><input type="date" value={form.deliveryDate} onChange={(e) => update({ deliveryDate: e.target.value })} style={inputStyle} /></Field>
-                    </>
-                  )}
-                </>
-              )}
-
-              {step === 5 && (
-                <>
                   <Field label="Product preferences"><ChipGroup options={PRODUCT_CATEGORIES} value={form.productCategories} onToggle={(v) => toggleArray("productCategories", v)} multi /></Field>
                   <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: BC.ink, margin: "12px 0", cursor: "pointer" }}>
                     <input type="checkbox" checked={form.openToRecommendations} onChange={(e) => update({ openToRecommendations: e.target.checked })} style={{ width: 16, height: 16, accentColor: BC.accent }} />
@@ -319,9 +290,9 @@ export default function CelebrationListingForm({ onClose }) {
                 </>
               )}
 
-              {step === 6 && (
+              {step === 5 && (
                 <>
-                  <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.7)", lineHeight: 1.75, margin: "0 0 14px" }}>Since you've opened the door to complimentary sampling, here's what we may ask of you as host:</p>
+                  <p style={{ fontSize: 13.5, color: "rgba(22,40,31,0.7)", lineHeight: 1.75, margin: "0 0 14px" }}>Since you're opening the door to complimentary sampling, here's what we may ask of you as host:</p>
                   <ul style={{ margin: "0 0 18px", paddingLeft: 18, fontSize: 13, color: "rgba(22,40,31,0.7)", lineHeight: 1.9 }}>
                     <li>Distribute products to guests as agreed with the brand</li>
                     <li>Make a voluntary, QR-based feedback option available to guests</li>
@@ -337,7 +308,7 @@ export default function CelebrationListingForm({ onClose }) {
                 </>
               )}
 
-              {step === 7 && (
+              {step === 6 && (
                 <>
                   <p style={{ fontSize: 12.5, color: "rgba(22,40,31,0.55)", margin: "0 0 14px" }}>{authUser ? "Pulled from your Tendr account — edit anything that's changed." : "So our team can reach you about this celebration."}</p>
                   <Field label="Your name" required><input type="text" value={form.hostName} onChange={(e) => update({ hostName: e.target.value })} style={inputStyle} /></Field>
@@ -346,7 +317,7 @@ export default function CelebrationListingForm({ onClose }) {
                 </>
               )}
 
-              {step === 8 && (
+              {step === 7 && (
                 <>
                   <SummaryCard title="Celebration">
                     <SummaryRow label="Occasion" value={occasionName} />
@@ -362,8 +333,7 @@ export default function CelebrationListingForm({ onClose }) {
                     <SummaryRow label="Age groups" value={form.ageGroups} />
                     <SummaryRow label="Dietary" value={form.dietary} />
                   </SummaryCard>
-                  <SummaryCard title="Collaboration">
-                    <SummaryRow label="Type" value={COLLAB_OPTIONS.find((c) => c.id === form.collaborationType)?.label} />
+                  <SummaryCard title="Products">
                     <SummaryRow label="Product categories" value={form.productCategories} />
                   </SummaryCard>
                   <SummaryCard title="Host (private — never shown publicly)">
@@ -392,7 +362,7 @@ export default function CelebrationListingForm({ onClose }) {
               </button>
             )}
             <div style={{ flex: 1 }} />
-            {step === 8 ? (
+            {step === 7 ? (
               <button onClick={handleSubmit} disabled={!form.termsAck || status === "sending"} type="button"
                 style={{ background: BC.gradient, color: "#fff", fontSize: 14, fontWeight: 700, padding: "11px 24px", borderRadius: 9, border: "none", cursor: form.termsAck ? "pointer" : "not-allowed", fontFamily: font, opacity: form.termsAck ? 1 : 0.5 }}>
                 {status === "sending" ? "Submitting…" : "Submit Celebration"}

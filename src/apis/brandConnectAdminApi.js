@@ -15,8 +15,8 @@ export const listCelebrations = (token, params = {}) =>
   req(`/brand-connect/celebrations?${new URLSearchParams(params)}`, token);
 export const getCelebrationMatches = (token, id) =>
   req(`/brand-connect/celebrations/${id}/matches`, token);
-export const allocateBrandToCelebration = (token, id, brandId, notes) =>
-  req(`/brand-connect/celebrations/${id}/allocate`, token, { method: "POST", body: JSON.stringify({ brandId, notes }) });
+export const allocateProductToCelebration = (token, id, productId, notes) =>
+  req(`/brand-connect/celebrations/${id}/allocate`, token, { method: "POST", body: JSON.stringify({ productId, notes }) });
 export const updateCelebrationStatus = (token, id, status, adminNote) =>
   req(`/brand-connect/celebrations/${id}/status`, token, { method: "PATCH", body: JSON.stringify({ status, adminNote }) });
 
@@ -25,6 +25,12 @@ export const listBrands = (token, params = {}) =>
   req(`/brand-connect/brands?${new URLSearchParams(params)}`, token);
 export const updateBrandStatus = (token, id, status, adminNote) =>
   req(`/brand-connect/brands/${id}/status`, token, { method: "PATCH", body: JSON.stringify({ status, adminNote }) });
+
+// Products
+export const listProducts = (token, params = {}) =>
+  req(`/brand-connect/products?${new URLSearchParams(params)}`, token);
+export const updateProductStatus = (token, id, status, adminNote) =>
+  req(`/brand-connect/products/${id}/status`, token, { method: "PATCH", body: JSON.stringify({ status, adminNote }) });
 
 // Collaborations
 export const listCollaborations = (token, params = {}) =>

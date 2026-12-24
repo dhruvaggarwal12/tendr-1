@@ -19,8 +19,11 @@ export const AGE_GROUPS = [
   { id: "Seniors", label: "Seniors", sub: "60+ yrs" },
 ];
 
-export const COLLAB_OPTIONS = [
-  { id: "sampling", label: "Complimentary Sampling" },
-  { id: "packs", label: "Paid Party Packs" },
-  { id: "both", label: "Both" },
+// Brand Connect is complimentary sampling only — no paid party packs.
+export const GUEST_RANGES = [
+  { id: "1-10", label: "1–10 guests" },
+  { id: "11-25", label: "11–25 guests" },
+  { id: "26-50", label: "26–50 guests" },
+  { id: "51-100", label: "51–100 guests" },
+  { id: "100+", label: "100+ guests" },
 ];
