@@ -636,21 +636,9 @@ function WebsiteIntro({ onDone }) {
     </div>
   );
 
-  const imageEl = (
-    <div className="tin-image-wrap">
-      {/* contain, not cover — these are tall 3:4 illustrations and the
-          container's own ratio is much wider, so cover was cropping real
-          content off the top and bottom instead of just trimming margin. */}
-      <img src={data.image} alt="" aria-hidden style={{ width:"100%", height:"100%", objectFit:"contain", objectPosition:"center", display:"block" }} />
-      {/* Logo overlaid directly on the photo's top-left corner — no separate
-          header strip above it, so the image runs edge-to-edge from the very
-          top of the screen. */}
-      <button onClick={() => goTo(0)} aria-label="Tendr home"
-        style={{ position:"absolute", top:"calc(14px + env(safe-area-inset-top,0px))", left:16, background:"none", border:"none", cursor:"pointer", padding:0, display:"flex", alignItems:"center", filter:"drop-shadow(0 2px 6px rgba(0,0,0,0.35))" }}>
-        <img src={tendrLogo} alt="Tendr" style={{ height:24, display:"block" }} />
-      </button>
-    </div>
-  );
+  // Note: the old "photo on top, text panel below" portrait layout (imageEl + body)
+  // was replaced by a full-bleed per-slide overlay built inline below. `body` and
+  // `header` remain in use for the landscape-tablet split-screen layout only.
 
   const body = (
     <motion.div
@@ -715,10 +703,6 @@ function WebsiteIntro({ onDone }) {
         overflow:"hidden", fontFamily:"'Outfit',sans-serif" }}
     >
       <style>{`
-        .tin-image-wrap{position:relative;width:100%;height:44vh;flex-shrink:0;overflow:hidden;background:${IB};}
-        @media (min-width:600px) and (max-width:1023px) and (orientation:portrait){
-          .tin-image-wrap{height:52vh;}
-        }
         @media (prefers-reduced-motion: reduce){
           .tin-root *{animation:none!important;transition:none!important;}
         }
@@ -734,10 +718,66 @@ function WebsiteIntro({ onDone }) {
           </div>
         </>
       ) : (
-        <>
-          {imageEl}
-          {body}
-        </>
+        // Mobile: one full-bleed photo per slide — headline, description, dots
+        // and the nav buttons all sit directly over the photo (behind a dark
+        // scrim for legibility) instead of a separate text panel below it.
+        <motion.div
+          drag="x" dragConstraints={{ left:0, right:0 }} dragElastic={0.12}
+          onDragEnd={(e, info) => {
+            if (info.offset.x < -60 && slide < INTRO_TOTAL - 1) goNext();
+            else if (info.offset.x > 60 && slide > 0) goPrev();
+          }}
+          style={{ position:"absolute", inset:0, touchAction:"pan-y" }}
+        >
+          <AnimatePresence initial={false} custom={dir} mode="wait">
+            <motion.div key={slide} custom={dir} variants={sv} initial="enter" animate="center" exit="exit" style={{ position:"absolute", inset:0 }}>
+              <img src={data.image} alt="" aria-hidden style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center" }} />
+              <div aria-hidden style={{ position:"absolute", inset:0, background:"linear-gradient(180deg, rgba(20,10,3,0.08) 0%, rgba(20,10,3,0.05) 32%, rgba(20,10,3,0.55) 62%, rgba(20,10,3,0.9) 100%)" }} />
+              <div style={{ position:"absolute", left:0, right:0, bottom:0, padding:"0 24px calc(env(safe-area-inset-bottom,14px) + 20px)" }}>
+                <h2 style={{ fontFamily:ISERIF, fontSize:"clamp(1.56rem,4.6vw,1.8rem)", fontWeight:600, color:"#FFF8EC", lineHeight:1.18, margin:"0 0 10px", letterSpacing:"-0.01em", textShadow:"0 2px 14px rgba(0,0,0,0.5)" }}>
+                  {data.headline}
+                </h2>
+                <p style={{ fontSize:14.5, fontWeight:400, color:"rgba(255,248,236,0.85)", lineHeight:1.55, margin:"0 0 18px", textShadow:"0 1px 8px rgba(0,0,0,0.4)" }}>
+                  {data.desc}
+                </p>
+                <div style={{ display:"flex", justifyContent:"center", gap:6, alignItems:"center", padding:"0 0 16px" }}>
+                  {Array.from({ length: INTRO_TOTAL }).map((_,i) => (
+                    <motion.button key={i} aria-label={`Go to screen ${i+1}`} onClick={() => goTo(i)}
+                      animate={{ width: i === slide ? 22 : 7, background: i === slide ? "#fff" : "rgba(255,255,255,0.35)" }}
+                      transition={{ duration:0.2 }}
+                      style={{ height:7, borderRadius:100, cursor:"pointer", border:"none", padding:0 }}
+                    />
+                  ))}
+                </div>
+                <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                  {!isLast && slide > 0 ? (
+                    <button onClick={goPrev} style={{ minWidth:44, minHeight:44, padding:"0 18px", borderRadius:11, background:"rgba(255,255,255,0.14)", border:"1px solid rgba(255,255,255,0.3)", cursor:"pointer", fontSize:13.5, fontWeight:700, color:"#fff", fontFamily:"'Outfit',sans-serif" }}>
+                      ← Back
+                    </button>
+                  ) : null}
+                  <button onClick={isLast ? showMeAround : goNext}
+                    style={{ flex:1, minHeight:48, padding:"0 22px", background:`linear-gradient(135deg,${IG},${IGL})`,
+                      border:"none", borderRadius:12, color:"#fff", fontWeight:700, fontSize:15,
+                      fontFamily:"'Outfit',sans-serif", cursor:"pointer", boxShadow:`0 4px 16px ${IG}55` }}>
+                    {isLast ? "Show me around →" : "Next →"}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Logo + Skip — persist across slides, overlaid on the photo */}
+          <button onClick={() => goTo(0)} aria-label="Tendr home"
+            style={{ position:"absolute", top:"calc(14px + env(safe-area-inset-top,0px))", left:16, zIndex:2, background:"none", border:"none", cursor:"pointer", padding:0, display:"flex", alignItems:"center", filter:"drop-shadow(0 2px 6px rgba(0,0,0,0.35))" }}>
+            <img src={tendrLogo} alt="Tendr" style={{ height:24, display:"block" }} />
+          </button>
+          {!isLast && (
+            <button onClick={skip}
+              style={{ position:"absolute", top:"calc(16px + env(safe-area-inset-top,0px))", right:16, zIndex:2, background:"rgba(0,0,0,0.25)", border:"1px solid rgba(255,255,255,0.3)", borderRadius:100, padding:"6px 14px", cursor:"pointer", fontSize:12.5, fontWeight:600, color:"#fff", fontFamily:"'Outfit',sans-serif" }}>
+              Skip
+            </button>
+          )}
+        </motion.div>
       )}
     </motion.div>
   );
@@ -1226,14 +1266,8 @@ const Home = () => {
       </div>
       <SelectedVendorsFloat />
 
-      {/* Header / Navbar */}
-      <nav
-        className={`fixed top-0 left-0 w-full z-50 bg-white shadow transition-transform duration-500 ease-in-out ${
-          scrolled ? "translate-y-0 opacity-100" : "translate-y-0 opacity-100"
-        }`}
-      >
-        <Navbar handleLogoClick={handleLogoClick} tendrLogo={tendrLogo} handleGiftHampersClick={handleGiftHampersClick} handleSignInClick={handleSignInClick} />  
-      </nav>
+      {/* Header / Navbar — transparent over the hero photo on mobile until scrolled */}
+      <Navbar handleLogoClick={handleLogoClick} tendrLogo={tendrLogo} handleGiftHampersClick={handleGiftHampersClick} handleSignInClick={handleSignInClick} heroOverlay />
 
       {/* Hero Section */}
       <section
@@ -1692,8 +1726,16 @@ const Home = () => {
           100% { transform: scale(0.85); opacity: 0; }
         }
         .hero-desktop-search { display: flex !important; }
+        @keyframes heroPhotoDrift {
+          0%   { transform: scale(1.06) translate(0, 0); }
+          50%  { transform: scale(1.14) translate(-1.5%, -1%); }
+          100% { transform: scale(1.06) translate(0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-mobile-photo-bg { animation: none !important; }
+        }
         @media (max-width: 900px) {
-          .hero-mobile-photo-bg { display: block !important; }
+          .hero-mobile-photo-bg { display: block !important; animation: heroPhotoDrift 22s ease-in-out infinite; }
           .hero-mobile-photo-overlay { display: block !important; }
           .hero-section-wrap { height: 100dvh !important; min-height: 600px !important; position: relative !important; overflow: hidden !important; }
           .hero-split { min-height: 0 !important; flex: 1 !important; }

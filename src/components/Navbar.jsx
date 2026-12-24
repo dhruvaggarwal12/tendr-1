@@ -156,6 +156,10 @@ const Navbar = ({
   handleLogoClick,
   handleGiftHampersClick,
   handleSignInClick,
+  // When true (Home page only), the mobile bar sits transparently over the
+  // hero photo instead of showing its own background — until the user
+  // scrolls past the hero, at which point it behaves like every other page.
+  heroOverlay = false,
 }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -384,6 +388,11 @@ const Navbar = ({
   const hoverOn = (e) => (e.currentTarget.style.background = "rgba(139,69,19,0.07)");
   const hoverOff = (e) => (e.currentTarget.style.background = "transparent");
 
+  // Mobile-only: while sitting over the hero photo (not yet scrolled), the bar
+  // goes transparent with light/frosted controls; scrolling past the hero (or
+  // any other page, where heroOverlay is false) restores the normal bar.
+  const transparentHero = heroOverlay && !scrolled;
+
   return (
     <nav
       ref={navRef}
@@ -399,13 +408,14 @@ const Navbar = ({
 
       {/* ── Main bar ── */}
       <div
+        className={transparentHero ? "navbar-bar-wrap navbar-bar-transparent" : "navbar-bar-wrap"}
         style={{
           background: "rgba(255,252,247,0.97)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
           borderBottom: "1px solid rgba(196,122,46,0.16)",
           boxShadow: scrolled ? "0 2px 28px rgba(139,69,19,0.1)" : "0 1px 0 rgba(196,122,46,0.08)",
-          transition: "box-shadow 0.35s ease",
+          transition: "background 0.35s ease, box-shadow 0.35s ease",
         }}
       >
         <div
@@ -421,10 +431,11 @@ const Navbar = ({
             transition: "height 0.3s ease",
           }}
         >
-          {/* Logo */}
+          {/* Logo — hidden on mobile when a hero photo sits right behind this bar */}
           <a
             href="/"
             onClick={handleLogoClick}
+            className={heroOverlay ? "navbar-logo-hero-hidden" : undefined}
             style={{ display: "flex", alignItems: "center", flexShrink: 0, textDecoration: "none", gap: 8 }}
           >
             <img
@@ -653,26 +664,38 @@ const Navbar = ({
           </div>
           </div>{/* end centered desktop-nav */}
 
-          {/* Mobile search bar — sits between logo and burger on mobile */}
+          {/* Mobile search bar — sits on the left on mobile (logo hidden when heroOverlay) */}
           <button
             className="mobile-search-bar"
             data-tour="mob-search"
             onClick={() => setSearchOverlay(true)}
-            style={{ flex: 1, minWidth: 0, margin: "0 10px", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(196,122,46,0.05)", border: "1.5px solid rgba(196,122,46,0.2)", borderRadius: 100, padding: "7px 12px", cursor: "pointer" }}
+            style={{
+              flex: 1, minWidth: 0, margin: 0, display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 6,
+              background: transparentHero ? "rgba(255,255,255,0.16)" : "rgba(196,122,46,0.05)",
+              border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : "rgba(196,122,46,0.2)"}`,
+              borderRadius: 100, padding: "7px 12px", cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease",
+            }}
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span style={{ fontSize: 12, fontFamily: font, color: "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={transparentHero ? "#fff" : "rgba(107, 58, 31, 0.7)"} strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span style={{ fontSize: 12, fontFamily: font, color: transparentHero ? "rgba(255,255,255,0.92)" : "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
           </button>
 
-          {/* Brand Connect — mobile icon button, between search and burger */}
+          {/* Brand Connect — mobile labeled pill, sits on the right */}
           <button
             onClick={() => navigate("/brand-connect")}
             aria-label="Tendr Brand Connect"
             title="Tendr Brand Connect"
             className="mobile-brand-connect-btn"
-            style={{ display: "none", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: BC.accentPale, border: `1.5px solid ${BC.accentBorder}`, color: BC.accent, cursor: "pointer", flexShrink: 0, marginRight: 4 }}
+            style={{
+              display: "none", alignItems: "center", justifyContent: "center", gap: 6, padding: "7px 12px", borderRadius: 100,
+              background: transparentHero ? "rgba(255,255,255,0.16)" : BC.accentPale,
+              border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : BC.accentBorder}`,
+              color: transparentHero ? "#fff" : BC.accent,
+              fontSize: 12, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+              cursor: "pointer", flexShrink: 0, transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+            }}
           >
-            <Handshake size={16} />
+            <Handshake size={14} /> Brand Connect
           </button>
 
           {/* ── Right action cluster (desktop) ── */}
@@ -1171,6 +1194,8 @@ const Navbar = ({
           .desktop-nav { display: none !important; }
           .desktop-search { display: none !important; }
           .burger-btn-custom { display: none !important; }
+          .navbar-logo-hero-hidden { display: none !important; }
+          .navbar-bar-transparent { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: none !important; box-shadow: none !important; }
           .mobile-search-bar { display: flex !important; }
           .mobile-plan-btn { display: flex !important; align-items: center; }
           .mobile-brand-connect-btn { display: flex !important; }

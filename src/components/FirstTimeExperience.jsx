@@ -537,6 +537,8 @@ export default function FirstTimeExperience() {
       // won't hit this branch again afterward on the same device. Desktop
       // and every other route are unaffected (the condition is always false
       // there), so this doesn't change any existing behavior elsewhere.
+      // Brand Connect is a standalone experience — never interrupt it with the main site's intro.
+      if (window.location.pathname.startsWith('/brand-connect')) return 'done';
       const isHomepage = window.location.pathname === '/';
       const isMobileOrTablet = window.matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1366px)').matches;
       if (isHomepage && isMobileOrTablet && !localStorage.getItem('tendr_intro_seen')) return 'done';

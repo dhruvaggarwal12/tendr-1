@@ -18,7 +18,7 @@ const HIDE_PATHS = [
   "/booking/payment-success", "/booking/payment-failed",
   "/booking/confirmation", "/booking/review",
   "/login", "/signup", "/otp", "/vendor/register",
-  "/chat",
+  "/chat", "/brand-connect",
 ];
 
 // Exact-match paths where bottom nav should be hidden (marketing landing pages — not "/", which is the homepage)

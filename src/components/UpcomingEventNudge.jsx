@@ -20,11 +20,12 @@ export default function UpcomingEventNudge() {
   const isVendorPage   = location.pathname.startsWith('/vendor-dashboard') || location.pathname.startsWith('/vendor/');
   const isAuthPage     = location.pathname.startsWith('/auth') || location.pathname.startsWith('/otp');
   const isDashboard    = location.pathname === '/dashboard';
+  const isBrandConnect = location.pathname.startsWith('/brand-connect');
 
   const schedule = (delay) => {
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      if (!isVendorPage && !isAuthPage && !isDashboard) setVisible(true);
+      if (!isVendorPage && !isAuthPage && !isDashboard && !isBrandConnect) setVisible(true);
     }, delay);
   };
 

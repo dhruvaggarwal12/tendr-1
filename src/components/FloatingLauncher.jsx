@@ -47,6 +47,12 @@ const GlassIcon = ({ color = GOLD, size = 22 }) => (
 // Compare and Saved Vendors stay exactly where FloatingChatButton.jsx already
 // puts them — not part of this consolidation.
 export default function FloatingLauncher() {
+  const [path, setPath] = useState(() => router.state?.location?.pathname || "/");
+  useEffect(() => {
+    const unsub = router.subscribe(state => setPath(state.location.pathname));
+    return unsub;
+  }, []);
+
   const shortlist = useShortlistFloat();
   const planFloat = usePlanFloat();
 
@@ -96,6 +102,7 @@ export default function FloatingLauncher() {
 
   const activeSlots = slots.filter(s => s.active);
 
+  if (path.startsWith("/brand-connect")) return null;
   if (activeSlots.length === 0) return null;
 
   const totalBadge = activeSlots.reduce((sum, s) => sum + (s.badge != null ? s.badge : 1), 0);

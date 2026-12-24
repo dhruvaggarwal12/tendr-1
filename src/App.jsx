@@ -24,7 +24,7 @@ import tendrLogo from "./assets/logos/tendr-logo-secondary.png";
 import DecorAnalyzer from "./components/DecorAnalyzer";
 import OfflineBanner from "./components/OfflineBanner";
 
-const HIDE_DECOR_FLOAT_ROUTES = ["/login", "/signup", "/otp", "/vendor/", "/admin/", "/coordinator/", "/decor-analyser"];
+const HIDE_DECOR_FLOAT_ROUTES = ["/login", "/signup", "/otp", "/vendor/", "/admin/", "/coordinator/", "/decor-analyser", "/brand-connect"];
 
 function DecorAnalyzerFloat() {
   const [open, setOpen] = useState(false);
@@ -150,7 +150,7 @@ function App() {
               }>
                 <RouterProvider router={router} />
               </Suspense>
-              <FloatingChatButton hideOnRoutes={["/chat", "/chats", "/login", "/signup", "/otp", "/guides"]} />
+              <FloatingChatButton hideOnRoutes={["/chat", "/chats", "/login", "/signup", "/otp", "/guides", "/brand-connect"]} />
               <DecorAnalyzerFloat />
               <FloatingLauncher />
               <VendorChatModal />
@@ -196,7 +196,7 @@ function App() {
           }>
             <RouterProvider router={router} />
           </Suspense>
-          <FloatingChatButton hideOnRoutes={["/chat", "/chats", "/login", "/signup", "/otp", "/guides"]} />
+          <FloatingChatButton hideOnRoutes={["/chat", "/chats", "/login", "/signup", "/otp", "/guides", "/brand-connect"]} />
           <DecorAnalyzerFloat />
           <FloatingLauncher />
           <VendorChatModal />
