@@ -1,9 +1,8 @@
 {
   "_meta": {
     "generatedAt": "2026-12-18",
-    "note": "Real Delhi NCR vendor/event evidence for Fun Activities occasion fit, merged from Tendr_Fun_Activities_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 8-activity evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (45 of 136 pairs). Keyed by activity id (matching ACTIVITY_OCCASION_MAP's keys in OccasionDetail.jsx) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of the hand-picked ACTIVITY_OCCASION_MAP, never a replacement — an activity/occasion pair already in the hand-picked list stays even if this research scored it Partial or lower (absence of fresh corroboration isn't disproof), and every pair confirmed here that wasn't already hand-picked gets added.",
-    "zeroConfirmedOccasions": ["housewarming", "graduation", "farewell", "bachelorette"],
-    "zeroConfirmedOccasionsNote": "Housewarming, Graduation Celebration, Farewell Party and Bachelorette/Bachelor Party had no High/Medium evidence for any of the 8 activities in this research pass. Treat as a research gap, not proof these activities don't fit — existing hand-picked entries (if any) are left untouched."
+    "lastUpdated": "2026-12-26",
+    "note": "Real Delhi NCR vendor/event evidence for Fun Activities occasion fit, merged from Tendr_Fun_Activities_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 8-activity evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (45 of 136 pairs). Keyed by activity id (matching ACTIVITY_OCCASION_MAP's keys in OccasionDetail.jsx) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of the hand-picked ACTIVITY_OCCASION_MAP, never a replacement — an activity/occasion pair already in the hand-picked list stays even if this research scored it Partial or lower (absence of fresh corroboration isn't disproof), and every pair confirmed here that wasn't already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Fun_Activities_Evidence_Delhi_NCR.pdf, a targeted follow-up for the 4 occasions that previously had zero confirmed pairings (Housewarming, Graduation Celebration, Farewell Party, Bachelorette/Bachelor Party): 11 of their 32 combinations scored High/Medium and are merged here (Housewarming 3/8, Graduation Celebration 1/8, Farewell Party 4/8, Bachelorette/Bachelor Party 3/8). Live Teddy, Stone Art and Bouncy Castle still have no High/Medium evidence for any of these 4 occasions — that specific gap remains open."
   },
   "game-coordinator": {
     "birthday-party": { "confidence": "High", "sources": ["S01", "S02"] },
@@ -15,7 +14,9 @@
     "office-party": { "confidence": "High", "sources": ["S16", "S18"] },
     "get-together": { "confidence": "Medium", "sources": ["S18"] },
     "holi-party": { "confidence": "Medium", "sources": ["S71"] },
-    "kitty-party": { "confidence": "High", "sources": ["S16", "S81"] }
+    "kitty-party": { "confidence": "High", "sources": ["S16", "S81"] },
+    "farewell": { "confidence": "Medium", "sources": ["S101", "S102"] },
+    "bachelorette": { "confidence": "High", "sources": ["S103", "S104", "S105"] }
   },
   "magic-show": {
     "birthday-party": { "confidence": "High", "sources": ["S02", "S03"] },
@@ -28,7 +29,9 @@
     "get-together": { "confidence": "High", "sources": ["S53", "S54"] },
     "diwali-party": { "confidence": "High", "sources": ["S64", "S65"] },
     "holi-party": { "confidence": "Medium", "sources": ["S72"] },
-    "navratri-garba": { "confidence": "Medium", "sources": ["S77"] }
+    "navratri-garba": { "confidence": "Medium", "sources": ["S77"] },
+    "housewarming": { "confidence": "Medium", "sources": ["S82"] },
+    "farewell": { "confidence": "Medium", "sources": ["S83", "S84"] }
   },
   "live-teddy": {
     "birthday-party": { "confidence": "High", "sources": ["S04", "S05"] },
@@ -38,7 +41,8 @@
   },
   "name-plate-making": {
     "birthday-party": { "confidence": "High", "sources": ["S06", "S07"] },
-    "office-party": { "confidence": "Medium", "sources": ["S06"] }
+    "office-party": { "confidence": "Medium", "sources": ["S06"] },
+    "housewarming": { "confidence": "Medium", "sources": ["S85"] }
   },
   "stone-art": {
     "birthday-party": { "confidence": "High", "sources": ["S08", "S09"] },
@@ -51,7 +55,11 @@
     "office-party": { "confidence": "High", "sources": ["S51", "S10"] },
     "diwali-party": { "confidence": "Medium", "sources": ["S67"] },
     "holi-party": { "confidence": "High", "sources": ["S74", "S75"] },
-    "navratri-garba": { "confidence": "High", "sources": ["S79", "S80"] }
+    "navratri-garba": { "confidence": "High", "sources": ["S79", "S80"] },
+    "housewarming": { "confidence": "High", "sources": ["S86", "S87", "S88"] },
+    "graduation": { "confidence": "Medium", "sources": ["S89", "S90", "S91"] },
+    "farewell": { "confidence": "High", "sources": ["S92", "S93", "S94"] },
+    "bachelorette": { "confidence": "High", "sources": ["S95", "S96"] }
   },
   "bouncy-castle": {
     "birthday-party": { "confidence": "High", "sources": ["S12", "S13"] },
@@ -64,6 +72,8 @@
     "office-party": { "confidence": "Medium", "sources": ["S52"] },
     "diwali-party": { "confidence": "High", "sources": ["S69", "S70"] },
     "holi-party": { "confidence": "Medium", "sources": ["S75"] },
-    "navratri-garba": { "confidence": "High", "sources": ["S77", "S79"] }
+    "navratri-garba": { "confidence": "High", "sources": ["S77", "S79"] },
+    "farewell": { "confidence": "High", "sources": ["S97", "S98"] },
+    "bachelorette": { "confidence": "Medium", "sources": ["S99", "S100"] }
   }
 }

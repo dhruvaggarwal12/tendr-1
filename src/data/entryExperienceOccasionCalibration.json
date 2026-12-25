@@ -1,11 +1,12 @@
 {
   "_meta": {
     "generatedAt": "2026-12-18",
-    "note": "Real Delhi NCR vendor/event evidence for Grand Entrance (Entry Experience) occasion fit, merged from Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 10-concept evidence audit, 170 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (32 of 170 pairs). Keyed by entry-experience id (matching ENTRY_EXPERIENCES' ids in entryExperiences.js) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of each entry's hand-picked suitableOccasions array, never a replacement — an occasion already hand-picked for a concept stays even if this research pass didn't re-confirm it, and every High/Medium-confirmed pair not already hand-picked gets added.",
-    "zeroConfirmedConcepts": ["family-photo-reveal", "corporate-team-entrance"],
-    "zeroConfirmedConceptsNote": "Family Photo Reveal and Corporate Team Entrance had zero High/Medium-confirmed occasion pairings anywhere in this research pass. Treat as a research gap, not proof these concepts don't fit any occasion.",
-    "zeroConfirmedOccasions": ["graduation", "farewell", "retirement", "bachelorette", "holi-party", "kitty-party"],
-    "zeroConfirmedOccasionsNote": "Graduation Celebration, Farewell Party, Retirement Party, Bachelorette/Bachelor Party, Holi Party and Kitty Party had no High/Medium evidence for any of the 10 entry concepts in this research pass."
+    "lastUpdated": "2026-12-26",
+    "note": "Real Delhi NCR vendor/event evidence for Grand Entrance (Entry Experience) occasion fit, merged from Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 10-concept evidence audit, 170 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (32 of 170 pairs). Keyed by entry-experience id (matching ENTRY_EXPERIENCES' ids in entryExperiences.js) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of each entry's hand-picked suitableOccasions array, never a replacement — an occasion already hand-picked for a concept stays even if this research pass didn't re-confirm it, and every High/Medium-confirmed pair not already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Grand_Entrance_Evidence_Delhi_NCR.pdf, a targeted follow-up covering 82 unique pairs: all 10 concepts re-screened for the 6 previously-zero occasions (Gap A), plus the 2 previously-zero concepts (Family Photo-Reveal Entrance, Corporate Team Entrance) re-screened against every other occasion in the catalogue (Gap B). Only 6 of the 82 pairs scored High/Medium and are merged here: Traditional Festive Welcome now confirmed for Graduation Celebration (Medium), Farewell Party (High), Retirement Party (Medium) and Holi Party (High); Family Photo-Reveal Entrance confirmed for Birthday Party (Medium, portrait variant only — a 60th-birthday precedent, no group-family picture documented); Corporate Team Entrance confirmed for Office Party (Medium, corporate sports-day/annual-day variant only, not a normal office party — precedent drawn from dedicated corporate sports-day events, mapped to the closest catalogue occasion).",
+    "zeroConfirmedConcepts": [],
+    "zeroConfirmedConceptsNote": "Resolved 26 Dec 2026 follow-up: Family Photo-Reveal Entrance and Corporate Team Entrance each now have exactly one Medium-confidence occasion pairing (Birthday Party and Office Party respectively), both narrowly-scoped variants rather than general confirmations — treat as a thin first foothold, not a settled fit.",
+    "zeroConfirmedOccasions": ["bachelorette", "kitty-party"],
+    "zeroConfirmedOccasionsNote": "Graduation Celebration, Farewell Party, Retirement Party and Holi Party were resolved by the 26 Dec 2026 follow-up (all via Traditional Festive Welcome). Bachelorette/Bachelor Party and Kitty Party still had no High/Medium evidence for any of the 10 entry concepts even after that dedicated follow-up pass — a deeper gap than the others."
   },
   "ride-on-car": {
     "birthday-party": { "confidence": "High", "sources": ["S01", "S02"] },
@@ -53,6 +54,16 @@
   "traditional-welcome": {
     "baby-shower": { "confidence": "Medium", "sources": ["S23"] },
     "housewarming": { "confidence": "Medium", "sources": ["S13"] },
-    "office-party": { "confidence": "Medium", "sources": ["S13"] }
+    "office-party": { "confidence": "Medium", "sources": ["S13"] },
+    "graduation": { "confidence": "Medium", "sources": ["S78"] },
+    "farewell": { "confidence": "High", "sources": ["S79", "S80", "S81"] },
+    "retirement": { "confidence": "Medium", "sources": ["S82", "S83"] },
+    "holi-party": { "confidence": "High", "sources": ["S84", "S85"] }
+  },
+  "family-photo-reveal": {
+    "birthday-party": { "confidence": "Medium", "sources": ["S86"] }
+  },
+  "corporate-team-entrance": {
+    "office-party": { "confidence": "Medium", "sources": ["S87", "S88"] }
   }
 }
