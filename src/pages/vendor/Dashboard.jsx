@@ -1630,7 +1630,7 @@ function GigDocModal({ kind, job, onClose, onSubmit, saving }) {
 }
 
 // ── Booking card (Tendr) ───────────────────────────────────────────────────────
-function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
+function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName, isArtist }) {
   const sc = STATUS_COLOR[b.status] || STATUS_COLOR.Pending;
   const [expanded, setExpanded] = useState(false);
   const [note, setNote] = useState(() => {
@@ -1666,7 +1666,10 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
         <div style={{ padding: '0 16px 14px', borderTop: '1px solid rgba(196,122,46,0.1)' }}>
           <div style={{ paddingTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             {b.location && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', display: 'inline-flex', alignItems: 'center', gap: 4 }}><MapPin size={11} /> {b.location}</span>}
-            {b.customerPhone && <a href={`tel:${b.customerPhone}`} style={{ fontSize: 12, color: gold, background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}><Phone size={11} /> {b.customerPhone}</a>}
+            {/* Admin owns the customer relationship for an artist's Tendr-marketplace
+                bookings (see GigActionBar's artistReadOnlyTendr) — showing the raw
+                number here would let the artist just call/WhatsApp around that. */}
+            {b.customerPhone && !isArtist && <a href={`tel:${b.customerPhone}`} style={{ fontSize: 12, color: gold, background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}><Phone size={11} /> {b.customerPhone}</a>}
             {b.serviceType && <span style={{ fontSize: 12, color: '#6B3A1F', background: 'rgba(196,122,46,0.07)', borderRadius: 8, padding: '3px 10px' }}>{b.serviceType}</span>}
           </div>
           {b.specialRequests && (
@@ -1715,8 +1718,12 @@ function BookingCard({ b, font: fnt, onDispute, vendorName: bVendorName }) {
 // Deliberately lighter than BookingCard/OutsideOrderCard: no edit/delete/status
 // actions, since there's no real record behind it yet to act on — just enough
 // to see who's asking and when, with the real date the pre-chat form captured.
-function EnquiryCard({ e, font: fnt }) {
+function EnquiryCard({ e, font: fnt, isArtist }) {
   const isPriced = e.amount != null;
+  // Same admin-mediated-contact rule as BookingCard — only applies to the
+  // Tendr-marketplace side; a vendor-direct ("Profile Share") enquiry is
+  // already the artist's own contact, nothing to hide there.
+  const hidePhone = isArtist && e._source === 'Tendr Explore';
   return (
     <div style={{ background:'#fff', borderRadius:14, padding:'14px 16px', border:'1.5px dashed rgba(196,122,46,0.25)' }}>
       <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
@@ -1736,7 +1743,7 @@ function EnquiryCard({ e, font: fnt }) {
             {e.eventType && <span>{e.eventType}</span>}
             {e.eventDate && <span>{new Date(e.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>}
             {e.guestCount && <span>{e.guestCount} guests</span>}
-            {e.customerPhone && <span>{e.customerPhone}</span>}
+            {e.customerPhone && !hidePhone && <span>{e.customerPhone}</span>}
           </div>
         </div>
       </div>
@@ -3755,13 +3762,16 @@ const [tab, setTab] = useState('home');
                     {[nextEvent.eventType, nextEvent.eventDate && new Date(nextEvent.eventDate).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}), nextEvent.startTime && `${nextEvent.startTime}${nextEvent.endTime?` – ${nextEvent.endTime}`:''}`].filter(Boolean).join(' · ')}
                   </div>
                   <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-                    {(nextEvent.clientPhone||nextEvent.customerPhone) && (
+                    {/* Same admin-mediated-contact rule as BookingCard/EnquiryCard — only
+                        for an artist's own Tendr-marketplace gig (_src:'tendr'); an
+                        outside-order next-event card is the artist's own contact already. */}
+                    {(nextEvent.clientPhone||nextEvent.customerPhone) && !(isArtist && nextEvent._src === 'tendr') && (
                       <a href={`tel:${nextEvent.clientPhone||nextEvent.customerPhone}`}
                         style={{ padding:'8px 16px', borderRadius:10, background:'rgba(255,255,255,0.13)', color:'#fff', fontSize:12.5, fontWeight:700, textDecoration:'none', flexShrink:0 }}>
                         {t('callClient')}
                       </a>
                     )}
-                    {(nextEvent.clientPhone||nextEvent.customerPhone) && (
+                    {(nextEvent.clientPhone||nextEvent.customerPhone) && !(isArtist && nextEvent._src === 'tendr') && (
                       <a href={`https://wa.me/91${(nextEvent.clientPhone||nextEvent.customerPhone||'').replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${nextEvent.customerName||nextEvent.clientName||'there'}, just confirming I'll be there for your ${nextEvent.eventType||'event'}${nextEvent.eventDate?' on '+new Date(nextEvent.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''} 🎉`)}`}
                         target="_blank" rel="noopener noreferrer"
                         style={{ padding:'8px 16px', borderRadius:10, background:'#25D366', color:'#fff', fontSize:12.5, fontWeight:700, textDecoration:'none', flexShrink:0 }}>
@@ -4055,9 +4065,9 @@ const [tab, setTab] = useState('home');
                         {visible.map(j => (
                           <div key={`${j._source}-${j._id||j.id}`}>
                             {j._type === 'enquiry' ? (
-                              <EnquiryCard e={j} font={font} />
+                              <EnquiryCard e={j} font={font} isArtist={isArtist} />
                             ) : isTendrTab ? (
-                              <BookingCard b={j} font={font} vendorName={vendorName} onDispute={bk => { setDisputeModal(bk); setDisputeText(''); setDisputeReason('Payment issue'); }} />
+                              <BookingCard b={j} font={font} vendorName={vendorName} isArtist={isArtist} onDispute={bk => { setDisputeModal(bk); setDisputeText(''); setDisputeReason('Payment issue'); }} />
                             ) : (
                               <div style={{ outline:gigConflicts.has(j._id)?'2px solid #DC2626':'none', borderRadius:14 }}>
                                 <OutsideOrderCard order={j} onEdit={setModal} onDelete={deleteOrder} onStatus={setOrderStatus} onRequestPayment={setPayReqModal} vendorName={vendorName} profileUrl={`${window.location.origin}/vendor/${vendorId}`} token={token} serviceType={serviceType} />
