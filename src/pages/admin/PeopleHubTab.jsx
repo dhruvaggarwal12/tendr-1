@@ -12,12 +12,13 @@ const ARTIST_SERVICE_TYPES = [
   "Performer", "Stand-up Comedian", "Magician",
 ];
 
-// Performer types used for filtering the registered-vendor stats (same
-// DJ-as-vendor classification applies here too, for consistency).
-const PERFORMER_TYPES = [
-  "Anchor", "Band", "Choreographer", "Vocalist",
-  "Musician", "Comedian", "Magician", "Dancer",
-];
+// Registered-vendor stats use the same artist/performer types as the
+// applications list above — this used to be a second, separately maintained
+// list ("Vocalist"/"Comedian" instead of the real "Singer"/"Stand-up Comedian"
+// serviceType values, and missing "Emcee/Host"/"Performer" entirely), so any
+// vendor actually registered as e.g. a Singer silently fell into the generic
+// Vendors tab instead of Performers.
+const PERFORMER_TYPES = ARTIST_SERVICE_TYPES;
 
 const ART_FORM_EMOJI = {
   "Classical Dance":       "🪷",
@@ -35,6 +36,7 @@ export default function PeopleHubTab({
   vendorStats = [],
   chatRequests = [],
   vendorApplications = [],
+  onVendorDeleted = () => {},
 }) {
   const [section, setSection]         = useState("applications"); // applications | active | chats
   const [subTab, setSubTab]           = useState("vendors");       // vendors | performers | coordinators
@@ -65,6 +67,45 @@ export default function PeopleHubTab({
       .then(d => { setCoords(Array.isArray(d) ? d : d.coordinators || []); setCoordsLoaded(true); })
       .catch(() => setCoordsLoaded(true));
   }, [BASE_URL, token, coordsLoaded]);
+
+  const [deletingId, setDeletingId] = useState(null);
+
+  // Removes the artist/vendor entirely — same endpoint and confirm-then-delete
+  // pattern as the admin's main Vendors tab, just surfaced here too since this
+  // is where an artist actually gets found and managed day to day.
+  const deleteVendor = (v) => {
+    if (!window.confirm(`Delete "${v.name}" (${v.serviceType})?\n\nThis will also delete all their conversations and messages. This cannot be undone.`)) return;
+    setDeletingId(v._id);
+    fetch(`${BASE_URL}/admin/vendors/${v._id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+      credentials: "include",
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) onVendorDeleted(v._id);
+        else alert(d.error || "Failed to delete");
+      })
+      .catch(() => alert("Network error"))
+      .finally(() => setDeletingId(null));
+  };
+
+  const deleteCoordinator = (c) => {
+    if (!window.confirm(`Delete coordinator "${c.name}"?\n\nAny chats currently assigned to them will go back to unassigned. This cannot be undone.`)) return;
+    setDeletingId(c._id);
+    fetch(`${BASE_URL}/admin/coordinators/${c._id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+      credentials: "include",
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) setCoords(prev => prev.filter(x => x._id !== c._id));
+        else alert(d.error || "Failed to delete");
+      })
+      .catch(() => alert("Network error"))
+      .finally(() => setDeletingId(null));
+  };
 
   const updateCoordStatus = (id, status) => {
     fetch(`${BASE_URL}/admin/coordinators/${id}/status`, {
@@ -478,6 +519,13 @@ export default function PeopleHubTab({
           {c.status === "rejected" && (
             <Btn onClick={() => updateCoordStatus(c._id, "approved")} bg="#15803D" color="#fff">Re-Approve</Btn>
           )}
+          <button
+            onClick={() => deleteCoordinator(c)}
+            disabled={deletingId === c._id}
+            style={{ padding: "7px 18px", borderRadius: 8, border: "1.5px solid #FCA5A5", background: "#FFF1F2", color: "#BE123C", fontFamily: F, fontWeight: 700, fontSize: 12, cursor: deletingId === c._id ? "default" : "pointer", opacity: deletingId === c._id ? 0.6 : 1 }}
+          >
+            {deletingId === c._id ? "Deleting…" : "🗑 Delete"}
+          </button>
         </div>
       </div>
     );
@@ -514,6 +562,13 @@ export default function PeopleHubTab({
         <span style={{ fontSize: 11, fontWeight: 700, background: v.isActive === false ? "#FFF1F2" : "#F0FDF4", color: v.isActive === false ? "#BE123C" : "#15803D", borderRadius: 100, padding: "3px 10px" }}>
           {v.isActive === false ? "Inactive" : "Active"}
         </span>
+        <button
+          onClick={() => deleteVendor(v)}
+          disabled={deletingId === v._id}
+          style={{ padding: "5px 12px", borderRadius: 100, border: "1.5px solid #FCA5A5", background: "#FFF1F2", color: "#BE123C", fontFamily: F, fontWeight: 700, fontSize: 11, cursor: deletingId === v._id ? "default" : "pointer", opacity: deletingId === v._id ? 0.6 : 1 }}
+        >
+          {deletingId === v._id ? "Deleting…" : "🗑 Delete"}
+        </button>
       </div>
     </div>
   );
