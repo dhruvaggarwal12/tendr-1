@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { generateEventDetailsPDF, generateInvoicePDF, generateInvitationPDF, generateTimelinePDF } from "../../utils/pdfGenerator";
+import { generateInvoicePDF } from "../../utils/pdfGenerator";
 import { generateVendorReferralCode, formatCode } from "../../utils/referral";
 import AddVendorModal from "./AddVendorModal";
 import LaunchSequence from "../../components/LaunchSequence";
@@ -61,7 +61,6 @@ import {
   Bell,
 } from "lucide-react";
 import { DOC_MARKER, DocComposer } from "../../utils/chatDocs";
-import ArtistsBookingsPanel from "./ArtistsBookingsPanel";
 import useConversations from "../../hooks/useConversations";
 import { getConversationMessages } from "../../apis/conversationsApi";
 
@@ -1104,7 +1103,8 @@ const AdminDashboard = () => {
     setTransferring(true);
     try {
       if (mode === 'booking') {
-        const body = { ...payload, coordinatorId: coord._id };
+        const coordData = bookingCoordMap[payload.mapKey] || {};
+        const body = { ...payload, coordinatorId: coord._id, referredByCoordinator: !!coordData.referredByCoordinator, services: coordData.services || [] };
         const r = await fetch(`${BASE_URL}/admin/coordinators/assign-lead`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include', body: JSON.stringify(body) });
         const d = await r.json();
         alert(d.message || d.error || 'Lead sent to coordinator');
@@ -1155,11 +1155,6 @@ const AdminDashboard = () => {
   const [selectedVendor, setSelectedVendor] = useState(null);
   const [userList, setUserList] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
-  const [bookingTab, setBookingTab] = useState("In Progress");
-  // "By Booking" groups every category/vendor added to the same chat thread into
-  // one card with horizontal tabs; "All Tabs" is the previous one-row-per-plan table.
-  const [bookingsView, setBookingsView] = useState("byBooking");
-  const [highlightPlanId, setHighlightPlanId] = useState(null);
   // "+ Add Manual Booking" modal (phone/offline bookings)
   const [showManualBookingModal, setShowManualBookingModal] = useState(false);
   const [manualBookingSaving, setManualBookingSaving] = useState(false);
@@ -1566,8 +1561,11 @@ const AdminDashboard = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeDropdown, token]);
 
-  const handleDeleteUser = (userId) => {
-    if (!window.confirm('Delete this user permanently? This removes them from the database and they will need to sign up again.')) return;
+  const handleDeleteUser = (userId, professional) => {
+    const linkedWarning = professional?.type
+      ? `\n\nThis account also has an approved ${professional.type} profile — it will be deleted too, along with its chats.`
+      : '';
+    if (!window.confirm(`Delete this user permanently? This removes them from the database and they will need to sign up again.${linkedWarning}`)) return;
     fetch(`${BASE_URL}/admin/users/${userId}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
@@ -1577,9 +1575,10 @@ const AdminDashboard = () => {
         if (!r.ok) throw new Error('Delete failed');
         return r.json();
       })
-      .then(() => {
+      .then((d) => {
         setUserList((prev) => prev.filter((u) => u._id !== userId));
         setLiveStats((prev) => prev ? { ...prev, users: { total: (prev.users?.total ?? 1) - 1 } } : prev);
+        if (d.message) alert(d.message);
       })
       .catch(() => {
         window.alert('Failed to delete user. Please try again or check the backend.');
@@ -2396,135 +2395,7 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {activeDropdown === "bookings" && bookingsView === "artists" && (
-          <ArtistsBookingsPanel
-            BASE_URL={BASE_URL} adminFetch={adminFetch} token={token} bookingsView={bookingsView} setBookingsView={setBookingsView}
-            onOpenChat={(conversationId) => { setChatServiceFilter("artist"); setactiveDropdown("chat"); setPendingConciergeId(conversationId); }}
-            onSendMessage={(conversationId, content) => {
-              if (!adminSocketRef.current) return;
-              adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
-            }}
-          />
-        )}
-        {activeDropdown === "bookings" && bookingsView !== "artists" && (() => {
-          // Four tabs, computed live from exactly two facts per booking — has payment been
-          // marked done (status), and has the event date passed — so a booking moves on its
-          // own the instant either changes, never a stored/manual state:
-          //   not paid + date not passed  -> In Progress
-          //   paid      + date not passed -> Finalised
-          //   paid      + date passed     -> Completed   (or explicit status "completed")
-          //   not paid  + date passed     -> Not Completed (or explicit status "cancelled")
-          const BOOKING_TABS = ["In Progress", "Finalised", "Completed", "Not Completed"];
-          const todayStr = new Date().toISOString().split("T")[0];
-          const isDatePassed = (p) => !!(p.date && p.date < todayStr);
-          const matchesBookingTab = (p, tab) => {
-            const notPaid = ["submitted", "draft"].includes(p.status);
-            const paid = p.status === "in_progress";
-            const passed = isDatePassed(p);
-            if (tab === "In Progress") return notPaid && !passed;
-            if (tab === "Finalised") return paid && !passed;
-            if (tab === "Completed") return p.status === "completed" || (paid && passed);
-            if (tab === "Not Completed") return p.status === "cancelled" || (notPaid && passed);
-            return false;
-          };
-          const pendingChanges = eventPlans.filter(p => p.status === "in_progress" && p.changeRequest?.hasRequest && p.changeRequest?.status === "pending").length;
-
-          const buildWhatsAppSummary = (plan) => {
-            const name  = plan.customerId?.name || "there";
-            const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-            if (!phone) return null;
-            const services = (plan.selectedServices || []).map(s => `  • ${s}`).join("\n") || "  • Not specified";
-            const perfLine = plan.selectedPerformer ? `  • ${plan.selectedPerformer.emoji} ${plan.selectedPerformer.label} (live performance)` : null;
-            const typeLabel = plan.bookingType === "you-do-it" ? "You Do It" : "Let Us Do It";
-            const msg = [
-              `Hi ${name}! 👋`,
-              ``,
-              `Here is your *Tendr Booking Summary* 🎉`,
-              ``,
-              `*📋 Event Details*`,
-              `  • Type: ${plan.eventType || "—"}`,
-              `  • Date: ${plan.date || "—"}`,
-              `  • Location: ${plan.location || "—"}`,
-              `  • Guests: ${plan.guests || "—"}`,
-              `  • Budget: ${plan.budget || "—"}`,
-              ``,
-              `*✅ Services Selected*`,
-              services,
-              perfLine,
-              ``,
-              `*🎯 Booking Type:* ${typeLabel}`,
-              ``,
-              `To confirm your booking, please complete the payment at your earliest convenience. Our team will follow up with final pricing from each vendor shortly.`,
-              ``,
-              `For any queries, feel free to reach out to us on WhatsApp.`,
-              ``,
-              `— Team Tendr 🌟`,
-            ].join("\n");
-            return `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`;
-          };
-          const buildEventDetailsWhatsApp = (plan) => {
-            const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-            if (!phone) return null;
-            const msg = `Your payment is completed and event is booked. Move to your dashboard and download the timeline, event details, invitation flyer and invoice. Do share stories on social media with Tendr tagged. — Team Tendr`;
-            return `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`;
-          };
-
-          const notifyEventDetailsWhatsApp = async (plan, downloadOnly = false) => {
-            // 1. Fetch pinned messages for this customer's conversations
-            let pinnedByKey = {};
-            try {
-              const custId = (plan.customerId?._id || plan.customerId)?.toString();
-              const r = await fetch(`${BASE_URL}/conversations?customerId=${custId}`, {
-                headers: { Authorization: `Bearer ${token}` }, credentials: "include",
-              });
-              const data = await r.json();
-              const convList = (data.conversations || []).filter(c => c.chatType === "vendor");
-              await Promise.allSettled(convList.map(async c => {
-                const vid = (c.vendorId?._id || c.vendorId)?.toString();
-                if (!vid) return;
-                try {
-                  const r2 = await fetch(`${BASE_URL}/conversations/${c._id}`, {
-                    headers: { Authorization: `Bearer ${token}` }, credentials: "include",
-                  });
-                  const full = await r2.json();
-                  const msgs = full.pinnedMessages || full.conversation?.pinnedMessages || [];
-                  const vName = c.vendorId?.name || c.vendorName || vid;
-                  pinnedByKey[vid] = msgs.map(m => typeof m === "string" ? m : m.content || m.text || "").filter(Boolean);
-                  pinnedByKey[vName] = pinnedByKey[vid];
-                } catch {}
-              }));
-            } catch {}
-
-            // 2. Generate and download event details PDF
-            const confirmedVendors = (plan.selectedServices || []).map(s => ({ name: s, serviceType: s, _id: s }));
-            await generateEventDetailsPDF({
-              eventSummary: {
-                eventType: plan.eventType,
-                date: plan.date,
-                location: plan.location,
-                guests: plan.guests,
-              },
-              confirmedVendors,
-              pinnedMessages: pinnedByKey,
-              userName: plan.customerId?.name,
-              orderId: plan._id,
-            });
-
-            // 3. Open WhatsApp with event details text (unless downloadOnly)
-            if (!downloadOnly) {
-              const url = buildEventDetailsWhatsApp(plan);
-              if (url) window.open(url, "_blank");
-            }
-          };
-
-          const filteredPlans = eventPlans.filter((p) => matchesBookingTab(p, bookingTab));
-          const statusBadgeStyle = (s) => ({
-            submitted:   { bg: "#fffbeb", color: "#b45309", border: "#fde68a",  label: "In Process" },
-            draft:       { bg: "#fffbeb", color: "#b45309", border: "#fde68a",  label: "In Process" },
-            in_progress: { bg: "#eff6ff", color: "#0369a1", border: "#bfdbfe",  label: "Submitted"  },
-            completed:   { bg: "#f0fdf4", color: "#15803d", border: "#bbf7d0",  label: "Completed"  },
-            cancelled:   { bg: "#fff5f5", color: "#c0392b", border: "#fca5a5",  label: "Cancelled"  },
-          }[s] || { bg: "#fffbeb", color: "#b45309", border: "#fde68a", label: s || "—" });
+        {activeDropdown === "bookings" && (() => {
           return (
           <div className="right-dashboard w-full sm:w-[85%] md:w-[75%] lg:w-[70%] bg-[#FDFAF0] border-l-2 border-[#CCAB4A] px-4 sm:px-6 md:px-8 lg:px-10 py-4 overflow-y-auto">
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
@@ -2532,16 +2403,6 @@ const AdminDashboard = () => {
                 Bookings
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <div style={{ display: "flex", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", overflow: "hidden" }}>
-                  {[["byBooking", "By Booking"], ["allTabs", "All Tabs"], ["artists", "Artists"]].map(([val, label]) => (
-                    <button key={val} onClick={() => setBookingsView(val)}
-                      style={{ padding: "7px 14px", border: "none", cursor: "pointer", fontSize: 12.5, fontWeight: 700, fontFamily: "'Outfit', sans-serif",
-                        background: bookingsView === val ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#fff",
-                        color: bookingsView === val ? "#fff" : "#5A3820" }}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
                 <button
                   onClick={() => {
                     setManualBookingForm(MANUAL_BOOKING_DEFAULTS);
@@ -2559,11 +2420,19 @@ const AdminDashboard = () => {
               </div>
             </div>
 
-            {bookingsView === "byBooking" && (
-              <div style={{ marginTop: 18 }}>
-                <BookingsBoard token={token} openCoordPicker={openCoordPicker} />
-              </div>
-            )}
+            <div style={{ marginTop: 18 }}>
+              <BookingsBoard
+                token={token} openCoordPicker={openCoordPicker}
+                pinnedByPlan={pinnedByPlan} pinnedOpenByVendor={pinnedOpenByVendor} setPinnedOpenByVendor={setPinnedOpenByVendor}
+                notifiedAt={notifiedAt} markNotified={markNotified} fmtNotifiedAge={fmtNotifiedAge}
+                pdfGenerating={pdfGenerating} setPdfGenerating={setPdfGenerating}
+                onOpenChat={(conversationId) => { setChatServiceFilter("artist"); setactiveDropdown("chat"); setPendingConciergeId(conversationId); }}
+                onSendMessage={(conversationId, content) => {
+                  if (!adminSocketRef.current) return;
+                  adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
+                }}
+              />
+            </div>
 
             {showManualBookingModal && (() => {
               const CITIES = ["Delhi", "Noida", "Greater Noida", "Ghaziabad"];
@@ -2736,579 +2605,6 @@ const AdminDashboard = () => {
               );
             })()}
 
-            {/* ── Package Bookings (Build a Package / Get a Package) ─────────────
-               Every multi-vendor booking from these two flows, Yes or No alike —
-               one entry per customer covering the whole vendor lineup plus event
-               details. The Yes/No answer is shown per card so admin knows which
-               ones are locked to the exact vendors vs open to a substitute.
-               Admin-only: no vendor sees this on their own side. */}
-            <div className="mb-8">
-              <div className="adm-section-header" style={{ marginBottom: 16 }}>
-                <span className="adm-section-title">Package Bookings</span>
-                <span className="adm-section-count">{smartPlans.length}</span>
-              </div>
-              {loadingSmartPlans ? (
-                <div style={{ textAlign: "center", padding: "24px", color: "rgba(107, 58, 31, 0.7)" }}>Loading…</div>
-              ) : smartPlans.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "32px", color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
-                  No package bookings yet.
-                </div>
-              ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {smartPlans.map((plan) => {
-                    const statusMeta = {
-                      pending:   { label: "Pending",        bg: "#fffbeb", color: "#b45309", border: "#fde68a" },
-                      active:    { label: "Being Handled",  bg: "#eff6ff", color: "#0369a1", border: "#bfdbfe" },
-                      completed: { label: "Resolved",       bg: "#f0fdf4", color: "#15803d", border: "#bbf7d0" },
-                    };
-                    const meta = statusMeta[plan.status] || statusMeta.pending;
-                    const nextStatus = { pending: "active", active: "completed", completed: "pending" }[plan.status] || "active";
-                    const updateStatus = (status) => {
-                      setSmartPlans(prev => prev.map(p => p._id === plan._id ? { ...p, status } : p));
-                      fetch(`${BASE_URL}/admin/smart-plans/${plan._id}/status`, {
-                        method: "PATCH",
-                        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-                        credentials: "include",
-                        body: JSON.stringify({ status }),
-                      }).catch(() => {});
-                    };
-                    return (
-                      <div key={plan._id} style={{ background: "#fff", borderRadius: 14, border: "1.5px solid rgba(204,171,74,0.25)", padding: "14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8 }}>
-                          <div>
-                            <div style={{ fontSize: 14, fontWeight: 700, color: "#2C1A0E" }}>
-                              {plan.customerName || plan.customerId?.name || "Unknown customer"}
-                              {(plan.customerPhone || plan.customerId?.phoneNumber) && (
-                                <span style={{ fontWeight: 500, color: "rgba(107, 58, 31, 0.7)", marginLeft: 8, fontSize: 12.5 }}>{plan.customerPhone || plan.customerId?.phoneNumber}</span>
-                              )}
-                            </div>
-                            <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>
-                              {plan.eventDetails?.eventType || "Event"}{plan.eventDetails?.date ? ` · ${plan.eventDetails.date}` : ""}{plan.eventDetails?.location ? ` · ${plan.eventDetails.location}` : ""}
-                            </div>
-                          </div>
-                          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
-                            <span style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, whiteSpace: "nowrap", border: plan.openToAlternateVendor ? "1.5px solid #bfdbfe" : "1.5px solid rgba(196,122,46,0.3)", background: plan.openToAlternateVendor ? "#eff6ff" : "rgba(196,122,46,0.08)", color: plan.openToAlternateVendor ? "#0369a1" : "#C47A2E" }}>
-                              {plan.openToAlternateVendor ? "Open to substitute" : "Exact vendors only"}
-                            </span>
-                            <button onClick={() => updateStatus(nextStatus)}
-                              style={{ padding: "5px 12px", borderRadius: 100, fontSize: 11.5, fontWeight: 700, border: `1.5px solid ${meta.border}`, background: meta.bg, color: meta.color, cursor: "pointer", whiteSpace: "nowrap" }}>
-                              {meta.label} — click to advance
-                            </button>
-                          </div>
-                        </div>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                          {(plan.vendorSlots || []).map((slot, i) => (
-                            <div key={i} style={{ fontSize: 12, padding: "5px 10px", borderRadius: 10, background: "rgba(196,122,46,0.06)", border: "1px solid rgba(196,122,46,0.15)", color: "#6B3A1F" }}>
-                              <strong>{slot.category}</strong>{slot.vendorName ? `: ${slot.vendorName}` : " — unpicked"}{slot.estimatedCost ? ` (₹${Number(slot.estimatedCost).toLocaleString("en-IN")})` : ""}
-                            </div>
-                          ))}
-                        </div>
-                        {plan.conversationId && (
-                          <button
-                            onClick={() => { setPendingConciergeId(plan.conversationId?._id || plan.conversationId); setactiveDropdown("chat"); }}
-                            style={{ alignSelf: "flex-start", background: "none", border: "none", color: "#C47A2E", fontSize: 12.5, fontWeight: 700, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
-                            View Chat →
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Tabs */}
-            <div className="adm-tab-row" style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap" }}>
-              {BOOKING_TABS.map((tab) => {
-                const count = eventPlans.filter((p) => matchesBookingTab(p, tab)).length;
-                return (
-                  <button key={tab} onClick={() => setBookingTab(tab)}
-                    style={{ position: "relative", padding: "7px 16px", borderRadius: 100, fontSize: 13, fontWeight: 600, fontFamily: "'Outfit', sans-serif", cursor: "pointer", border: "1.5px solid", transition: "all 0.18s",
-                      borderColor: bookingTab === tab ? "#C47A2E" : "rgba(139,69,19,0.2)",
-                      background: bookingTab === tab ? "#C47A2E" : "#fff",
-                      color: bookingTab === tab ? "#fff" : "#6B3A1F",
-                    }}>
-                    {tab} <span style={{ marginLeft: 5, fontSize: 11, fontWeight: 700, background: bookingTab === tab ? "rgba(255,255,255,0.25)" : "rgba(196,122,46,0.1)", color: bookingTab === tab ? "#fff" : "#C47A2E", borderRadius: 100, padding: "1px 7px" }}>{count}</span>
-                    {tab === "Finalised" && pendingChanges > 0 && (
-                      <span style={{ position: "absolute", top: -4, right: -4, minWidth: 16, height: 16, background: "#ef4444", color: "#fff", borderRadius: 100, fontSize: 9, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 3px", border: "2px solid #fff" }}>{pendingChanges}</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Event Plans Table */}
-            {loadingPlans ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <style>{`@keyframes adm-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}`}</style>
-                {[0,1,2,3].map(i => (
-                  <div key={i} style={{ background: "#fff", borderRadius: 12, border: "1.5px solid rgba(204,171,74,0.2)", padding: "14px 20px", display: "flex", gap: 16, alignItems: "center" }}>
-                    <div style={{ flex: 2, height: 14, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
-                    <div style={{ flex: 1, height: 14, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
-                    <div style={{ flex: 1, height: 14, borderRadius: 6, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
-                    <div style={{ width: 60, height: 22, borderRadius: 100, background: "linear-gradient(90deg,#f5ede0 25%,#fdf8f2 50%,#f5ede0 75%)", backgroundSize: "200% 100%", animation: "adm-shimmer 1.4s infinite" }} />
-                  </div>
-                ))}
-              </div>
-            ) : filteredPlans.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px", color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 16, border: "2px solid #CCAB4A" }}>
-                No {bookingTab.toLowerCase()} event plans yet.
-              </div>
-            ) : (
-              <div className="mb-8">
-                {bookingTab === "Finalised" && (
-                  <div className="adm-section-header" style={{ marginBottom: 16 }}>
-                    <span className="adm-section-title">Finalised Bookings</span>
-                    <span className="adm-section-count">{filteredPlans.length}</span>
-                  </div>
-                )}
-                {bookingTab === "In Progress" && (
-                  <div className="adm-section-header" style={{ marginBottom: 16 }}>
-                    <span className="adm-section-title">In Progress</span>
-                    <span className="adm-section-count">{filteredPlans.length}</span>
-                  </div>
-                )}
-                {bookingTab === "Not Completed" && (
-                  <div className="adm-section-header" style={{ marginBottom: 16 }}>
-                    <span className="adm-section-title">Not Completed</span>
-                    <span className="adm-section-count">{filteredPlans.length}</span>
-                  </div>
-                )}
-                <div className="bg-white border-2 border-[#CCAB4A] rounded-[16px] overflow-x-auto">
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'Outfit', sans-serif" }}>
-                    <thead>
-                      <tr style={{ background: "#fffaf0", borderBottom: "1.5px solid #CCAB4A" }}>
-                        {[
-                          "Customer", "Event", "Type", "Date", "Guests", "Budget", "Services", "Booking Type", "Quoted Price", "Referral",
-                          ...(bookingTab === "Not Completed" ? ["Reason", "Actions"] : ["Actions"]),
-                          "Delete",
-                        ].map((h) => (
-                          <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#6B3A1F", whiteSpace: "nowrap" }}>{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredPlans.map((plan, i) => {
-                        return (
-                          <tr key={plan._id} style={{ borderBottom: i < filteredPlans.length - 1 ? "1px solid rgba(204,171,74,0.15)" : "none", background: i % 2 === 0 ? "#fffcf5" : "#fff" }}>
-                            <td style={{ padding: "10px 14px", whiteSpace: "nowrap" }}>
-                              <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{plan.customerId?.name || "—"}</div>
-                              {plan.customerId?.phoneNumber && <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", marginTop: 2 }}>📞 {plan.customerId.phoneNumber}</div>}
-                            </td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", fontWeight: 600 }}>{plan.eventName}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F" }}>{plan.eventType}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", whiteSpace: "nowrap" }}>{plan.date}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F" }}>{plan.guests}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 13, color: "#6B3A1F", whiteSpace: "nowrap" }}>{plan.budget}</td>
-                            <td style={{ padding: "10px 14px", fontSize: 12, color: "#6B3A1F", maxWidth: 160 }}>
-                              <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                                {(plan.selectedServices || []).map((s) => (
-                                  <span key={s} style={{ fontSize: 10, padding: "1px 6px", borderRadius: 100, background: "rgba(196,122,46,0.1)", color: "#C47A2E", fontWeight: 600 }}>{s}</span>
-                                ))}
-                                {plan.selectedPerformer && (
-                                  <span style={{ fontSize: 10, padding: "1px 6px", borderRadius: 100, background: "rgba(130,80,180,0.12)", color: "#7C3AED", fontWeight: 700, border: "1px solid rgba(124,58,237,0.2)" }}>
-                                    {plan.selectedPerformer.emoji} {plan.selectedPerformer.label}
-                                  </span>
-                                )}
-                                {!plan.selectedServices?.length && !plan.selectedPerformer && "—"}
-                              </div>
-                            </td>
-                            <td style={{ padding: "10px 14px" }}>
-                              <span style={{ fontSize: 11, fontWeight: 600, padding: "2px 8px", borderRadius: 100, whiteSpace: "nowrap", border: "1px solid currentColor",
-                                background: plan.bookingType === "you-do-it" ? "#eff6ff" : plan.bookingType === "let-us-do-it" ? "#f5f3ff" : plan.bookingType === "fun-activities" ? "#f0fdf4" : plan.bookingType === "stationery" ? "#fff7ed" : plan.bookingType === "gift-hampers" ? "#fdf4ff" : "#fefce8",
-                                color: plan.bookingType === "you-do-it" ? "#0369a1" : plan.bookingType === "let-us-do-it" ? "#7c3aed" : plan.bookingType === "fun-activities" ? "#15803d" : plan.bookingType === "stationery" ? "#c2410c" : plan.bookingType === "gift-hampers" ? "#a21caf" : "#a16207",
-                              }}>
-                                {plan.bookingType === "you-do-it" ? "You Do It" : plan.bookingType === "let-us-do-it" ? "Let Us Do It" : plan.bookingType === "fun-activities" ? "Fun Activities" : plan.bookingType === "stationery" ? "Stationery" : plan.bookingType === "gift-hampers" ? "Gift Hampers" : plan.bookingType === "occasions" ? "Occasions" : plan.bookingType}
-                              </span>
-                            </td>
-                            {/* ── Quoted Price cell (read-only — set via chat panel) ── */}
-                            <td style={{ padding: "10px 14px", whiteSpace: "nowrap", fontSize: 13, fontWeight: plan.quotedPrice > 0 ? 700 : 400, color: plan.quotedPrice > 0 ? "#C47A2E" : "rgba(107, 58, 31, 0.7)" }}>
-                              {plan.quotedPrice > 0 ? `₹${plan.quotedPrice.toLocaleString('en-IN')}` : "—"}
-                            </td>
-                            {/* ── Referral cell — code used (if any) and what it earned once credited ── */}
-                            <td style={{ padding: "10px 14px", whiteSpace: "nowrap", fontSize: 12 }}>
-                              {plan.referralCodeUsed ? (
-                                <div>
-                                  <div style={{ fontWeight: 700, color: "#7C3AED", fontFamily: "'Courier New', monospace" }}>{plan.referralCodeUsed}</div>
-                                  <div style={{ color: plan.referralRewardCredited ? "#15803d" : "rgba(107, 58, 31, 0.7)", marginTop: 1 }}>
-                                    {plan.referralRewardCredited ? `₹${(plan.referralRewardAmount || 0).toLocaleString("en-IN")} earned` : "Not yet paid"}
-                                  </div>
-                                </div>
-                              ) : (
-                                <span style={{ color: "rgba(107, 58, 31, 0.7)" }}>No</span>
-                              )}
-                            </td>
-
-                            {bookingTab === "Not Completed" ? (
-                              <>
-                                <td style={{ padding: "10px 14px", fontSize: 12, color: "#c0392b", fontStyle: "italic", maxWidth: 200 }}>
-                                  {plan.cancelledReason || (plan.status === "cancelled" ? "—" : "Event date passed, never finalised")}
-                                </td>
-                                <td style={{ padding: "10px 14px" }}>
-                                  {(() => {
-                                    const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-                                    if (!phone) return <span style={{ color: "rgba(107, 58, 31, 0.7)", fontSize: 12 }}>No phone</span>;
-                                    const cName = plan.customerId?.name || "there";
-                                    const feedbackUrl = `${window.location.origin}/feedback?planId=${plan._id}`;
-                                    const msg = `Hi ${cName}! 👋\n\nWe noticed your booking on Tendr wasn't completed. We'd love to know what happened so we can do better!\n\nIt takes under 2 minutes:\n\n${feedbackUrl}\n\n— Team Tendr 💛`;
-                                    return (
-                                      <a href={`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"
-                                        style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "5px 10px", borderRadius: 8, background: "#25D366", color: "#fff", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif", textDecoration: "none" }}>
-                                        💬 Send Feedback Link
-                                      </a>
-                                    );
-                                  })()}
-                                </td>
-                              </>
-                            ) : (
-                            <td style={{ padding: "10px 14px" }}>
-                              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                                {/* Unpaid: Event Details WA + View Pinned + Mark Payment Done */}
-                                {(plan.status === "submitted" || plan.status === "draft") && (() => {
-                                  const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-                                  const coordAssign = bookingCoordMap[plan._id] || {};
-                                  const COORD_SERVICES = ['Chat Support', 'Home Visit', 'Venue Visit', 'Event Day'];
-                                  const toggleService = (svc) => {
-                                    const cur = coordAssign.services || [];
-                                    const next = cur.includes(svc) ? cur.filter(s => s !== svc) : [...cur, svc];
-                                    setBookingCoordMap(prev => ({ ...prev, [plan._id]: { ...prev[plan._id], services: next } }));
-                                  };
-                                  return (
-                                    <>
-                                      {/* Coordinator assignment panel */}
-                                      <div style={{ background: "#F8F4EF", borderRadius: 8, padding: "10px 12px", marginBottom: 6, border: "1px solid rgba(196,122,46,0.2)", fontSize: 11, fontFamily: "'Outfit', sans-serif" }}>
-                                        <div style={{ fontWeight: 700, color: "#2C1A0E", marginBottom: 7 }}>🎯 Coordinator Assignment</div>
-                                        {/* Coordinator picker */}
-                                        <div style={{ marginBottom: 7 }}>
-                                          <select
-                                            value={coordAssign.coordinatorId || ""}
-                                            onChange={e => {
-                                              const sel = approvedCoords.find(c => c._id === e.target.value);
-                                              setBookingCoordMap(prev => ({ ...prev, [plan._id]: { ...prev[plan._id], coordinatorId: e.target.value, coordinatorName: sel?.name || "" } }));
-                                            }}
-                                            onFocus={async () => {
-                                              if (!approvedCoords.length) {
-                                                try { const r = await fetch(`${BASE_URL}/admin/coordinators/approved`, { headers: { Authorization: `Bearer ${token}` }, credentials: "include" }); if (r.ok) setApprovedCoords(await r.json()); } catch {}
-                                              }
-                                            }}
-                                            style={{ width: "100%", padding: "5px 8px", borderRadius: 6, border: "1.5px solid #E5D5C0", fontSize: 11, fontFamily: "'Outfit', sans-serif", background: "#fff", color: "#2C1A0E", cursor: "pointer" }}
-                                          >
-                                            <option value="">— No coordinator —</option>
-                                            {approvedCoords.map(c => (
-                                              <option key={c._id} value={c._id}>{c.name} ({c.city}){c.capabilityTags?.length ? ` · ${c.capabilityTags.join(', ')}` : ''}</option>
-                                            ))}
-                                          </select>
-                                        </div>
-                                        {/* Referred toggle */}
-                                        <label style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 7, cursor: "pointer", userSelect: "none" }}>
-                                          <input type="checkbox" checked={!!coordAssign.referredByCoordinator}
-                                            onChange={e => setBookingCoordMap(prev => ({ ...prev, [plan._id]: { ...prev[plan._id], referredByCoordinator: e.target.checked } }))}
-                                            style={{ width: 14, height: 14, accentColor: "#C47A2E" }} />
-                                          <span style={{ color: "#6B3A1F", fontWeight: 600 }}>Coordinator referred this customer</span>
-                                        </label>
-                                        {/* Services for this booking */}
-                                        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                                          {COORD_SERVICES.map(svc => {
-                                            const on = (coordAssign.services || []).includes(svc);
-                                            return (
-                                              <button key={svc} onClick={() => toggleService(svc)} style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontWeight: 700, cursor: "pointer", background: on ? "#C47A2E" : "#fff", color: on ? "#fff" : "rgba(107, 58, 31, 0.7)", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: "'Outfit', sans-serif" }}>{svc}</button>
-                                            );
-                                          })}
-                                        </div>
-                                        {/* Payout preview */}
-                                        {coordAssign.coordinatorId && (() => {
-                                          const services = coordAssign.services || [];
-                                          const referred = !!coordAssign.referredByCoordinator;
-                                          const hasChat = services.includes('Chat Support');
-                                          const hasHome = services.includes('Home Visit');
-                                          const hasVenue = services.includes('Venue Visit');
-                                          const hasED = services.includes('Event Day');
-                                          let pct = 0;
-                                          if (referred) {
-                                            if (hasED && (hasHome || hasVenue) && hasChat) pct = 35;
-                                            else if (hasED && hasChat) pct = 30;
-                                            else if ((hasHome || hasVenue) && hasChat) pct = 30;
-                                            else if (hasChat) pct = 30;
-                                            else pct = 20;
-                                          } else {
-                                            if (hasED && (hasHome || hasVenue)) pct = 30;
-                                            else if (hasED) pct = 20;
-                                            else if (hasHome || hasVenue) pct = 20;
-                                            else if (hasChat) pct = 10;
-                                          }
-                                          const amt = plan.totalAmount || plan.amount || 0;
-                                          const platformFee = Math.round(amt * 0.15);
-                                          const payout = Math.round(platformFee * pct / 100);
-                                          if (!pct) return null;
-                                          return (
-                                            <div style={{ marginTop: 6, padding: "5px 8px", background: "#FFF8EE", borderRadius: 6, border: "1px solid rgba(196,122,46,0.2)", color: "#C47A2E", fontWeight: 700, fontSize: 10 }}>
-                                              Payout: {pct}% of ₹{platformFee.toLocaleString('en-IN')} = ₹{payout.toLocaleString('en-IN')} to {coordAssign.coordinatorName}
-                                            </div>
-                                          );
-                                        })()}
-                                        {coordAssign.coordinatorId && (
-                                          <button
-                                            onClick={async () => {
-                                              try {
-                                                const r = await fetch(`${BASE_URL}/admin/coordinators/assign-lead`, {
-                                                  method: 'POST',
-                                                  headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                                                  credentials: 'include',
-                                                  body: JSON.stringify({
-                                                    eventPlanId: plan._id,
-                                                    customerName: plan.customerId?.name,
-                                                    eventType: plan.eventType,
-                                                    eventDate: plan.date,
-                                                    location: plan.location,
-                                                    guests: plan.guests,
-                                                    budget: plan.totalAmount || plan.amount,
-                                                    phone: plan.customerId?.phoneNumber,
-                                                    coordinatorId: coordAssign.coordinatorId,
-                                                    referredByCoordinator: !!coordAssign.referredByCoordinator,
-                                                    services: coordAssign.services || [],
-                                                    notes: `Booking from ${plan.customerId?.name} — ${plan.eventType}`,
-                                                  }),
-                                                });
-                                                const d = await r.json();
-                                                alert(d.message || 'Lead sent to coordinator');
-                                              } catch { alert('Failed to send lead'); }
-                                            }}
-                                            style={{ marginTop: 8, display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid rgba(99,102,241,0.4)", background: "rgba(99,102,241,0.08)", color: "#4F46E5", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                            🎯 Send to Coordinator
-                                          </button>
-                                        )}
-                                      </div>
-                                      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
-                                        {phone && (
-                                          <a href={`https://wa.me/91${phone}?text=${encodeURIComponent(`Hi ${plan.customerId?.name || "there"}! We have received your event planning request. Your payment is currently pending — our team will confirm and process your booking shortly. — Team Tendr`)}`} target="_blank" rel="noopener noreferrer"
-                                            style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "5px 10px", borderRadius: 8, background: "#25D366", color: "#fff", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif", textDecoration: "none" }}>
-                                            📲 Notify Customer
-                                          </a>
-                                        )}
-                                        <button
-                                          onClick={() => {
-                                            const coordData = bookingCoordMap[plan._id] || {};
-                                            fetch(`${BASE_URL}/admin/event-plans/${plan._id}/mark-payment`, {
-                                              method: 'PATCH',
-                                              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                                              credentials: 'include',
-                                              body: JSON.stringify({
-                                                coordinatorId: coordData.coordinatorId || null,
-                                                referredByCoordinator: !!coordData.referredByCoordinator,
-                                                coordinatorServices: coordData.services || [],
-                                              }),
-                                            }).then(async r => {
-                                              if (r.ok) { setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, status: 'in_progress' } : p)); return; }
-                                              // Blocked by the vendor-acceptance gate (Build a Package/Get a Package/
-                                              // Browse Vendors) — surface exactly which vendor(s) haven't confirmed
-                                              // instead of silently doing nothing.
-                                              const data = await r.json().catch(() => ({}));
-                                              if (data.pendingVendors?.length) {
-                                                const list = data.pendingVendors.map(v => `${v.serviceType}: ${v.status}`).join(', ');
-                                                window.alert(`Can't mark payment yet — vendor hasn't confirmed availability.\n\n${list}`);
-                                              } else {
-                                                window.alert(data.error || 'Failed to mark payment.');
-                                              }
-                                            }).catch(() => window.alert('Network error — payment not marked. Please check your connection.'));
-                                          }}
-                                          style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "none", background: "#0369a1", color: "#fff", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                          💳 Mark Payment Done
-                                        </button>
-                                        <button
-                                          onClick={() => {
-                                            const next = !plan.isBaatKaro;
-                                            fetch(`${BASE_URL}/admin/event-plans/${plan._id}/baat-karo`, {
-                                              method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include',
-                                              body: JSON.stringify({ isBaatKaro: next }),
-                                            }).then(r => { if (r.ok) setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, isBaatKaro: next } : p)); }).catch(() => {});
-                                          }}
-                                          style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                          💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
-                                        </button>
-                                        {/* Customer said we can suggest a different vendor if this one
-                                            isn't available — see VendorAvailabilityPrompt.jsx on the
-                                            frontend. Informational only, not a toggle (customer-set). */}
-                                        {plan.openToAlternateVendor && (
-                                          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid #0369a1", background: "rgba(3,105,161,0.1)", color: "#0369a1", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                            🔄 Chat Directly ✓
-                                          </span>
-                                        )}
-                                      </div>
-                                    </>
-                                  );
-                                })()}
-                                {/* Paid: Notify Customer + Documents */}
-                                {plan.status === "in_progress" && (() => {
-                                  const eventSummary = { eventType: plan.eventType, date: plan.date, location: plan.location, guests: plan.guests };
-                                  const confirmedVendors = (plan.vendors || plan.confirmedVendors || []).map(v => ({ name: v.vendorName || v.name || "", serviceType: v.serviceType || "" })).filter(v => v.name);
-                                  const sentTs = notifiedAt[plan._id];
-                                  const isOverdue = sentTs && (Date.now() - sentTs) > 24 * 60 * 60 * 1000;
-                                  return (
-                                    <div style={{ display: "flex", gap: 5, flexWrap: "wrap", alignItems: "center" }}>
-                                      <button
-                                        onClick={async () => {
-                                          try {
-                                            const r = await fetch(`${BASE_URL}/admin/event-plans/${plan._id}/notify-customer`, {
-                                              method: 'POST', headers: { Authorization: `Bearer ${token}` }, credentials: 'include',
-                                            });
-                                            if (r.ok) markNotified(plan._id);
-                                            else alert('Failed to send notification');
-                                          } catch { alert('Failed to send notification'); }
-                                        }}
-                                        style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "5px 10px", borderRadius: 8, border: "none", background: "#25D366", color: "#fff", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                        📲 {sentTs ? "Resend Notification" : "Notify Customer"}
-                                      </button>
-                                      {sentTs && (
-                                        <span style={{ fontSize: 10, fontWeight: 600, color: isOverdue ? "#c0392b" : "#15803d", background: isOverdue ? "#fff5f5" : "#f0fdf4", border: `1px solid ${isOverdue ? "#fca5a5" : "#bbf7d0"}`, borderRadius: 100, padding: "2px 8px", whiteSpace: "nowrap" }}>
-                                          {isOverdue ? `⚠️ Sent ${fmtNotifiedAge(sentTs)} — not opened?` : `✓ Sent ${fmtNotifiedAge(sentTs)}`}
-                                        </span>
-                                      )}
-                                      <button disabled={pdfGenerating} onClick={async () => {
-                                        setPdfGenerating(true);
-                                        try {
-                                          generateInvoicePDF({ eventSummary, confirmedVendors, amount: plan.totalAmount || plan.amount, orderId: plan.orderId, paymentId: plan.paymentId, userName: plan.customerId?.name });
-                                          await new Promise(r => setTimeout(r, 400));
-                                          if (!plan.isBaatKaro) {
-                                            generateInvitationPDF({ eventSummary, confirmedVendors, userName: plan.customerId?.name });
-                                            await new Promise(r => setTimeout(r, 400));
-                                          }
-                                          await generateEventDetailsPDF({ eventSummary, confirmedVendors, pinnedMessages: [], userName: plan.customerId?.name, orderId: plan.orderId });
-                                          await new Promise(r => setTimeout(r, 400));
-                                          await generateTimelinePDF({ slots: [], eventSummary, userName: plan.customerId?.name });
-                                        } finally { setPdfGenerating(false); }
-                                      }}
-                                        style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "5px 10px", borderRadius: 8, border: "none", background: "linear-gradient(135deg,#2C1A0E,#4A2810)", color: "#CCAB4A", fontSize: 11, fontWeight: 600, cursor: pdfGenerating ? "not-allowed" : "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif", opacity: pdfGenerating ? 0.6 : 1 }}>
-                                        📦 {pdfGenerating ? "Generating…" : "Documents"}
-                                      </button>
-                                      <button
-                                        onClick={() => {
-                                          const next = !plan.isBaatKaro;
-                                          fetch(`${BASE_URL}/admin/event-plans/${plan._id}/baat-karo`, {
-                                            method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, credentials: 'include',
-                                            body: JSON.stringify({ isBaatKaro: next }),
-                                          }).then(r => { if (r.ok) setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, isBaatKaro: next } : p)); }).catch(() => {});
-                                        }}
-                                        style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: `1.5px solid ${plan.isBaatKaro ? "#C47A2E" : "rgba(196,122,46,0.3)"}`, background: plan.isBaatKaro ? "rgba(196,122,46,0.12)" : "transparent", color: plan.isBaatKaro ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                        💬 {plan.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}
-                                      </button>
-                                      {plan.openToAlternateVendor && (
-                                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid #0369a1", background: "rgba(3,105,161,0.1)", color: "#0369a1", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif" }}>
-                                          🔄 Chat Directly ✓
-                                        </span>
-                                      )}
-                                    </div>
-                                  );
-                                })()}
-                                {/* Review link — personalised WA, just planId */}
-                                {(() => {
-                                  const phone = (plan.customerId?.phoneNumber || "").replace(/[^0-9]/g, "");
-                                  const cName = plan.customerId?.name || "there";
-                                  const eType = plan.eventType || plan.eventName || "event";
-                                  const eDate = plan.date ? ` on ${plan.date}` : "";
-                                  const reviewUrl = `${window.location.origin}/review?planId=${plan._id}`;
-                                  const vendorStr = Object.values(plan.finalisedVendors || {}).filter(v => v && typeof v === 'object' && v.name).map(v => v.name).join(", ");
-                                  const msg = [
-                                    `Hi ${cName}! 🌟`,
-                                    ``,
-                                    `Thank you for celebrating your ${eType}${eDate} with Tendr!`,
-                                    ``,
-                                    vendorStr ? `Your vendors were: ${vendorStr}` : null,
-                                    ``,
-                                    `It takes just 2 minutes to share your experience. Your review helps vendors improve and helps others plan their events:`,
-                                    ``,
-                                    reviewUrl,
-                                    ``,
-                                    `— Team Tendr 💛`,
-                                  ].filter(l => l !== null).join('\n');
-                                  const reviewWhatsApp = phone ? `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}` : null;
-                                  if (!reviewWhatsApp) return null;
-                                  return (
-                                    <a href={reviewWhatsApp} target="_blank" rel="noopener noreferrer"
-                                      style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 11px", borderRadius: 8, background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", fontFamily: "'Outfit', sans-serif", textDecoration: "none" }}>
-                                      ⭐ Send Review Link
-                                    </a>
-                                  );
-                                })()}
-                                {/* Pinned messages — per-vendor dropdowns, auto-loaded when bookings tab opens */}
-                                {(plan.status === "submitted" || plan.status === "draft") && (() => {
-                                  const ps = pinnedByPlan[plan._id];
-                                  if (!ps || ps.loading) return <span style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>Loading pins…</span>;
-                                  if (!ps.messages.length) return <span style={{ fontSize: 11, color: "#bbb" }}>No pinned msgs</span>;
-                                  // Group by vendor
-                                  const byVendor = {};
-                                  ps.messages.forEach(m => {
-                                    if (!byVendor[m.vendor]) byVendor[m.vendor] = [];
-                                    byVendor[m.vendor].push(m.text);
-                                  });
-                                  return (
-                                    <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 240 }}>
-                                      {Object.entries(byVendor).map(([vendorName, texts]) => {
-                                        const key = `${plan._id}__${vendorName}`;
-                                        const isOpen = !!pinnedOpenByVendor[key];
-                                        return (
-                                          <div key={vendorName} style={{ borderRadius: 8, overflow: "hidden", border: "1.5px solid rgba(196,122,46,0.2)" }}>
-                                            <button
-                                              onClick={() => setPinnedOpenByVendor(prev => ({ ...prev, [key]: !isOpen }))}
-                                              style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, padding: "5px 9px", background: isOpen ? "rgba(196,122,46,0.12)" : "#fffcf5", border: "none", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
-                                            >
-                                              <span style={{ fontSize: 11, fontWeight: 700, color: "#C47A2E", textAlign: "left" }}>📌 {vendorName} ({texts.length})</span>
-                                              <span style={{ fontSize: 10, color: "#C47A2E" }}>{isOpen ? "▲" : "▼"}</span>
-                                            </button>
-                                            {isOpen && (
-                                              <div style={{ background: "#fffbeb", padding: "5px 9px 7px", display: "flex", flexDirection: "column", gap: 3 }}>
-                                                {texts.map((t, ti) => (
-                                                  <div key={ti} style={{ fontSize: 11, color: "#6B3A1F", lineHeight: 1.4 }}>• {t}</div>
-                                                ))}
-                                              </div>
-                                            )}
-                                          </div>
-                                        );
-                                      })}
-                                    </div>
-                                  );
-                                })()}
-                                {/* Change request info + resolve */}
-                                {plan.status === "in_progress" && plan.changeRequest?.hasRequest && plan.changeRequest?.status === "pending" && (
-                                  <div style={{ background: "#fff5f5", border: "1.5px solid #fca5a5", borderRadius: 9, padding: "8px 10px", fontSize: 12 }}>
-                                    <div style={{ fontWeight: 700, color: "#c0392b", marginBottom: 4 }}>⚠️ Change Request</div>
-                                    {plan.changeRequest.message && <div style={{ color: "#6B3A1F", marginBottom: 6, fontStyle: "italic" }}>"{plan.changeRequest.message}"</div>}
-                                    <button
-                                      onClick={() => {
-                                        fetch(`${BASE_URL}/admin/event-plans/${plan._id}/resolve-change-request`, {
-                                          method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, credentials: 'include',
-                                        }).then(r => { if (r.ok) setEventPlans(prev => prev.map(p => p._id === plan._id ? { ...p, changeRequest: { ...p.changeRequest, hasRequest: false, status: 'resolved' } } : p)); }).catch(() => {});
-                                      }}
-                                      style={{ padding: "4px 10px", borderRadius: 7, border: "none", background: "#15803d", color: "#fff", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
-                                      ✓ Mark Resolved
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
-                            </td>
-                            )}
-                            <td style={{ padding: "10px 14px" }}>
-                              <button
-                                onClick={() => {
-                                  if (!window.confirm(`Permanently delete this booking (${plan.eventName || plan.eventType || "this event"})? This cannot be undone.`)) return;
-                                  fetch(`${BASE_URL}/admin/event-plans/${plan._id}`, {
-                                    method: 'DELETE', headers: { Authorization: `Bearer ${token}` }, credentials: 'include',
-                                  }).then(r => {
-                                    if (r.ok) setEventPlans(prev => prev.filter(p => p._id !== plan._id));
-                                    else window.alert('Failed to delete booking.');
-                                  }).catch(() => window.alert('Network error — booking not deleted.'));
-                                }}
-                                style={{ padding: "5px 10px", borderRadius: 8, border: "1.5px solid rgba(190,40,20,0.3)", background: "rgba(190,40,20,0.06)", color: "#b91c1c", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}>
-                                🗑️ Delete
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
 
           </div>
           );
@@ -4730,7 +4026,7 @@ const AdminDashboard = () => {
                       </div>
                       {!u.isAdmin && (
                         <button
-                          onClick={() => handleDeleteUser(u._id)}
+                          onClick={() => handleDeleteUser(u._id, u.professional)}
                           style={{ padding: "6px 14px", borderRadius: 8, border: "1.5px solid #fca5a5", background: "#fff5f5", color: "#c0392b", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
                         >
                           Delete
@@ -7348,6 +6644,7 @@ const AdminDashboard = () => {
             BASE_URL={BASE_URL}
             vendorStats={vendorStats}
             vendorApplications={vendorApplications}
+            onVendorDeleted={(id) => setVendorStats(prev => prev.filter(v => v._id !== id))}
           />
         )}
 
@@ -7826,6 +7123,65 @@ const AdminDashboard = () => {
             </div>
             <button onClick={() => setCoordModal(null)} style={{ background: "none", border: "none", fontSize: 20, color: "rgba(107, 58, 31, 0.7)", cursor: "pointer", lineHeight: 1 }}>✕</button>
           </div>
+          {/* Referral + services + payout preview — booking mode only. Mirrors the
+              coordinator's eventual payout: a % of Tendr's 15% platform fee,
+              based on whether they referred the customer and which services
+              they handled (chat / home visit / venue visit / event day). */}
+          {coordModal.mode === 'booking' && (() => {
+            const mapKey = coordModal.payload?.mapKey;
+            const coordAssign = bookingCoordMap[mapKey] || {};
+            const COORD_SERVICES = ['Chat Support', 'Home Visit', 'Venue Visit', 'Event Day'];
+            const toggleService = (svc) => {
+              const cur = coordAssign.services || [];
+              const next = cur.includes(svc) ? cur.filter(s => s !== svc) : [...cur, svc];
+              setBookingCoordMap(prev => ({ ...prev, [mapKey]: { ...prev[mapKey], services: next } }));
+            };
+            const services = coordAssign.services || [];
+            const referred = !!coordAssign.referredByCoordinator;
+            const hasChat = services.includes('Chat Support');
+            const hasHome = services.includes('Home Visit');
+            const hasVenue = services.includes('Venue Visit');
+            const hasED = services.includes('Event Day');
+            let pct = 0;
+            if (referred) {
+              if (hasED && (hasHome || hasVenue) && hasChat) pct = 35;
+              else if (hasED && hasChat) pct = 30;
+              else if ((hasHome || hasVenue) && hasChat) pct = 30;
+              else if (hasChat) pct = 30;
+              else pct = 20;
+            } else {
+              if (hasED && (hasHome || hasVenue)) pct = 30;
+              else if (hasED) pct = 20;
+              else if (hasHome || hasVenue) pct = 20;
+              else if (hasChat) pct = 10;
+            }
+            const amt = coordModal.payload?.amount || 0;
+            const platformFee = Math.round(amt * 0.15);
+            const payout = Math.round(platformFee * pct / 100);
+            return (
+              <div style={{ padding: "12px 24px", borderBottom: "1px solid rgba(196,122,46,0.1)", background: "#FFFCF5" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, cursor: "pointer", userSelect: "none" }}>
+                  <input type="checkbox" checked={referred}
+                    onChange={e => setBookingCoordMap(prev => ({ ...prev, [mapKey]: { ...prev[mapKey], referredByCoordinator: e.target.checked } }))}
+                    style={{ width: 14, height: 14, accentColor: "#C47A2E" }} />
+                  <span style={{ fontSize: 12, color: "#6B3A1F", fontWeight: 600, fontFamily: "'Outfit', sans-serif" }}>Coordinator referred this customer</span>
+                </label>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                  {COORD_SERVICES.map(svc => {
+                    const on = services.includes(svc);
+                    return (
+                      <button key={svc} onClick={() => toggleService(svc)} style={{ padding: "4px 10px", borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: "pointer", background: on ? "#C47A2E" : "#fff", color: on ? "#fff" : "rgba(107, 58, 31, 0.7)", border: on ? "none" : "1.5px solid #E5D5C0", fontFamily: "'Outfit', sans-serif" }}>{svc}</button>
+                    );
+                  })}
+                </div>
+                {pct > 0 && (
+                  <div style={{ marginTop: 8, padding: "6px 10px", background: "#FFF8EE", borderRadius: 8, border: "1px solid rgba(196,122,46,0.2)", color: "#C47A2E", fontWeight: 700, fontSize: 11 }}>
+                    Payout: {pct}% of ₹{platformFee.toLocaleString('en-IN')} = ₹{payout.toLocaleString('en-IN')}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
           {/* Search */}
           <div style={{ padding: "12px 24px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
             <input
