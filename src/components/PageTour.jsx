@@ -162,6 +162,116 @@ function MobileTour({ steps, onDone }) {
   );
 }
 
+/* ─── Mobile: compact sequential card (no spotlight — the bottom-nav +
+   off-canvas "More" sheet layout means most nav targets aren't even in the
+   DOM until the sheet is opened, so a spotlight tour can't reliably find
+   them). Deliberately small: a centered card, not a full-screen takeover,
+   so it stays easy to read and dismiss on a small screen. ───────────────── */
+function MobileTourCard({ steps, onDone }) {
+  const [idx, setIdx] = useState(0);
+  const total = steps.length;
+  const step = steps[idx];
+  const isLast = idx === total - 1;
+  const next = () => (isLast ? onDone() : setIdx((i) => i + 1));
+
+  return (
+    <div
+      style={{
+        position: "fixed", inset: 0, zIndex: 10000,
+        background: "rgba(44,26,14,0.45)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        padding: "20px",
+      }}
+      onClick={onDone}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          position: "relative", width: "100%", maxWidth: 320,
+          background: "#FFFCF5", borderRadius: 16,
+          borderLeft: "3.5px solid #C47A2E",
+          boxShadow: "0 10px 40px rgba(44,26,14,0.24)",
+          padding: "18px 18px 16px",
+          fontFamily: font, overflow: "hidden",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute", bottom: 8, right: 12,
+            fontFamily: serifFont, fontSize: 42, fontWeight: 700,
+            lineHeight: 1, color: "rgba(196,122,46,0.07)",
+            userSelect: "none", pointerEvents: "none",
+          }}
+        >
+          {String(idx + 1).padStart(2, "0")}
+        </div>
+
+        <button
+          onClick={onDone}
+          aria-label="Skip tour"
+          style={{
+            position: "absolute", top: 10, right: 12,
+            background: "none", border: "none", cursor: "pointer",
+            color: "rgba(44,26,14,0.3)", fontSize: 18, lineHeight: 1,
+            padding: "4px 6px", fontFamily: font, fontWeight: 300,
+          }}
+        >
+          ×
+        </button>
+
+        <div
+          style={{
+            fontFamily: serifFont, fontSize: 18, fontWeight: 400,
+            lineHeight: 1.25, color: "#2C1A0E",
+            marginBottom: 7, paddingRight: 22, position: "relative",
+          }}
+        >
+          {step.title}
+        </div>
+
+        <div
+          style={{
+            fontSize: 13, lineHeight: 1.6,
+            color: "rgba(44,26,14,0.58)", marginBottom: 16, position: "relative",
+          }}
+        >
+          {step.content}
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative" }}>
+          <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
+            {Array.from({ length: total }).map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  height: 4, width: i === idx ? 16 : 4, borderRadius: 100,
+                  background: i === idx ? "#C47A2E" : "rgba(44,26,14,0.14)",
+                  transition: "width 0.2s ease, background 0.2s ease",
+                }}
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={next}
+            style={{
+              padding: "7px 16px", borderRadius: 100,
+              border: "1.5px solid #C47A2E",
+              background: isLast ? "#C47A2E" : "transparent",
+              color: isLast ? "#FFFCF5" : "#C47A2E",
+              fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+              fontFamily: font, letterSpacing: "0.01em",
+            }}
+          >
+            {isLast ? "Done" : "Next →"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Desktop Joyride tooltip ────────────────────────────────────────── */
 function TourTooltip({ index, step, closeProps, primaryProps, tooltipProps, size }) {
   const dots   = Array.from({ length: size });
@@ -312,8 +422,7 @@ export default function PageTour({ pageKey, steps, condition = true, onDone }) {
 
   if (!run || !condition) return null;
 
-  /* Mobile: WebsiteIntro already handles the onboarding flow */
-  if (isMobile) return null;
+  if (isMobile) return <MobileTourCard steps={steps} onDone={markDone} />;
 
   /* Desktop: Joyride spotlight tour */
   const safeSteps = steps.map((s) => ({ ...s, disableBeacon: true }));

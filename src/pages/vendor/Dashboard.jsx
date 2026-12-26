@@ -2410,6 +2410,12 @@ export default function VendorDashboard() {
 
 const [tab, setTab] = useState('home');
   const [tourKey, setTourKey] = useState(0);
+  // Per-tab first-visit intros (below) wait for the main welcome tour to be
+  // out of the way first, so a brand-new vendor never sees two tour cards
+  // stacked on top of each other on their very first "home" tab render.
+  const [globalTourDone, setGlobalTourDone] = useState(() => {
+    try { return !!localStorage.getItem('tendr_tour_vendor-dashboard'); } catch { return false; }
+  });
   const [openGroup, setOpenGroup] = useState('EVENTS');
   const [moreNavOpen, setMoreNavOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -2770,6 +2776,12 @@ const [tab, setTab] = useState('home');
   // Notification bell
   const [notifOpen, setNotifOpen] = useState(false);
   const notifRef = useRef(null);
+  // Mobile-only: the two profile-link buttons collapse into one icon button
+  // with this dropdown — on mobile's narrow top bar there isn't room for
+  // "Copy Link" and "Copy Direct Link" as separate text buttons alongside
+  // the language toggle, bell and avatar (see the top bar render below).
+  const [shareOpen, setShareOpen] = useState(false);
+  const shareRef = useRef(null);
 
   // Insights tab
   const [insightsLoaded, setInsightsLoaded] = useState(false);
@@ -2822,6 +2834,7 @@ const [tab, setTab] = useState('home');
     const h = (e) => {
       if (profileRef.current && !profileRef.current.contains(e.target)) setProfileOpen(false);
       if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false);
+      if (shareRef.current && !shareRef.current.contains(e.target)) setShareOpen(false);
     };
     document.addEventListener('mousedown', h);
     return () => document.removeEventListener('mousedown', h);
@@ -3294,7 +3307,7 @@ const [tab, setTab] = useState('home');
       content: `Track your ${typeConfig.invLabel.toLowerCase()} by category, log quantities and condition, and get alerts when equipment needs service or repair.`,
     },
     {
-      target: '#tour-nav-profile',
+      target: '#tour-nav-about',
       placement: isMobile ? 'top' : 'right',
       title: 'My Page',
       content: 'Preview your public profile exactly as clients see it. Share your Tendr link or a direct tracking link with a single tap.',
@@ -3312,6 +3325,29 @@ const [tab, setTab] = useState('home');
       content: 'Your marketing toolkit — generate a shareable flyer for WhatsApp or Instagram, and build your personal link hub with your portfolio, showreel, and booking link.',
     },
   ];
+
+  // Per-tab first-visit intro — one short centered card the first time a vendor
+  // opens each tab, explaining what it's for (distinct from TOUR_STEPS above,
+  // which only walks through the nav icons once on the very first login).
+  const TAB_INTRO = {
+    home:      { title: 'Home', content: "Your command centre. Today's gigs, a countdown to your next event, upcoming reminders, conflict alerts, and seasonal business tips — all at a glance." },
+    work:      { title: isArtist ? (terms === 'Shows' ? 'My Shows' : 'My Gigs') : 'My Work', content: `Every ${terms.toLowerCase()}, split by how it reached you — Tendr, your shared profile, or logged by hand. Send quotes, invoices, and payment reminders right from each card.` },
+    chat:      { title: 'Chat', content: 'Message customers directly from here — enquiries and bookings both land in the same inbox.' },
+    money:     { title: 'Money', content: 'Track every rupee: P&L by month, collected vs pending, expenses, profit, and your 12-month volume trend — all in one place.' },
+    packages:  { title: 'Packages', content: 'Set the packages and pricing tiers customers see and choose from on your public profile.' },
+    tools:     { title: 'Tools', content: 'Calculators and generators for quoting, planning, and running the day-to-day side of your business.' },
+    docs:      { title: 'Quotes & Invoices', content: 'Create and send quotes and invoices, track which are paid, and convert an accepted quote straight into a booking.' },
+    portfolio: { title: 'Portfolio', content: 'Upload and organize the photos clients see on your public profile — your first photo becomes your cover image, and tagging each one by category helps customers filter your gallery.' },
+    reminders: { title: 'Reminders', content: 'Set reminders tied to your event dates so prep, follow-ups, and payments never slip through the cracks.' },
+    expenses:  { title: 'Expenses', content: 'Log what you spend per gig so the Money tab shows real profit, not just revenue.' },
+    inventory: { title: typeConfig.invLabel, content: `Track your ${typeConfig.invLabel.toLowerCase()} by category, log quantities and condition, and get alerts when something needs service or repair.` },
+    about:     { title: 'About', content: 'Edit the bio, contact details, and basics clients see on your public profile — this is also what the "My Page" preview link shows them.' },
+    reviews:   { title: 'Reviews', content: "See what clients are saying about your work, and reply to reviews right here — your replies show up on your public profile too." },
+    bank:      { title: 'Bank & Payments', content: 'Add your payout details so you can get paid directly for bookings made through Tendr.' },
+    calendar:  { title: 'Availability', content: 'Mark your available and blocked dates so Tendr customers only see you for events you can actually take.' },
+    market:    { title: 'Grow', content: 'Your marketing toolkit — generate a shareable flyer for WhatsApp or Instagram, and build your personal link hub with your portfolio, showreel, and booking link.' },
+    insights:  { title: 'Insights', content: 'See trends in your bookings, revenue, and lead sources over time, so you know what\'s actually working.' },
+  };
 
   const COND_COLOR = { 'Good': { bg:'rgba(22,163,74,0.08)', color:'#16A34A', dot:'#16A34A' }, 'Needs Service': { bg:'rgba(217,119,6,0.08)', color:'#D97706', dot:'#D97706' }, 'Out of Order': { bg:'rgba(220,38,38,0.08)', color:'#DC2626', dot:'#DC2626' } };
   const INV_CATS    = typeConfig.invCats;
@@ -3452,7 +3488,10 @@ const [tab, setTab] = useState('home');
             <div style={{ fontSize:15, fontWeight:800, color:ink }}>{NAV_ITEMS.find(n=>n.key===tab)?.label}</div>
           </div>
           <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-            {isMobile && (
+            {/* Hidden on the profile-link tabs below — the top bar is tight enough there
+                already (share icon + bell + avatar), and the profile dropdown (the avatar
+                button, a few lines down) has its own copy of this same toggle. */}
+            {isMobile && !['portfolio','about','packages','reviews','bank'].includes(tab) && (
               <button onClick={toggleLang} style={{ padding:'5px 10px', borderRadius:8, border:'1px solid rgba(196,122,46,0.22)', background:'transparent', color:gold, fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>
                 {t('langToggle')}
               </button>
@@ -3460,10 +3499,28 @@ const [tab, setTab] = useState('home');
             {tab==='work' && ['outside','manual'].includes(workSubTab) && <button onClick={() => setModal('add')}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>+ {terms==='Shows'?t('addShow'):t('addGig')}</button>}
             {tab==='docs'   && <button onClick={() => { setEditQuote(null); setQuoteModal(true); }}    style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('newQuote')}</button>}
             {tab==='inventory' && <button onClick={() => setInvModal(true)}  style={{ padding:'7px 14px', borderRadius:9, border:'none', background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('addItem')}</button>}
-            {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
-              style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>}
-            {['portfolio','about','packages','reviews','bank'].includes(tab)   && <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); }}
-              style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyDirectLink')}</button>}
+            {['portfolio','about','packages','reviews','bank'].includes(tab) && (isMobile ? (
+              <div ref={shareRef} style={{ position:'relative' }}>
+                <button onClick={() => setShareOpen(p => !p)} className="tap-target" aria-label="Share profile link" style={{ width:34, height:34, borderRadius:'50%', border:`1.5px solid ${gold}`, background:'transparent', color:gold, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+                {shareOpen && (
+                  <div style={{ position:'absolute', top:42, right:0, background:'#fff', borderRadius:14, boxShadow:'0 8px 28px rgba(0,0,0,0.14)', border:'1px solid rgba(196,122,46,0.14)', zIndex:200, minWidth:190, padding:'6px 0', fontFamily:font }}>
+                    <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); setShareOpen(false); }}
+                      style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>
+                    <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); setShareOpen(false); }}
+                      style={{ width:'100%', padding:'9px 16px', border:'none', background:'none', textAlign:'left', fontSize:13, fontWeight:600, color:ink, cursor:'pointer', fontFamily:font }}>{t('copyDirectLink')}</button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}`).then(() => showToast(t('profileLinkCopied'))); }}
+                  style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:'transparent', color:gold, fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyLink')}</button>
+                <button onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/vendor/${vendorId}?src=direct`).then(() => showToast(t('directLinkCopied'))); }}
+                  style={{ padding:'7px 14px', borderRadius:9, border:`1.5px solid ${gold}`, background:`linear-gradient(135deg,${gold},${goldLt})`, color:'#fff', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:font }}>{t('copyDirectLink')}</button>
+              </>
+            ))}
             {/* ── Notification Bell ── */}
             {(() => {
               const pendingBookings = bookings.filter(b => b.status === 'Pending');
@@ -5986,8 +6043,22 @@ const [tab, setTab] = useState('home');
         );
       })()}
 
-      {/* First-time dashboard tour */}
-      <PageTour key={tourKey} pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} />
+      {/* First-time dashboard tour — nav icons, once on the very first login */}
+      <PageTour key={tourKey} pageKey="vendor-dashboard" steps={TOUR_STEPS} condition={!!vendorId} onDone={() => setGlobalTourDone(true)} />
+
+      {/* Per-tab first-visit intro — a short card the first time each tab is
+          opened, explaining what that specific tab is for. Waits for the nav
+          tour above to be done/dismissed first (see globalTourDone), and
+          remounts (key={tab}) on every tab switch so each tab gets its own
+          independent "seen" check via PageTour's own pageKey-scoped storage. */}
+      {TAB_INTRO[tab] && (
+        <PageTour
+          key={`tab-intro-${tab}`}
+          pageKey={`vendor-dashboard-tab-${tab}`}
+          steps={[{ target: 'body', placement: 'center', ...TAB_INTRO[tab] }]}
+          condition={!!vendorId && globalTourDone}
+        />
+      )}
 
       {/* Dashboard assistant bot — same component as the customer dashboard,
           with vendor/category-specific FAQ content via typeConfig. */}
