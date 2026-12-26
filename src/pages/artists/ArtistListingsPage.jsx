@@ -70,6 +70,11 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
           {activeType.emoji} {activeType.label}
         </div>
         <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 6, flexDirection: 'column', alignItems: 'flex-end' }}>
+          {rating && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#fff', borderRadius: 100, padding: '4px 10px', fontSize: 11, fontWeight: 800, color: '#2C1A0E', boxShadow: '0 2px 8px rgba(28,9,0,0.18)' }}>
+              <span style={{ color: '#F59E0B' }}>★</span> {rating}{vendor.reviewCount > 0 && ` (${vendor.reviewCount})`}
+            </span>
+          )}
           {vendor?.isPhoneVerified && (
             <span style={{ background: '#16a34a', borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>✓ Verified</span>
           )}
@@ -83,32 +88,30 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
         <div style={{ fontSize: isHero ? 'clamp(1.05rem,3.4vw,1.4rem)' : 16, fontWeight: 300, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: 2 }}>
           {vendor?.name || 'Artist'}
         </div>
-        {vendor?.location && (
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 4, fontSize: 11.5, fontWeight: 600, color: muted }}>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Based in {vendor.location}
+        {/* Tagline + location on one line — rating already lives on the photo badge now. */}
+        {(vendor?.tagline || vendor?.location) && (
+          <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {vendor?.tagline}{vendor?.tagline && vendor?.location && ' • '}{vendor?.location}
           </div>
         )}
-        {vendor?.tagline && (
-          <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vendor.tagline}</div>
-        )}
 
-        <div style={{ display: 'flex', gap: 14, marginBottom: 10, flexWrap: 'wrap' }}>
-          {rating && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ color: '#F59E0B', fontSize: 14 }}>★</span>
-              <span style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E' }}>{rating}</span>
-              {vendor.reviewCount > 0 && <span style={{ fontSize: 12, color: muted }}>({vendor.reviewCount})</span>}
-            </div>
+        {/* Stat chips — only real, on-record data (years of experience, events
+            completed, listed price); no invented trust signals like fabricated
+            "available this weekend" or "fast responder" badges. */}
+        <div style={{ display: 'flex', gap: 6, marginBottom: 10, flexWrap: 'wrap' }}>
+          {vendor?.yearsOfExperience > 0 && (
+            <span style={{ fontSize: 11, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: '4px 9px' }}>
+              {vendor.yearsOfExperience} Yrs Exp
+            </span>
           )}
           {vendor?.totalEventsCompleted > 0 && (
-            <div style={{ fontSize: 12.5, color: muted }}>🎪 {vendor.totalEventsCompleted} events done</div>
+            <span style={{ fontSize: 11, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: '4px 9px' }}>
+              {vendor.totalEventsCompleted} Shows
+            </span>
           )}
-          {vendor?.price > 0 ? (
-            <div style={{ fontSize: 13, fontWeight: 700, color: gold }}>From ₹{Number(vendor.price).toLocaleString('en-IN')}</div>
-          ) : (
-            <div style={{ fontSize: 13, fontWeight: 700, color: muted }}>Price on request</div>
-          )}
+          <span style={{ fontSize: 11, fontWeight: 700, color: gold, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: '4px 9px' }}>
+            {vendor?.price > 0 ? `From ₹${Number(vendor.price).toLocaleString('en-IN')}` : 'Price on request'}
+          </span>
         </div>
 
         {isHero && vendor?.description && !vendor?.tagline && (
@@ -266,7 +269,19 @@ export default function ArtistListingsPage() {
       <BasicSpeedDial />
       <HamburgerNav title="Artists" />
 
-      <div style={{ minHeight: '100vh', background: bg, fontFamily: font, paddingBottom: 80 }}>
+      <div style={{ minHeight: '100vh', background: bg, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
+
+        {/* Compact hero/context line — the bare "Artists" title (from HamburgerNav,
+            shared across pages) needed a line of its own explaining what this page
+            actually is, before the filter controls start. */}
+        <div style={{ textAlign: 'center', padding: '18px 24px 14px', borderBottom: '1px solid rgba(196,122,46,0.1)' }}>
+          <div style={{ fontSize: 'clamp(1.2rem,3vw,1.6rem)', fontWeight: 300, fontFamily: serif, fontStyle: 'italic', color: '#1C0900' }}>
+            Live Artists &amp; Performers
+          </div>
+          <div style={{ fontSize: 12.5, color: '#8B6545', marginTop: 4 }}>
+            Curated singers, bands and MCs for weddings &amp; private events
+          </div>
+        </div>
 
         {/* Filter bar — category pills, city filter and result count all in one
             compact sticky row instead of two separate header blocks. */}
@@ -286,7 +301,7 @@ export default function ArtistListingsPage() {
                       display: 'inline-flex', alignItems: 'center', gap: 5,
                       height: 29, padding: '0 13px', borderRadius: 100,
                       border: `1.5px solid ${isActive ? pinf.color : 'rgba(196,122,46,0.16)'}`,
-                      background: isActive ? pinf.bg : '#fff',
+                      background: isActive ? `${pinf.color}14` : '#fff',
                       color: isActive ? pinf.color : '#6B5440',
                       fontSize: 11.5, fontWeight: isActive ? 800 : 600,
                       letterSpacing: isActive ? '0.01em' : 'normal',
@@ -358,7 +373,7 @@ export default function ArtistListingsPage() {
             </button>
           </div>
         ) : isDesktop ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(236px, 1fr))', gap: 20, padding: '16px 24px 24px', maxWidth: 1280, margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(236px, 1fr))', gap: 20, padding: '16px 24px 100px', maxWidth: 1280, margin: '0 auto' }}>
             {vendors.map(v => (
               <ArtistCard
                 key={v._id}
@@ -372,28 +387,11 @@ export default function ArtistListingsPage() {
             ))}
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 12px 0', gap: 12, position: 'relative' }}>
-
-            {/* Left arrow */}
-            <button
-              onClick={() => go('prev')}
-              disabled={currentIdx === 0}
-              style={{
-                flexShrink: 0, width: 48, height: 48, borderRadius: '50%',
-                border: `2px solid ${currentIdx === 0 ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.35)'}`,
-                background: currentIdx === 0 ? 'rgba(196,122,46,0.04)' : '#fff',
-                color: currentIdx === 0 ? 'rgba(196,122,46,0.25)' : gold,
-                fontSize: 18, cursor: currentIdx === 0 ? 'default' : 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: currentIdx === 0 ? 'none' : '0 4px 16px rgba(196,122,46,0.18)',
-                transition: 'all 0.2s',
-              }}
-              aria-label="Previous artist"
-            >
-              ‹
-            </button>
-
-            {/* Big vendor card */}
+          // Mobile: no side arrow buttons — they crowded the card edges and
+          // partially overlapped it on narrow screens. Swipe, the dot
+          // indicators below, and the keyboard arrow-key handler (desktop
+          // narrow-window case) cover navigation instead.
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 16px 0' }}>
             <div
               ref={cardRef}
               onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }}
@@ -406,7 +404,7 @@ export default function ArtistListingsPage() {
                 if (dx > 0 && currentIdx > 0) go('prev');
               }}
               style={{
-                flex: '1 1 0', maxWidth: 680, minWidth: 0,
+                flex: '1 1 0', maxWidth: 440, minWidth: 0,
                 opacity: animDir ? 0 : 1,
                 transform: animDir === 'next' ? 'translateX(-24px)' : animDir === 'prev' ? 'translateX(24px)' : 'translateX(0)',
                 transition: 'opacity 0.18s ease, transform 0.18s ease',
@@ -422,25 +420,6 @@ export default function ArtistListingsPage() {
                 onProfile={() => window.open(`/vendor/${vendor._id}`, '_blank', 'noopener')}
               />
             </div>
-
-            {/* Right arrow */}
-            <button
-              onClick={() => go('next')}
-              disabled={currentIdx === vendors.length - 1}
-              style={{
-                flexShrink: 0, width: 48, height: 48, borderRadius: '50%',
-                border: `2px solid ${currentIdx === vendors.length - 1 ? 'rgba(196,122,46,0.12)' : 'rgba(196,122,46,0.35)'}`,
-                background: currentIdx === vendors.length - 1 ? 'rgba(196,122,46,0.04)' : '#fff',
-                color: currentIdx === vendors.length - 1 ? 'rgba(196,122,46,0.25)' : gold,
-                fontSize: 18, cursor: currentIdx === vendors.length - 1 ? 'default' : 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: currentIdx === vendors.length - 1 ? 'none' : '0 4px 16px rgba(196,122,46,0.18)',
-                transition: 'all 0.2s',
-              }}
-              aria-label="Next artist"
-            >
-              ›
-            </button>
           </div>
         )}
 

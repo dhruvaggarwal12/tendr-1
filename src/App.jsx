@@ -24,7 +24,7 @@ import tendrLogo from "./assets/logos/tendr-logo-secondary.png";
 import DecorAnalyzer from "./components/DecorAnalyzer";
 import OfflineBanner from "./components/OfflineBanner";
 
-const HIDE_DECOR_FLOAT_ROUTES = ["/login", "/signup", "/otp", "/vendor/", "/admin/", "/coordinator/", "/decor-analyser", "/brand-connect"];
+const HIDE_DECOR_FLOAT_ROUTES = ["/login", "/signup", "/otp", "/vendor/", "/admin/", "/coordinator/", "/decor-analyser", "/brand-connect", "/artists"];
 
 function DecorAnalyzerFloat() {
   const [open, setOpen] = useState(false);
