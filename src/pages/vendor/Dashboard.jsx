@@ -1776,21 +1776,21 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
   const payTag = PAY_TAG_COLOR[payStatus] || PAY_TAG_COLOR.Unpaid;
   const btn = { padding:'5px 11px', borderRadius:8, border:'1.5px solid rgba(196,122,46,0.2)', background:'transparent', color:'rgba(107, 58, 31, 0.7)', fontFamily:fnt, fontSize:11.5, fontWeight:600, cursor:'pointer' };
   return (
-    <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
+    <div style={{ display:'flex', gap:8, flexWrap:'wrap', marginTop:6, paddingLeft:2 }}>
       {needsConfirm && (artistReadOnlyTendr ? (
         <span style={{ fontSize:11.5, fontWeight:700, padding:'5px 11px', borderRadius:8, background:'rgba(212,169,64,0.14)', color:'#B07E1A', display:'inline-flex', alignItems:'center', gap:4 }}><Hourglass size={11} /> Awaiting confirmation</span>
       ) : (
-        <button style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D', display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onConfirm(j)}><Check size={12} /> Confirm</button>
+        <button className="tap-target" style={{ ...btn, border:'1.5px solid rgba(22,163,74,0.3)', background:'rgba(22,163,74,0.1)', color:'#15803D', display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onConfirm(j)}><Check size={12} /> Confirm</button>
       ))}
       {!artistReadOnlyTendr && (
-        <button style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default', display:'inline-flex', alignItems:'center', gap:4 }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}><MessageCircle size={12} /> Open Chat</button>
+        <button className="tap-target" style={{ ...btn, opacity:j.conversationId?1:0.4, cursor:j.conversationId?'pointer':'default', display:'inline-flex', alignItems:'center', gap:4 }} disabled={!j.conversationId} onClick={() => onOpenChat(j)}><MessageCircle size={12} /> Open Chat</button>
       )}
-      {!artistReadOnlyTendr && !isPackageCheckout && <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendQuote(j)}><ClipboardList size={12} /> Send Quote</button>}
+      {!artistReadOnlyTendr && !isPackageCheckout && <button className="tap-target" style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendQuote(j)}><ClipboardList size={12} /> Send Quote</button>}
       {!artistReadOnlyTendr && isCommitted && (isPackageCheckout
-        ? <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoiceWhatsApp(j)}><Circle size={8} fill="#16A34A" color="#16A34A" /> Send Invoice (WhatsApp)</button>
-        : <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoice(j)}><Receipt size={12} /> Send Invoice</button>
+        ? <button className="tap-target" style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoiceWhatsApp(j)}><Circle size={8} fill="#16A34A" color="#16A34A" /> Send Invoice (WhatsApp)</button>
+        : <button className="tap-target" style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onSendInvoice(j)}><Receipt size={12} /> Send Invoice</button>
       )}
-      {!artistReadOnlyTendr && isCommitted && <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onRemindPayment(j)}><Bell size={12} /> Remind Payment</button>}
+      {!artistReadOnlyTendr && isCommitted && <button className="tap-target" style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onRemindPayment(j)}><Bell size={12} /> Remind Payment</button>}
       {isCommitted && (artistReadOnlyTendr ? (
         <span style={{ padding:'5px 9px', borderRadius:8, background:payTag.bg, color:payTag.color, fontFamily:fnt, fontSize:11.5, fontWeight:700 }}>{payStatus === 'Pending' ? 'Unpaid' : payStatus}</span>
       ) : (
@@ -1805,7 +1805,7 @@ function GigActionBar({ j, font: fnt, isArtist, onOpenChat, onSendQuote, onSendI
       {/* Outside-sourced rows only — the artist sets their own total price here;
           Tendr rows are priced by admin (chat + booking card), never here. */}
       {!isTendr && j._type !== 'enquiry' && (
-        <button style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onEditAmount(j)}><Pencil size={12} /> Edit Price</button>
+        <button className="tap-target" style={{ ...btn, display:'inline-flex', alignItems:'center', gap:4 }} onClick={() => onEditAmount(j)}><Pencil size={12} /> Edit Price</button>
       )}
     </div>
   );
@@ -2232,9 +2232,12 @@ function OutsideOrderCard({ order, onEdit, onDelete, onStatus, onRequestPayment,
       {/* Contract modal */}
       {contractModal && (
         <div onClick={() => setContractModal(false)} style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.45)', zIndex:1000, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }}>
-          <div onClick={e => e.stopPropagation()} style={{ background:'#fff', borderRadius:20, width:'100%', maxWidth:480, padding:'24px 20px', boxShadow:'0 20px 60px rgba(0,0,0,0.2)', fontFamily:font }}>
-            <div style={{ fontSize:16, fontWeight:800, color:ink, marginBottom:4 }}>
-              {order.contract?.terms ? 'Edit Contract Terms' : 'Create Contract'}
+          <div onClick={e => e.stopPropagation()} style={{ background:'#fff', borderRadius:20, width:'100%', maxWidth:480, maxHeight:'88vh', overflowY:'auto', padding:'24px 20px', boxShadow:'0 20px 60px rgba(0,0,0,0.2)', fontFamily:font, boxSizing:'border-box' }}>
+            <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:10, marginBottom:4 }}>
+              <div style={{ fontSize:16, fontWeight:800, color:ink }}>
+                {order.contract?.terms ? 'Edit Contract Terms' : 'Create Contract'}
+              </div>
+              <button onClick={() => setContractModal(false)} className="tap-target" aria-label="Close" style={{ width:28, height:28, flexShrink:0, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
             <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>
               {order.clientName} · {order.eventType || 'Event'}
@@ -3353,7 +3356,18 @@ const [tab, setTab] = useState('home');
   const INV_CATS    = typeConfig.invCats;
 
   return (
-    <div style={{ display:'flex', minHeight:'100vh', background:'#FAF7F2', fontFamily:font }}>
+    <div className="vendor-dash-root" style={{ display:'flex', minHeight:'100vh', background:'#FAF7F2', fontFamily:font }}>
+      {/* Most inputs/textareas across this file are styled well under 16px
+          (13-14px is the common pattern). Fine on desktop, but iOS Safari
+          auto-zooms the whole page when focusing any input under 16px — this
+          forces a safe minimum on phones only, without touching the compact
+          desktop sizing or every individual inline style. */}
+      <style>{`
+        @media (max-width: 767px) {
+          .vendor-dash-root input, .vendor-dash-root textarea, .vendor-dash-root select { font-size: 16px !important; }
+        }
+      `}</style>
+
       {/* Shared suggestions for photo/video category inputs — always rendered so
           both the photo grid and the "Add Video Link" modal can reference it
           regardless of which tab is open or whether any photos exist yet. */}
@@ -4184,7 +4198,7 @@ const [tab, setTab] = useState('home');
                                     {[g.eventType, g.eventDate&&new Date(g.eventDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})].filter(Boolean).join(' · ')}
                                   </div>
                                   <div style={{ fontSize:11.5, fontWeight:700, color:ink }}>₹{(g.amount||0).toLocaleString('en-IN')}</div>
-                                  <button onClick={() => g._src!=='Tendr Explore' ? setModal(g) : (() => { setWorkSubTab('tendr'); setOSearch(c.clientPhone || c.clientName || ''); })()} style={{ fontSize:10.5, fontWeight:600, color:gold, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>View →</button>
+                                  <button onClick={() => g._src!=='Tendr Explore' ? setModal(g) : (() => { setWorkSubTab('tendr'); setOSearch(c.clientPhone || c.clientName || ''); })()} className="tap-target" style={{ fontSize:10.5, fontWeight:600, color:gold, background:'none', border:'none', cursor:'pointer', fontFamily:font, padding:0 }}>View →</button>
                                 </div>
                               ))}
                               {c.gigs.length > 3 && (
@@ -4642,10 +4656,10 @@ const [tab, setTab] = useState('home');
                                 {(item.qty>1||item.unit) && <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>Qty: {item.qty}{item.unit?` ${item.unit}`:''}</div>}
                                 {item.notes && <div style={{ fontSize:11, color:'rgba(107, 58, 31, 0.7)', fontStyle:'italic', marginTop:1 }}>{item.notes}</div>}
                               </div>
-                              <div style={{ display:'flex', gap:5, alignItems:'center', flexShrink:0 }}>
+                              <div style={{ display:'flex', gap:isMobile?8:5, alignItems:'center', flexShrink:0 }}>
                                 {['Good','Needs Service','Out of Order'].map(c => (
-                                  <button key={c} onClick={() => updateInvCond(item.id, c)} title={c}
-                                    style={{ width:10, height:10, borderRadius:'50%', border:`2px solid ${item.condition===c?COND_COLOR[c].dot:'rgba(196,122,46,0.2)'}`, background:item.condition===c?COND_COLOR[c].dot:'transparent', cursor:'pointer', padding:0 }} />
+                                  <button key={c} onClick={() => updateInvCond(item.id, c)} title={c} className="tap-target" aria-label={`Mark ${item.name} as ${c}`}
+                                    style={{ width:isMobile?14:10, height:isMobile?14:10, borderRadius:'50%', border:`2px solid ${item.condition===c?COND_COLOR[c].dot:'rgba(196,122,46,0.2)'}`, background:item.condition===c?COND_COLOR[c].dot:'transparent', cursor:'pointer', padding:0, flexShrink:0 }} />
                                 ))}
                               </div>
                               <span style={{ fontSize:11, fontWeight:700, padding:'2px 8px', borderRadius:100, background:COND_COLOR[item.condition||'Good'].bg, color:COND_COLOR[item.condition||'Good'].color, flexShrink:0 }}>{item.condition||'Good'}</span>
@@ -6106,8 +6120,11 @@ const [tab, setTab] = useState('home');
       {/* Dispute Modal */}
       {disputeModal && (
         <div style={{ position:'fixed', inset:0, background:'rgba(28,10,4,0.6)', zIndex:2000, display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={e => { if (e.target===e.currentTarget) setDisputeModal(null); }}>
-          <div style={{ background:'#fff', borderRadius:20, padding:'24px 22px', width:'100%', maxWidth:420, boxShadow:'0 20px 60px rgba(28,10,4,0.25)' }}>
-            <div style={{ fontSize:16, fontWeight:800, color:'#DC2626', marginBottom:4, display:'flex', alignItems:'center', gap:6 }}><Flag size={15} /> Raise a Dispute</div>
+          <div style={{ background:'#fff', borderRadius:20, padding:'24px 22px', width:'100%', maxWidth:420, maxHeight:'88vh', overflowY:'auto', boxSizing:'border-box', boxShadow:'0 20px 60px rgba(28,10,4,0.25)' }}>
+            <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:10, marginBottom:4 }}>
+              <div style={{ fontSize:16, fontWeight:800, color:'#DC2626', display:'flex', alignItems:'center', gap:6 }}><Flag size={15} /> Raise a Dispute</div>
+              <button onClick={() => setDisputeModal(null)} className="tap-target" aria-label="Close" style={{ width:28, height:28, flexShrink:0, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
+            </div>
             <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', marginBottom:16 }}>Booking: {disputeModal.customerName||'Customer'} · {disputeModal.eventType||''}</div>
             <div style={{ marginBottom:12 }}>
               <label style={{ fontSize:12, fontWeight:700, color:'#6B3A1F', display:'block', marginBottom:5 }}>Reason</label>
@@ -6166,12 +6183,12 @@ const [tab, setTab] = useState('home');
       {/* Add Media Link Modal */}
       {mediaModal && (
         <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={() => setMediaModal(false)}>
-          <div style={{ width:'100%', maxWidth:420, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
-            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+          <div style={{ width:'100%', maxWidth:420, maxHeight:'88vh', background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, display:'flex', flexDirection:'column', overflow:'hidden' }} onClick={e => e.stopPropagation()}>
+            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}>Add Video / Demo Link</div>
               <button onClick={() => setMediaModal(false)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
-            <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
+            <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14, overflowY:'auto' }}>
               <div style={{ fontSize:12, color:'rgba(107, 58, 31, 0.7)', lineHeight:1.5 }}>
                 {isArtist
                   ? 'Paste a YouTube, Instagram Reel, SoundCloud, or Spotify link to your best work.'
@@ -6219,15 +6236,15 @@ const [tab, setTab] = useState('home');
       {/* Payment Request Modal */}
       {payReqModal && (
         <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={() => setPayReqModal(null)}>
-          <div style={{ width:'100%', maxWidth:420, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font }} onClick={e => e.stopPropagation()}>
-            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+          <div style={{ width:'100%', maxWidth:420, maxHeight:'88vh', background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, display:'flex', flexDirection:'column', overflow:'hidden' }} onClick={e => e.stopPropagation()}>
+            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
               <div>
                 <div style={{ fontSize:16, fontWeight:800, color:ink }}>Request Payment</div>
                 <div style={{ fontSize:11.5, color:'rgba(107, 58, 31, 0.7)', marginTop:1 }}>{payReqModal.order?.clientName} · ₹{payReqModal.pendingAmt?.toLocaleString('en-IN')} pending</div>
               </div>
               <button onClick={() => setPayReqModal(null)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
-            <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14 }}>
+            <div style={{ padding:'18px 22px 22px', display:'flex', flexDirection:'column', gap:14, overflowY:'auto' }}>
               <div>
                 <label style={{ display:'block', fontSize:11, fontWeight:700, color:'#6B3A1F', marginBottom:4 }}>Your UPI ID</label>
                 <input
@@ -6326,12 +6343,12 @@ const [tab, setTab] = useState('home');
       {/* Inventory Add Modal */}
       {invModal && (
         <div style={{ position:'fixed', inset:0, zIndex:500, background:'rgba(28,9,0,0.55)', display:'flex', alignItems:'center', justifyContent:'center', padding:16 }} onClick={() => setInvModal(false)}>
-          <div style={{ width:'100%', maxWidth:440, background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, overflow:'hidden' }} onClick={e => e.stopPropagation()}>
-            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+          <div style={{ width:'100%', maxWidth:440, maxHeight:'88vh', background:cream, borderRadius:20, boxShadow:'0 24px 60px rgba(0,0,0,0.22)', fontFamily:font, display:'flex', flexDirection:'column', overflow:'hidden' }} onClick={e => e.stopPropagation()}>
+            <div style={{ padding:'18px 22px 14px', borderBottom:'1px solid rgba(196,122,46,0.1)', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
               <div style={{ fontSize:16, fontWeight:800, color:ink }}><span style={{ marginRight:6 }}>{typeConfig.invEmoji}</span>Add {typeConfig.invLabel} Item</div>
               <button onClick={() => setInvModal(false)} className="tap-target" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(196,122,46,0.1)', border:'none', cursor:'pointer', fontSize:16, color:'rgba(107, 58, 31, 0.7)' }}>×</button>
             </div>
-            <div style={{ padding:'16px 22px 20px', display:'flex', flexDirection:'column', gap:12 }}>
+            <div style={{ padding:'16px 22px 20px', display:'flex', flexDirection:'column', gap:12, overflowY:'auto' }}>
               {(() => {
                 const inp2 = { width:'100%', padding:'9px 12px', borderRadius:9, border:'1.5px solid rgba(196,122,46,0.25)', fontFamily:font, fontSize:13.5, color:ink, outline:'none', background:'#FFFCF5', boxSizing:'border-box' };
                 const lbl2 = { display:'block', fontSize:11.5, fontWeight:700, color:'#6B3A1F', marginBottom:4 };

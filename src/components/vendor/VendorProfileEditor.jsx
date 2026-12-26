@@ -508,7 +508,17 @@ export default function VendorProfileEditor({ section, showToast }) {
   }
 
   return (
-    <>
+    <div className="vendor-profile-editor">
+      {/* Nearly every field here is Tailwind's text-sm (14px) — fine on desktop,
+          but iOS Safari auto-zooms the whole page when focusing any input under
+          16px. This forces a safe minimum on phones only, without rewriting the
+          dozens of text-sm inputs/selects/textareas below one by one. */}
+      <style>{`
+        @media (max-width: 767px) {
+          .vendor-profile-editor input, .vendor-profile-editor textarea, .vendor-profile-editor select { font-size: 16px !important; }
+        }
+      `}</style>
+
       {/* ── About Tab ── */}
       {section === "about" && (
         <div className="bg-white rounded-2xl shadow-lg p-8">
@@ -1240,7 +1250,7 @@ export default function VendorProfileEditor({ section, showToast }) {
             {gigForm.packages.map((pkg, pi) => (
               <div key={pi} className="border border-gray-200 rounded-2xl p-5 relative">
                 {gigForm.packages.length > 1 && (
-                  <button type="button" onClick={() => removeRow("packages", pi)} className="absolute top-3 right-3 text-gray-400 hover:text-red-500">×</button>
+                  <button type="button" onClick={() => removeRow("packages", pi)} className="absolute top-3 right-3 p-1 text-gray-400 hover:text-red-500 tap-target">×</button>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
                   <div>
@@ -1295,7 +1305,7 @@ export default function VendorProfileEditor({ section, showToast }) {
                       <input value={it} onChange={e => setPkgItem(pi, ii, e.target.value)}
                         placeholder="e.g. Sound system included" className="flex-1 px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
                       {pkg.items.length > 1 && (
-                        <button type="button" onClick={() => removePkgItem(pi, ii)} className="px-2 text-gray-400 hover:text-red-500">×</button>
+                        <button type="button" onClick={() => removePkgItem(pi, ii)} className="px-2 py-2 text-gray-400 hover:text-red-500 tap-target">×</button>
                       )}
                     </div>
                   ))}
@@ -1330,7 +1340,7 @@ export default function VendorProfileEditor({ section, showToast }) {
                       <input value={a} onChange={e => setPkgAddOn(pi, ii, e.target.value)}
                         placeholder="e.g. Extra hour of performance — ₹3,000" className="flex-1 px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
                       {pkg.addOns.length > 1 && (
-                        <button type="button" onClick={() => removePkgAddOn(pi, ii)} className="px-2 text-gray-400 hover:text-red-500">×</button>
+                        <button type="button" onClick={() => removePkgAddOn(pi, ii)} className="px-2 py-2 text-gray-400 hover:text-red-500 tap-target">×</button>
                       )}
                     </div>
                   ))}
@@ -1452,7 +1462,7 @@ export default function VendorProfileEditor({ section, showToast }) {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
 

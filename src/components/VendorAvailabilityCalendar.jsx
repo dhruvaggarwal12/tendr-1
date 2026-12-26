@@ -167,20 +167,23 @@ export default function VendorAvailabilityCalendar({ vendorId, isVendorView = fa
               }}
             >
               <div style={{ fontSize: 11, fontWeight: isToday ? 800 : 500, color: "#2C1A0E", marginBottom: 3 }}>{d}</div>
-              <div style={{ display: "flex", justifyContent: "center", gap: 2 }}>
+              <div style={{ display: "flex", justifyContent: "center", gap: 4 }}>
                 {[["slot1", s1, "#C47A2E"], ["slot2", s2, "#2C1A0E"]].map(([slotKey, status, _ring]) => (
                   <div
                     key={slotKey}
+                    role={isVendorView && !past ? "button" : undefined}
+                    aria-label={isVendorView && !past ? `${SLOT_LABELS[slotKey]} on ${ds}, currently ${status}` : undefined}
                     title={SLOT_LABELS[slotKey] + " — " + (status === "available" ? "Available" : status === "booked" ? "Booked" : "Past")}
                     onClick={(e) => { e.stopPropagation(); toggleSlot(ds, slotKey, e); }}
+                    className={isVendorView && !past ? "tap-target" : undefined}
                     style={{
-                      width: 8, height: 8, borderRadius: "50%",
+                      width: 16, height: 16, borderRadius: "50%",
                       background: slotColor(status),
                       cursor: isVendorView && !past ? "pointer" : "default",
                       transition: "transform 0.12s",
                       flexShrink: 0,
                     }}
-                    onMouseEnter={e => { if (isVendorView && !past) e.currentTarget.style.transform = "scale(1.4)"; }}
+                    onMouseEnter={e => { if (isVendorView && !past) e.currentTarget.style.transform = "scale(1.25)"; }}
                     onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
                   />
                 ))}
