@@ -1,14 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
 import HamburgerNav from '../../components/HamburgerNav';
 import SEO from '../../components/SEO';
 import BasicSpeedDial from '../../components/BasicSpeedDial';
-import AuthModal from '../../components/AuthModal';
 import { PERFORMER_TYPES } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
-import { setFinalisedVendor } from '../../redux/listingFiltersSlice';
-import { addSelectedVendor } from '../../redux/eventPlanningSlice';
 import { SERVICED_CITIES } from '../../data/indianCities';
 
 const font = "'Outfit', sans-serif";
@@ -33,13 +29,20 @@ const PERFORMER_INFO = {
 // Show an honest "photo coming soon" panel instead of a stock image standing
 // in for a real artist — a mismatched stock photo reads as less trustworthy
 // for a booking decision, not more.
-function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProfile }) {
+function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
   const [imgError, setImgError] = useState(false);
   const photoUrl = vendor?.portfolioPhotos?.[0] || vendor?.image || null;
   const showPhoto = photoUrl && !imgError;
   const rating = vendor?.rating ? Number(vendor.rating).toFixed(1) : null;
   const isHero = variant === 'hero';
   const muted = '#8B6545'; // darker than the old rgba(107,58,31,0.7) — same family, better contrast
+
+  // Starting price = cheapest package that actually has a committed price, not the
+  // vendor's flat `price` field (often unset even when packages are priced) and not
+  // a quoteOnly package (those are meant to show as "Price on request").
+  const startingPrice = (vendor?.packages || [])
+    .filter(p => !p.quoteOnly && p.price > 0)
+    .reduce((min, p) => (min === null || p.price < min ? p.price : min), null);
 
   return (
     <div style={{
@@ -49,10 +52,20 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
       boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
       overflow: 'hidden',
       height: '100%',
+      minHeight: isHero ? undefined : 230,
       display: 'flex',
-      flexDirection: 'column',
+      // Grid (desktop) cards run photo and info side by side instead of
+      // stacked — makes room for a wider card than the old single-column
+      // layout, and keeps the photo from eating most of the vertical space.
+      flexDirection: isHero ? 'column' : 'row',
     }}>
-      <div style={{ position: 'relative', width: '100%', aspectRatio: isHero ? '4/5' : '1/1', maxHeight: isHero ? '44vh' : 'none', overflow: 'hidden', background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)` }}>
+      <div style={{
+        position: 'relative', overflow: 'hidden', flexShrink: 0,
+        background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)`,
+        ...(isHero
+          ? { width: '100%', aspectRatio: '4/5', maxHeight: '44vh' }
+          : { width: '42%' }),
+      }}>
         {showPhoto ? (
           <img
             src={photoUrl}
@@ -84,7 +97,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
         </div>
       </div>
 
-      <div style={{ padding: isHero ? '10px 16px 14px' : '10px 14px 12px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+      <div style={{ padding: isHero ? '10px 16px 14px' : '14px 16px', display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: isHero ? 'clamp(1.05rem,3.4vw,1.4rem)' : 16, fontWeight: 300, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: 2 }}>
           {vendor?.name || 'Artist'}
         </div>
@@ -110,7 +123,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
             </span>
           )}
           <span style={{ fontSize: 11, fontWeight: 700, color: gold, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: '4px 9px' }}>
-            {vendor?.price > 0 ? `From ₹${Number(vendor.price).toLocaleString('en-IN')}` : 'Price on request'}
+            {startingPrice ? `From ₹${Number(startingPrice).toLocaleString('en-IN')}` : 'Price on request'}
           </span>
         </div>
 
@@ -122,16 +135,10 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 'auto' }}>
           <button
-            onClick={onBook}
-            style={{ width: '100%', padding: '9px', borderRadius: 13, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: 13, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em' }}
-          >
-            🎤 Book Artist
-          </button>
-          <button
             onClick={onProfile}
-            style={{ width: '100%', padding: '9px 16px', borderRadius: 13, border: `1.5px solid rgba(196,122,46,0.25)`, background: '#fff', color: '#9A5A1E', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: font, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+            style={{ width: '100%', padding: '9px', borderRadius: 13, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: 13, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
           >
-            Profile <span aria-hidden="true">→</span>
+            View Profile <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -142,8 +149,6 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProf
 export default function ArtistListingsPage() {
   const { serviceType } = useParams();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const token = useSelector(s => s.auth?.token);
 
   const activeType = PERFORMER_TYPES.find(p => p.type.toLowerCase() === serviceType?.toLowerCase()) || PERFORMER_TYPES[0];
   const info = PERFORMER_INFO[activeType.type] || { color: gold, bg: '#FFFCF5', label: activeType.label };
@@ -172,25 +177,6 @@ export default function ArtistListingsPage() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-
-  // Artist booking state
-  const [showBookModal, setShowBookModal] = useState(false);
-  const [showTCModal, setShowTCModal] = useState(false);
-  const [tcChecked, setTCChecked] = useState(false);
-
-  // Login gate — same resume-after-login pattern as VendorDetails.jsx, so
-  // logging in from here reopens the book modal instead of losing the
-  // vendor the visitor was swiping through.
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const pendingActionRef = useRef(null);
-  const requireAuth = (action) => { pendingActionRef.current = action; setAuthModalOpen(true); };
-  useEffect(() => {
-    if (token && pendingActionRef.current) {
-      const fn = pendingActionRef.current;
-      pendingActionRef.current = null;
-      fn();
-    }
-  }, [token]);
 
   // Touch swipe
   const touchStartX = useRef(null);
@@ -251,29 +237,6 @@ export default function ArtistListingsPage() {
   }, [go, goDesktop, isDesktop]);
 
   const vendor = vendors[currentIdx] || null;
-
-  const openBookModal = () => {
-    if (!token) { requireAuth(openBookModal); return; }
-    setTCChecked(false);
-    setShowBookModal(true);
-  };
-
-  // Grid cards (desktop) aren't tied to currentIdx the way the carousel's
-  // hero card is, so selecting one to book first moves currentIdx to match —
-  // the booking/T&C modals both read `vendor` off currentIdx already.
-  const bookVendor = (v) => {
-    const idx = vendors.findIndex(x => x._id === v._id);
-    if (idx >= 0) setCurrentIdx(idx);
-    openBookModal();
-  };
-
-  const confirmBooking = () => {
-    if (!vendor) return;
-    dispatch(setFinalisedVendor(vendor));
-    dispatch(addSelectedVendor(vendor.serviceType));
-    setShowTCModal(false);
-    navigate('/booking/review');
-  };
 
   // visible tabs: all 6 types, scroll on mobile
   const visibleTabs = PERFORMER_TYPES;
@@ -411,7 +374,7 @@ export default function ArtistListingsPage() {
             <div
               key={desktopPage}
               style={{
-                flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(236px, 340px))', gap: 20, justifyContent: 'center',
+                flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 480px))', gap: 20, justifyContent: 'center',
                 opacity: desktopAnimDir ? 0 : 1,
                 transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
                 transition: 'opacity 0.22s ease, transform 0.22s ease',
@@ -424,7 +387,6 @@ export default function ArtistListingsPage() {
                   activeType={activeType}
                   info={info}
                   variant="grid"
-                  onBook={() => bookVendor(v)}
                   onProfile={() => window.open(`/vendor/${v._id}`, '_blank', 'noopener')}
                 />
               ))}
@@ -476,7 +438,6 @@ export default function ArtistListingsPage() {
                 activeType={activeType}
                 info={info}
                 variant="hero"
-                onBook={openBookModal}
                 onProfile={() => window.open(`/vendor/${vendor._id}`, '_blank', 'noopener')}
               />
             </div>
@@ -540,111 +501,6 @@ export default function ArtistListingsPage() {
         )}
 
       </div>
-
-      {/* ── Book Artist modal: Chat or Book Directly ── */}
-      {showBookModal && vendor && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 2000, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
-          onClick={() => setShowBookModal(false)}>
-          <div style={{ background: '#fff', borderRadius: 24, padding: '30px 26px', maxWidth: 420, width: '100%', boxShadow: '0 24px 80px rgba(0,0,0,0.28)', fontFamily: font }}
-            onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 22 }}>
-              <div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: info.color, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>Book Artist</div>
-                <div style={{ fontSize: 19, fontWeight: 800, color: '#2C1A0E', lineHeight: 1.2 }}>{vendor.name}</div>
-                <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)', marginTop: 3 }}>
-                  {activeType.label}{vendor.location && <> · based in <strong style={{ color: '#2C1A0E' }}>{vendor.location}</strong></>} · How would you like to proceed?
-                </div>
-              </div>
-              <button className="tap-target" onClick={() => setShowBookModal(false)} style={{ background: 'rgba(196,122,46,0.08)', border: 'none', cursor: 'pointer', borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, color: 'rgba(107, 58, 31, 0.7)', flexShrink: 0 }}>✕</button>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <button
-                onClick={() => { setShowBookModal(false); navigate(`/vendor/${vendor._id}`); }}
-                style={{ padding: '18px 20px', borderRadius: 16, border: '2px solid rgba(196,122,46,0.2)', background: '#FDFAF5', cursor: 'pointer', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 14, transition: 'all 0.15s' }}
-                onMouseEnter={e => { e.currentTarget.style.border = `2px solid ${gold}`; e.currentTarget.style.background = 'rgba(196,122,46,0.04)'; }}
-                onMouseLeave={e => { e.currentTarget.style.border = '2px solid rgba(196,122,46,0.2)'; e.currentTarget.style.background = '#FDFAF5'; }}>
-                <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(196,122,46,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>💬</div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E', marginBottom: 3 }}>Chat with Artist</div>
-                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', lineHeight: 1.4 }}>Discuss details, availability and pricing. Finalize and pay after approval.</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-
-              <button
-                onClick={() => { setShowBookModal(false); setTCChecked(false); setShowTCModal(true); }}
-                style={{ padding: '18px 20px', borderRadius: 16, border: '2px solid rgba(196,122,46,0.2)', background: `linear-gradient(135deg, ${info.bg}, rgba(204,171,74,0.04))`, cursor: 'pointer', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 14, transition: 'all 0.15s' }}
-                onMouseEnter={e => e.currentTarget.style.border = `2px solid ${gold}`}
-                onMouseLeave={e => e.currentTarget.style.border = '2px solid rgba(196,122,46,0.2)'}>
-                <div style={{ width: 42, height: 42, borderRadius: 12, background: `linear-gradient(135deg,${info.color},${info.color}88)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>⚡</div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E', marginBottom: 3 }}>Book Directly</div>
-                  <div style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)', lineHeight: 1.4 }}>Add to your booking and proceed to payment. Confirmed within hours.</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-
-            <p style={{ fontSize: 11.5, color: '#B8956A', textAlign: 'center', margin: '18px 0 0', lineHeight: 1.4 }}>
-              Both options handled by Tendr. Payment collected after final confirmation.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* ── T&C modal ── */}
-      {showTCModal && vendor && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 2001, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
-          onClick={() => setShowTCModal(false)}>
-          <div style={{ background: '#fff', borderRadius: 24, padding: '30px 26px', maxWidth: 440, width: '100%', boxShadow: '0 24px 80px rgba(0,0,0,0.28)', fontFamily: font }}
-            onClick={e => e.stopPropagation()}>
-            <div style={{ textAlign: 'center', marginBottom: 22 }}>
-              <div style={{ fontSize: 36, marginBottom: 10 }}>📋</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: '#2C1A0E', marginBottom: 5 }}>Artist Booking Terms</div>
-              <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>Please review before proceeding</div>
-            </div>
-
-            <div style={{ background: '#FDFAF5', borderRadius: 14, padding: '16px 18px', marginBottom: 18, fontSize: 12.5, color: '#6B3A1F', lineHeight: 1.6 }}>
-              {[
-                'By booking, you are requesting this artist through Tendr\'s platform.',
-                'Final pricing and availability will be confirmed by our team within 2–4 hours.',
-                'Payment is due before the event date. You will be guided to complete payment via the Review & Pay page.',
-                'Cancellation must be made at least 48 hours before the event for a full refund.',
-                'Tendr acts as a facilitator — we ensure quality and timely communication between you and the artist.',
-              ].map((t, i, arr) => (
-                <div key={i} style={{ display: 'flex', gap: 10, marginBottom: i < arr.length - 1 ? 10 : 0 }}>
-                  <span style={{ color: gold, fontWeight: 700, flexShrink: 0 }}>·</span>
-                  <span>{t}</span>
-                </div>
-              ))}
-            </div>
-
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 20, cursor: 'pointer' }}>
-              <input type="checkbox" checked={tcChecked} onChange={e => setTCChecked(e.target.checked)}
-                style={{ width: 17, height: 17, accentColor: gold, marginTop: 2, flexShrink: 0, cursor: 'pointer' }} />
-              <span style={{ fontSize: 12.5, color: '#6B3A1F', lineHeight: 1.45 }}>
-                I have read and agree to the artist booking terms and conditions.
-              </span>
-            </label>
-
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button onClick={() => setShowTCModal(false)}
-                style={{ flex: 1, padding: '12px', borderRadius: 12, border: '1.5px solid rgba(196,122,46,0.25)', background: '#fff', color: 'rgba(107, 58, 31, 0.7)', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
-                Back
-              </button>
-              <button
-                disabled={!tcChecked}
-                onClick={confirmBooking}
-                style={{ flex: 2, padding: '12px', borderRadius: 12, border: 'none', background: tcChecked ? `linear-gradient(135deg,${gold},#CCAB4A)` : 'rgba(196,122,46,0.2)', color: tcChecked ? '#fff' : 'rgba(196,122,46,0.5)', fontSize: 13.5, fontWeight: 800, cursor: tcChecked ? 'pointer' : 'default', fontFamily: font, boxShadow: tcChecked ? '0 4px 16px rgba(196,122,46,0.4)' : 'none', transition: 'all 0.2s' }}>
-                Confirm &amp; Proceed to Pay →
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
     </>
   );
 }
