@@ -5714,7 +5714,11 @@ const [tab, setTab] = useState('home');
             const confirmedGigs = outsideOrders.filter(o => ['Confirmed','Completed'].includes(o.status)).length + bookings.filter(b => ['Confirmed','Completed'].includes(b.status)).length;
             const convRate = totalGigs > 0 ? Math.round((confirmedGigs / totalGigs) * 100) : 0;
             const totalRevenue = outsideOrders.reduce((s,o) => s+(o.amount||0), 0) + bookings.reduce((s,b) => s+(b.amount||0), 0);
-            const totalCollected = outsideOrders.reduce((s,o) => s+(o.paidAmount||0), 0) + bookings.filter(b=>['Confirmed','Completed'].includes(b.status)).reduce((s,b)=>s+(b.amount||0),0);
+            // Tendr bookings often only have a partial (e.g. 40% advance) payment on
+            // file — use paidAmount, not the gross booking amount, same as the Money
+            // tab's tendrCollected above, or a Confirmed booking with nothing paid
+            // yet reads as 100% collected.
+            const totalCollected = outsideOrders.reduce((s,o) => s+(o.paidAmount||0), 0) + bookings.reduce((s,b)=>s+(b.paidAmount||0),0);
             const collectionRate = totalRevenue > 0 ? Math.round((totalCollected / totalRevenue) * 100) : 0;
             const avgDeal = confirmedGigs > 0 ? Math.round(totalRevenue / confirmedGigs) : 0;
             // Top event types
