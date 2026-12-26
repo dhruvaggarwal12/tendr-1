@@ -222,14 +222,33 @@ export default function ArtistListingsPage() {
     }, 200);
   }, [vendors.length]);
 
+  // Desktop: 2 artists per page with arrow navigation, instead of showing
+  // every vendor in one long grid — easier to compare a pair at a time.
+  const DESKTOP_PAGE_SIZE = 2;
+  const [desktopPage, setDesktopPage] = useState(0);
+  const [desktopAnimDir, setDesktopAnimDir] = useState(null);
+  const totalDesktopPages = Math.max(1, Math.ceil(vendors.length / DESKTOP_PAGE_SIZE));
+  useEffect(() => { setDesktopPage(0); }, [activeType.type, cityFilter]);
+
+  const goDesktop = useCallback((dir) => {
+    setDesktopAnimDir(dir);
+    setTimeout(() => {
+      setDesktopPage(p => dir === 'next'
+        ? Math.min(p + 1, totalDesktopPages - 1)
+        : Math.max(p - 1, 0)
+      );
+      setDesktopAnimDir(null);
+    }, 220);
+  }, [totalDesktopPages]);
+
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'ArrowLeft') go('prev');
-      if (e.key === 'ArrowRight') go('next');
+      if (e.key === 'ArrowLeft') isDesktop ? goDesktop('prev') : go('prev');
+      if (e.key === 'ArrowRight') isDesktop ? goDesktop('next') : go('next');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [go]);
+  }, [go, goDesktop, isDesktop]);
 
   const vendor = vendors[currentIdx] || null;
 
@@ -267,13 +286,12 @@ export default function ArtistListingsPage() {
         path={`/artists/${activeType.type}`}
       />
       <BasicSpeedDial />
-      <HamburgerNav title="Artists" />
+      <HamburgerNav />
 
       <div style={{ minHeight: '100vh', background: bg, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
 
-        {/* Compact hero/context line — the bare "Artists" title (from HamburgerNav,
-            shared across pages) needed a line of its own explaining what this page
-            actually is, before the filter controls start. */}
+        {/* Compact hero/context line explaining what this page actually is,
+            before the filter controls start. */}
         <div style={{ textAlign: 'center', padding: '18px 24px 14px', borderBottom: '1px solid rgba(196,122,46,0.1)' }}>
           <div style={{ fontSize: 'clamp(1.2rem,3vw,1.6rem)', fontWeight: 300, fontFamily: serif, fontStyle: 'italic', color: '#1C0900' }}>
             Live Artists &amp; Performers
@@ -373,18 +391,60 @@ export default function ArtistListingsPage() {
             </button>
           </div>
         ) : isDesktop ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(236px, 1fr))', gap: 20, padding: '16px 24px 100px', maxWidth: 1280, margin: '0 auto' }}>
-            {vendors.map(v => (
-              <ArtistCard
-                key={v._id}
-                vendor={v}
-                activeType={activeType}
-                info={info}
-                variant="grid"
-                onBook={() => bookVendor(v)}
-                onProfile={() => window.open(`/vendor/${v._id}`, '_blank', 'noopener')}
-              />
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, padding: '16px 24px 100px', maxWidth: 1280, margin: '0 auto' }}>
+            <button
+              onClick={() => desktopPage > 0 && goDesktop('prev')}
+              aria-label="Previous artists"
+              disabled={desktopPage === 0}
+              style={{
+                flexShrink: 0, width: 44, height: 44, borderRadius: '50%', border: '1px solid rgba(196,122,46,0.25)',
+                background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: desktopPage === 0 ? 'default' : 'pointer', opacity: desktopPage === 0 ? 0.3 : 1,
+                transition: 'all 0.15s', boxShadow: '0 2px 10px rgba(28,9,0,0.06)',
+              }}
+              onMouseEnter={e => { if (desktopPage > 0) e.currentTarget.style.background = 'rgba(196,122,46,0.08)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#fff'; }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div
+              key={desktopPage}
+              style={{
+                flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(236px, 340px))', gap: 20, justifyContent: 'center',
+                opacity: desktopAnimDir ? 0 : 1,
+                transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
+                transition: 'opacity 0.22s ease, transform 0.22s ease',
+              }}
+            >
+              {vendors.slice(desktopPage * DESKTOP_PAGE_SIZE, desktopPage * DESKTOP_PAGE_SIZE + DESKTOP_PAGE_SIZE).map(v => (
+                <ArtistCard
+                  key={v._id}
+                  vendor={v}
+                  activeType={activeType}
+                  info={info}
+                  variant="grid"
+                  onBook={() => bookVendor(v)}
+                  onProfile={() => window.open(`/vendor/${v._id}`, '_blank', 'noopener')}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={() => desktopPage < totalDesktopPages - 1 && goDesktop('next')}
+              aria-label="Next artists"
+              disabled={desktopPage >= totalDesktopPages - 1}
+              style={{
+                flexShrink: 0, width: 44, height: 44, borderRadius: '50%', border: '1px solid rgba(196,122,46,0.25)',
+                background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: desktopPage >= totalDesktopPages - 1 ? 'default' : 'pointer', opacity: desktopPage >= totalDesktopPages - 1 ? 0.3 : 1,
+                transition: 'all 0.15s', boxShadow: '0 2px 10px rgba(28,9,0,0.06)',
+              }}
+              onMouseEnter={e => { if (desktopPage < totalDesktopPages - 1) e.currentTarget.style.background = 'rgba(196,122,46,0.08)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#fff'; }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         ) : (
           // Mobile: no side arrow buttons — they crowded the card edges and
@@ -423,6 +483,29 @@ export default function ArtistListingsPage() {
           </div>
         )}
 
+        {/* Page dots — desktop pagination only, when there's more than one page */}
+        {isDesktop && totalDesktopPages > 1 && !loading && (
+          <div style={{ textAlign: 'center', padding: '14px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {Array.from({ length: totalDesktopPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => { if (i === desktopPage) return; setDesktopAnimDir(i > desktopPage ? 'next' : 'prev'); setTimeout(() => { setDesktopPage(i); setDesktopAnimDir(null); }, 200); }}
+                  style={{
+                    width: i === desktopPage ? 20 : 8, height: 8, borderRadius: 100,
+                    background: i === desktopPage ? info.color : 'rgba(196,122,46,0.18)',
+                    border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.2s',
+                  }}
+                  aria-label={`Go to page ${i + 1}`}
+                />
+              ))}
+            </div>
+            <span style={{ fontSize: 12, color: '#8B6545', fontWeight: 600 }}>
+              Page {desktopPage + 1} of {totalDesktopPages}
+            </span>
+          </div>
+        )}
+
         {/* Counter + dots — carousel mode only; the grid shows every artist at once */}
         {!isDesktop && vendors.length > 0 && !loading && (
           <div style={{ textAlign: 'center', padding: '16px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
@@ -449,10 +532,10 @@ export default function ArtistListingsPage() {
           </div>
         )}
 
-        {/* Bottom hint — carousel mode only */}
-        {!isDesktop && vendors.length > 1 && !loading && (
+        {/* Bottom hint — only when there's more than one screen of artists to browse */}
+        {!loading && (isDesktop ? totalDesktopPages > 1 : vendors.length > 1) && (
           <p style={{ textAlign: 'center', fontSize: 11.5, color: 'rgba(155,116,80,0.85)', marginTop: 8, padding: '0 24px' }}>
-            Use arrow keys or swipe to browse
+            Use arrow keys {isDesktop ? '' : 'or swipe '}to browse
           </p>
         )}
 
