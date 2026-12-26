@@ -16,8 +16,6 @@ const serif = "'Cormorant Garamond', Georgia, serif";
 const gold = '#C47A2E';
 const bg = '#FDFAF5';
 
-const placeholderImg = 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80';
-
 // Every category now shares the same gold accent as the rest of the site
 // instead of a different color per type — only the label changes.
 const PERFORMER_INFO = {
@@ -28,6 +26,115 @@ const PERFORMER_INFO = {
   Musician:      { color: gold, bg: '#FFFCF5', label: 'Musician' },
   Emcee:         { color: gold, bg: '#FFFCF5', label: 'Emcee' },
 };
+
+// Shared artist card — the single hero card in the mobile swipe carousel and
+// each cell in the desktop grid render the exact same markup (just a size
+// variant), so the two layouts can never drift apart. No vendor photo yet?
+// Show an honest "photo coming soon" panel instead of a stock image standing
+// in for a real artist — a mismatched stock photo reads as less trustworthy
+// for a booking decision, not more.
+function ArtistCard({ vendor, activeType, info, variant = 'hero', onBook, onProfile }) {
+  const [imgError, setImgError] = useState(false);
+  const photoUrl = vendor?.portfolioPhotos?.[0] || vendor?.image || null;
+  const showPhoto = photoUrl && !imgError;
+  const rating = vendor?.rating ? Number(vendor.rating).toFixed(1) : null;
+  const isHero = variant === 'hero';
+  const muted = '#8B6545'; // darker than the old rgba(107,58,31,0.7) — same family, better contrast
+
+  return (
+    <div style={{
+      borderRadius: isHero ? 28 : 20,
+      background: '#fff',
+      border: `1.5px solid ${info.color}30`,
+      boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
+      overflow: 'hidden',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+    }}>
+      <div style={{ position: 'relative', width: '100%', aspectRatio: isHero ? '4/5' : '1/1', maxHeight: isHero ? '44vh' : 'none', overflow: 'hidden', background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)` }}>
+        {showPhoto ? (
+          <img
+            src={photoUrl}
+            alt={vendor?.name || activeType.label}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 6 }}>
+            <span style={{ fontSize: isHero ? 44 : 30, opacity: 0.55 }}>{activeType.emoji}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: info.color, opacity: 0.8 }}>Photo coming soon</span>
+          </div>
+        )}
+        <div style={{ position: 'absolute', top: 14, left: 14, background: info.color, borderRadius: 100, padding: '4px 12px', fontSize: 11, fontWeight: 700, color: '#fff', letterSpacing: '0.05em' }}>
+          {activeType.emoji} {activeType.label}
+        </div>
+        <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 6, flexDirection: 'column', alignItems: 'flex-end' }}>
+          {vendor?.isPhoneVerified && (
+            <span style={{ background: '#16a34a', borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>✓ Verified</span>
+          )}
+          {vendor?.isTopRated && (
+            <span style={{ background: `linear-gradient(135deg,${gold},#CCAB4A)`, borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>⭐ Top Rated</span>
+          )}
+        </div>
+      </div>
+
+      <div style={{ padding: isHero ? '10px 16px 14px' : '10px 14px 12px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <div style={{ fontSize: isHero ? 'clamp(1.05rem,3.4vw,1.4rem)' : 16, fontWeight: 300, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: 2 }}>
+          {vendor?.name || 'Artist'}
+        </div>
+        {vendor?.location && (
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 4, fontSize: 11.5, fontWeight: 600, color: muted }}>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Based in {vendor.location}
+          </div>
+        )}
+        {vendor?.tagline && (
+          <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vendor.tagline}</div>
+        )}
+
+        <div style={{ display: 'flex', gap: 14, marginBottom: 10, flexWrap: 'wrap' }}>
+          {rating && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ color: '#F59E0B', fontSize: 14 }}>★</span>
+              <span style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E' }}>{rating}</span>
+              {vendor.reviewCount > 0 && <span style={{ fontSize: 12, color: muted }}>({vendor.reviewCount})</span>}
+            </div>
+          )}
+          {vendor?.totalEventsCompleted > 0 && (
+            <div style={{ fontSize: 12.5, color: muted }}>🎪 {vendor.totalEventsCompleted} events done</div>
+          )}
+          {vendor?.price > 0 ? (
+            <div style={{ fontSize: 13, fontWeight: 700, color: gold }}>From ₹{Number(vendor.price).toLocaleString('en-IN')}</div>
+          ) : (
+            <div style={{ fontSize: 13, fontWeight: 700, color: muted }}>Price on request</div>
+          )}
+        </div>
+
+        {isHero && vendor?.description && !vendor?.tagline && (
+          <p style={{ fontSize: 12, color: '#6B3A1F', lineHeight: 1.45, margin: '0 0 10px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+            {vendor.description}
+          </p>
+        )}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 'auto' }}>
+          <button
+            onClick={onBook}
+            style={{ width: '100%', padding: '9px', borderRadius: 13, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: 13, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em' }}
+          >
+            🎤 Book Artist
+          </button>
+          <button
+            onClick={onProfile}
+            style={{ width: '100%', padding: '9px 16px', borderRadius: 13, border: `1.5px solid rgba(196,122,46,0.25)`, background: '#fff', color: '#9A5A1E', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: font, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+          >
+            Profile <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ArtistListingsPage() {
   const { serviceType } = useParams();
@@ -52,6 +159,16 @@ export default function ArtistListingsPage() {
     try { return localStorage.getItem('tendr_artist_city_filter') || ''; } catch { return ''; }
   });
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
+
+  // Desktop gets a multi-card grid (comparing artists side by side is the
+  // point of a listing page); mobile keeps the single-card swipe carousel,
+  // where one focused card at a time is the better fit for the screen.
+  const [isDesktop, setIsDesktop] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 860);
+  useEffect(() => {
+    const onResize = () => setIsDesktop(window.innerWidth >= 860);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Artist booking state
   const [showBookModal, setShowBookModal] = useState(false);
@@ -112,13 +229,20 @@ export default function ArtistListingsPage() {
   }, [go]);
 
   const vendor = vendors[currentIdx] || null;
-  const photo = vendor?.portfolioPhotos?.[0] || vendor?.image || placeholderImg;
-  const rating = vendor?.rating ? Number(vendor.rating).toFixed(1) : null;
 
   const openBookModal = () => {
     if (!token) { requireAuth(openBookModal); return; }
     setTCChecked(false);
     setShowBookModal(true);
+  };
+
+  // Grid cards (desktop) aren't tied to currentIdx the way the carousel's
+  // hero card is, so selecting one to book first moves currentIdx to match —
+  // the booking/T&C modals both read `vendor` off currentIdx already.
+  const bookVendor = (v) => {
+    const idx = vendors.findIndex(x => x._id === v._id);
+    if (idx >= 0) setCurrentIdx(idx);
+    openBookModal();
   };
 
   const confirmBooking = () => {
@@ -144,11 +268,12 @@ export default function ArtistListingsPage() {
 
       <div style={{ minHeight: '100vh', background: bg, fontFamily: font, paddingBottom: 80 }}>
 
-        {/* Category tab strip */}
+        {/* Filter bar — category pills, city filter and result count all in one
+            compact sticky row instead of two separate header blocks. */}
         <div style={{ background: '#fff', borderBottom: '1px solid rgba(196,122,46,0.12)', position: 'sticky', top: 0, zIndex: 50 }}>
-          <div style={{ display: 'flex', gap: 6, padding: '7px 16px', overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 10, padding: '7px 16px', alignItems: 'center' }}>
             <style>{`._cat-scroll::-webkit-scrollbar{display:none}`}</style>
-            <div className="_cat-scroll" style={{ display: 'flex', gap: 6, overflowX: 'auto', scrollbarWidth: 'none', flex: 1 }}>
+            <div className="_cat-scroll" style={{ display: 'flex', gap: 6, overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none', flex: 1, minWidth: 0 }}>
               {visibleTabs.map(p => {
                 const isActive = p.type === activeType.type;
                 const pinf = PERFORMER_INFO[p.type] || { color: gold, bg: '#fff' };
@@ -176,52 +301,54 @@ export default function ArtistListingsPage() {
                 );
               })}
             </div>
-          </div>
-        </div>
 
-        {/* Header */}
-        <div style={{ textAlign: 'center', padding: '7px 24px 4px' }}>
-          {/* City filter — defaults to every city; without it, customers couldn't tell an
-              artist actually serves their area until after booking. */}
-          <div style={{ position: 'relative', display: 'inline-block' }}>
-            <button
-              onClick={() => setCityDropdownOpen(o => !o)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 11px', borderRadius: 100, border: `1.5px solid ${cityFilter ? info.color : 'rgba(196,122,46,0.25)'}`, background: cityFilter ? info.bg : '#fff', color: cityFilter ? info.color : '#6B3A1F', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: font }}
-            >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              {cityFilter || 'All cities'}
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" style={{ transform: cityDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            {cityDropdownOpen && (
-              <>
-                <div onClick={() => setCityDropdownOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 60 }} />
-                <div style={{ position: 'absolute', top: '110%', left: '50%', transform: 'translateX(-50%)', zIndex: 61, background: '#fff', borderRadius: 14, border: '1px solid rgba(196,122,46,0.15)', boxShadow: '0 12px 32px rgba(28,14,4,0.16)', padding: 6, minWidth: 180 }}>
-                  <button onClick={() => setCity('')}
-                    style={{ display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', borderRadius: 8, border: 'none', background: !cityFilter ? 'rgba(196,122,46,0.08)' : 'transparent', color: !cityFilter ? gold : '#2C1A0E', fontSize: 13, fontWeight: !cityFilter ? 700 : 500, cursor: 'pointer', fontFamily: font }}>
-                    All cities
-                  </button>
-                  {SERVICED_CITIES.map(c => (
-                    <button key={c} onClick={() => setCity(c)}
-                      style={{ display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', borderRadius: 8, border: 'none', background: cityFilter === c ? 'rgba(196,122,46,0.08)' : 'transparent', color: cityFilter === c ? gold : '#2C1A0E', fontSize: 13, fontWeight: cityFilter === c ? 700 : 500, cursor: 'pointer', fontFamily: font }}>
-                      {c}
+            {/* City filter — defaults to every city; without it, customers couldn't tell an
+                artist actually serves their area until after booking. */}
+            <div style={{ position: 'relative', display: 'inline-block', flexShrink: 0 }}>
+              <button
+                onClick={() => setCityDropdownOpen(o => !o)}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 11px', borderRadius: 100, border: `1.5px solid ${cityFilter ? info.color : 'rgba(196,122,46,0.25)'}`, background: cityFilter ? info.bg : '#fff', color: cityFilter ? info.color : '#6B3A1F', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: font, whiteSpace: 'nowrap' }}
+              >
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {cityFilter || 'All cities'}
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" style={{ transform: cityDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              {cityDropdownOpen && (
+                <>
+                  <div onClick={() => setCityDropdownOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 60 }} />
+                  <div style={{ position: 'absolute', top: '110%', right: 0, zIndex: 61, background: '#fff', borderRadius: 14, border: '1px solid rgba(196,122,46,0.15)', boxShadow: '0 12px 32px rgba(28,14,4,0.16)', padding: 6, minWidth: 180 }}>
+                    <button onClick={() => setCity('')}
+                      style={{ display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', borderRadius: 8, border: 'none', background: !cityFilter ? 'rgba(196,122,46,0.08)' : 'transparent', color: !cityFilter ? gold : '#2C1A0E', fontSize: 13, fontWeight: !cityFilter ? 700 : 500, cursor: 'pointer', fontFamily: font }}>
+                      All cities
                     </button>
-                  ))}
-                </div>
-              </>
-            )}
+                    {SERVICED_CITIES.map(c => (
+                      <button key={c} onClick={() => setCity(c)}
+                        style={{ display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', borderRadius: 8, border: 'none', background: cityFilter === c ? 'rgba(196,122,46,0.08)' : 'transparent', color: cityFilter === c ? gold : '#2C1A0E', fontSize: 13, fontWeight: cityFilter === c ? 700 : 500, cursor: 'pointer', fontFamily: font }}>
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
+          {!loading && vendors.length > 0 && (
+            <div style={{ padding: '0 16px 7px', fontSize: 11.5, fontWeight: 600, color: '#8B6545' }}>
+              Showing {vendors.length} artist{vendors.length === 1 ? '' : 's'}
+            </div>
+          )}
         </div>
 
-        {/* Carousel area */}
+        {/* Listing area — single-card swipe carousel on mobile, multi-card grid on desktop */}
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '80px 24px' }}>
-            <div style={{ textAlign: 'center', color: 'rgba(107, 58, 31, 0.7)' }}>
+            <div style={{ textAlign: 'center', color: '#8B6545' }}>
               <div style={{ fontSize: 36, marginBottom: 12 }}>🎭</div>
               <div style={{ fontSize: 14, fontWeight: 600 }}>Finding artists…</div>
             </div>
           </div>
         ) : vendors.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '80px 24px', color: 'rgba(107, 58, 31, 0.7)' }}>
+          <div style={{ textAlign: 'center', padding: '80px 24px', color: '#8B6545' }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}>{activeType.emoji}</div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#2C1A0E', marginBottom: 8 }}>No {activeType.label}s listed yet</div>
             <div style={{ fontSize: 13, marginBottom: 24 }}>We're onboarding artists in your city. Check back soon!</div>
@@ -229,6 +356,20 @@ export default function ArtistListingsPage() {
               style={{ padding: '10px 24px', borderRadius: 12, background: `linear-gradient(135deg,${gold},#CCAB4A)`, color: '#fff', border: 'none', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: font }}>
               Browse Other Categories
             </button>
+          </div>
+        ) : isDesktop ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(236px, 1fr))', gap: 20, padding: '16px 24px 24px', maxWidth: 1280, margin: '0 auto' }}>
+            {vendors.map(v => (
+              <ArtistCard
+                key={v._id}
+                vendor={v}
+                activeType={activeType}
+                info={info}
+                variant="grid"
+                onBook={() => bookVendor(v)}
+                onProfile={() => window.open(`/vendor/${v._id}`, '_blank', 'noopener')}
+              />
+            ))}
           </div>
         ) : (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 12px 0', gap: 12, position: 'relative' }}>
@@ -266,103 +407,20 @@ export default function ArtistListingsPage() {
               }}
               style={{
                 flex: '1 1 0', maxWidth: 680, minWidth: 0,
-                borderRadius: 28,
-                background: '#fff',
-                border: `1.5px solid ${info.color}30`,
-                boxShadow: `0 8px 48px ${info.color}22`,
-                overflow: 'hidden',
                 opacity: animDir ? 0 : 1,
                 transform: animDir === 'next' ? 'translateX(-24px)' : animDir === 'prev' ? 'translateX(24px)' : 'translateX(0)',
                 transition: 'opacity 0.18s ease, transform 0.18s ease',
                 userSelect: 'none',
               }}
             >
-              {/* Photo — the hero; no text overlaid on top of it anymore, so
-                  the image itself gets the space and a taller, more
-                  portrait-friendly ratio instead of a thin 16:9 strip. */}
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', maxHeight: '44vh', overflow: 'hidden', background: '#1C0A04' }}>
-                <img
-                  src={photo}
-                  alt={vendor?.name || activeType.label}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
-                  onError={e => { e.currentTarget.src = placeholderImg; }}
-                />
-                {/* Service type badge */}
-                <div style={{ position: 'absolute', top: 14, left: 14, background: info.color, borderRadius: 100, padding: '4px 12px', fontSize: 11, fontWeight: 700, color: '#fff', letterSpacing: '0.05em' }}>
-                  {activeType.emoji} {activeType.label}
-                </div>
-                {/* Badges */}
-                <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 6, flexDirection: 'column', alignItems: 'flex-end' }}>
-                  {vendor?.isPhoneVerified && (
-                    <span style={{ background: '#16a34a', borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>✓ Verified</span>
-                  )}
-                  {vendor?.isTopRated && (
-                    <span style={{ background: 'linear-gradient(135deg,#C47A2E,#CCAB4A)', borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>⭐ Top Rated</span>
-                  )}
-                </div>
-              </div>
-
-              {/* Card body — name/location/tagline live here now, below the
-                  photo, instead of overlapping it. */}
-              <div style={{ padding: '10px 16px 14px' }}>
-                <div style={{ fontSize: 'clamp(1.05rem,3.4vw,1.4rem)', fontWeight: 300, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: 2 }}>
-                  {vendor?.name || 'Artist'}
-                </div>
-                {vendor?.location && (
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginBottom: 4, fontSize: 11.5, fontWeight: 600, color: 'rgba(107, 58, 31, 0.7)' }}>
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Based in {vendor.location}
-                  </div>
-                )}
-                {vendor?.tagline && (
-                  <div style={{ fontSize: 12, color: '#6B3A1F', marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vendor.tagline}</div>
-                )}
-
-                {/* Stats row */}
-                <div style={{ display: 'flex', gap: 14, marginBottom: 10, flexWrap: 'wrap' }}>
-                  {rating && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                      <span style={{ color: '#F59E0B', fontSize: 14 }}>★</span>
-                      <span style={{ fontSize: 14, fontWeight: 800, color: '#2C1A0E' }}>{rating}</span>
-                      {vendor.reviewCount > 0 && <span style={{ fontSize: 12, color: 'rgba(107, 58, 31, 0.7)' }}>({vendor.reviewCount})</span>}
-                    </div>
-                  )}
-                  {vendor?.totalEventsCompleted > 0 && (
-                    <div style={{ fontSize: 12.5, color: 'rgba(107, 58, 31, 0.7)' }}>
-                      🎪 {vendor.totalEventsCompleted} events done
-                    </div>
-                  )}
-                  {vendor?.price > 0 && (
-                    <div style={{ fontSize: 13, fontWeight: 700, color: gold }}>
-                      From ₹{Number(vendor.price).toLocaleString('en-IN')}
-                    </div>
-                  )}
-                </div>
-
-                {/* Description — hidden once a tagline already summarises the
-                    act, to save the vertical space this card is tight on. */}
-                {vendor?.description && !vendor?.tagline && (
-                  <p style={{ fontSize: 12, color: '#6B3A1F', lineHeight: 1.45, margin: '0 0 10px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                    {vendor.description}
-                  </p>
-                )}
-
-                {/* CTA buttons — full width, stacked, not side by side */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  <button
-                    onClick={openBookModal}
-                    style={{ width: '100%', padding: '9px', borderRadius: 13, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: 13, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em' }}
-                  >
-                    🎤 Book Artist
-                  </button>
-                  <button
-                    onClick={() => window.open(`/vendor/${vendor._id}`, '_blank', 'noopener')}
-                    style={{ width: '100%', padding: '9px 16px', borderRadius: 13, border: `1.5px solid rgba(196,122,46,0.25)`, background: '#fff', color: gold, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: font }}
-                  >
-                    Profile →
-                  </button>
-                </div>
-              </div>
+              <ArtistCard
+                vendor={vendor}
+                activeType={activeType}
+                info={info}
+                variant="hero"
+                onBook={openBookModal}
+                onProfile={() => window.open(`/vendor/${vendor._id}`, '_blank', 'noopener')}
+              />
             </div>
 
             {/* Right arrow */}
@@ -386,8 +444,8 @@ export default function ArtistListingsPage() {
           </div>
         )}
 
-        {/* Counter + dots */}
-        {vendors.length > 0 && !loading && (
+        {/* Counter + dots — carousel mode only; the grid shows every artist at once */}
+        {!isDesktop && vendors.length > 0 && !loading && (
           <div style={{ textAlign: 'center', padding: '16px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             {/* Dot indicators (up to 10) */}
             {vendors.length <= 20 && (
@@ -406,15 +464,15 @@ export default function ArtistListingsPage() {
                 ))}
               </div>
             )}
-            <span style={{ fontSize: 12, color: '#B8956A', fontWeight: 600 }}>
+            <span style={{ fontSize: 12, color: '#8B6545', fontWeight: 600 }}>
               {currentIdx + 1} of {vendors.length}
             </span>
           </div>
         )}
 
-        {/* Bottom hint */}
-        {vendors.length > 1 && !loading && (
-          <p style={{ textAlign: 'center', fontSize: 11.5, color: 'rgba(155,116,80,0.6)', marginTop: 8, padding: '0 24px' }}>
+        {/* Bottom hint — carousel mode only */}
+        {!isDesktop && vendors.length > 1 && !loading && (
+          <p style={{ textAlign: 'center', fontSize: 11.5, color: 'rgba(155,116,80,0.85)', marginTop: 8, padding: '0 24px' }}>
             Use arrow keys or swipe to browse
           </p>
         )}
