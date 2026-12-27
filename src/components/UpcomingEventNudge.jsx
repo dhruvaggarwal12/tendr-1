@@ -54,7 +54,7 @@ export default function UpcomingEventNudge() {
   if (!visible) return null;
 
   return (
-    <div style={{ position:'fixed', bottom:80, left:'50%', transform:'translateX(-50%)', zIndex:9000, width:'calc(100% - 32px)', maxWidth:300, fontFamily:font }}>
+    <div style={{ position:'fixed', bottom:24, left:16, zIndex:9000, width:'calc(100% - 32px)', maxWidth:300, fontFamily:font }}>
       <div style={{ background:'#fff', borderRadius:16, boxShadow:'0 10px 36px rgba(44,26,14,0.16)', border:'1.5px solid rgba(196,122,46,0.2)', overflow:'hidden' }}>
         {/* Gold top bar */}
         <div style={{ height:3, background:`linear-gradient(90deg,${gold},${goldLt})` }} />
