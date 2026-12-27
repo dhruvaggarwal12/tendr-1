@@ -274,8 +274,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
   const NAV_SECTIONS = [
     { label: "Vendors", items: [
       { label: "Book Vendors",       href: "/booking", activePaths: ["/booking", "/plan-event", "/listings", "/search", "/baat-karo"], onClickOverride: () => { close(); openBookVendors(); } },
+      { label: "Artists",            href: "/artists", activePaths: ["/artists"] },
       { label: "Plan an Occasion",   href: "/", onClickOverride: () => { close(); navigate("/?openOccasionFlow=1"); } },
-      { label: "Register as Vendor", href: "/vendor/register", onClickOverride: () => goToListYourService(navigate, { user, token }) },
+      { label: "List Your Service",  href: "/vendor/register", onClickOverride: () => goToListYourService(navigate, { user, token }) },
     ]},
     { label: "Our Products", items: [
       { label: "Gift Hampers",          href: "/gifting" },

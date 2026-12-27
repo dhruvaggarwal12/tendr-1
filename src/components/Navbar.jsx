@@ -11,7 +11,6 @@ import { useChatOverlay } from "../context/ChatContext";
 import { useTour } from "../context/TourContext";
 import { usePriceEstimator } from "../context/PriceEstimatorContext";
 import SearchOverlay from "./SearchOverlay";
-import ReferEarnPopup from "./ReferEarnPopup";
 import DeleteAccountModal from "./DeleteAccountModal";
 import tendrLogo from "../assets/logos/tendr-logo-secondary.png";
 import tendrIcon from "../assets/logos/tendr.png";
@@ -173,7 +172,6 @@ const Navbar = ({
     try { return !!localStorage.getItem("tendr_personal_token"); } catch { return false; }
   })();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
-  const [showReferPopup, setShowReferPopup] = useState(false);
   const [showDeleteAccount, setShowDeleteAccount] = useState(false);
   const profileMenuRef = useRef(null);
   const compareSelected = useSelector((s) => s.listingFilters.compareSelected || []);
@@ -335,8 +333,9 @@ const Navbar = ({
       ],
     },
     {
-      label: "Company",
+      label: "More",
       items: [
+        { label: "List Your Service",   onClick: () => goToListYourService(navigate, { user, token }) },
         { label: "Refer & Earn", onClick: () => {
             if (!user?._id) { navigate("/login", { state: { returnTo: "/dashboard#refer-earn" } }); return; }
             navigate("/dashboard");
@@ -461,13 +460,13 @@ const Navbar = ({
           <button
             data-tour="search-bar"
             onClick={() => setSearchOverlay(true)}
-            style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 16px 9px 13px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.22)", background: "rgba(196,122,46,0.04)", cursor: "pointer", fontFamily: font, marginRight: 18, flexShrink: 0, transition: "all 0.2s ease", minWidth: 210 }}
+            style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px 6px 10px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.22)", background: "rgba(196,122,46,0.04)", cursor: "pointer", fontFamily: font, marginRight: 18, flexShrink: 0, transition: "all 0.2s ease", minWidth: 150 }}
             onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.09)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.4)"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "rgba(196,122,46,0.04)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.22)"; }}
           >
-            <FaSearch size={12} style={{ color: "#C47A2E", flexShrink: 0 }} />
-            <span style={{ fontSize: 13, color: "#A07850", whiteSpace: "nowrap", flex: 1, letterSpacing: "0.01em" }}>Search vendors, services, occasions...</span>
-            <span style={{ fontSize: 9.5, color: "rgba(160,120,80,0.45)", border: "1px solid rgba(160,120,80,0.18)", borderRadius: 5, padding: "2px 6px", whiteSpace: "nowrap", fontFamily: "monospace", letterSpacing: "0.04em" }}>⌘K</span>
+            <FaSearch size={11} style={{ color: "#C47A2E", flexShrink: 0 }} />
+            <span style={{ fontSize: 12, color: "#A07850", whiteSpace: "nowrap", flex: 1, letterSpacing: "0.01em" }}>Search...</span>
+            <span style={{ fontSize: 9, color: "rgba(160,120,80,0.45)", border: "1px solid rgba(160,120,80,0.18)", borderRadius: 5, padding: "1px 5px", whiteSpace: "nowrap", fontFamily: "monospace", letterSpacing: "0.04em" }}>⌘K</span>
           </button>
           {/* Primary nav links */}
           <div style={{ display: "flex", alignItems: "center", gap: 4, marginLeft: "auto" }}>
@@ -716,20 +715,6 @@ const Navbar = ({
               <Handshake size={14} /> Brand Connect
             </button>
 
-            {/* Refer & Earn — persistent entry point; popup itself checks signed-in state
-                and shows a "Sign In" prompt instead of the referral code when it isn't. */}
-            <button
-              onClick={() => setShowReferPopup(true)}
-              data-tour="earn"
-              aria-label="Refer and earn"
-              title="Refer & Earn"
-              style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: "rgba(196,122,46,0.08)", border: "1.5px solid rgba(196,122,46,0.18)", cursor: "pointer", fontSize: 17, flexShrink: 0, transition: "background 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(196,122,46,0.16)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(196,122,46,0.08)")}
-            >
-              🎁
-            </button>
-
             {/* Auth area */}
             {token && user ? (
               <div ref={profileMenuRef} style={{ position: "relative" }}>
@@ -896,10 +881,6 @@ const Navbar = ({
               </div>
             ) : (
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button type="button" onClick={() => goToListYourService(navigate, { user, token })} className="btn-primary btn-pill" style={{ fontSize: 13, padding: "9px 20px", boxShadow: "0 3px 12px rgba(196,122,46,0.28)", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font, display: "flex", alignItems: "center", gap: 6 }}
-                  onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 4px 16px rgba(196,122,46,0.42)"; e.currentTarget.style.opacity = "0.92"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 3px 12px rgba(196,122,46,0.28)"; e.currentTarget.style.opacity = "1"; }}
-                >List Your Service <span style={{ fontSize: 14 }}>→</span></button>
                 <a href="/login" data-tour="signin-btn" style={{ fontSize: 13, fontWeight: 600, color: "#3B2F2F", padding: "8px 18px", borderRadius: 100, textDecoration: "none", border: "1.5px solid rgba(44,26,14,0.22)", background: "transparent", transition: "all 0.18s", whiteSpace: "nowrap", fontFamily: font }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(44,26,14,0.05)"; e.currentTarget.style.borderColor = "rgba(44,26,14,0.38)"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(44,26,14,0.22)"; }}
@@ -1175,7 +1156,6 @@ const Navbar = ({
       </div>
 
       <SearchOverlay isOpen={searchOverlay} onClose={() => setSearchOverlay(false)} />
-      {showReferPopup && createPortal(<ReferEarnPopup onClose={() => setShowReferPopup(false)} />, document.body)}
       {showDeleteAccount && createPortal(<DeleteAccountModal onClose={() => setShowDeleteAccount(false)} />, document.body)}
       <style>{`
         @keyframes tendrMarquee {
