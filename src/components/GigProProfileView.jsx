@@ -324,7 +324,11 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           .gp-hero{display:none}
           .gp-hero-mobile{display:block}
           .gp-hero-mobile-ctas{display:block;background:${CBG};padding:14px 20px 20px}
-          .gp-tabs{padding:12px 24px!important}
+          /* Only 4 tabs, always — fit them all in the row as equal-width
+             segments instead of relying on an invisible horizontal scroll
+             that clipped "Reviews" off the edge with no scroll affordance. */
+          .gp-tabs{padding:10px 14px!important;gap:6px!important;overflow-x:visible!important}
+          .gp-tab{flex:1 1 0!important;flex-shrink:1!important;padding:9px 4px!important;font-size:12px!important;text-align:center!important;white-space:nowrap!important}
           /* Desktop sizing (clamp up to 5.2rem, 16.5px bio, 1.05rem quote) reads
              as oversized on a narrow phone column, so mobile gets its own scale.
              .gp-bio's color flips too — on mobile it sits on the plain cream

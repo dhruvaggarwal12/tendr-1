@@ -53,7 +53,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
       boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
       overflow: 'hidden',
       height: '100%',
-      minHeight: isHero ? undefined : 480,
+      minHeight: isHero ? undefined : 240,
       display: 'flex',
       // Grid (desktop) cards run photo and info side by side instead of
       // stacked — makes room for a wider card than the old single-column
@@ -64,8 +64,8 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         position: 'relative', overflow: 'hidden', flexShrink: 0,
         background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)`,
         ...(isHero
-          ? { width: '100%', aspectRatio: '4/5', maxHeight: '50vh' }
-          : { width: '46%' }),
+          ? { width: '100%', aspectRatio: '4/5', maxHeight: '25vh' }
+          : { width: '24%' }),
       }}>
         {showPhoto ? (
           <img
@@ -394,8 +394,8 @@ export default function ArtistListingsPage() {
                 // centered via maxWidth/margin instead of stretching full width.
                 flex: '1 1 auto',
                 display: 'grid',
-                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 620px)',
-                gap: 24, maxWidth: 1240, margin: '0 auto', justifyContent: 'center',
+                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 310px)',
+                gap: 14, maxWidth: 620, margin: '0 auto', justifyContent: 'center',
                 opacity: desktopAnimDir ? 0 : 1,
                 transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
                 transition: 'opacity 0.22s ease, transform 0.22s ease',
@@ -447,7 +447,7 @@ export default function ArtistListingsPage() {
                 if (dx > 0 && currentIdx > 0) go('prev');
               }}
               style={{
-                flex: '1 1 0', maxWidth: 480, minWidth: 0,
+                flex: '1 1 0', maxWidth: 240, minWidth: 0,
                 opacity: animDir ? 0 : 1,
                 transform: animDir === 'next' ? 'translateX(-24px)' : animDir === 'prev' ? 'translateX(24px)' : 'translateX(0)',
                 transition: 'opacity 0.18s ease, transform 0.18s ease',
