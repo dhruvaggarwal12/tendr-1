@@ -10,6 +10,7 @@ import { setBookingType } from "../redux/eventPlanningSlice";
 import { clearVendorCompare } from "../redux/listingFiltersSlice";
 import { logout, restorePersonalAccount } from "../redux/authSlice";
 import { goToListYourService } from "../utils/listYourService";
+import ArtistsPreviewPopup from "./ArtistsPreviewPopup";
 
 const font = "'Outfit', sans-serif";
 
@@ -155,6 +156,7 @@ function BottomNavInner() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [artistsPopupOpen, setArtistsPopupOpen] = useState(false);
   // My Event popup state
   const [myEventModal, setMyEventModal] = useState(null); // null | 'mini' | 'full'
   const [activePlan, setActivePlan] = useState(null);
@@ -282,6 +284,8 @@ function BottomNavInner() {
   return (
     <div className="mobile-bottom-nav-root">
 
+      <ArtistsPreviewPopup open={artistsPopupOpen} onClose={() => setArtistsPopupOpen(false)} />
+
       {/* ── My Event: mini popup (draft / pre-chat) ── */}
       {myEventModal === 'mini' && activePlan && (
         <>
@@ -382,7 +386,7 @@ function BottomNavInner() {
                 other four go straight to their own flow. */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8, marginBottom: 10 }}>
               {[
-                { icon: ic(<><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></>), label: "Artists", path: "/artists" },
+                { icon: ic(<><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></>), label: "Artists", action: () => setArtistsPopupOpen(true) },
                 { icon: NAV_ICONS["Book Vendors"](true, "#6B3A1F"), label: "Vendors", action: () => openBookVendors() },
                 { icon: CATEGORIES[4].icon, label: "Gift Hampers", path: "/gift-hampers-cakes" },
                 { icon: CATEGORIES[5].icon, label: "Wedding Stationeries", path: "/stationery" },

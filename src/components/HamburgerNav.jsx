@@ -16,6 +16,7 @@ import CompareModal from "./CompareModal";
 import DeleteAccountModal from "./DeleteAccountModal";
 import TimelinePopup from "./TimelinePopup";
 import BudgetPopup from "./BudgetPopup";
+import ArtistsPreviewPopup from "./ArtistsPreviewPopup";
 
 const font = "'Outfit', sans-serif";
 const STEPS = ["Plan", "Browse", "Chat", "Pay"];
@@ -55,9 +56,24 @@ function normalizeSplit(services, budget) {
 
 function fmtINR(n) { return `₹${Number(n).toLocaleString("en-IN")}`; }
 
+// Converts a 6-digit hex color to an "r,g,b" string for embedding in rgba(...).
+// Falls back to the default gold's rgb triple if given anything else.
+function hexToRgbTriple(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return "196,122,46";
+  const n = parseInt(m[1], 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
+
 // title: shown in center; showReviewPay: Review & Pay button; active: journey step
 // noSidebar: force drawer mode (use on form-filling pages like EventPlanning)
-export default function HamburgerNav({ title = "", showReviewPay = false, active = "", noSidebar = false, noCompare = false, showBack = false, hideTopBar = false }) {
+// accentColor/accentColorLight: override the sidebar's gold brand accent — used on
+// artist-type listing pages so the sidebar matches that type's card color.
+export default function HamburgerNav({ title = "", showReviewPay = false, active = "", noSidebar = false, noCompare = false, showBack = false, hideTopBar = false, accentColor = "#C47A2E", accentColorLight = "#CCAB4A" }) {
+  const gold       = accentColor;
+  const goldLt     = accentColorLight;
+  const goldRgb    = hexToRgbTriple(accentColor);
+  const goldLtRgb  = hexToRgbTriple(accentColorLight);
   const navigate   = useNavigate();
   const location   = useLocation();
   const dispatch   = useDispatch();
@@ -99,6 +115,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [timelinePopupOpen, setTimelinePopupOpen] = useState(false);
   const [budgetPopupOpen,   setBudgetPopupOpen]   = useState(false);
+  const [artistsPopupOpen,  setArtistsPopupOpen]  = useState(false);
   const profileRef = useRef(null);
 
   const SEARCH_SUGGESTIONS = [
@@ -274,7 +291,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
   const NAV_SECTIONS = [
     { label: "Vendors", items: [
       { label: "Book Vendors",       href: "/booking", activePaths: ["/booking", "/plan-event", "/listings", "/search", "/baat-karo"], onClickOverride: () => { close(); openBookVendors(); } },
-      { label: "Artists",            href: "/artists", activePaths: ["/artists"] },
+      { label: "Artists",            href: "/artists", activePaths: ["/artists"], onClickOverride: () => setArtistsPopupOpen(true) },
       { label: "Plan an Occasion",   href: "/", onClickOverride: () => { close(); navigate("/?openOccasionFlow=1"); } },
       { label: "List Your Service",  href: "/vendor/register", onClickOverride: () => goToListYourService(navigate, { user, token }) },
     ]},
@@ -323,7 +340,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            style={{ position: "fixed", left: 0, top: "50%", transform: "translateY(-50%)", zIndex: 201, width: 22, height: 48, background: "linear-gradient(180deg,#3D2410,#2C1A0C)", border: "none", borderRadius: "0 8px 8px 0", color: "#CCAB4A", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 0 12px rgba(0,0,0,0.2)" }}
+            style={{ position: "fixed", left: 0, top: "50%", transform: "translateY(-50%)", zIndex: 201, width: 22, height: 48, background: "linear-gradient(180deg,#3D2410,#2C1A0C)", border: "none", borderRadius: "0 8px 8px 0", color: `${goldLt}`, fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 0 12px rgba(0,0,0,0.2)" }}
             title="Open navigation"
           >›</button>
         )}
@@ -348,7 +365,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           {/* Logo + collapse arrow */}
           <div style={{ padding: "22px 18px 18px", borderBottom: "1px solid rgba(255,255,255,0.08)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div onClick={() => navigate("/")} style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 34, height: 34, borderRadius: 10, flexShrink: 0, background: "linear-gradient(145deg,#E3A857,#C47A2E)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 3px 10px rgba(196,122,46,0.45), inset 0 1px 0 rgba(255,255,255,0.25)" }}>
+              <div style={{ width: 34, height: 34, borderRadius: 10, flexShrink: 0, background: `linear-gradient(145deg,#E3A857,${gold})`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 3px 10px rgba(${goldRgb},0.45), inset 0 1px 0 rgba(255,255,255,0.25)` }}>
                 <img src={tendrLogo} alt="" style={{ height: 18, display: "block" }} />
               </div>
               <div>
@@ -367,7 +384,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             <div style={{ padding: "10px 16px 0", flexShrink: 0 }}>
               <button
                 onClick={() => navigate(-1)}
-                style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 9, padding: "7px 14px", cursor: "pointer", color: "#CCAB4A", fontFamily: font, fontSize: 13, fontWeight: 700, width: "100%" }}
+                style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 9, padding: "7px 14px", cursor: "pointer", color: `${goldLt}`, fontFamily: font, fontSize: 13, fontWeight: 700, width: "100%" }}
               >
                 <span style={{ fontSize: 16 }}>←</span> Back
               </button>
@@ -391,7 +408,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 style={{ flex: 1, background: "transparent", border: "none", outline: "none", padding: "9px 8px 9px 8px", fontSize: 12, color: "#FFF3E0", fontFamily: font }}
               />
               <button className="tap-target" onClick={() => { handleNavSearch(); setShowSuggest(false); }}
-                style={{ width: 26, height: 26, margin: "0 3px 0 0", borderRadius: "50%", background: "rgba(196,122,46,0.25)", border: "none", cursor: "pointer", color: "#FFCC66", fontSize: 13, lineHeight: 1, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
+                style={{ width: 26, height: 26, margin: "0 3px 0 0", borderRadius: "50%", background: `rgba(${goldRgb},0.25)`, border: "none", cursor: "pointer", color: "#FFCC66", fontSize: 13, lineHeight: 1, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
             </div>
             {/* Suggestions dropdown */}
             {showSuggest && (
@@ -401,7 +418,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   <button key={i}
                     onMouseDown={() => { handleNavSearch(s.text); setShowSuggest(false); }}
                     style={{ display: "block", width: "100%", textAlign: "left", padding: "8px 12px", background: "transparent", border: "none", fontSize: 11.5, color: "rgba(255,255,255,0.75)", cursor: "pointer", fontFamily: font, borderBottom: i < filteredSuggestions.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}
-                    onMouseEnter={e => e.currentTarget.style.background = "rgba(196,122,46,0.15)"}
+                    onMouseEnter={e => e.currentTarget.style.background = `rgba(${goldRgb},0.15)`}
                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}
                   >
                     🔍 {s.text}
@@ -430,7 +447,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, flexShrink: 0 }}>
                         <div style={{
                           width: isActive ? 25 : 22, height: isActive ? 25 : 22, borderRadius: "50%",
-                          background: isDone ? "linear-gradient(145deg,#E3A857,#C47A2E)" : isActive ? "linear-gradient(145deg,#C47A2E,#8A4A1E)" : "rgba(255,255,255,0.06)",
+                          background: isDone ? `linear-gradient(145deg,#E3A857,${gold})` : isActive ? `linear-gradient(145deg,${gold},#8A4A1E)` : "rgba(255,255,255,0.06)",
                           border: isActive ? "2px solid #FFCC66" : isDone ? "2px solid rgba(227,168,87,0.5)" : "1.5px solid rgba(255,255,255,0.14)",
                           display: "flex", alignItems: "center", justifyContent: "center",
                           fontSize: isActive ? 10 : 9, fontWeight: 800, color: isDone ? "#3A2008" : isActive ? "#FFF3E0" : "rgba(255,255,255,0.3)",
@@ -442,7 +459,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                         </div>
                         <span style={{ fontSize: 9, fontWeight: isActive ? 700 : 400, color: isActive ? "#FFCC66" : isDone ? "#D9B47E" : "rgba(255,255,255,0.3)", whiteSpace: "nowrap" }}>{step}</span>
                       </div>
-                      {i < STEPS.length - 1 && <div style={{ flex: 1, height: 2, background: isDone ? "linear-gradient(90deg,#C47A2E,#E3A857)" : "rgba(255,255,255,0.08)", margin: "0 3px 15px", borderRadius: 2 }} />}
+                      {i < STEPS.length - 1 && <div style={{ flex: 1, height: 2, background: isDone ? `linear-gradient(90deg,${gold},#E3A857)` : "rgba(255,255,255,0.08)", margin: "0 3px 15px", borderRadius: 2 }} />}
                     </React.Fragment>
                   );
                 })}
@@ -454,13 +471,13 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           {!token && (
             <div style={{ padding: "12px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", flexDirection: "column", gap: 7 }}>
               <button onClick={() => navigate("/login", { state: { returnTo: window.location.pathname + window.location.search } })}
-                style={{ width: "100%", padding: "11px", borderRadius: 11, border: "1px solid rgba(255,255,255,0.3)", background: "linear-gradient(135deg,#E3A857,#C47A2E)", color: "#FFF3E0", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.4), inset 0 1px 0 rgba(255,255,255,0.3)" }}>
+                style={{ width: "100%", padding: "11px", borderRadius: 11, border: "1px solid rgba(255,255,255,0.3)", background: `linear-gradient(135deg,#E3A857,${gold})`, color: "#FFF3E0", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font, boxShadow: `0 4px 14px rgba(${goldRgb},0.4), inset 0 1px 0 rgba(255,255,255,0.3)` }}>
                 Sign In / Sign Up →
               </button>
               {compareSelected.length > 0 && (
-                <button onClick={() => setCompareModalOpen(true)} style={{ width: "100%", padding: "7px", borderRadius: 7, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
+                <button onClick={() => setCompareModalOpen(true)} style={{ width: "100%", padding: "7px", borderRadius: 7, border: `1.5px solid rgba(${goldRgb},0.35)`, background: `rgba(${goldRgb},0.1)`, color: `${goldLt}`, fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
                   🔀 Compare
-                  <span style={{ background: "#CCAB4A", color: "#1C0900", borderRadius: 100, padding: "1px 7px", fontSize: 10, fontWeight: 800 }}>{compareSelected.length}</span>
+                  <span style={{ background: `${goldLt}`, color: "#1C0900", borderRadius: 100, padding: "1px 7px", fontSize: 10, fontWeight: 800 }}>{compareSelected.length}</span>
                 </button>
               )}
             </div>
@@ -468,9 +485,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
           {/* User info */}
           {token && user && (
-            <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
+            <div style={{ padding: "14px 16px", borderBottom: `1px solid rgba(${goldRgb},0.1)` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                <div style={{ width: 34, height: 34, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, fontWeight: 800, flexShrink: 0 }}>
+                <div style={{ width: 34, height: 34, borderRadius: "50%", background: `linear-gradient(135deg,${gold},${goldLt})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, fontWeight: 800, flexShrink: 0 }}>
                   {user.name?.[0]?.toUpperCase() || "U"}
                 </div>
                 <div style={{ minWidth: 0 }}>
@@ -482,9 +499,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 {hasDualIdentity ? (
                   <>
                     <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); }}
-                      style={{ flex: 1, padding: "6px", borderRadius: 7, border: "1px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Personal</button>
+                      style={{ flex: 1, padding: "6px", borderRadius: 7, border: `1px solid rgba(${goldRgb},0.3)`, background: `rgba(${goldRgb},0.1)`, color: `${goldLt}`, fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Personal</button>
                     <button onClick={() => navigate("/account/professional")}
-                      style={{ flex: 1, padding: "6px", borderRadius: 7, border: "1px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Professional</button>
+                      style={{ flex: 1, padding: "6px", borderRadius: 7, border: `1px solid rgba(${goldRgb},0.3)`, background: `rgba(${goldRgb},0.1)`, color: `${goldLt}`, fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Professional</button>
                   </>
                 ) : (
                   <button onClick={() => {
@@ -494,7 +511,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                       return;
                     }
                     navigate("/dashboard");
-                  }} style={{ flex: 1, padding: "6px", borderRadius: 7, border: "1px solid rgba(196,122,46,0.3)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Dashboard</button>
+                  }} style={{ flex: 1, padding: "6px", borderRadius: 7, border: `1px solid rgba(${goldRgb},0.3)`, background: `rgba(${goldRgb},0.1)`, color: `${goldLt}`, fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: font }}>Dashboard</button>
                 )}
               </div>
               {/* Review & Pay if vendors finalised */}
@@ -504,9 +521,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 </button>
               )}
               {compareSelected.length > 0 && (
-                <button onClick={() => setCompareModalOpen(true)} style={{ width: "100%", marginTop: 7, padding: "7px", borderRadius: 7, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.1)", color: "#CCAB4A", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
+                <button onClick={() => setCompareModalOpen(true)} style={{ width: "100%", marginTop: 7, padding: "7px", borderRadius: 7, border: `1.5px solid rgba(${goldRgb},0.35)`, background: `rgba(${goldRgb},0.1)`, color: `${goldLt}`, fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
                   🔀 Compare Vendors
-                  <span style={{ background: "#CCAB4A", color: "#1C0900", borderRadius: 100, padding: "1px 7px", fontSize: 10, fontWeight: 800 }}>{compareSelected.length}</span>
+                  <span style={{ background: `${goldLt}`, color: "#1C0900", borderRadius: 100, padding: "1px 7px", fontSize: 10, fontWeight: 800 }}>{compareSelected.length}</span>
                 </button>
               )}
             </div>
@@ -514,19 +531,19 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
           {/* My Services checklist — only in normal (you-do-it) booking flow */}
           {selectedVendors.length > 0 && (location.pathname.startsWith('/listings') || location.pathname.startsWith('/vendor/')) && bookingType === 'you-do-it' && (
-            <div style={{ padding: "10px 16px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
-              <p style={{ fontSize: 9, fontWeight: 800, color: "rgba(204,171,74,0.95)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 8px" }}>My Services</p>
+            <div style={{ padding: "10px 16px", borderBottom: `1px solid rgba(${goldRgb},0.1)` }}>
+              <p style={{ fontSize: 9, fontWeight: 800, color: `rgba(${goldLtRgb},0.95)`, textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 8px" }}>My Services</p>
               {selectedVendors.map(svc => {
                 const isBooked = !!finalisedVendors[svc];
                 return (
                   <div key={svc} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                    <div style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: isBooked ? "#22c55e" : "rgba(196,122,46,0.15)", border: isBooked ? "none" : "1.5px solid rgba(196,122,46,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "#fff", fontWeight: 800 }}>
+                    <div style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: isBooked ? "#22c55e" : `rgba(${goldRgb},0.15)`, border: isBooked ? "none" : `1.5px solid rgba(${goldRgb},0.3)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "#fff", fontWeight: 800 }}>
                       {isBooked ? "✓" : ""}
                     </div>
                     <span style={{ flex: 1, fontSize: 12, color: isBooked ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)", fontWeight: isBooked ? 700 : 400 }}>{svc}</span>
                     <button
                       onClick={() => navigate(vendorPath(svc, bookingType === 'you-do-it'))}
-                      style={{ flexShrink: 0, padding: "3px 10px", borderRadius: 6, border: "none", background: isBooked ? "rgba(34,197,94,0.18)" : "rgba(196,122,46,0.22)", color: isBooked ? "#4ade80" : "#CCAB4A", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: font }}
+                      style={{ flexShrink: 0, padding: "3px 10px", borderRadius: 6, border: "none", background: isBooked ? "rgba(34,197,94,0.18)" : `rgba(${goldRgb},0.22)`, color: isBooked ? "#4ade80" : `${goldLt}`, fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: font }}
                     >
                       {isBooked ? "✓ Done" : "Browse →"}
                     </button>
@@ -560,7 +577,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                     return (
                       <div key={item.label} style={{ display: "flex", alignItems: "center", padding: "9px 16px", borderLeft: "3px solid transparent", gap: 10 }}>
                         <span style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", fontFamily: font, textAlign: "left" }}>{item.label}</span>
-                        <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(204,171,74,0.15)", color: "#CCAB4A", padding: "2px 7px", borderRadius: 20, flexShrink: 0 }}>Soon</span>
+                        <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: `rgba(${goldLtRgb},0.15)`, color: `${goldLt}`, padding: "2px 7px", borderRadius: 20, flexShrink: 0 }}>Soon</span>
                       </div>
                     );
                   }
@@ -568,7 +585,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                     return (
                       <div key={item.label} title="Fill your event details first" style={{ display: "flex", alignItems: "center", padding: "9px 16px", borderLeft: "3px solid transparent", opacity: 0.4, cursor: "not-allowed", gap: 10 }}>
                         <span style={{ fontSize: 13, color: "rgba(255,255,255,0.85)", fontFamily: font, textAlign: "left" }}>{item.label}</span>
-                        <span style={{ fontSize: 9, fontWeight: 700, color: "#CCAB4A", flexShrink: 0 }}>fill form first</span>
+                        <span style={{ fontSize: 9, fontWeight: 700, color: `${goldLt}`, flexShrink: 0 }}>fill form first</span>
                       </div>
                     );
                   }
@@ -580,18 +597,18 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                         display: "flex", alignItems: "center",
                         width: "100%", textAlign: "left",
                         padding: "9px 16px", border: "none",
-                        background: isActive ? "rgba(196,122,46,0.18)" : "transparent",
+                        background: isActive ? `rgba(${goldRgb},0.18)` : "transparent",
                         fontSize: 13, fontWeight: isActive ? 700 : 500,
                         color: isActive ? "#FFCC66" : "#E8D9C5",
                         cursor: "pointer",
                         fontFamily: font, transition: "all 0.15s", borderRadius: 0,
                         borderLeft: isActive ? "3px solid #C9A84C" : "3px solid transparent",
                       }}
-                      onMouseEnter={e => { if (!isActive) { e.currentTarget.style.background = "rgba(196,122,46,0.1)"; e.currentTarget.style.color = "#fff"; } }}
+                      onMouseEnter={e => { if (!isActive) { e.currentTarget.style.background = `rgba(${goldRgb},0.1)`; e.currentTarget.style.color = "#fff"; } }}
                       onMouseLeave={e => { if (!isActive) { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#E8D9C5"; } }}
                     >
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "left", flex: 1 }}>{item.label}</span>
-                      {item.tag && <span style={{ fontSize: 8, fontWeight: 800, color: "#CCAB4A", background: "rgba(196,122,46,0.15)", border: "1px solid rgba(196,122,46,0.3)", borderRadius: 100, padding: "1px 5px", flexShrink: 0, letterSpacing: "0.05em" }}>{item.tag.toUpperCase()}</span>}
+                      {item.tag && <span style={{ fontSize: 8, fontWeight: 800, color: `${goldLt}`, background: `rgba(${goldRgb},0.15)`, border: `1px solid rgba(${goldRgb},0.3)`, borderRadius: 100, padding: "1px 5px", flexShrink: 0, letterSpacing: "0.05em" }}>{item.tag.toUpperCase()}</span>}
                       {(timelineSaved || budgetSaved) && <span style={{ fontSize: 8, fontWeight: 800, color: "#22c55e", background: "rgba(34,197,94,0.15)", border: "1px solid rgba(34,197,94,0.3)", borderRadius: 100, padding: "1px 5px", flexShrink: 0, letterSpacing: "0.05em" }}>✓ CHECK</span>}
                     </button>
                   );
@@ -605,7 +622,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
           {/* Bottom: logout */}
           {token && user && (
-            <div style={{ padding: "12px 16px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
+            <div style={{ padding: "12px 16px", borderTop: `1px solid rgba(${goldRgb},0.1)` }}>
               <button onClick={() => { dispatch(logout()); navigate("/"); }}
                 style={{ width: "100%", padding: "8px", borderRadius: 8, border: "1px solid rgba(192,57,43,0.25)", background: "rgba(192,57,43,0.08)", color: "#e74c3c", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                 Logout
@@ -621,7 +638,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
           {/* Always reachable regardless of login state — required by App Store /
               Play Store review, not just present somewhere on the website. */}
-          <div style={{ padding: "10px 16px 14px", display: "flex", justifyContent: "center", gap: 14, borderTop: token && user ? "none" : "1px solid rgba(196,122,46,0.1)" }}>
+          <div style={{ padding: "10px 16px 14px", display: "flex", justifyContent: "center", gap: 14, borderTop: token && user ? "none" : `1px solid rgba(${goldRgb},0.1)` }}>
             <button onClick={() => { close(); navigate("/privacy"); }}
               style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", fontSize: 10.5, fontWeight: 500, cursor: "pointer", fontFamily: font, textDecoration: "underline" }}>
               Privacy Policy
@@ -641,7 +658,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             position: "sticky", top: 0, zIndex: 100,
             height: 48, background: "rgba(255,252,245,0.97)",
             backdropFilter: "blur(16px)",
-            borderBottom: "1px solid rgba(196,122,46,0.1)",
+            borderBottom: `1px solid rgba(${goldRgb},0.1)`,
             boxShadow: "0 1px 8px rgba(139,69,19,0.05)",
             display: "flex", alignItems: "center", justifyContent: "center",
             padding: "0 24px", fontFamily: font,
@@ -653,13 +670,15 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
         {/* Compare Vendors modal — proper side-by-side comparison */}
         <CompareModal open={compareModalOpen} onClose={() => setCompareModalOpen(false)} vendors={compareSelected} />
 
+        <ArtistsPreviewPopup open={artistsPopupOpen} onClose={() => setArtistsPopupOpen(false)} />
+
         {/* Saved Vendors modal — sidebar mode */}
         {bookmarksOpen && (() => { const savedList = getSavedVendors(); return (
           <div style={{ position: "fixed", inset: 0, zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.5)" }}
             onClick={() => setBookmarksOpen(false)}>
             <div style={{ width: "92%", maxWidth: 500, background: "#FFFCF5", borderRadius: 20, maxHeight: "80vh", display: "flex", flexDirection: "column", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}
               onClick={e => e.stopPropagation()}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: `1px solid rgba(${goldRgb},0.1)` }}>
                 <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>♥ Saved Vendors ({savedList.length})</h3>
                 <button className="tap-target" onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
               </div>
@@ -668,17 +687,17 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               ) : (
                 <div style={{ overflowY: "auto", padding: "10px 16px", flex: 1 }}>
                   {savedList.map(v => (
-                    <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.12)", background: "#fff", marginBottom: 8 }}>
-                      {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: "rgba(196,122,46,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
+                    <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 12, border: `1.5px solid rgba(${goldRgb},0.12)`, background: "#fff", marginBottom: 8 }}>
+                      {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: `rgba(${goldRgb},0.1)`, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 14 }}>{v.name}</div>
                         <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
                       </div>
                       <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                         <button onClick={() => openSavedVendor(v)}
-                          style={{ fontSize: 12, padding: "5px 10px", borderRadius: 7, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", cursor: "pointer", fontWeight: 600 }}>View</button>
+                          style={{ fontSize: 12, padding: "5px 10px", borderRadius: 7, border: `1.5px solid rgba(${goldRgb},0.3)`, background: "#fff", color: `${gold}`, cursor: "pointer", fontWeight: 600 }}>View</button>
                         <button onClick={() => removeSaved(v._id)}
-                          style={{ fontSize: 14, padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(0,0,0,0.08)", background: "#f5f5f5", color: "#C47A2E", cursor: "pointer" }}>♥</button>
+                          style={{ fontSize: 14, padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(0,0,0,0.08)", background: "#f5f5f5", color: `${gold}`, cursor: "pointer" }}>♥</button>
                       </div>
                     </div>
                   ))}
@@ -693,7 +712,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           <>
             <div onClick={() => setSavedMiniOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 400, backdropFilter: "blur(3px)" }} />
             <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 401, background: "#FFFCF5", borderRadius: 20, width: "min(95vw,440px)", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", fontFamily: font, overflow: "hidden" }}>
-              <div style={{ padding: "16px 22px 12px", borderBottom: "1px solid rgba(196,122,46,0.12)" }}>
+              <div style={{ padding: "16px 22px 12px", borderBottom: `1px solid rgba(${goldRgb},0.12)` }}>
                 <h3 style={{ fontSize: 16, fontWeight: 900, color: "#2C1A0E", margin: "0 0 2px" }}>Quick Event Details</h3>
                 <p style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", margin: 0 }}>Viewing: <strong>{savedVendorTarget.name}</strong> · {savedVendorTarget.serviceType}</p>
               </div>
@@ -707,7 +726,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 <div>
                   <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Event Type *</label>
                   <select required value={savedMiniForm.eventType} onChange={e => setSavedMiniForm(p => ({ ...p, eventType: e.target.value }))}
-                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", background: "#fff" }}>
+                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid rgba(${goldRgb},0.25)`, fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", background: "#fff" }}>
                     <option value="">Select event type</option>
                     {["Birthday", "1st Birthday", "Baby Shower", "Newborn Welcome", "Anniversary", "Housewarming", "Graduation", "Pre Wedding", "Get-together", "Office Party", "Festival", "Corporate Event", "Others"].map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
@@ -716,7 +735,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 <div>
                   <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>City *</label>
                   <select required value={savedMiniForm.location} onChange={e => setSavedMiniForm(p => ({ ...p, location: e.target.value }))}
-                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", background: "#fff" }}>
+                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid rgba(${goldRgb},0.25)`, fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", background: "#fff" }}>
                     <option value="">Select city</option>
                     {CITIES_LIST.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -725,16 +744,16 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Event Date *</label>
                   <input required type="date" value={savedMiniForm.date} min={(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })()}
                     onChange={e => { const d = new Date(); const t = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if (e.target.value && e.target.value < t) return; setSavedMiniForm(p => ({ ...p, date: e.target.value })); }}
-                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
+                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid rgba(${goldRgb},0.25)`, fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
                 </div>
                 <div>
                   <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>No. of Guests *</label>
                   <input required type="number" min="1" placeholder="e.g. 50" value={savedMiniForm.guests}
                     onChange={e => setSavedMiniForm(p => ({ ...p, guests: e.target.value }))}
-                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
+                    style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid rgba(${goldRgb},0.25)`, fontFamily: font, fontSize: 13, color: "#2C1A0E", outline: "none", boxSizing: "border-box" }} />
                 </div>
                 <button type="submit"
-                  style={{ width: "100%", marginTop: 4, padding: "12px", borderRadius: 11, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}>
+                  style={{ width: "100%", marginTop: 4, padding: "12px", borderRadius: 11, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: font, boxShadow: `0 4px 14px rgba(${goldRgb},0.35)` }}>
                   View Vendor Profile ↗
                 </button>
               </form>
@@ -764,9 +783,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   { emoji: "🎭", label: "Fun Activities",     href: "/fun-activities" },
                 ].map(cat => (
                   <button key={cat.label} onClick={() => { navigate(cat.href); setVendorPickerOpen(false); }}
-                    style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "14px 6px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.18)", background: "#fff", cursor: "pointer", fontFamily: font, transition: "all 0.15s", position: "relative" }}
-                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.07)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.3)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.18)"; }}
+                    style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "14px 6px", borderRadius: 12, border: `1.5px solid rgba(${goldRgb},0.18)`, background: "#fff", cursor: "pointer", fontFamily: font, transition: "all 0.15s", position: "relative" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = `rgba(${goldRgb},0.07)`; e.currentTarget.style.borderColor = `rgba(${goldRgb},0.3)`; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderColor = `rgba(${goldRgb},0.18)`; }}
                   >
                     <span style={{ fontSize: 26 }}>{cat.emoji}</span>
                     <span style={{ fontSize: 11.5, fontWeight: 700, color: "#2C1A0E", textAlign: "center", lineHeight: 1.3 }}>{cat.label}</span>
@@ -797,7 +816,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
         height: 44,
         background: "rgba(255,252,245,0.98)",
         backdropFilter: "blur(20px)",
-        borderBottom: "1px solid rgba(196,122,46,0.12)",
+        borderBottom: `1px solid rgba(${goldRgb},0.12)`,
         boxShadow: "0 2px 10px rgba(139,69,19,0.05)",
         display: "flex", alignItems: "center", gap: 8,
         padding: "0 14px",
@@ -807,7 +826,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           onClick={() => navigate(-1)}
           style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", padding: "4px 2px", flexShrink: 0, color: "#2C1A0E" }}
         >
-          <span style={{ fontSize: 17, lineHeight: 1, color: "#C47A2E" }}>←</span>
+          <span style={{ fontSize: 17, lineHeight: 1, color: `${gold}` }}>←</span>
           <span style={{ fontSize: 13, fontWeight: 700, fontFamily: font, color: "#2C1A0E" }}>Back</span>
         </button>
 
@@ -821,7 +840,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
         {finalisedCount > 0 && (
           <button
             onClick={() => setReviewPopup(true)}
-            style={{ fontSize: 11.5, fontWeight: 700, padding: "5px 10px", borderRadius: 8, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0 }}
+            style={{ fontSize: 11.5, fontWeight: 700, padding: "5px 10px", borderRadius: 8, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", cursor: "pointer", fontFamily: font, whiteSpace: "nowrap", flexShrink: 0 }}
           >
             Review & Pay ({finalisedCount})
           </button>
@@ -849,16 +868,16 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   <img src={tendrLogo} alt="Tendr" style={{ height: 32, display: "block", filter: "brightness(1.1)" }} />
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", margin: "5px 0 0", letterSpacing: "0.03em" }}>We Curate, You Celebrate</p>
                 </div>
-                <button className="tap-target" onClick={close} style={{ width: 32, height: 32, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#CCAB4A" }}>
+                <button className="tap-target" onClick={close} style={{ width: 32, height: 32, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.08)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: `${goldLt}` }}>
                   <FaTimes size={12} />
                 </button>
               </div>
 
               {/* User info in header */}
               {token && user ? (
-                <div style={{ marginTop: 16, padding: "12px 14px", background: "rgba(255,255,255,0.07)", borderRadius: 12, border: "1px solid rgba(196,122,46,0.25)" }}>
+                <div style={{ marginTop: 16, padding: "12px 14px", background: "rgba(255,255,255,0.07)", borderRadius: 12, border: `1px solid rgba(${goldRgb},0.25)` }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                    <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 15, fontWeight: 800, flexShrink: 0 }}>
+                    <div style={{ width: 38, height: 38, borderRadius: "50%", background: `linear-gradient(135deg,${gold},${goldLt})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 15, fontWeight: 800, flexShrink: 0 }}>
                       {user.name?.[0]?.toUpperCase() || "U"}
                     </div>
                     <div>
@@ -870,11 +889,11 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                     {hasDualIdentity ? (
                       <>
                         <button onClick={() => { dispatch(restorePersonalAccount()); navigate("/dashboard"); close(); }}
-                          style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: "1px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.12)", color: "#CCAB4A", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                          style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: `1px solid rgba(${goldRgb},0.35)`, background: `rgba(${goldRgb},0.12)`, color: `${goldLt}`, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                           Personal
                         </button>
                         <button onClick={() => { navigate("/account/professional"); close(); }}
-                          style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: "1px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.12)", color: "#CCAB4A", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                          style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: `1px solid rgba(${goldRgb},0.35)`, background: `rgba(${goldRgb},0.12)`, color: `${goldLt}`, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                           Professional
                         </button>
                       </>
@@ -887,7 +906,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                         }
                         navigate("/dashboard"); close();
                       }}
-                        style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: "1px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.12)", color: "#CCAB4A", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
+                        style={{ flex: 1, padding: "7px 10px", borderRadius: 8, border: `1px solid rgba(${goldRgb},0.35)`, background: `rgba(${goldRgb},0.12)`, color: `${goldLt}`, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: font }}>
                         Dashboard
                       </button>
                     )}
@@ -895,7 +914,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 </div>
               ) : (
                 <button onClick={() => { navigate("/login", { state: { returnTo: window.location.pathname + window.location.search } }); close(); }}
-                  style={{ width: "100%", marginTop: 14, padding: "10px", borderRadius: 9, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                  style={{ width: "100%", marginTop: 14, padding: "10px", borderRadius: 9, border: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
                   Sign In
                 </button>
               )}
@@ -903,19 +922,19 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
             {/* My Services — only in normal (you-do-it) booking flow */}
             {selectedVendors.length > 0 && (location.pathname.startsWith('/listings') || location.pathname.startsWith('/vendor/')) && bookingType === 'you-do-it' && (
-              <div style={{ padding: "10px 16px", borderTop: "1px solid rgba(196,122,46,0.12)", background: "rgba(196,122,46,0.04)" }}>
-                <p style={{ fontSize: 9, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 7px" }}>My Services</p>
+              <div style={{ padding: "10px 16px", borderTop: `1px solid rgba(${goldRgb},0.12)`, background: `rgba(${goldRgb},0.04)` }}>
+                <p style={{ fontSize: 9, fontWeight: 800, color: `${gold}`, textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 7px" }}>My Services</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {selectedVendors.map(svc => {
                     const isBooked = !!finalisedVendors[svc];
                     return (
                       <div key={svc} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <div style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: isBooked ? "#22c55e" : "rgba(196,122,46,0.15)", border: isBooked ? "none" : "1.5px solid rgba(196,122,46,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "#fff", fontWeight: 800 }}>
+                        <div style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: isBooked ? "#22c55e" : `rgba(${goldRgb},0.15)`, border: isBooked ? "none" : `1.5px solid rgba(${goldRgb},0.3)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, color: "#fff", fontWeight: 800 }}>
                           {isBooked ? "✓" : ""}
                         </div>
                         <span style={{ flex: 1, fontSize: 13, color: "#2C1A0E", fontWeight: 600 }}>{svc}</span>
                         <button onClick={() => { navigate(vendorPath(svc, bookingType === 'you-do-it')); close(); }}
-                          style={{ flexShrink: 0, padding: "4px 11px", borderRadius: 7, border: "none", background: isBooked ? "rgba(34,197,94,0.15)" : "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: isBooked ? "#15803d" : "#fff", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
+                          style={{ flexShrink: 0, padding: "4px 11px", borderRadius: 7, border: "none", background: isBooked ? "rgba(34,197,94,0.15)" : `linear-gradient(135deg,${gold},${goldLt})`, color: isBooked ? "#15803d" : "#fff", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
                           {isBooked ? "✓ Browse" : "Browse"}
                         </button>
                       </div>
@@ -930,41 +949,41 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             <div style={{ padding: "12px 0", flex: 1 }}>
               {NAV_SECTIONS.map((sec, si) => (
                 <div key={sec.label} style={{ marginBottom: 4 }}>
-                  <div style={{ fontSize: 10, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.14em", padding: "10px 20px 6px" }}>
+                  <div style={{ fontSize: 10, fontWeight: 800, color: `${gold}`, textTransform: "uppercase", letterSpacing: "0.14em", padding: "10px 20px 6px" }}>
                     {sec.label}
                   </div>
                   {sec.items.map(item => (
                     item.comingSoon ? (
                       <div key={item.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 20px", opacity: 0.5 }}>
                         <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>{item.label}</span>
-                        <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(196,122,46,0.1)", color: "#C47A2E", padding: "2px 7px", borderRadius: 20 }}>Coming Soon</span>
+                        <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", background: `rgba(${goldRgb},0.1)`, color: `${gold}`, padding: "2px 7px", borderRadius: 20 }}>Coming Soon</span>
                       </div>
                     ) : item.disabled ? (
                       <div key={item.label} title="Fill your event details first" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 20px", opacity: 0.4, cursor: "not-allowed" }}>
                         <span style={{ fontSize: 14, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>{item.label}</span>
-                        <span style={{ fontSize: 9, fontWeight: 700, color: "#C47A2E" }}>fill form first</span>
+                        <span style={{ fontSize: 9, fontWeight: 700, color: `${gold}` }}>fill form first</span>
                       </div>
                     ) : (
                       <button key={item.label}
                         onClick={() => { if (item.onClickOverride) { item.onClickOverride(); close(); } else { navigate(item.href); close(); } }}
                         style={{ display: "flex", alignItems: "center", width: "100%", textAlign: "left", padding: "10px 20px", border: "none", background: "transparent", fontSize: 14, fontWeight: 500, color: "#2C1A0E", cursor: "pointer", fontFamily: font, transition: "all 0.15s", borderRadius: 0 }}
-                        onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.07)"; e.currentTarget.style.paddingLeft = "26px"; }}
+                        onMouseEnter={e => { e.currentTarget.style.background = `rgba(${goldRgb},0.07)`; e.currentTarget.style.paddingLeft = "26px"; }}
                         onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.paddingLeft = "20px"; }}
                       >
                         <span style={{ flex: 1 }}>{item.label}</span>
-                        {item.tag && <span style={{ fontSize: 9, fontWeight: 800, color: "#C47A2E", background: "rgba(196,122,46,0.12)", border: "1px solid rgba(196,122,46,0.25)", borderRadius: 100, padding: "1px 6px", flexShrink: 0, letterSpacing: "0.05em" }}>{item.tag.toUpperCase()}</span>}
+                        {item.tag && <span style={{ fontSize: 9, fontWeight: 800, color: `${gold}`, background: `rgba(${goldRgb},0.12)`, border: `1px solid rgba(${goldRgb},0.25)`, borderRadius: 100, padding: "1px 6px", flexShrink: 0, letterSpacing: "0.05em" }}>{item.tag.toUpperCase()}</span>}
                       </button>
                     )
                   ))}
                   {si < NAV_SECTIONS.length - 1 && (
-                    <div style={{ height: 1, background: "linear-gradient(90deg,transparent,rgba(196,122,46,0.12),transparent)", margin: "8px 20px" }} />
+                    <div style={{ height: 1, background: `linear-gradient(90deg,transparent,rgba(${goldRgb},0.12),transparent)`, margin: "8px 20px" }} />
                   )}
                 </div>
               ))}
             </div>
 
             {/* Social + Footer */}
-            <div style={{ padding: "14px 20px calc(20px + env(safe-area-inset-bottom, 0px))", borderTop: "1px solid rgba(196,122,46,0.1)", flexShrink: 0 }}>
+            <div style={{ padding: "14px 20px calc(20px + env(safe-area-inset-bottom, 0px))", borderTop: `1px solid rgba(${goldRgb},0.1)`, flexShrink: 0 }}>
               {/* Social row */}
               <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 14 }}>
                 {[
@@ -973,9 +992,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                   { Icon: FaWhatsapp, href: "https://wa.me/919211668427", bg: "#25d366", color: "#fff" },
                 ].map(({ Icon, href, bg, color }, i) => (
                   <a key={i} href={href} target="_blank" rel="noopener noreferrer"
-                    style={{ width: 36, height: 36, borderRadius: "50%", background: bg || "rgba(196,122,46,0.08)", border: bg ? "none" : "1px solid rgba(196,122,46,0.2)", display: "flex", alignItems: "center", justifyContent: "center", color: color || "#C47A2E", fontSize: 14, textDecoration: "none", transition: "all 0.2s" }}
-                    onMouseEnter={e => { if (!bg) { e.currentTarget.style.background = "linear-gradient(135deg,#C47A2E,#CCAB4A)"; e.currentTarget.style.color = "#fff"; } }}
-                    onMouseLeave={e => { if (!bg) { e.currentTarget.style.background = "rgba(196,122,46,0.08)"; e.currentTarget.style.color = "#C47A2E"; } }}
+                    style={{ width: 36, height: 36, borderRadius: "50%", background: bg || `rgba(${goldRgb},0.08)`, border: bg ? "none" : `1px solid rgba(${goldRgb},0.2)`, display: "flex", alignItems: "center", justifyContent: "center", color: color || `${gold}`, fontSize: 14, textDecoration: "none", transition: "all 0.2s" }}
+                    onMouseEnter={e => { if (!bg) { e.currentTarget.style.background = `linear-gradient(135deg,${gold},${goldLt})`; e.currentTarget.style.color = "#fff"; } }}
+                    onMouseLeave={e => { if (!bg) { e.currentTarget.style.background = `rgba(${goldRgb},0.08)`; e.currentTarget.style.color = `${gold}`; } }}
                   >
                     <Icon />
                   </a>
@@ -1022,7 +1041,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
           onClick={() => setBookmarksOpen(false)}>
           <div style={{ width: "92%", maxWidth: 500, background: "#FFFCF5", borderRadius: 20, maxHeight: "80vh", display: "flex", flexDirection: "column", fontFamily: font, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}
             onClick={e => e.stopPropagation()}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: "1px solid rgba(196,122,46,0.1)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 22px", borderBottom: `1px solid rgba(${goldRgb},0.1)` }}>
               <h3 style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>♥ Saved Vendors ({savedList.length})</h3>
               <button className="tap-target" onClick={() => setBookmarksOpen(false)} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f3f4f6", border: "none", cursor: "pointer", fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
             </div>
@@ -1031,17 +1050,17 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
             ) : (
               <div style={{ overflowY: "auto", padding: "10px 16px", flex: 1 }}>
                 {savedList.map(v => (
-                  <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.12)", background: "#fff", marginBottom: 8 }}>
-                    {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: "rgba(196,122,46,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
+                  <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 12, border: `1.5px solid rgba(${goldRgb},0.12)`, background: "#fff", marginBottom: 8 }}>
+                    {v.image ? <img src={v.image} alt={v.name} style={{ width: 46, height: 38, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : <div style={{ width: 46, height: 38, borderRadius: 8, background: `rgba(${goldRgb},0.1)`, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🏷</div>}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 700, color: "#2C1A0E", fontSize: 14, textAlign: "left" }}>{v.name}</div>
                       <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)", textAlign: "left" }}>{v.serviceType}{v.city ? ` · ${v.city}` : ""}</div>
                     </div>
                     <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
                       <button onClick={() => { setBookmarksOpen(false); navigate(`/vendor/${v._id}`); }}
-                        style={{ fontSize: 12, padding: "5px 10px", borderRadius: 7, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", cursor: "pointer", fontWeight: 600 }}>View</button>
+                        style={{ fontSize: 12, padding: "5px 10px", borderRadius: 7, border: `1.5px solid rgba(${goldRgb},0.3)`, background: "#fff", color: `${gold}`, cursor: "pointer", fontWeight: 600 }}>View</button>
                       <button onClick={() => removeSaved(v._id)}
-                        style={{ fontSize: 14, padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(0,0,0,0.08)", background: "#f5f5f5", color: "#C47A2E", cursor: "pointer" }}>♥</button>
+                        style={{ fontSize: 14, padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(0,0,0,0.08)", background: "#f5f5f5", color: `${gold}`, cursor: "pointer" }}>♥</button>
                     </div>
                   </div>
                 ))}
@@ -1075,9 +1094,9 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
                 { emoji: "🎭", label: "Fun Activities",     href: "/fun-activities" },
               ].map(cat => (
                 <button key={cat.label} onClick={() => { navigate(cat.href); setVendorPickerOpen(false); }}
-                  style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "12px 4px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.18)", background: "#fff", cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.07)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.3)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.18)"; }}
+                  style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "12px 4px", borderRadius: 12, border: `1.5px solid rgba(${goldRgb},0.18)`, background: "#fff", cursor: "pointer", fontFamily: font, transition: "all 0.15s" }}
+                  onMouseEnter={e => { e.currentTarget.style.background = `rgba(${goldRgb},0.07)`; e.currentTarget.style.borderColor = `rgba(${goldRgb},0.3)`; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderColor = `rgba(${goldRgb},0.18)`; }}
                 >
                   <span style={{ fontSize: 24 }}>{cat.emoji}</span>
                   <span style={{ fontSize: 10.5, fontWeight: 700, color: "#2C1A0E", textAlign: "center", lineHeight: 1.3 }}>{cat.label}</span>
@@ -1104,13 +1123,13 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
               <button
                 onClick={() => { setReviewPopup(false); navigate("/booking/review"); }}
                 className="btn-primary"
-                style={{ width: "100%", padding: "13px", fontSize: 15, fontFamily: font, boxShadow: "0 4px 14px rgba(196,122,46,0.35)" }}
+                style={{ width: "100%", padding: "13px", fontSize: 15, fontFamily: font, boxShadow: `0 4px 14px rgba(${goldRgb},0.35)` }}
               >
                 Continue to Payment →
               </button>
               <button
                 onClick={() => { setReviewPopup(false); navigate("/listings"); }}
-                style={{ width: "100%", padding: "13px", borderRadius: 12, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: font }}
+                style={{ width: "100%", padding: "13px", borderRadius: 12, border: `1.5px solid rgba(${goldRgb},0.3)`, background: "#fff", color: `${gold}`, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: font }}
               >
                 Add More Vendors
               </button>
@@ -1127,6 +1146,7 @@ export default function HamburgerNav({ title = "", showReviewPay = false, active
 
       {timelinePopupOpen && <TimelinePopup onClose={() => setTimelinePopupOpen(false)} />}
       {budgetPopupOpen   && <BudgetPopup   onClose={() => setBudgetPopupOpen(false)}   />}
+      <ArtistsPreviewPopup open={artistsPopupOpen} onClose={() => setArtistsPopupOpen(false)} />
       {showDeleteAccount && <DeleteAccountModal onClose={() => setShowDeleteAccount(false)} />}
     </>
   );

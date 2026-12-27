@@ -6,22 +6,21 @@ import BasicSpeedDial from '../../components/BasicSpeedDial';
 import { PERFORMER_TYPES } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
 import { SERVICED_CITIES } from '../../data/indianCities';
+import { PERFORMER_DETAIL, lightenHex } from '../../data/performerTypeDetail';
 
 const font = "'Outfit', sans-serif";
 const serif = "'Cormorant Garamond', Georgia, serif";
 const gold = '#C47A2E';
-const bg = '#FDFAF5';
 
-// Every category now shares the same gold accent as the rest of the site
-// instead of a different color per type — only the label changes.
-const PERFORMER_INFO = {
-  Singer:        { color: gold, bg: '#FFFCF5', label: 'Singer' },
-  Band:          { color: gold, bg: '#FFFCF5', label: 'Live Band' },
-  Anchor:        { color: gold, bg: '#FFFCF5', label: 'Anchor / MC' },
-  Choreographer: { color: gold, bg: '#FFFCF5', label: 'Choreographer' },
-  Musician:      { color: gold, bg: '#FFFCF5', label: 'Musician' },
-  Emcee:         { color: gold, bg: '#FFFCF5', label: 'Emcee' },
-};
+// Each category takes on the same accent color as its card on the /artists
+// landing page — background, card borders/shadows and the sidebar all follow
+// it — so the color carries through from the overview page into the listing.
+const PERFORMER_INFO = Object.fromEntries(
+  PERFORMER_TYPES.map(p => {
+    const d = PERFORMER_DETAIL[p.type];
+    return [p.type, { color: d?.color || gold, bg: d ? `${d.color}08` : '#FFFCF5', label: p.label }];
+  })
+);
 
 // Shared artist card — the single hero card in the mobile swipe carousel and
 // each cell in the desktop grid render the exact same markup (just a size
@@ -250,9 +249,9 @@ export default function ArtistListingsPage() {
         path={`/artists/${activeType.type}`}
       />
       <BasicSpeedDial />
-      <HamburgerNav />
+      <HamburgerNav accentColor={info.color} accentColorLight={lightenHex(info.color)} />
 
-      <div style={{ minHeight: '100vh', background: bg, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
+      <div style={{ minHeight: '100vh', background: `linear-gradient(180deg, ${info.color}10 0%, #FDFAF5 320px)`, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
 
         {/* Compact hero/context line explaining what this page actually is,
             before the filter controls start. */}

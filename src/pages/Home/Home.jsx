@@ -1,8 +1,7 @@
 ﻿// src/pages/Home/Home.jsx
 import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
-import { PERFORMER_TYPES, PERFORMER_FALLBACK_PHOTO } from "../../components/PerformerSuggestions";
-import { getVendors } from "../../apis/vendorApi";
+import ArtistsPreviewPopup from "../../components/ArtistsPreviewPopup";
 import { useNavigate as useNav, useSearchParams } from "react-router-dom";
 import { GUIDES } from "../guides/guideData";
 import SEO from "../../components/SEO";
@@ -850,26 +849,7 @@ const Home = () => {
   const faTouchStartX = useRef(null);
   const [vendorStripOpen, setVendorStripOpen] = useState(false);
   const [showPerformerModal, setShowPerformerModal] = useState(false);
-  const [availablePerformers, setAvailablePerformers] = useState(null);
-
-  const openPerformerModal = async () => {
-    setShowPerformerModal(true);
-    if (availablePerformers !== null) return;
-    try {
-      const cached = JSON.parse(sessionStorage.getItem('tendr_perf_avail_v1'));
-      if (cached) { setAvailablePerformers(cached); return; }
-    } catch {}
-    const results = await Promise.all(
-      PERFORMER_TYPES.map(p =>
-        getVendors({ serviceTypes: [p.type], limit: 1, includeDemo: true })
-          .then(r => ({ type: p.type, has: (r?.vendors || []).length > 0 }))
-          .catch(() => ({ type: p.type, has: false }))
-      )
-    );
-    const avail = results.filter(r => r.has).map(r => r.type);
-    setAvailablePerformers(avail);
-    try { sessionStorage.setItem('tendr_perf_avail_v1', JSON.stringify(avail)); } catch {}
-  };
+  const openPerformerModal = () => setShowPerformerModal(true);
   const [ghProducts, setGhProducts] = useState([]);
   const ghCarouselRef = useRef(null);
   const [plannerOccasion, setPlannerOccasion] = useState(null);
@@ -1650,53 +1630,7 @@ const Home = () => {
             }
           `}</style>
 
-          {/* Performers modal */}
-          {showPerformerModal && (
-            <>
-              <div onClick={() => setShowPerformerModal(false)}
-                style={{ position: "fixed", inset: 0, background: "rgba(10,4,0,0.62)", zIndex: 9000, backdropFilter: "blur(4px)" }} />
-              <div style={{
-                position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)",
-                zIndex: 9001, background: "#FFFCF5", borderRadius: 24, padding: "28px 24px",
-                width: "92%", maxWidth: 480, maxHeight: "86vh", overflowY: "auto",
-                boxShadow: "0 24px 64px rgba(28,10,4,0.3)",
-                fontFamily: "'Outfit', sans-serif",
-              }}>
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20 }}>
-                  <div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: "#2C1A0E" }}>Artists & Performers</div>
-                    <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", marginTop: 3 }}>Book a live artist for your event</div>
-                  </div>
-                  <button onClick={() => setShowPerformerModal(false)}
-                    className="tap-target"
-                    style={{ background: "rgba(28,14,4,0.06)", border: "none", cursor: "pointer", color: "rgba(107, 58, 31, 0.7)", lineHeight: 1, width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={16} /></button>
-                </div>
-                {availablePerformers === null ? (
-                  <div style={{ textAlign: "center", padding: "28px 0", color: "#C47A2E", fontSize: 13 }}>Loading…</div>
-                ) : availablePerformers.length === 0 ? (
-                  <div style={{ textAlign: "center", padding: "28px 0", color: "rgba(107, 58, 31, 0.7)", fontSize: 13 }}>No artists available yet — check back soon.</div>
-                ) : (
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                    {PERFORMER_TYPES.filter(p => availablePerformers.includes(p.type)).map(p => (
-                      <a key={p.type} href={`/artists/${p.type}`}
-                        onClick={() => setShowPerformerModal(false)}
-                        style={{ position: "relative", display: "block", aspectRatio: "4/3", borderRadius: 16, overflow: "hidden", textDecoration: "none", transition: "transform 0.18s, box-shadow 0.18s", boxShadow: "0 2px 10px rgba(28,14,4,0.1)" }}
-                        onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.03)"; e.currentTarget.style.boxShadow = "0 10px 26px rgba(28,14,4,0.22)"; }}
-                        onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "0 2px 10px rgba(28,14,4,0.1)"; }}
-                      >
-                        <img src={p.photo} alt={p.label} loading="lazy"
-                          onError={e => { e.currentTarget.src = PERFORMER_FALLBACK_PHOTO; }}
-                          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(20,8,0,0.82) 0%, rgba(20,8,0,0.1) 55%, transparent 100%)" }} />
-                        <div style={{ position: "absolute", top: 10, left: 10, fontSize: 20, filter: "drop-shadow(0 1px 4px rgba(0,0,0,0.4))" }}>{p.emoji}</div>
-                        <div style={{ position: "absolute", bottom: 12, left: 12, right: 12, fontSize: 14, fontWeight: 800, color: "#fff", lineHeight: 1.25, textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}>{p.label}</div>
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </>
-          )}
+          <ArtistsPreviewPopup open={showPerformerModal} onClose={() => setShowPerformerModal(false)} />
         </div>
       </section>
 

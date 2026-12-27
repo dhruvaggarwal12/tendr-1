@@ -6,68 +6,12 @@ import { PERFORMER_TYPES } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
 import BasicSpeedDial from '../../components/BasicSpeedDial';
 import { useChatOverlay } from '../../context/ChatContext';
+import { PERFORMER_DETAIL } from '../../data/performerTypeDetail';
 
 const CACHE_KEY = 'tendr_perf_avail_v1';
 
 const font = "'Outfit', sans-serif";
 const serif = "'Cormorant Garamond', Georgia, serif";
-
-const PERFORMER_DETAIL = {
-  Singer: {
-    subtitle: 'Bollywood, classical, western & more',
-    color: '#D94F7A',
-    bg: 'linear-gradient(140deg, #2a0a18 0%, #4a1030 100%)',
-    occasions: ['Birthdays', 'Anniversaries', 'Weddings'],
-    price: '₹8K – ₹60K',
-    desc: 'Set the mood from arrival to finale — our vocalists adapt to any crowd and genre.',
-    icon: '🎤',
-  },
-  Band: {
-    subtitle: 'Live band for weddings & corporate events',
-    color: '#4A7EE0',
-    bg: 'linear-gradient(140deg, #0a1228 0%, #1a2a50 100%)',
-    occasions: ['Weddings', 'Corporate', 'Get-togethers'],
-    price: '₹15K – ₹80K',
-    desc: '3 to 8-piece bands playing non-stop Bollywood, jazz, folk or rock sets.',
-    icon: '🎸',
-  },
-  Anchor: {
-    subtitle: 'Engage your audience with a pro host',
-    color: '#E8932E',
-    bg: 'linear-gradient(140deg, #281200 0%, #4a2800 100%)',
-    occasions: ['Corporate Events', 'Award Nights', 'All Occasions'],
-    price: '₹6K – ₹30K',
-    desc: 'From icebreakers to award presentations — a great anchor makes everything flow.',
-    icon: '🎙️',
-  },
-  Choreographer: {
-    subtitle: 'Dance performances & group choreography',
-    color: '#9B4FD0',
-    bg: 'linear-gradient(140deg, #18082a 0%, #30104a 100%)',
-    occasions: ['Weddings', 'Birthdays', 'Sangeet'],
-    price: '₹8K – ₹40K',
-    desc: 'Solo performers, group acts, or choreography workshops for your team or family.',
-    icon: '💃',
-  },
-  Musician: {
-    subtitle: 'Instrumentalists — piano, guitar, tabla & more',
-    color: '#27A090',
-    bg: 'linear-gradient(140deg, #071e1c 0%, #0e3430 100%)',
-    occasions: ['Anniversaries', 'Housewarmings', 'Fine Dining'],
-    price: '₹6K – ₹25K',
-    desc: 'Ambient and elegant — a live musician transforms the atmosphere of any space.',
-    icon: '🎹',
-  },
-  Emcee: {
-    subtitle: 'Master of ceremonies for every occasion',
-    color: '#D06040',
-    bg: 'linear-gradient(140deg, #200a00 0%, #3c1800 100%)',
-    occasions: ['Weddings', 'Corporate', 'Galas'],
-    price: '₹8K – ₹35K',
-    desc: 'Charismatic hosts who keep energy high and transitions smooth all evening.',
-    icon: '🎭',
-  },
-};
 
 const OCCASION_FILTERS = ['All', 'Birthdays', 'Weddings', 'Corporate', 'Anniversaries', 'Get-togethers'];
 
@@ -171,9 +115,9 @@ export default function ArtistsPage() {
         {/* ── Category cards ── */}
         <div style={{ maxWidth: 960, margin: '0 auto', padding: '16px 16px 0' }}>
           {loading ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
               {[1, 2, 3, 4].map(i => (
-                <div key={i} style={{ borderRadius: 20, background: 'rgba(255,252,245,0.06)', height: 220, animation: 'tp-pulse 1.2s ease-in-out infinite' }} />
+                <div key={i} style={{ borderRadius: 16, background: 'rgba(255,252,245,0.06)', height: 170, animation: 'tp-pulse 1.2s ease-in-out infinite' }} />
               ))}
             </div>
           ) : shown.length === 0 ? (
@@ -183,46 +127,46 @@ export default function ArtistsPage() {
               <div style={{ fontSize: 13 }}>No artists in this category yet — check back soon.</div>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
               {shown.map(p => {
                 const d = PERFORMER_DETAIL[p.type] || { subtitle: '', color: '#C47A2E', bg: 'linear-gradient(140deg,#1a0a00,#2c1400)', occasions: [], price: '', desc: '', icon: p.emoji };
                 return (
                   <div key={p.type} className="tp-card"
                     onClick={() => navigate(`/artists/${p.type}`)}
-                    style={{ borderRadius: 20, background: d.bg, overflow: 'hidden', boxShadow: '0 6px 30px rgba(0,0,0,0.3)', position: 'relative' }}>
+                    style={{ borderRadius: 16, background: d.bg, overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.28)', position: 'relative' }}>
 
                     {/* Top glow */}
-                    <div aria-hidden style={{ position: 'absolute', top: -30, right: -20, width: 130, height: 130, borderRadius: '50%', background: `radial-gradient(circle, ${d.color}40 0%, transparent 70%)`, pointerEvents: 'none' }} />
+                    <div aria-hidden style={{ position: 'absolute', top: -24, right: -16, width: 100, height: 100, borderRadius: '50%', background: `radial-gradient(circle, ${d.color}40 0%, transparent 70%)`, pointerEvents: 'none' }} />
 
-                    <div style={{ padding: '24px 22px 20px', position: 'relative', zIndex: 1 }}>
+                    <div style={{ padding: '16px 15px 14px', position: 'relative', zIndex: 1 }}>
                       {/* Icon + price row */}
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 18 }}>
-                        <div style={{ width: 56, height: 56, borderRadius: 16, background: `${d.color}22`, border: `1.5px solid ${d.color}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
+                        <div style={{ width: 40, height: 40, borderRadius: 12, background: `${d.color}22`, border: `1.5px solid ${d.color}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19 }}>
                           {d.icon}
                         </div>
                         {d.price && (
-                          <div style={{ fontSize: 11, fontWeight: 700, color: d.color, background: `${d.color}18`, borderRadius: 100, padding: '4px 10px', border: `1px solid ${d.color}30`, marginTop: 4, whiteSpace: 'nowrap' }}>
+                          <div style={{ fontSize: 9.5, fontWeight: 700, color: d.color, background: `${d.color}18`, borderRadius: 100, padding: '3px 8px', border: `1px solid ${d.color}30`, marginTop: 2, whiteSpace: 'nowrap' }}>
                             {d.price}
                           </div>
                         )}
                       </div>
 
                       {/* Name & desc */}
-                      <div style={{ fontSize: 20, fontWeight: 800, color: '#FFFCF5', marginBottom: 5, letterSpacing: '-0.01em' }}>{p.label}</div>
-                      <div style={{ fontSize: 12.5, color: 'rgba(255,252,245,0.55)', lineHeight: 1.5, marginBottom: 16 }}>{d.desc}</div>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: '#FFFCF5', marginBottom: 4, letterSpacing: '-0.01em' }}>{p.label}</div>
+                      <div style={{ fontSize: 11.5, color: 'rgba(255,252,245,0.55)', lineHeight: 1.45, marginBottom: 12, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{d.desc}</div>
 
                       {/* Occasion tags */}
-                      <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 20 }}>
-                        {d.occasions.map(o => (
-                          <span key={o} style={{ fontSize: 10, fontWeight: 700, color: d.color, background: `${d.color}18`, borderRadius: 100, padding: '3px 9px', border: `1px solid ${d.color}28` }}>{o}</span>
+                      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 14 }}>
+                        {d.occasions.slice(0, 2).map(o => (
+                          <span key={o} style={{ fontSize: 9, fontWeight: 700, color: d.color, background: `${d.color}18`, borderRadius: 100, padding: '2px 8px', border: `1px solid ${d.color}28` }}>{o}</span>
                         ))}
                       </div>
 
                       {/* CTA */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 14, borderTop: `1px solid ${d.color}25` }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: d.color }}>Browse artists</span>
-                        <div style={{ width: 32, height: 32, borderRadius: '50%', background: `${d.color}22`, border: `1.5px solid ${d.color}50`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={d.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 10, borderTop: `1px solid ${d.color}25` }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: d.color }}>Browse artists</span>
+                        <div style={{ width: 24, height: 24, borderRadius: '50%', background: `${d.color}22`, border: `1.5px solid ${d.color}50`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={d.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
                       </div>
                     </div>
