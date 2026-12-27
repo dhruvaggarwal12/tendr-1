@@ -38,16 +38,21 @@ function StarRating({ value, onChange, size = 36 }) {
 export default function ReviewForm() {
   const [params] = useSearchParams();
   const planId = params.get("planId") || "";
+  const smartPlanId = params.get("smartPlanId") || "";
   const conversationId = params.get("conversationId") || "";
   // One review link per booking: conversationId covers every tab in that
-  // booking, planId still works standalone for a single-category link.
-  const reviewKey = conversationId || planId;
+  // booking, planId/smartPlanId still work standalone for a single-category link.
+  const reviewKey = conversationId || planId || smartPlanId;
   const reviewDataUrl = conversationId
     ? `${BASE_URL}/conversations/${conversationId}/review-data`
-    : `${BASE_URL}/event-plans/${planId}/review-data`;
+    : planId
+      ? `${BASE_URL}/event-plans/${planId}/review-data`
+      : `${BASE_URL}/smart-plans/${smartPlanId}/review-data`;
   const reviewSubmitUrl = conversationId
     ? `${BASE_URL}/conversations/${conversationId}/review`
-    : `${BASE_URL}/event-plans/${planId}/review`;
+    : planId
+      ? `${BASE_URL}/event-plans/${planId}/review`
+      : `${BASE_URL}/smart-plans/${smartPlanId}/review`;
 
   // Auto-fetched plan data
   const [planData, setPlanData]     = useState(null);

@@ -2,6 +2,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { generateInvoicePDF } from "../../utils/pdfGenerator";
+import { buildQuoteHTML, buildStandaloneInvoiceHTML, DOC_THEMES, exportDocPdf } from "../../utils/vendorDocs";
 import { generateVendorReferralCode, formatCode } from "../../utils/referral";
 import AddVendorModal from "./AddVendorModal";
 import LaunchSequence from "../../components/LaunchSequence";
@@ -13,6 +14,7 @@ import CatererMenuEditor from "./CatererMenuEditor";
 import PeopleHubTab from "./PeopleHubTab";
 import ReferralsTab from "./ReferralsTab";
 import BookingsBoard from "./BookingsBoard";
+import VendorsArtistsBoard from "./VendorsArtistsBoard";
 import BrandConnectAdminPanel from "./BrandConnectAdminPanel";
 import { io } from "socket.io-client";
 import EastIcon from "@mui/icons-material/East";
@@ -308,6 +310,7 @@ const sidebar_arr = [
   { label: "Chat-Support",     icon: <MessagesSquare size={22} />,    key: "ChatSupport" },
   { label: "Gift Hampers",     icon: <span style={{ fontSize: 18 }}>🎁</span>, key: "GiftHampers" },
   { label: "Invoices",         icon: <FileText size={22} />,                   key: "Invoices" },
+  { label: "Quotes & Invoices", icon: <span style={{ fontSize: 16 }}>🧾</span>, key: "QuotesInvoices" },
   { label: "Reviews",          icon: <Star size={22} />,                       key: "Reviews" },
   { label: "Photos",           icon: <Camera size={22} />,                     key: "Photos" },
   { label: "Stationery by Tendr",   icon: <span style={{ fontSize: 16 }}>✦</span>,   key: "Stationery" },
@@ -904,10 +907,24 @@ function QuotationBuilderTab() {
   const [qDate, setQDate] = React.useState("");
   const [qLocation, setQLocation] = React.useState("");
   const [qNotes, setQNotes] = React.useState("");
+  const [qPdfBusy, setQPdfBusy] = React.useState(false);
   const total = qLines.reduce((s, l) => s + (Number(l.amount) || 0), 0);
   const addLine = () => setQLines(prev => [...prev, { service: "Decorator", vendor: "", amount: "" }]);
   const removeLine = (i) => setQLines(prev => prev.filter((_, idx) => idx !== i));
   const updateLine = (i, field, val) => setQLines(prev => prev.map((l, idx) => idx === i ? { ...l, [field]: val } : l));
+
+  const downloadQuotePdf = async () => {
+    setQPdfBusy(true);
+    try {
+      const items = qLines.filter(l => l.service || l.vendor || l.amount)
+        .map(l => ({ desc: l.vendor ? `${l.service} (${l.vendor})` : l.service, qty: 1, rate: l.amount }));
+      const html = buildQuoteHTML({ clientName: qCustomer || "Customer", clientPhone: qPhone, eventType: qEvent, eventDate: qDate, items, discount: 0, notes: qNotes }, "Team Tendr", qLocation, DOC_THEMES[0]);
+      const doc = await exportDocPdf(html, "quote.pdf");
+      doc.download();
+    } finally {
+      setQPdfBusy(false);
+    }
+  };
 
   const buildMsg = () => {
     const lines = [
@@ -986,6 +1003,10 @@ function QuotationBuilderTab() {
             style={{ padding: "8px 16px", borderRadius: 9, border: "1.5px solid rgba(204,171,74,0.4)", background: "rgba(204,171,74,0.1)", color: "#CCAB4A", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
             📋 Copy Quote
           </button>
+          <button onClick={downloadQuotePdf} disabled={qPdfBusy}
+            style={{ padding: "8px 16px", borderRadius: 9, border: "1.5px solid rgba(204,171,74,0.4)", background: "rgba(204,171,74,0.1)", color: "#CCAB4A", fontSize: 12, fontWeight: 700, cursor: qPdfBusy ? "default" : "pointer", fontFamily: font }}>
+            🧾 {qPdfBusy ? "Building…" : "Download PDF"}
+          </button>
           {qPhone && (
             <a href={`https://wa.me/91${qPhone.replace(/\D/g,'')}?text=${encodeURIComponent(buildMsg())}`} target="_blank" rel="noopener noreferrer"
               style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "8px 16px", borderRadius: 9, background: "#25D366", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font, textDecoration: "none" }}>
@@ -999,6 +1020,94 @@ function QuotationBuilderTab() {
         <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Preview</div>
         <pre style={{ margin: 0, fontSize: 12, color: "#2C1A0E", fontFamily: font, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>{buildMsg()}</pre>
       </div>
+    </div>
+  );
+}
+
+// Every quote/invoice ever sent — normal bookings (BookingDoc) and artist/
+// vendor bookings (Vendor.quotes/invoices) alike, one flat table. No PDF is
+// stored server-side (same as the rest of this doc system) — Download
+// regenerates it client-side from the row's own stored items/total.
+function QuotesInvoicesTab({ token }) {
+  const font = "'Outfit', sans-serif";
+  const [docs, setDocs] = React.useState([]);
+  const [loading, setLoading] = React.useState(true);
+  const [busyId, setBusyId] = React.useState(null);
+
+  const load = () => {
+    setLoading(true);
+    fetch(`${BASE_URL}/admin/booking-docs`, { headers: { Authorization: `Bearer ${token}` }, credentials: "include" })
+      .then(r => r.ok ? r.json() : { docs: [] })
+      .then(d => setDocs(d.docs || []))
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  };
+
+  React.useEffect(() => { load(); }, []); // eslint-disable-line
+
+  const download = async (row) => {
+    setBusyId(row._id);
+    try {
+      const theme = DOC_THEMES[0];
+      const html = row.kind === "quote"
+        ? buildQuoteHTML({ clientName: row.clientName, clientPhone: row.clientPhone, eventType: row.eventType, items: row.items, discount: row.discount }, row.sourceName, "", theme)
+        : buildStandaloneInvoiceHTML({ clientName: row.clientName, clientPhone: row.clientPhone, eventType: row.eventType, items: row.items, discount: "" }, row.sourceName, theme);
+      const doc = await exportDocPdf(html, `${row.kind}.pdf`);
+      doc.download();
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div style={{ padding: "28px 32px", maxWidth: 1000, margin: "0 auto", fontFamily: font }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: "#2C1A0E", margin: 0 }}>🧾 Quotes & Invoices</h2>
+        <button onClick={load} disabled={loading}
+          style={{ padding: "6px 14px", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#5A3820", fontSize: 12, fontWeight: 700, cursor: loading ? "default" : "pointer", fontFamily: font }}>
+          {loading ? "Refreshing…" : "↻ Refresh"}
+        </button>
+      </div>
+      <p style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", margin: "0 0 20px" }}>Every quote/invoice sent — normal bookings and artist/vendor bookings alike</p>
+
+      {!loading && !docs.length && (
+        <div style={{ padding: 32, textAlign: "center", color: "rgba(107, 58, 31, 0.7)" }}>Nothing sent yet.</div>
+      )}
+
+      {docs.length > 0 && (
+        <div style={{ background: "#fff", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.18)", overflow: "hidden" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <thead>
+              <tr style={{ background: "#FFFCF5" }}>
+                {["Client", "Event", "Kind", "Source", "Amount", "Status", "Date", ""].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "10px 14px", fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.05em", borderBottom: "1px solid rgba(196,122,46,0.15)" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {docs.map(row => (
+                <tr key={row._id} style={{ borderBottom: "1px solid rgba(196,122,46,0.08)" }}>
+                  <td style={{ padding: "10px 14px", fontWeight: 600, color: "#2C1A0E" }}>{row.clientName || "—"}</td>
+                  <td style={{ padding: "10px 14px", color: "#6B3A1F" }}>{row.eventType || "—"}</td>
+                  <td style={{ padding: "10px 14px" }}>
+                    <span style={{ fontSize: 10.5, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: row.kind === "quote" ? "rgba(3,105,161,0.1)" : "rgba(196,122,46,0.12)", color: row.kind === "quote" ? "#0369a1" : "#C47A2E", textTransform: "capitalize" }}>{row.kind}</span>
+                  </td>
+                  <td style={{ padding: "10px 14px", color: "#6B3A1F" }}>{row.sourceName}</td>
+                  <td style={{ padding: "10px 14px", fontWeight: 700, color: "#C47A2E" }}>{row.total != null ? `₹${Number(row.total).toLocaleString("en-IN")}` : "—"}</td>
+                  <td style={{ padding: "10px 14px", color: "#6B3A1F" }}>{row.status || "—"}</td>
+                  <td style={{ padding: "10px 14px", color: "#6B3A1F", whiteSpace: "nowrap" }}>{row.createdAt ? new Date(row.createdAt).toLocaleDateString("en-IN") : "—"}</td>
+                  <td style={{ padding: "10px 14px" }}>
+                    <button onClick={() => download(row)} disabled={busyId === row._id}
+                      style={{ padding: "5px 12px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.3)", background: "#fff", color: "#C47A2E", fontSize: 11.5, fontWeight: 700, cursor: busyId === row._id ? "default" : "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
+                      {busyId === row._id ? "…" : "⬇ PDF"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }
@@ -1305,6 +1414,7 @@ const AdminDashboard = () => {
 
   const { recentChats: rawRecentChats, supportChats: rawSupportChats, adminChats: rawAdminChats, reload: reloadConversations } = useConversations({ enabled: !!token && isAdminToken });
   const [chatServiceFilter, setChatServiceFilter] = useState("all");
+  const [bookingsSubTab, setBookingsSubTab] = useState("bookings"); // 'bookings' | 'artists'
   const [pendingConciergeId, setPendingConciergeId] = useState(null);
   const [deletedChatIds, setDeletedChatIds] = useState(new Set());
   // Live unread counts per conversation ID — incremented when a customer message arrives
@@ -2403,35 +2513,55 @@ const AdminDashboard = () => {
                 Bookings
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <button
-                  onClick={() => {
-                    setManualBookingForm(MANUAL_BOOKING_DEFAULTS);
-                    setManualBookingError("");
-                    setCustomerSearchQuery("");
-                    setShowManualBookingModal(true);
-                    if (!userList.length) {
-                      setLoadingUsers(true);
-                      adminFetch(`${BASE_URL}/admin/users`).then(r => r.json()).then(d => setUserList(d.users || [])).catch(() => {}).finally(() => setLoadingUsers(false));
-                    }
-                  }}
-                  style={{ padding: "9px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 3px 10px rgba(196,122,46,0.3)", whiteSpace: "nowrap" }}>
-                  + Add Manual Booking
-                </button>
+                <div style={{ display: "flex", gap: 6 }}>
+                  {[{ key: "bookings", label: "Bookings" }, { key: "artists", label: "Vendors & Artists" }].map(t => (
+                    <button key={t.key} onClick={() => setBookingsSubTab(t.key)}
+                      style={{ padding: "7px 16px", borderRadius: 100, border: `1.5px solid ${bookingsSubTab === t.key ? "#C47A2E" : "rgba(196,122,46,0.25)"}`, background: bookingsSubTab === t.key ? "rgba(196,122,46,0.12)" : "#fff", color: bookingsSubTab === t.key ? "#C47A2E" : "rgba(107, 58, 31, 0.7)", fontSize: 13, fontWeight: bookingsSubTab === t.key ? 700 : 500, cursor: "pointer", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                {bookingsSubTab === "bookings" && (
+                  <button
+                    onClick={() => {
+                      setManualBookingForm(MANUAL_BOOKING_DEFAULTS);
+                      setManualBookingError("");
+                      setCustomerSearchQuery("");
+                      setShowManualBookingModal(true);
+                      if (!userList.length) {
+                        setLoadingUsers(true);
+                        adminFetch(`${BASE_URL}/admin/users`).then(r => r.json()).then(d => setUserList(d.users || [])).catch(() => {}).finally(() => setLoadingUsers(false));
+                      }
+                    }}
+                    style={{ padding: "9px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit', sans-serif", boxShadow: "0 3px 10px rgba(196,122,46,0.3)", whiteSpace: "nowrap" }}>
+                    + Add Manual Booking
+                  </button>
+                )}
               </div>
             </div>
 
             <div style={{ marginTop: 18 }}>
-              <BookingsBoard
-                token={token} openCoordPicker={openCoordPicker}
-                pinnedByPlan={pinnedByPlan} pinnedOpenByVendor={pinnedOpenByVendor} setPinnedOpenByVendor={setPinnedOpenByVendor}
-                notifiedAt={notifiedAt} markNotified={markNotified} fmtNotifiedAge={fmtNotifiedAge}
-                pdfGenerating={pdfGenerating} setPdfGenerating={setPdfGenerating}
-                onOpenChat={(conversationId) => { setChatServiceFilter("artist"); setactiveDropdown("chat"); setPendingConciergeId(conversationId); }}
-                onSendMessage={(conversationId, content) => {
-                  if (!adminSocketRef.current) return;
-                  adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
-                }}
-              />
+              {bookingsSubTab === "bookings" ? (
+                <BookingsBoard
+                  token={token} openCoordPicker={openCoordPicker}
+                  pinnedByPlan={pinnedByPlan} pinnedOpenByVendor={pinnedOpenByVendor} setPinnedOpenByVendor={setPinnedOpenByVendor}
+                  notifiedAt={notifiedAt} markNotified={markNotified} fmtNotifiedAge={fmtNotifiedAge}
+                  pdfGenerating={pdfGenerating} setPdfGenerating={setPdfGenerating}
+                  onSendMessage={(conversationId, content) => {
+                    if (!adminSocketRef.current) return;
+                    adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
+                  }}
+                />
+              ) : (
+                <VendorsArtistsBoard
+                  token={token}
+                  onOpenChat={(conversationId) => { setChatServiceFilter("artist"); setactiveDropdown("chat"); setPendingConciergeId(conversationId); }}
+                  onSendMessage={(conversationId, content) => {
+                    if (!adminSocketRef.current) return;
+                    adminSocketRef.current.emit('send_message', { conversationId, sender: 'customer-care', content });
+                  }}
+                />
+              )}
             </div>
 
             {showManualBookingModal && (() => {
@@ -6362,6 +6492,8 @@ const AdminDashboard = () => {
 
         {/* ── Quotation Builder ── */}
         {activeDropdown === "quotationbuilder" && <QuotationBuilderTab />}
+
+        {activeDropdown === "quotesinvoices" && <QuotesInvoicesTab token={token} />}
 
         {/* ── Recommendation Intelligence ── */}
         {activeDropdown === "recommendations" && <RecommendationIntelligenceTab />}

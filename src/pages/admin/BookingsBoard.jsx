@@ -7,8 +7,6 @@ const F = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
 const MUTED = "rgba(107, 58, 31, 0.7)";
 
-function inr(n) { return `₹${Number(n || 0).toLocaleString("en-IN")}`; }
-
 const TAB_LABELS = {
   "fun-activities": "Fun Activities",
   stationery: "Wedding Stationery",
@@ -20,17 +18,12 @@ const TAB_LABELS = {
 
 function tabLabel(tab) {
   if (tab.kind === "smartPlan") return "Build/Get a Package";
-  if (tab.kind === "gigOutsideEnquiry") return `${tab.vendorName || "Vendor"} (outside chat)`;
-  if (tab.kind === "gigOutsideOrder") return `${tab.vendorName || "Vendor"} (outside order)`;
   if (tab.vendorName) return tab.vendorName;
   return TAB_LABELS[tab.bookingType] || tab.bookingType || "Booking";
 }
 
 function tabStatus(tab) {
   if (tab.kind === "smartPlan") return tab.status; // pending|active|completed|cancelled
-  if (tab.kind === "gigEnquiry") return tab.amount != null ? (tab.paymentStatus === "Paid" ? "completed" : "in_progress") : "submitted";
-  if (tab.kind === "gigOutsideEnquiry") return "in_progress";
-  if (tab.kind === "gigOutsideOrder") return (tab.status || "").toLowerCase();
   return tab.status; // draft|submitted|in_progress|completed|cancelled
 }
 
@@ -39,7 +32,6 @@ const STATUS_STYLE = {
   submitted:   { bg: "#fffbeb", color: "#b45309", label: "Submitted" },
   pending:     { bg: "#fffbeb", color: "#b45309", label: "Pending" },
   active:      { bg: "#eff6ff", color: "#0369a1", label: "Active" },
-  confirmed:   { bg: "#eff6ff", color: "#0369a1", label: "Confirmed" },
   in_progress: { bg: "#eff6ff", color: "#0369a1", label: "In Progress" },
   completed:   { bg: "#f0fdf4", color: "#15803d", label: "Finalised" },
   cancelled:   { bg: "#fff5f5", color: "#c0392b", label: "Cancelled" },
@@ -62,29 +54,29 @@ function ActionBtn({ onClick, children, href, disabled }) {
 
 // One card per booking (real chat Conversation, or — when there's no chat at
 // all — a synthetic single-tab group), with a horizontal tab per linked
-// EventPlan/SmartPlan/GigPro-artist item. The only view the admin Bookings
-// tab has now; "All Tabs" and the separate "Artists"/"Package Bookings"
-// sections were folded in here so every booking's actions live in one place.
+// EventPlan/SmartPlan item. GigPro (artist/vendor) bookings live in their own
+// "Vendors & Artists" tab (VendorsArtistsBoard.jsx) — this board only ever
+// sees eventPlan/smartPlan groups. Pricing lives in the Chat tab's "📦
+// Services" panel only, not here — avoids a second, easy-to-miss place to
+// set the same price.
+const SUB_TABS = [
+  { key: "all", label: "All" },
+  { key: "confirmed", label: "Confirmed" },
+  { key: "cancelled", label: "Cancelled" },
+];
+
 export default function BookingsBoard({
-  token, openCoordPicker,
+  token, openCoordPicker, onSendMessage,
   pinnedByPlan, pinnedOpenByVendor, setPinnedOpenByVendor,
   notifiedAt, markNotified, fmtNotifiedAge,
   pdfGenerating, setPdfGenerating,
-  onOpenChat, onSendMessage,
 }) {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState({}); // { [groupKey]: tabIndex }
   const [busy, setBusy] = useState({}); // { [key]: bool }
-  const [slotPrices, setSlotPrices] = useState({}); // { "smartPlanId:category": string }
-
-  // Gig-pro (artist/performer) enquiry actions — ported from the old Artists panel
+  const [subTab, setSubTab] = useState("all");
   const [docComposer, setDocComposer] = useState(null);
-  const [payModal, setPayModal] = useState(null); // null | { tab }
-  const [payAmount, setPayAmount] = useState("");
-  const [payStatus, setPayStatus] = useState("Paid");
-  const [priceModal, setPriceModal] = useState(null); // null | { tab }
-  const [priceInput, setPriceInput] = useState("");
 
   const authFetch = (url, opts = {}) => fetch(url, {
     ...opts,
@@ -107,7 +99,50 @@ export default function BookingsBoard({
     return () => clearInterval(interval);
   }, []); // eslint-disable-line
 
+  // This board only ever shows event-planning bookings — GigPro (artist/
+  // vendor) groups are 100% gig-kind or 100% eventPlan/smartPlan-kind, never
+  // mixed, so filtering by the first tab's kind is safe.
+  const boardBookings = bookings.filter(b => b.tabs.every(t => t.kind === "eventPlan" || t.kind === "smartPlan"));
+  const visibleBookings = subTab === "all" ? boardBookings : boardBookings.filter(b => b.bookingResponse === subTab);
+
   const setTabBusy = (key, val) => setBusy(prev => ({ ...prev, [key]: val }));
+
+  // Admin's own explicit Confirm/Cancel call on a card — a tracking field for
+  // which sub-tab it shows in, separate from the per-tab Finalise/Cancel
+  // action above (which only finalizes/cancels one category's price).
+  const decideBooking = async (groupKey, decision) => {
+    const key = `${groupKey}:booking-decision`;
+    setTabBusy(key, true);
+    try {
+      const r = await authFetch(`${BASE_URL}/admin/bookings/${encodeURIComponent(groupKey)}/decision`, {
+        method: "PATCH",
+        body: JSON.stringify({ decision }),
+      });
+      if (r.ok) load();
+      else { const d = await r.json().catch(() => ({})); alert(d.error || "Action failed"); }
+    } finally {
+      setTabBusy(key, false);
+    }
+  };
+
+  // Send Quote/Invoice into this booking's chat — same composer the artist
+  // bookings use (VendorsArtistsBoard.jsx), persisted in BookingDoc instead
+  // of Vendor.quotes/invoices (a normal booking has no single vendor to
+  // embed under). Matched primarily by gigId (the tab's own _id), which
+  // every EventPlan/SmartPlan tab has even with no real chat.
+  const openBookingComposer = (tab, convoId, kind) => {
+    setDocComposer({
+      vendorName: "Team Tendr",
+      serviceType: tab.eventType || tab.eventDetails?.eventType || "",
+      customerName: tab.customerId?.name || tab.customerName || "",
+      customerPhone: tab.customerId?.phoneNumber || tab.customerPhone || "",
+      eventType: tab.eventType || tab.eventDetails?.eventType || "",
+      gigType: tab.kind,
+      gigId: tab._id,
+      conversationId: convoId || "",
+      kind,
+    });
+  };
 
   const patchTab = async (tab, action, body) => {
     const key = `${tab._id}:${action}`;
@@ -120,21 +155,6 @@ export default function BookingsBoard({
         ? { method: "PATCH", body: JSON.stringify({ status: body?.status || action }) }
         : { method: "PATCH", body: JSON.stringify(body || {}) };
       const r = await authFetch(url, opts);
-      if (r.ok) load();
-      else { const d = await r.json().catch(() => ({})); alert(d.error || "Action failed"); }
-    } finally {
-      setTabBusy(key, false);
-    }
-  };
-
-  const patchSlot = async (smartPlanId, category, action, body) => {
-    const key = `${smartPlanId}:${category}:${action}`;
-    setTabBusy(key, true);
-    try {
-      const r = await authFetch(`${BASE_URL}/admin/smart-plans/${smartPlanId}/slots/${encodeURIComponent(category)}/${action}`, {
-        method: "PATCH",
-        body: JSON.stringify(body || {}),
-      });
       if (r.ok) load();
       else { const d = await r.json().catch(() => ({})); alert(d.error || "Action failed"); }
     } finally {
@@ -213,6 +233,33 @@ export default function BookingsBoard({
     window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
+  // Same as sendPlanReviewLink, but for a standalone "Build/Get a Package"
+  // (SmartPlan) booking that never got an EventPlan or a real chat either —
+  // SmartPlan carries customerName/customerPhone as plain fields directly.
+  const sendSmartPlanReviewLink = (smartPlanTab, conversation) => {
+    const phone = (smartPlanTab.customerPhone || conversation.customerPhone || "").replace(/[^0-9]/g, "");
+    if (!phone) { alert("No phone number on file for this customer."); return; }
+    const cName = smartPlanTab.customerName || conversation.customerName || "there";
+    const eType = smartPlanTab.eventDetails?.eventType || "event";
+    const eDate = smartPlanTab.eventDetails?.date ? ` on ${smartPlanTab.eventDetails.date}` : "";
+    const reviewUrl = `${window.location.origin}/review?smartPlanId=${smartPlanTab._id}`;
+    const vendorStr = (smartPlanTab.vendorSlots || []).filter(s => s.vendorName).map(s => s.vendorName).join(", ");
+    const msg = [
+      `Hi ${cName}! 🌟`,
+      ``,
+      `Thank you for celebrating your ${eType}${eDate} with Tendr!`,
+      ``,
+      vendorStr ? `Your vendors were: ${vendorStr}` : null,
+      ``,
+      `It takes just 2 minutes to share your experience. Your review helps vendors improve and helps others plan their events:`,
+      ``,
+      reviewUrl,
+      ``,
+      `— Team Tendr 💛`,
+    ].filter(l => l !== null).join("\n");
+    window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+  };
+
   const toggleBaatKaro = (tab) => {
     const next = !tab.isBaatKaro;
     authFetch(`${BASE_URL}/admin/event-plans/${tab._id}/baat-karo`, { method: "PATCH", body: JSON.stringify({ isBaatKaro: next }) })
@@ -245,42 +292,6 @@ export default function BookingsBoard({
     }
   };
 
-  // ── Gig-pro (artist/performer) enquiry actions ──────────────────────────
-  const openGigComposer = (tab, kind) => {
-    setDocComposer({
-      vendorId: tab.vendorId?._id || tab.vendorId,
-      vendorName: tab.vendorName,
-      serviceType: tab.serviceType,
-      customerName: tab.customerName,
-      customerPhone: tab.customerPhone,
-      eventType: tab.eventType || "",
-      conversationId: tab.conversationId || "",
-      kind,
-    });
-  };
-
-  const saveGigPayment = async () => {
-    if (!payModal) return;
-    try {
-      const res = await authFetch(`${BASE_URL}/admin/conversations/${payModal.tab.conversationId}/payment-status`, {
-        method: "PATCH",
-        body: JSON.stringify({ paymentStatus: payStatus, paidAmount: Number(payAmount) || 0 }),
-      });
-      if (res.ok) { setPayModal(null); load(); }
-    } catch (e) { if (e?.message !== "401") console.error("payment-status update failed:", e); }
-  };
-
-  const saveGigPriceEdit = async () => {
-    if (!priceModal) return;
-    try {
-      const res = await authFetch(`${BASE_URL}/admin/conversations/${priceModal.tab.conversationId}/pricing`, {
-        method: "PATCH",
-        body: JSON.stringify({ amount: Number(priceInput) || 0, vendorName: priceModal.tab.vendorName, service: priceModal.tab.serviceType }),
-      });
-      if (res.ok) { setPriceModal(null); load(); }
-    } catch (e) { if (e?.message !== "401") console.error("pricing update failed:", e); }
-  };
-
   // Card-level "Assign Coordinator" — works the same whether this card has a
   // real conversation or not; the coordinator picker modal (in Dashboard.jsx)
   // reads mapKey to keep the referral/services/payout selection per-card.
@@ -304,22 +315,33 @@ export default function BookingsBoard({
     });
   };
 
-  if (loading && !bookings.length) {
+  if (loading && !boardBookings.length) {
     return <div style={{ padding: 32, textAlign: "center", color: MUTED, fontFamily: F }}>Loading bookings…</div>;
   }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+        <div style={{ display: "flex", gap: 6 }}>
+          {SUB_TABS.map(s => {
+            const count = s.key === "all" ? boardBookings.length : boardBookings.filter(b => b.bookingResponse === s.key).length;
+            return (
+              <button key={s.key} onClick={() => setSubTab(s.key)}
+                style={{ padding: "7px 16px", borderRadius: 100, border: `1.5px solid ${subTab === s.key ? GOLD : "rgba(196,122,46,0.25)"}`, background: subTab === s.key ? "rgba(196,122,46,0.12)" : "#fff", color: subTab === s.key ? GOLD : MUTED, fontSize: 13, fontWeight: subTab === s.key ? 700 : 500, cursor: "pointer", fontFamily: F }}>
+                {s.label} <span style={{ fontSize: 11, opacity: 0.7 }}>({count})</span>
+              </button>
+            );
+          })}
+        </div>
         <button onClick={load} disabled={loading}
           style={{ padding: "6px 14px", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#5A3820", fontSize: 12, fontWeight: 700, cursor: loading ? "default" : "pointer", fontFamily: F }}>
           {loading ? "Refreshing…" : "↻ Refresh"}
         </button>
       </div>
-      {!bookings.length && (
-        <div style={{ padding: 32, textAlign: "center", color: MUTED, fontFamily: F }}>No bookings yet.</div>
+      {!visibleBookings.length && (
+        <div style={{ padding: 32, textAlign: "center", color: MUTED, fontFamily: F }}>Nothing here yet.</div>
       )}
-      {bookings.map((booking) => {
+      {visibleBookings.map((booking) => {
         const { conversation, tabs } = booking;
         const groupKey = booking.key || conversation._id || tabs[0]?._id;
         const convoId = conversation._id;
@@ -327,7 +349,13 @@ export default function BookingsBoard({
         const tab = tabs[Math.min(activeIdx, tabs.length - 1)];
         const anyFinalised = tabs.some(t => t.kind === "eventPlan" && t.priceFinalized && t.status !== "cancelled");
         const planTab = tabs.find(t => t.kind === "eventPlan");
-        const canReviewLink = !!convoId || !!planTab;
+        const smartPlanTab = tabs.find(t => t.kind === "smartPlan");
+
+        const sendReviewLink = () => {
+          if (convoId) copyReviewLink(convoId);
+          else if (planTab) sendPlanReviewLink(planTab, conversation);
+          else if (smartPlanTab) sendSmartPlanReviewLink(smartPlanTab, conversation);
+        };
 
         return (
           <div key={groupKey} style={{ background: "#fff", borderRadius: 16, border: "1px solid rgba(196,122,46,0.18)", overflow: "hidden", boxShadow: "0 2px 10px rgba(28,10,4,0.05)" }}>
@@ -379,18 +407,8 @@ export default function BookingsBoard({
                       {tab.priceFinalized ? " · Finalised" : ""}
                     </span>
                   )}
-                  {tab.kind === "gigEnquiry" && (
-                    tab.amount != null ? (
-                      <span style={{ fontSize: 12.5, fontWeight: 700, color: GOLD }}>{inr(tab.paidAmount)} / {inr(tab.amount)} collected</span>
-                    ) : (
-                      <span style={{ fontSize: 10.5, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: "rgba(124,58,237,0.1)", color: "#7C3AED" }}>Enquiry — not priced yet</span>
-                    )
-                  )}
-                  {tab.kind === "gigOutsideOrder" && (
-                    <span style={{ fontSize: 12.5, fontWeight: 700, color: GOLD }}>{inr(tab.paidAmount)} / {inr(tab.amount)} collected</span>
-                  )}
                 </div>
-                {(tab.kind === "eventPlan" || tab.kind === "smartPlan") && tabStatus(tab) !== "cancelled" && (
+                {tabStatus(tab) !== "cancelled" && (
                   <div style={{ display: "flex", gap: 8 }}>
                     {tab.kind === "eventPlan" && !tab.priceFinalized && tab.quotedPrice > 0 && (
                       <button disabled={busy[`${tab._id}:finalize-price`]} onClick={() => patchTab(tab, "finalize-price", { quotedPrice: tab.quotedPrice })}
@@ -410,38 +428,6 @@ export default function BookingsBoard({
                     </button>
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* Per-category prices — Smart Plan stays one tab, but each category inside it
-                gets its own price + finalize, same as every other booking category */}
-            {tab?.kind === "smartPlan" && (tab.vendorSlots || []).length > 0 && (
-              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {tab.vendorSlots.map(slot => {
-                  const key = `${tab._id}:${slot.category}`;
-                  const current = slotPrices[key] !== undefined ? slotPrices[key] : (slot.quotedPrice || "");
-                  const savePrice = () => patchSlot(tab._id, slot.category, "set-price", { quotedPrice: Number(String(current).replace(/[^0-9.]/g, "")) });
-                  const finalizePrice = () => patchSlot(tab._id, slot.category, "finalize-price", { quotedPrice: Number(String(current).replace(/[^0-9.]/g, "")) });
-                  const busyKey = (action) => busy[`${tab._id}:${slot.category}:${action}`];
-                  return (
-                    <div key={slot.category} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.18)", padding: "4px 10px" }}>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: "#7a5c1e", whiteSpace: "nowrap" }}>{slot.category}</span>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: MUTED }}>₹</span>
-                      <input type="number" placeholder="0" value={current} min="0"
-                        onChange={e => setSlotPrices(p => ({ ...p, [key]: e.target.value }))}
-                        onBlur={savePrice} onKeyDown={e => e.key === "Enter" && savePrice()}
-                        title={slot.priceFinalized ? "Already finalized — changing this will require re-finalizing" : undefined}
-                        style={{ width: 70, padding: "3px 5px", border: "none", outline: "none", fontSize: 12, fontWeight: 700, fontFamily: F, color: "#2C1A0E", background: "transparent" }}
-                      />
-                      {(busyKey("set-price") || busyKey("finalize-price")) && <span style={{ fontSize: 10, color: MUTED }}>…</span>}
-                      {!busyKey("set-price") && !busyKey("finalize-price") && slot.priceFinalized ? (
-                        <span style={{ fontSize: 10, fontWeight: 700, color: "#15803d" }}>✓ Finalized</span>
-                      ) : !busyKey("set-price") && !busyKey("finalize-price") && current > 0 ? (
-                        <button onClick={finalizePrice} style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: "#15803d", border: "none", borderRadius: 100, padding: "2px 8px", cursor: "pointer" }}>Finalize</button>
-                      ) : null}
-                    </div>
-                  );
-                })}
               </div>
             )}
 
@@ -477,6 +463,13 @@ export default function BookingsBoard({
                     );
                   })()}
                   <ActionBtn onClick={() => toggleBaatKaro(tab)}>💬 {tab.isBaatKaro ? "Baat Karo ✓" : "Baat Karo"}</ActionBtn>
+                  {convoId && <ActionBtn onClick={() => openBookingComposer(tab, convoId, "quote")}>📄 {tab.quoteId ? "Resend Quote" : "Send Quote"}</ActionBtn>}
+                  {convoId && <ActionBtn onClick={() => openBookingComposer(tab, convoId, "invoice")}>🧾 {tab.invoiceId ? "Resend Invoice" : "Send Invoice"}</ActionBtn>}
+                  {tab.invoiceStatus && (
+                    <span style={{ fontSize: 10.5, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: tab.invoiceStatus === "Paid" ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.1)", color: tab.invoiceStatus === "Paid" ? "#15803d" : GOLD }}>
+                      Invoice: {tab.invoiceStatus}
+                    </span>
+                  )}
                   {tab.openToAlternateVendor && (
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 8, border: "1.5px solid #0369a1", background: "rgba(3,105,161,0.1)", color: "#0369a1", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap", fontFamily: F }}>
                       🔄 Chat Directly ✓
@@ -524,27 +517,16 @@ export default function BookingsBoard({
               </div>
             )}
 
-            {/* GigPro artist/performer: enquiry actions, or view-only when vendor-handled */}
-            {tab?.kind === "gigEnquiry" && (
-              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <ActionBtn onClick={() => onOpenChat(tab.conversationId)}>💬 Open Chat</ActionBtn>
-                <ActionBtn onClick={() => { setPriceModal({ tab }); setPriceInput(String(tab.amount || 0)); }}>✏️ {tab.amount != null ? "Edit Price" : "Set Price"}</ActionBtn>
-                <ActionBtn onClick={() => openGigComposer(tab, "quote")}>📄 Send Quote</ActionBtn>
-                <ActionBtn onClick={() => openGigComposer(tab, "invoice")}>📄 Send Invoice</ActionBtn>
-                {tab.amount != null && (
-                  <ActionBtn onClick={() => { setPayModal({ tab }); setPayAmount(String(tab.paidAmount || 0)); setPayStatus(tab.paymentStatus || "Paid"); }}>₹ Mark Paid/Partial/Unpaid</ActionBtn>
+            {/* SmartPlan-specific: send quote/invoice (no other action row exists for this kind) */}
+            {tab?.kind === "smartPlan" && convoId && (
+              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                <ActionBtn onClick={() => openBookingComposer(tab, convoId, "quote")}>📄 {tab.quoteId ? "Resend Quote" : "Send Quote"}</ActionBtn>
+                <ActionBtn onClick={() => openBookingComposer(tab, convoId, "invoice")}>🧾 {tab.invoiceId ? "Resend Invoice" : "Send Invoice"}</ActionBtn>
+                {tab.invoiceStatus && (
+                  <span style={{ fontSize: 10.5, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: tab.invoiceStatus === "Paid" ? "rgba(21,128,61,0.1)" : "rgba(196,122,46,0.1)", color: tab.invoiceStatus === "Paid" ? "#15803d" : GOLD }}>
+                    Invoice: {tab.invoiceStatus}
+                  </span>
                 )}
-              </div>
-            )}
-            {tab?.kind === "gigOutsideEnquiry" && (
-              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)" }}>
-                <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: "rgba(21,128,61,0.08)", color: "#15803d" }}>Enquiry — chat in progress with the artist, handled by the artist directly</span>
-              </div>
-            )}
-            {tab?.kind === "gigOutsideOrder" && (
-              <div style={{ padding: "10px 18px", borderTop: "1px solid rgba(196,122,46,0.1)", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                {tab.packageName && <span style={{ fontSize: 11, fontWeight: 700, padding: "2px 8px", borderRadius: 100, background: "rgba(196,122,46,0.1)", color: GOLD }}>{tab.packageName}</span>}
-                <span style={{ fontSize: 11.5, color: MUTED, fontStyle: "italic" }}>Handled by the artist directly — view only</span>
               </div>
             )}
 
@@ -570,16 +552,22 @@ export default function BookingsBoard({
                   📋 Copy Chat to Coordinator
                 </button>
               )}
-              {canReviewLink && (
-                <button onClick={() => convoId ? copyReviewLink(convoId) : sendPlanReviewLink(planTab, conversation)}
-                  style={{ padding: "7px 14px", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#5A3820", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: F }}>
-                  ⭐ Review Link
-                </button>
-              )}
+              <button onClick={sendReviewLink}
+                style={{ padding: "7px 14px", borderRadius: 100, border: "1px solid rgba(196,122,46,0.3)", background: "#fff", color: "#5A3820", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: F }}>
+                ⭐ Review Link
+              </button>
               <button disabled={!anyFinalised || busy[`${convoId}:mark-payment`] || busy[`${planTab?._id}:mark-payment`]}
                 onClick={() => convoId ? markBookingPaid(convoId) : (planTab && markPlanPaid(planTab._id))}
                 style={{ padding: "7px 14px", borderRadius: 100, border: "none", background: anyFinalised ? "linear-gradient(135deg,#C47A2E,#CCAB4A)" : "#e5e5e5", color: anyFinalised ? "#fff" : "#999", fontSize: 12, fontWeight: 700, cursor: anyFinalised ? "pointer" : "not-allowed", fontFamily: F }}>
                 {(busy[`${convoId}:mark-payment`] || busy[`${planTab?._id}:mark-payment`]) ? "Marking…" : "💰 Mark Payment as Done"}
+              </button>
+              <button disabled={booking.bookingResponse === "confirmed" || busy[`${groupKey}:booking-decision`]} onClick={() => decideBooking(groupKey, "confirmed")}
+                style={{ padding: "7px 14px", borderRadius: 100, border: "none", background: booking.bookingResponse === "confirmed" ? "#e5e5e5" : "#15803d", color: booking.bookingResponse === "confirmed" ? "#999" : "#fff", fontSize: 12, fontWeight: 700, cursor: booking.bookingResponse === "confirmed" ? "not-allowed" : "pointer", fontFamily: F }}>
+                ✓ Mark Confirmed
+              </button>
+              <button disabled={booking.bookingResponse === "cancelled" || busy[`${groupKey}:booking-decision`]} onClick={() => decideBooking(groupKey, "cancelled")}
+                style={{ padding: "7px 14px", borderRadius: 100, border: "1px solid #c0392b", background: booking.bookingResponse === "cancelled" ? "#e5e5e5" : "#fff", color: booking.bookingResponse === "cancelled" ? "#999" : "#c0392b", fontSize: 12, fontWeight: 700, cursor: booking.bookingResponse === "cancelled" ? "not-allowed" : "pointer", fontFamily: F }}>
+                ✕ Mark Cancelled
               </button>
             </div>
           </div>
@@ -596,7 +584,9 @@ export default function BookingsBoard({
           initialKind={docComposer.kind}
           token={token}
           baseUrl={BASE_URL}
-          apiPrefix={`/admin/vendors/${docComposer.vendorId}`}
+          apiPrefix="/admin/booking-docs"
+          gigType={docComposer.gigType}
+          gigId={docComposer.gigId}
           conversationId={docComposer.conversationId}
           onSend={(doc) => {
             if (docComposer.conversationId) {
@@ -605,44 +595,6 @@ export default function BookingsBoard({
           }}
           onClose={() => { setDocComposer(null); load(); }}
         />
-      )}
-
-      {payModal && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center" }} onClick={() => setPayModal(null)}>
-          <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, padding: 24, width: 320, fontFamily: F }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", marginBottom: 14 }}>Update payment</div>
-            <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
-              {["Unpaid", "Partial", "Paid"].map((s) => (
-                <button key={s} onClick={() => setPayStatus(s)}
-                  style={{ flex: 1, padding: "7px", borderRadius: 9, border: `1.5px solid ${payStatus === s ? GOLD : "rgba(196,122,46,0.2)"}`, background: payStatus === s ? `${GOLD}18` : "#fff", color: payStatus === s ? GOLD : "#6B3A1F", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: F }}>
-                  {s}
-                </button>
-              ))}
-            </div>
-            <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Amount received (₹)</label>
-            <input type="number" value={payAmount} onChange={(e) => setPayAmount(e.target.value)}
-              style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: F, fontSize: 13.5, marginBottom: 16, boxSizing: "border-box" }} />
-            <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={() => setPayModal(null)} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#6B3A1F", fontWeight: 700, cursor: "pointer", fontFamily: F }}>Cancel</button>
-              <button onClick={saveGigPayment} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "none", background: GOLD, color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: F }}>Save</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {priceModal && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center" }} onClick={() => setPriceModal(null)}>
-          <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, padding: 24, width: 320, fontFamily: F }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "#2C1A0E", marginBottom: 14 }}>Edit total price</div>
-            <label style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Total agreed price (₹)</label>
-            <input type="number" value={priceInput} onChange={(e) => setPriceInput(e.target.value)}
-              style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(196,122,46,0.25)", fontFamily: F, fontSize: 13.5, marginBottom: 16, boxSizing: "border-box" }} />
-            <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={() => setPriceModal(null)} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "1.5px solid rgba(196,122,46,0.25)", background: "#fff", color: "#6B3A1F", fontWeight: 700, cursor: "pointer", fontFamily: F }}>Cancel</button>
-              <button onClick={saveGigPriceEdit} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "none", background: GOLD, color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: F }}>Save</button>
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );

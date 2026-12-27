@@ -186,22 +186,47 @@ export function DocComposer({
 
   const handleClose = () => { saveDraft(); onClose(); };
 
+  // Builds just the HTML for whatever's currently filled in — shared by
+  // "Send in Chat" (which also persists + posts the message) and "Download
+  // PDF" (which doesn't touch the network at all).
+  const buildCurrentHtml = () => {
+    if (kind === "quote") {
+      return { html: buildQuoteHTML({ clientName, clientPhone, eventType, items, discount }, vendorName, serviceType, theme), label: `Quote — ₹${total.toLocaleString("en-IN")}` };
+    }
+    if (kind === "invoice") {
+      return { html: buildStandaloneInvoiceHTML({ clientName, clientPhone, eventType, items, discount: "" }, vendorName, theme), label: `Invoice — ₹${total.toLocaleString("en-IN")}` };
+    }
+    return { html: buildContractHTML({ clientName, clientPhone, eventType, amount, advance }, vendorName, serviceType, theme), label: `Contract — ₹${Number(amount||0).toLocaleString("en-IN")}` };
+  };
+
+  const [downloading, setDownloading] = useState(false);
+  const downloadPdf = async () => {
+    if (!clientName.trim() || downloading) return;
+    setDownloading(true);
+    try {
+      const { html } = buildCurrentHtml();
+      const doc = await exportDocPdf(html, `${kind}.pdf`);
+      doc.download();
+    } catch (e) {
+      console.error("Failed to build document", e);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   const send = async () => {
     if (!clientName.trim() || sending) return;
     setSending(true);
     try {
-      let html, label, extra = {};
+      const { html, label } = buildCurrentHtml();
+      let extra = {};
       if (kind === "quote") {
-        html = buildQuoteHTML({ clientName, clientPhone, eventType, items, discount }, vendorName, serviceType, theme);
-        label = `Quote — ₹${total.toLocaleString("en-IN")}`;
         const r = await fetch(`${baseUrl}${apiPrefix}/quotes/for-gig`, {
           method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ ...slot, clientName, clientPhone, eventType, items, discount, notes: "", sent: true }),
         });
         if (r.ok) { const d = await r.json(); extra.quoteId = d.quote.id; }
       } else if (kind === "invoice") {
-        html = buildStandaloneInvoiceHTML({ clientName, clientPhone, eventType, items, discount: "" }, vendorName, theme);
-        label = `Invoice — ₹${total.toLocaleString("en-IN")}`;
         const r = await fetch(`${baseUrl}${apiPrefix}/invoices/for-gig`, {
           method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ ...slot, clientName, clientPhone, items, total, sent: true }),
@@ -209,9 +234,6 @@ export function DocComposer({
         if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.error || "Failed to save invoice"); }
         const d = await r.json();
         extra.invoiceId = d.invoice.id; extra.status = "Unpaid";
-      } else {
-        html = buildContractHTML({ clientName, clientPhone, eventType, amount, advance }, vendorName, serviceType, theme);
-        label = `Contract — ₹${Number(amount||0).toLocaleString("en-IN")}`;
       }
       const doc = await exportDocPdf(html, `${kind}.pdf`);
       const dataUri = doc.dataUri();
@@ -301,9 +323,14 @@ export function DocComposer({
           </div>
         )}
 
-        <button onClick={send} disabled={!clientName.trim() || sending || (kind==='contract' && !amount)} style={{ width: "100%", padding: "13px", borderRadius: 11, border: "none", background: (!clientName.trim()||sending||(kind==='contract'&&!amount)) ? "rgba(196,122,46,0.25)" : GOLD, color: "#fff", fontFamily: font, fontSize: 14.5, fontWeight: 700, cursor: (!clientName.trim()||sending)?"default":"pointer" }}>
-          {sending ? "Building…" : existingIsSent ? "Send Revised Version →" : "Send in Chat →"}
-        </button>
+        <div style={{ display: "flex", gap: 8 }}>
+          <button onClick={downloadPdf} disabled={!clientName.trim() || downloading || (kind==='contract' && !amount)} style={{ padding: "13px 16px", borderRadius: 11, border: `1.5px solid ${GOLD}`, background: "transparent", color: GOLD, fontFamily: font, fontSize: 14.5, fontWeight: 700, cursor: (!clientName.trim()||downloading)?"default":"pointer", whiteSpace: "nowrap" }}>
+            {downloading ? "Building…" : "⬇ PDF"}
+          </button>
+          <button onClick={send} disabled={!clientName.trim() || sending || (kind==='contract' && !amount)} style={{ flex: 1, padding: "13px", borderRadius: 11, border: "none", background: (!clientName.trim()||sending||(kind==='contract'&&!amount)) ? "rgba(196,122,46,0.25)" : GOLD, color: "#fff", fontFamily: font, fontSize: 14.5, fontWeight: 700, cursor: (!clientName.trim()||sending)?"default":"pointer" }}>
+            {sending ? "Building…" : existingIsSent ? "Send Revised Version →" : "Send in Chat →"}
+          </button>
+        </div>
       </div>
     </div>
   );
