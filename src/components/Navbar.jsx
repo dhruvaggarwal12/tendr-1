@@ -460,16 +460,16 @@ const Navbar = ({
           <button
             data-tour="search-bar"
             onClick={() => setSearchOverlay(true)}
-            style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px 6px 10px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.22)", background: "rgba(196,122,46,0.04)", cursor: "pointer", fontFamily: font, marginRight: 18, flexShrink: 0, transition: "all 0.2s ease", minWidth: 150 }}
+            style={{ display: "flex", alignItems: "center", gap: 7, padding: "7px 13px 7px 11px", borderRadius: 100, border: "1.5px solid rgba(196,122,46,0.22)", background: "rgba(196,122,46,0.04)", cursor: "pointer", fontFamily: font, marginRight: 18, flexShrink: 0, transition: "all 0.2s ease", minWidth: 175 }}
             onMouseEnter={e => { e.currentTarget.style.background = "rgba(196,122,46,0.09)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.4)"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "rgba(196,122,46,0.04)"; e.currentTarget.style.borderColor = "rgba(196,122,46,0.22)"; }}
           >
-            <FaSearch size={11} style={{ color: "#C47A2E", flexShrink: 0 }} />
-            <span style={{ fontSize: 12, color: "#A07850", whiteSpace: "nowrap", flex: 1, letterSpacing: "0.01em" }}>Search...</span>
-            <span style={{ fontSize: 9, color: "rgba(160,120,80,0.45)", border: "1px solid rgba(160,120,80,0.18)", borderRadius: 5, padding: "1px 5px", whiteSpace: "nowrap", fontFamily: "monospace", letterSpacing: "0.04em" }}>⌘K</span>
+            <FaSearch size={12} style={{ color: "#C47A2E", flexShrink: 0 }} />
+            <span style={{ fontSize: 12.5, color: "#A07850", whiteSpace: "nowrap", flex: 1, letterSpacing: "0.01em" }}>Search...</span>
+            <span style={{ fontSize: 9.5, color: "rgba(160,120,80,0.45)", border: "1px solid rgba(160,120,80,0.18)", borderRadius: 5, padding: "2px 6px", whiteSpace: "nowrap", fontFamily: "monospace", letterSpacing: "0.04em" }}>⌘K</span>
           </button>
           {/* Primary nav links */}
-          <div style={{ display: "flex", alignItems: "center", gap: 4, marginLeft: "auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, marginLeft: "auto" }}>
             {NAV_ITEMS.map((group) => (
               group.directLink ? (
                 <div key={group.label} style={{ position: "relative" }}>
