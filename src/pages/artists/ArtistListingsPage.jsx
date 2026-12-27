@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import HamburgerNav from '../../components/HamburgerNav';
 import SEO from '../../components/SEO';
 import BasicSpeedDial from '../../components/BasicSpeedDial';
-import { PERFORMER_TYPES } from '../../components/PerformerSuggestions';
+import { PERFORMER_TYPES, PERFORMER_FALLBACK_PHOTO } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
 import { SERVICED_CITIES } from '../../data/indianCities';
 import { PERFORMER_DETAIL, lightenHex } from '../../data/performerTypeDetail';
@@ -25,13 +25,15 @@ const PERFORMER_INFO = Object.fromEntries(
 // Shared artist card — the single hero card in the mobile swipe carousel and
 // each cell in the desktop grid render the exact same markup (just a size
 // variant), so the two layouts can never drift apart. No vendor photo yet?
-// Show an honest "photo coming soon" panel instead of a stock image standing
-// in for a real artist — a mismatched stock photo reads as less trustworthy
-// for a booking decision, not more.
+// Fall back to a representative category photo (dimmed + badged "Sample
+// photo") instead of a bare icon, so the card still feels alive while being
+// honest that it isn't the specific vendor's own work.
 function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
   const [imgError, setImgError] = useState(false);
+  const [fallbackImgError, setFallbackImgError] = useState(false);
   const photoUrl = vendor?.portfolioPhotos?.[0] || vendor?.image || null;
   const showPhoto = photoUrl && !imgError;
+  const categoryPhoto = activeType.photo || PERFORMER_FALLBACK_PHOTO;
   const rating = vendor?.rating ? Number(vendor.rating).toFixed(1) : null;
   const isHero = variant === 'hero';
   const muted = '#8B6545'; // darker than the old rgba(107,58,31,0.7) — same family, better contrast
@@ -51,7 +53,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
       boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
       overflow: 'hidden',
       height: '100%',
-      minHeight: isHero ? undefined : 440,
+      minHeight: isHero ? undefined : 480,
       display: 'flex',
       // Grid (desktop) cards run photo and info side by side instead of
       // stacked — makes room for a wider card than the old single-column
@@ -62,8 +64,8 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         position: 'relative', overflow: 'hidden', flexShrink: 0,
         background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)`,
         ...(isHero
-          ? { width: '100%', aspectRatio: '4/5', maxHeight: '44vh' }
-          : { width: '42%' }),
+          ? { width: '100%', aspectRatio: '4/5', maxHeight: '50vh' }
+          : { width: '46%' }),
       }}>
         {showPhoto ? (
           <img
@@ -72,6 +74,17 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
             onError={() => setImgError(true)}
           />
+        ) : !fallbackImgError ? (
+          <>
+            <img
+              src={categoryPhoto}
+              alt={activeType.label}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', opacity: 0.55 }}
+              onError={() => setFallbackImgError(true)}
+            />
+            <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to top, ${info.color}66 0%, ${info.color}22 60%, transparent 100%)` }} />
+            <span style={{ position: 'absolute', bottom: 12, left: 12, right: 12, fontSize: isHero ? 11 : 12.5, fontWeight: 700, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>Sample photo</span>
+          </>
         ) : (
           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: isHero ? 44 : 40, opacity: 0.55 }}>{activeType.emoji}</span>
@@ -251,7 +264,7 @@ export default function ArtistListingsPage() {
       <BasicSpeedDial />
       <HamburgerNav accentColor={info.color} accentColorLight={lightenHex(info.color)} />
 
-      <div style={{ minHeight: '100vh', background: `linear-gradient(180deg, ${info.color}10 0%, #FDFAF5 320px)`, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
+      <div style={{ minHeight: '100vh', background: `linear-gradient(180deg, ${info.color}30 0%, ${info.color}14 40%, #FDFAF5 85%)`, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
 
         {/* Compact hero/context line explaining what this page actually is,
             before the filter controls start. */}
@@ -381,8 +394,8 @@ export default function ArtistListingsPage() {
                 // centered via maxWidth/margin instead of stretching full width.
                 flex: '1 1 auto',
                 display: 'grid',
-                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 560px)',
-                gap: 20, maxWidth: 1120, margin: '0 auto', justifyContent: 'center',
+                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 620px)',
+                gap: 24, maxWidth: 1240, margin: '0 auto', justifyContent: 'center',
                 opacity: desktopAnimDir ? 0 : 1,
                 transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
                 transition: 'opacity 0.22s ease, transform 0.22s ease',
@@ -434,7 +447,7 @@ export default function ArtistListingsPage() {
                 if (dx > 0 && currentIdx > 0) go('prev');
               }}
               style={{
-                flex: '1 1 0', maxWidth: 440, minWidth: 0,
+                flex: '1 1 0', maxWidth: 480, minWidth: 0,
                 opacity: animDir ? 0 : 1,
                 transform: animDir === 'next' ? 'translateX(-24px)' : animDir === 'prev' ? 'translateX(24px)' : 'translateX(0)',
                 transition: 'opacity 0.18s ease, transform 0.18s ease',
