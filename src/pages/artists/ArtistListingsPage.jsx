@@ -52,7 +52,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
       boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
       overflow: 'hidden',
       height: '100%',
-      minHeight: isHero ? undefined : 300,
+      minHeight: isHero ? undefined : 440,
       display: 'flex',
       // Grid (desktop) cards run photo and info side by side instead of
       // stacked — makes room for a wider card than the old single-column
@@ -237,6 +237,7 @@ export default function ArtistListingsPage() {
   }, [go, goDesktop, isDesktop]);
 
   const vendor = vendors[currentIdx] || null;
+  const pageVendors = vendors.slice(desktopPage * DESKTOP_PAGE_SIZE, desktopPage * DESKTOP_PAGE_SIZE + DESKTOP_PAGE_SIZE);
 
   // visible tabs: all 6 types, scroll on mobile
   const visibleTabs = PERFORMER_TYPES;
@@ -374,13 +375,21 @@ export default function ArtistListingsPage() {
             <div
               key={desktopPage}
               style={{
-                flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 560px))', gap: 20, justifyContent: 'center',
+                // Always exactly 2 tracks when there are 2 cards to show — auto-fit's
+                // "collapse to fewer columns when the container is narrower than two
+                // full tracks" behavior was dropping the second card onto its own row
+                // instead of shrinking both to fit. A lone last-page card still gets
+                // centered via maxWidth/margin instead of stretching full width.
+                flex: '1 1 auto',
+                display: 'grid',
+                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 560px)',
+                gap: 20, maxWidth: 1120, margin: '0 auto', justifyContent: 'center',
                 opacity: desktopAnimDir ? 0 : 1,
                 transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
                 transition: 'opacity 0.22s ease, transform 0.22s ease',
               }}
             >
-              {vendors.slice(desktopPage * DESKTOP_PAGE_SIZE, desktopPage * DESKTOP_PAGE_SIZE + DESKTOP_PAGE_SIZE).map(v => (
+              {pageVendors.map(v => (
                 <ArtistCard
                   key={v._id}
                   vendor={v}
