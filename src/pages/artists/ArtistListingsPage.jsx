@@ -53,7 +53,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
       boxShadow: isHero ? `0 8px 48px ${info.color}22` : `0 4px 20px ${info.color}18`,
       overflow: 'hidden',
       height: '100%',
-      minHeight: isHero ? undefined : 340,
+      minHeight: isHero ? undefined : 460,
       display: 'flex',
       // Grid (desktop) cards run photo and info side by side instead of
       // stacked — makes room for a wider card than the old single-column
@@ -65,7 +65,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         background: `linear-gradient(135deg, ${info.color}1A, ${info.color}33)`,
         ...(isHero
           ? { width: '100%', aspectRatio: '4/5', maxHeight: '34vh' }
-          : { width: '36%' }),
+          : { width: '40%' }),
       }}>
         {showPhoto ? (
           <img
@@ -109,13 +109,13 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         </div>
       </div>
 
-      <div style={{ padding: isHero ? '10px 16px 14px' : '20px 22px', display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: isHero ? 'clamp(1.05rem,3.4vw,1.4rem)' : 26, fontWeight: isHero ? 300 : 700, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: isHero ? 2 : 8 }}>
+      <div style={{ padding: isHero ? '10px 16px 14px' : '30px 34px', display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: isHero ? 'clamp(1.05rem,3.4vw,1.4rem)' : 34, fontWeight: isHero ? 300 : 700, fontFamily: serif, color: '#1C0900', fontStyle: 'italic', lineHeight: 1.15, marginBottom: isHero ? 2 : 12 }}>
           {vendor?.name || 'Artist'}
         </div>
         {/* Tagline + location on one line — rating already lives on the photo badge now. */}
         {(vendor?.tagline || vendor?.location) && (
-          <div style={{ fontSize: isHero ? 12 : 15, fontWeight: isHero ? 400 : 600, color: '#6B3A1F', marginBottom: isHero ? 8 : 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: isHero ? 12 : 17, fontWeight: isHero ? 400 : 600, color: '#6B3A1F', marginBottom: isHero ? 8 : 20, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {vendor?.tagline}{vendor?.tagline && vendor?.location && ' • '}{vendor?.location}
           </div>
         )}
@@ -123,18 +123,18 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         {/* Stat chips — only real, on-record data (years of experience, events
             completed, listed price); no invented trust signals like fabricated
             "available this weekend" or "fast responder" badges. */}
-        <div style={{ display: 'flex', gap: isHero ? 6 : 10, marginBottom: isHero ? 10 : 18, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: isHero ? 6 : 12, marginBottom: isHero ? 10 : 24, flexWrap: 'wrap' }}>
           {vendor?.yearsOfExperience > 0 && (
-            <span style={{ fontSize: isHero ? 11 : 14, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '7px 13px' }}>
+            <span style={{ fontSize: isHero ? 11 : 15.5, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '9px 16px' }}>
               {vendor.yearsOfExperience} Yrs Exp
             </span>
           )}
           {vendor?.totalEventsCompleted > 0 && (
-            <span style={{ fontSize: isHero ? 11 : 14, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '7px 13px' }}>
+            <span style={{ fontSize: isHero ? 11 : 15.5, fontWeight: 700, color: muted, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '9px 16px' }}>
               {vendor.totalEventsCompleted} Shows
             </span>
           )}
-          <span style={{ fontSize: isHero ? 11 : 14, fontWeight: 700, color: gold, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '7px 13px' }}>
+          <span style={{ fontSize: isHero ? 11 : 15.5, fontWeight: 700, color: gold, background: '#FDFAF5', border: '1px solid rgba(196,122,46,0.18)', borderRadius: 8, padding: isHero ? '4px 9px' : '9px 16px' }}>
             {startingPrice ? `From ₹${Number(startingPrice).toLocaleString('en-IN')}` : 'Price on request'}
           </span>
         </div>
@@ -148,7 +148,7 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 'auto' }}>
           <button
             onClick={onProfile}
-            style={{ width: '100%', padding: isHero ? '9px' : '14px', borderRadius: isHero ? 13 : 15, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: isHero ? 13 : 16, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+            style={{ width: '100%', padding: isHero ? '9px' : '18px', borderRadius: isHero ? 13 : 16, border: 'none', background: `linear-gradient(135deg,${info.color},${info.color}bb)`, color: '#fff', fontSize: isHero ? 13 : 18, fontWeight: 800, cursor: 'pointer', fontFamily: font, boxShadow: `0 4px 16px ${info.color}40`, letterSpacing: '0.01em', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
           >
             View Profile <span aria-hidden="true">→</span>
           </button>
@@ -264,7 +264,7 @@ export default function ArtistListingsPage() {
       <BasicSpeedDial />
       <HamburgerNav accentColor={info.color} accentColorLight={lightenHex(info.color)} />
 
-      <div style={{ minHeight: '100vh', background: `linear-gradient(180deg, ${info.color}30 0%, ${info.color}14 40%, #FDFAF5 85%)`, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
+      <div style={{ minHeight: '100vh', background: `linear-gradient(180deg, ${info.color}42 0%, ${info.color}20 45%, #F9EFE0 90%)`, fontFamily: font, paddingBottom: 'var(--mobile-nav-clearance, 80px)' }}>
 
         {/* Compact hero/context line explaining what this page actually is,
             before the filter controls start. */}
@@ -367,7 +367,7 @@ export default function ArtistListingsPage() {
             </button>
           </div>
         ) : isDesktop ? (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, padding: '16px 24px 100px', maxWidth: 1280, margin: '0 auto' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, padding: '56px 24px 100px', maxWidth: 1600, margin: '0 auto' }}>
             <button
               onClick={() => desktopPage > 0 && goDesktop('prev')}
               aria-label="Previous artists"
@@ -394,8 +394,8 @@ export default function ArtistListingsPage() {
                 // centered via maxWidth/margin instead of stretching full width.
                 flex: '1 1 auto',
                 display: 'grid',
-                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 480px)',
-                gap: 20, maxWidth: 1000, margin: '0 auto', justifyContent: 'center',
+                gridTemplateColumns: pageVendors.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 700px)',
+                gap: 32, maxWidth: 1440, margin: '0 auto', justifyContent: 'center',
                 opacity: desktopAnimDir ? 0 : 1,
                 transform: desktopAnimDir === 'next' ? 'translateX(-28px)' : desktopAnimDir === 'prev' ? 'translateX(28px)' : 'translateX(0)',
                 transition: 'opacity 0.22s ease, transform 0.22s ease',
