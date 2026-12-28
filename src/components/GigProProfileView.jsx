@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MapPin, Clock, CalendarCheck, Share2, CheckCircle2, MessageCircle } from "lucide-react";
 import { performanceItemNoun, performanceTabName } from "../constants/performerCategories";
 
@@ -283,13 +283,20 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         .gp-stat-label{font-size:10px;color:${MUTED};font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.1em}
         .gp-script-tagline{font-family:'Dancing Script',cursive;font-size:33px;font-weight:700;line-height:1.25;white-space:nowrap;color:rgba(245,220,136,0.68)}
 
-        .gp-tabs{background:${CBG};border-bottom:1px solid ${CGOLD_D};display:flex;padding:14px 56px;gap:10px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50}
+        .gp-tabs{background:linear-gradient(180deg,${CSURF} 0%,${CBG} 100%);border-bottom:1px solid ${CGOLD_D};display:flex;padding:14px 56px;gap:10px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50}
         .gp-tabs::-webkit-scrollbar{display:none}
-        .gp-tab{padding:9px 22px;border-radius:100px;background:transparent;border:1px solid ${CGOLD_D};cursor:pointer;color:${CDIM};font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all .18s;flex-shrink:0}
-        .gp-tab.on{color:${CINK};background:rgba(196,155,48,.12);border-color:${GOLD};font-weight:600}
+        .gp-tab{position:relative;overflow:hidden;padding:9px 22px;border-radius:100px;background:transparent;border:1px solid ${CGOLD_D};cursor:pointer;color:${CDIM};font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:color .18s,border-color .18s,background .18s;flex-shrink:0}
+        .gp-tab.on{color:${CINK};border-color:${GOLD};font-weight:600}
         .gp-tab:hover:not(.on){color:${CMUTED};border-color:rgba(196,155,48,.45);background:rgba(196,155,48,.06)}
+        .gp-tab-pill{position:absolute;inset:0;background:rgba(196,155,48,.16);border-radius:100px;z-index:0}
+        .gp-tab-label{position:relative;z-index:1}
 
-        .gp-content{background:${CBG};padding:48px 56px 80px;position:relative}
+        .gp-content{background:${CBG};padding:48px 56px 80px;position:relative;isolation:isolate}
+        .gp-content::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat}
+        .gp-content>*{position:relative;z-index:1}
+
+        @keyframes gpTileIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .gp-port-tile{animation:gpTileIn .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0) * 55ms)}
         .gp-content-grid{display:grid;grid-template-columns:1fr 296px;gap:48px;align-items:start}
         .gp-sidebar{position:sticky;top:80px;display:flex;flex-direction:column;gap:16px}
         .gp-sb-card{background:${CSURF};border:1px solid ${CGOLD_D};border-radius:14px;padding:26px 24px}
@@ -352,6 +359,9 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         @media(max-width:599px){
           .gp-port-grid{grid-template-columns:1fr}
           .gp-port-tile{grid-column:span 1!important}
+        }
+        @media (prefers-reduced-motion: reduce){
+          .gp-port-tile{animation:none}
         }
       `}</style>
 
@@ -590,7 +600,14 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
       <div className="gp-tabs">
         {tabs.map(t => (
           <button key={t} className={`gp-tab${tab===t?" on":""}`} onClick={() => setTab(t)}>
-            {t}
+            {tab === t && (
+              <motion.span
+                className="gp-tab-pill"
+                layoutId="gp-tab-pill"
+                transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 34 }}
+              />
+            )}
+            <span className="gp-tab-label">{t}</span>
           </button>
         ))}
       </div>
@@ -607,6 +624,15 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           <line x1="33" y1="36" x2="57" y2="36" stroke={CINK} strokeWidth="2.5"/>
           <line x1="33" y1="50" x2="57" y2="50" stroke={CINK} strokeWidth="2.5"/>
         </svg>
+
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={tab}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+          transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+        >
 
         {/* PORTFOLIO — full width, no sidebar */}
         {tab === "Portfolio" && (
@@ -673,7 +699,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   const cat = typeof p === "string" ? "" : (p.category || "");
                   const s   = PORT_SPANS[i % PORT_SPANS.length];
                   return (
-                    <div key={i} className="gp-port-tile" style={{ gridColumn:s.col, aspectRatio:s.ar }}>
+                    <div key={i} className="gp-port-tile" style={{ gridColumn:s.col, aspectRatio:s.ar, '--i': i }}>
                       <img src={url} alt={`${vendor.name} ${i+1}`}/>
                       <div className="gp-port-tile-ov">
                         {cat && <span className="gp-port-cat">{cat}</span>}
@@ -703,20 +729,20 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         {tab === "About" && (
           <div>
             {vendor.bio && (
-              <p style={{ fontSize:17, color:CMUTED, lineHeight:1.85, marginBottom:52, fontWeight:400 }}>
+              <p style={{ fontSize:"clamp(14.5px,4vw,17px)", color:CMUTED, lineHeight:1.85, marginBottom:52, fontWeight:400 }}>
                 {vendor.bio}
               </p>
             )}
 
             {highlights.filter(h=>h.label).length > 0 && (
               <div style={{ marginBottom:52 }}>
-                <div style={{ fontFamily:serif, fontSize:"1.25rem", fontWeight:700, color:CINK, marginBottom:32 }}>
+                <div style={{ fontFamily:serif, fontSize:"clamp(1.05rem,4.5vw,1.25rem)", fontWeight:700, color:CINK, marginBottom:32 }}>
                   Why people book {vendor.name?.split(" ")[0] || "this performer"}
                 </div>
                 {highlights.filter(h => h.label).map((h, i) => (
                   <div key={i} style={{ marginBottom:28 }}>
-                    <div style={{ fontSize:16, fontWeight:700, color:CINK, marginBottom:6 }}>{h.label}</div>
-                    {h.desc && <div style={{ fontSize:15, color:CMUTED, lineHeight:1.75, fontWeight:400 }}>{h.desc}</div>}
+                    <div style={{ fontSize:"clamp(14px,4vw,16px)", fontWeight:700, color:CINK, marginBottom:6 }}>{h.label}</div>
+                    {h.desc && <div style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.75, fontWeight:400 }}>{h.desc}</div>}
                   </div>
                 ))}
               </div>
@@ -727,8 +753,8 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                 stays near the top of the page. ── */}
             <div style={{ marginBottom:52 }}>
               <div style={{ fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:CDIM, marginBottom:8 }}>{PERFORMANCE_TAB_LABEL}</div>
-              <div style={{ fontFamily:serif, fontSize:"1.5rem", fontWeight:700, color:CINK, marginBottom:8 }}>The Experience</div>
-              <p style={{ fontSize:15, color:CMUTED, lineHeight:1.75, marginBottom:performanceItems.length > 0 ? 8 : 44, fontWeight:400, maxWidth:460 }}>
+              <div style={{ fontFamily:serif, fontSize:"clamp(1.15rem,5vw,1.5rem)", fontWeight:700, color:CINK, marginBottom:8 }}>The Experience</div>
+              <p style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.75, marginBottom:performanceItems.length > 0 ? 8 : 44, fontWeight:400, maxWidth:460 }}>
                 Here's how the performance unfolds — from setting the tone to leaving the room energised.
               </p>
               {performanceItems.length > 0 && (
@@ -743,7 +769,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                     <div key={i} style={{ display:"grid", gridTemplateColumns:"32px 1fr", gap:"0 20px", marginBottom:32 }}>
                       <div style={{ fontSize:12, color:CDIM, fontVariantNumeric:"tabular-nums", paddingTop:4, fontWeight:500 }}>{String(i+1).padStart(2,"0")}</div>
                       <div>
-                        <div style={{ fontSize:17.5, color:CINK, fontWeight:600, lineHeight:1.45 }}>{item.title}</div>
+                        <div style={{ fontSize:"clamp(15px,4.2vw,17.5px)", color:CINK, fontWeight:600, lineHeight:1.45 }}>{item.title}</div>
                         {item.note && <div style={{ fontSize:13.5, color:CDIM, marginTop:4 }}>{item.note}</div>}
                       </div>
                     </div>
@@ -769,7 +795,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
             {lineup.filter(m => m.name).length > 0 && (
               <div style={{ marginBottom:52 }}>
-                <div style={{ fontFamily:serif, fontSize:"1.25rem", fontWeight:700, color:CINK, marginBottom:24 }}>Meet the Band</div>
+                <div style={{ fontFamily:serif, fontSize:"clamp(1.05rem,4.5vw,1.25rem)", fontWeight:700, color:CINK, marginBottom:24 }}>Meet the Band</div>
                 <div style={{ display:"flex", flexWrap:"wrap", gap:20 }}>
                   {lineup.filter(m => m.name).map((m, i) => (
                     <div key={i} style={{ display:"flex", alignItems:"center", gap:12, minWidth:160 }}>
@@ -788,11 +814,11 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
             {milestones.length > 0 && (
               <div style={{ marginBottom:52 }}>
-                <div style={{ fontFamily:serif, fontSize:"1.25rem", fontWeight:700, color:CINK, marginBottom:28 }}>Performance Journey</div>
+                <div style={{ fontFamily:serif, fontSize:"clamp(1.05rem,4.5vw,1.25rem)", fontWeight:700, color:CINK, marginBottom:28 }}>Performance Journey</div>
                 {milestones.map((m, i) => (
                   <div key={i} style={{ display:"grid", gridTemplateColumns:"70px 1fr", gap:16, marginBottom:20, paddingBottom:20, borderBottom: i < milestones.length - 1 ? `1px solid ${CGOLD_D}` : "none" }}>
                     <div style={{ fontSize:13, fontWeight:700, color:GOLD, fontFamily:serif }}>{m.year}</div>
-                    <div style={{ fontSize:15, color:CMUTED, lineHeight:1.6 }}>{m.text}</div>
+                    <div style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.6 }}>{m.text}</div>
                   </div>
                 ))}
               </div>
@@ -804,7 +830,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   <div style={{ flex:"1 1 220px" }}>
                     <div style={{ fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:CDIM, marginBottom:12 }}>Notable Clients / Venues</div>
                     <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-                      {notableClients.map((c, i) => <div key={i} style={{ fontSize:14.5, color:CMUTED }}>{c}</div>)}
+                      {notableClients.map((c, i) => <div key={i} style={{ fontSize:"clamp(13px,3.6vw,14.5px)", color:CMUTED }}>{c}</div>)}
                     </div>
                   </div>
                 )}
@@ -812,7 +838,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   <div style={{ flex:"1 1 220px" }}>
                     <div style={{ fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:CDIM, marginBottom:12 }}>Awards & Recognition</div>
                     <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-                      {awards.map((a, i) => <div key={i} style={{ fontSize:14.5, color:CMUTED }}>🏆 {a}</div>)}
+                      {awards.map((a, i) => <div key={i} style={{ fontSize:"clamp(13px,3.6vw,14.5px)", color:CMUTED }}>🏆 {a}</div>)}
                     </div>
                   </div>
                 )}
@@ -821,7 +847,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
             {(() => {
               const svc = vendor.serviceType;
-              const chipStyle = { padding:"7px 18px", borderRadius:20, background:"rgba(196,155,48,0.08)", border:`1px solid rgba(196,155,48,0.22)`, fontSize:14, color:CMUTED, fontWeight:500 };
+              const chipStyle = { padding:"7px clamp(12px,4vw,18px)", borderRadius:20, background:"rgba(196,155,48,0.08)", border:`1px solid rgba(196,155,48,0.22)`, fontSize:"clamp(12.5px,3.4vw,14px)", color:CMUTED, fontWeight:500 };
               const sectionStyle = { marginBottom:36 };
               const labelStyle = { fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:CDIM, marginBottom:12 };
               const chipsStyle = { display:"flex", flexWrap:"wrap", gap:8 };
@@ -880,7 +906,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   {songRequestPolicy.accepted && (
                     <div style={sectionStyle}>
                       <div style={labelStyle}>Song Requests</div>
-                      <div style={{ fontSize:14, color:CMUTED, lineHeight:1.6 }}>
+                      <div style={{ fontSize:"clamp(12.5px,3.6vw,14px)", color:CMUTED, lineHeight:1.6 }}>
                         Accepts song requests
                         {songRequestPolicy.noticeDays ? ` — ${songRequestPolicy.noticeDays} day${Number(songRequestPolicy.noticeDays) > 1 ? 's' : ''} notice` : ''}
                         {songRequestPolicy.extraCharge ? ` (${songRequestPolicy.extraCharge})` : ''}
@@ -890,7 +916,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   {customMaterialPolicy.offered && (
                     <div style={sectionStyle}>
                       <div style={labelStyle}>Custom Material</div>
-                      <div style={{ fontSize:14, color:CMUTED, lineHeight:1.6 }}>
+                      <div style={{ fontSize:"clamp(12.5px,3.6vw,14px)", color:CMUTED, lineHeight:1.6 }}>
                         Offers personalised/custom material
                         {customMaterialPolicy.infoNeeded ? ` — needs: ${customMaterialPolicy.infoNeeded}` : ''}
                         {customMaterialPolicy.prepDays ? ` (${customMaterialPolicy.prepDays} day${Number(customMaterialPolicy.prepDays) > 1 ? 's' : ''} notice)` : ''}
@@ -929,7 +955,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         {/* ── PACKAGES ── */}
         {tab === "Packages" && (
           <div>
-            <p style={{ fontSize:15.5, color:CMUTED, lineHeight:1.75, marginBottom:44, fontWeight:400 }}>
+            <p style={{ fontSize:"clamp(13.5px,3.8vw,15.5px)", color:CMUTED, lineHeight:1.75, marginBottom:44, fontWeight:400 }}>
               Choose the kind of experience you want for your event.
             </p>
             {pkgs.length === 0 && (
@@ -944,16 +970,16 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
               return (
                 <div key={i} style={{
                   marginBottom: 36,
-                  padding: featured ? "32px 28px" : "28px 0",
+                  padding: featured ? "clamp(22px,6vw,32px) clamp(18px,5vw,28px)" : "28px 0",
                   borderTop: featured ? "none" : `1px solid ${CGOLD_D}`,
                   background: featured ? "rgba(196,155,48,0.07)" : "transparent",
                   borderRadius: featured ? 10 : 0,
                   borderLeft: featured ? `3px solid ${GOLD}` : "none",
-                  paddingLeft: featured ? 28 : 0,
+                  paddingLeft: featured ? "clamp(18px,5vw,28px)" : 0,
                 }}>
                   <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:6, flexWrap:"wrap", gap:8 }}>
                     <div style={{ display:"flex", alignItems:"center", gap:10, flexWrap:"wrap" }}>
-                      <div style={{ fontFamily:serif, fontSize:"1.65rem", fontWeight:700, color:CINK }}>{pkg.name}</div>
+                      <div style={{ fontFamily:serif, fontSize:"clamp(1.25rem,6vw,1.65rem)", fontWeight:700, color:CINK }}>{pkg.name}</div>
                       {pkg.configuration && (
                         <span style={{ fontSize:11, color:GOLD, border:`1px solid ${CGOLD_D}`, borderRadius:100, padding:"2px 10px", fontWeight:600 }}>{pkg.configuration}</span>
                       )}
@@ -965,7 +991,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                     )}
                   </div>
                   <div style={{ display:"flex", alignItems:"baseline", gap:10, marginBottom:pkg.bestFor ? 8 : 20 }}>
-                    <span style={{ fontFamily:serif, fontSize:"2.3rem", fontWeight:800, fontStyle:"italic", color:GOLD }}>{fmt(pkg.price)}</span>
+                    <span style={{ fontFamily:serif, fontSize:"clamp(1.6rem,7vw,2.3rem)", fontWeight:800, fontStyle:"italic", color:GOLD }}>{fmt(pkg.price)}</span>
                     {pkg.unit && <span style={{ fontSize:14, color:CDIM }}>{pkg.unit}</span>}
                     {pkg.duration && <span style={{ fontSize:12.5, color:CDIM, border:`1px solid ${CGOLD_D}`, borderRadius:100, padding:"3px 10px" }}>{pkg.duration}</span>}
                   </div>
@@ -974,7 +1000,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   )}
                   <div style={{ marginBottom:14 }}>
                     {pkg.items.map((item, j) => (
-                      <div key={j} style={{ fontSize:15, color:CMUTED, lineHeight:1.7, paddingBlock:4, fontWeight:400 }}>
+                      <div key={j} style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.7, paddingBlock:4, fontWeight:400 }}>
                         — {item}
                       </div>
                     ))}
@@ -990,7 +1016,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                     <div style={{ marginBottom:22 }}>
                       <div style={{ fontSize:11.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.06em", color:CDIM, marginBottom:6 }}>Optional Add-ons</div>
                       {pkg.addOns.map((a, j) => (
-                        <div key={j} style={{ fontSize:14, color:CMUTED, lineHeight:1.6 }}>+ {a}</div>
+                        <div key={j} style={{ fontSize:"clamp(12.5px,3.6vw,14px)", color:CMUTED, lineHeight:1.6 }}>+ {a}</div>
                       ))}
                     </div>
                   )}
@@ -1025,7 +1051,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
             )}
             {rating > 0 && (
               <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:36, paddingBottom:28, borderBottom:`1px solid ${CGOLD_D}` }}>
-                <div style={{ fontFamily:serif, fontSize:"3rem", fontWeight:800, fontStyle:"italic", color:CINK, lineHeight:1 }}>{rating.toFixed(1)}</div>
+                <div style={{ fontFamily:serif, fontSize:"clamp(2.2rem,8vw,3rem)", fontWeight:800, fontStyle:"italic", color:CINK, lineHeight:1 }}>{rating.toFixed(1)}</div>
                 <div>
                   <Stars r={rating} sz={14}/>
                   <div style={{ fontSize:12.5, color:CDIM, marginTop:5 }}>{reviews.length} {reviews.length===1?"review":"reviews"}</div>
@@ -1062,7 +1088,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                   >
                     <div style={{ position:"relative", marginBottom:16 }}>
                       <div style={{ position:"absolute", top:-8, left:-4, fontSize:44, lineHeight:.8, color:"rgba(196,155,48,0.14)", fontFamily:"Georgia", pointerEvents:"none", userSelect:"none" }}>"</div>
-                      <p style={{ fontSize:15, color:CMUTED, lineHeight:1.82, margin:0 }}>{r.reviewText}</p>
+                      <p style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.82, margin:0 }}>{r.reviewText}</p>
                     </div>
                     <div style={{ display:"flex", alignItems:"center", gap:12, borderTop:"1px solid rgba(196,155,48,0.12)", paddingTop:14 }}>
                       <div style={{ width:34, height:34, borderRadius:"50%", background:"rgba(196,155,48,0.1)", border:"1px solid rgba(196,155,48,0.28)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:12, fontWeight:700, color:"rgba(150,100,15,0.85)", flexShrink:0 }}>
@@ -1245,6 +1271,9 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
         </div>
         )}
+
+        </motion.div>
+        </AnimatePresence>
 
       </div>
     </div>
