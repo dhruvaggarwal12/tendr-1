@@ -454,6 +454,16 @@ const VendorDetailsPage = () => {
   // based on the availabilityPrompt answer (state declared near the top of
   // this component, see comment there).
   const startVendorChat = (eventDetails = {}) => setAvailabilityPrompt({ eventDetails });
+
+  // Chat to Book → pick a package: closes the picker and sends the choice
+  // straight into the vendor chat (same thread/mechanism as a custom-quote
+  // chat, so it works identically whether this vendor is a Tendr listing or
+  // one tracked as an outside order).
+  const handlePickPackage = (pkg) => {
+    setBookFlow(false);
+    dispatch(setBookingType("you-do-it"));
+    startVendorChat({ selectedPackage: pkg.name, selectedPackagePrice: pkg.price });
+  };
   const handleAvailabilityAnswer = (allowSubstitute) => {
     const eventDetails = availabilityPrompt?.eventDetails || {};
     setAvailabilityPrompt(null);
@@ -474,8 +484,15 @@ const VendorDetailsPage = () => {
     // ask a few quick details first instead of starting an empty-context chat or
     // navigating away to a separate /chat/direct page. GigPro (artist/performer)
     // vendors get their own form (see GigChatDetailsForm below) since the generic
-    // enquiryForm modal never renders inside the isGigPro branch.
-    if (isGigPro) { setGigChatFormOpen(true); return; }
+    // enquiryForm modal never renders inside the isGigPro branch. If the vendor has
+    // packages, show the package picker first — the "Chat to Book" button is now the
+    // single entry point for both chatting and booking a package, so a signed-in
+    // customer sees package options before anything else gets sent into chat.
+    if (isGigPro) {
+      if ((vendor.packages || []).length > 0) { setBookFlow(true); return; }
+      setGigChatFormOpen(true);
+      return;
+    }
     setEnquiryOpen(true);
     setEnquiryDone(false);
     setEnquiryError('');
@@ -494,7 +511,7 @@ const VendorDetailsPage = () => {
           vendor={vendor}
           reviews={gigProReviews}
           isDirectLink={isDirectLink}
-          onBook={() => setBookFlow(true)}
+          onBook={openGigHeroChat}
           onChat={openGigHeroChat}
         />
         <AuthModal open={authModalOpen} onClose={() => { setAuthModalOpen(false); pendingActionRef.current = null; }} onSuccess={() => setAuthModalOpen(false)} />
@@ -508,7 +525,8 @@ const VendorDetailsPage = () => {
           <GigPackageCheckout
             vendor={vendor}
             onClose={() => setBookFlow(false)}
-            onStartChat={() => { setBookFlow(false); openGigHeroChat(); }}
+            onStartChat={() => { setBookFlow(false); setGigChatFormOpen(true); }}
+            onPickPackage={handlePickPackage}
           />
         )}
         {gigChatFormOpen && (

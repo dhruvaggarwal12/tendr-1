@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { MapPin, Clock, CalendarCheck, Share2, CheckCircle2, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Clock, CalendarCheck, Share2, CheckCircle2, MessageCircle } from "lucide-react";
 import { performanceItemNoun, performanceTabName } from "../constants/performerCategories";
 
 // ── Tokens ────────────────────────────────────────────────────────────────────
@@ -261,15 +261,15 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         .gp-reply-line{display:flex;align-items:center;gap:7px;font-size:12.5px;color:${DIM}}
 
         /* Mobile hero — hidden on desktop (shown instead of .gp-hero under the
-           999px breakpoint below). Full-bleed photo with a dark-to-transparent
-           scrim; the overlay is pulled up over the photo's bottom edge via a
-           negative margin rather than absolute positioning, so it still grows
-           to fit whatever amount of text a given vendor actually has. */
+           999px breakpoint below). Full-bleed photo, with the name/tagline/bio
+           block sitting in normal flow below it on the plain cream background
+           instead of overlaid on the photo — avoids the name/tagline/bio text
+           getting visually swallowed by a very tall photo panel + the fixed
+           chat bubble/bottom nav near the bottom of the viewport. */
         .gp-hero-mobile{display:none}
-        .gp-hero-mobile-photo{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#1C0A04}
+        .gp-hero-mobile-photo{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#1C0A04}
         .gp-hero-mobile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
-        .gp-hero-mobile-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,8,2,.97) 0%,rgba(15,8,2,.85) 30%,rgba(15,8,2,.5) 55%,rgba(15,8,2,.15) 75%,transparent 92%)}
-        .gp-hero-mobile-overlay{position:relative;margin-top:-180px;padding:0 20px;display:flex;flex-direction:column}
+        .gp-hero-mobile-overlay{position:relative;padding:18px 20px 2px;display:flex;flex-direction:column}
         .gp-hero-mobile-ctas{display:none}
         .gp-btn-secondary-light{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;border-radius:100px;background:#fff;color:${GOLD};font-size:12.5px;font-weight:700;border:1.5px solid rgba(196,122,46,0.25);cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none}
         .gp-reply-line-light{display:flex;align-items:center;gap:7px;font-size:12px;color:${CMUTED};margin-top:12px}
@@ -333,7 +333,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
              as oversized on a narrow phone column, so mobile gets its own scale.
              .gp-bio's color flips too — on mobile it sits on the plain cream
              section below the photo now, not the dark desktop info panel. */
-          .gp-name{font-size:clamp(1.9rem,8vw,2.4rem)!important;color:${INK}!important}
+          .gp-name{font-size:clamp(1.9rem,8vw,2.4rem)!important;color:${CINK}!important}
           .gp-bio{font-size:14px!important;color:${CMUTED}!important}
           .gp-tagline-quote{font-size:0.92rem!important}
           .gp-v-divider,.gp-script-tagline{display:none}
@@ -448,20 +448,10 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
           <div className="gp-ctas">
             <button className="gp-btn-book" onClick={onBook || onChat}>
-              <CalendarCheck size={15} strokeWidth={2}/>
-              Book Now
+              <MessageCircle size={15} strokeWidth={2}/>
+              Chat to Book
             </button>
             <div className="gp-cta-row">
-              <button className="gp-btn-secondary" onClick={onChat}>
-                <MessageCircle size={14} strokeWidth={2}/>
-                Chat
-              </button>
-              {vendor.phoneNumber && (
-                <a className="gp-btn-secondary" href={`tel:${vendor.phoneNumber}`}>
-                  <Phone size={14} strokeWidth={2}/>
-                  Call
-                </a>
-              )}
               <button className="gp-btn-secondary" onClick={handleShare}>
                 <Share2 size={14} strokeWidth={2}/>
                 {shareCopied ? "Link copied!" : "Share"}
@@ -528,24 +518,24 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
 
       {/* MOBILE HERO — desktop-only hero above is hidden under 999px (see
           .gp-hero{display:none} in that media query); this full-bleed-photo
-          version renders in its place, name/info fading onto the photo
-          itself instead of living in a separate panel beside/below it. */}
+          version renders in its place. Name/tagline sit below the photo on
+          the plain cream background (not overlaid on it) so a tall photo
+          never visually crowds or hides them. */}
       <section className="gp-hero-mobile">
         <div className="gp-hero-mobile-photo">
           <img src={portrait} alt={vendor.name}/>
-          <div className="gp-hero-mobile-scrim"/>
         </div>
         <div className="gp-hero-mobile-overlay">
-          <div style={{ display:"inline-flex", alignSelf:"flex-start", alignItems:"center", gap:7, background: availabilityStatus.available ? "rgba(34,197,94,0.16)" : "rgba(212,169,64,0.18)", color: availabilityStatus.available ? "#4ADE80" : "#F0C869", borderRadius:100, padding:"5px 13px", fontSize:11.5, fontWeight:700, marginBottom:10, border: `1px solid ${availabilityStatus.available ? "rgba(74,222,128,0.35)" : "rgba(240,200,105,0.35)"}` }}>
-            <span style={{ width:7, height:7, borderRadius:"50%", background: availabilityStatus.available ? "#4ADE80" : "#F0C869", display:"inline-block" }}/>
+          <div style={{ display:"inline-flex", alignSelf:"flex-start", alignItems:"center", gap:7, background: availabilityStatus.available ? "rgba(34,197,94,0.16)" : "rgba(212,169,64,0.18)", color: availabilityStatus.available ? "#16A34A" : "#A3760E", borderRadius:100, padding:"5px 13px", fontSize:11.5, fontWeight:700, marginBottom:10, border: `1px solid ${availabilityStatus.available ? "rgba(34,197,94,0.3)" : "rgba(212,169,64,0.35)"}` }}>
+            <span style={{ width:7, height:7, borderRadius:"50%", background: availabilityStatus.available ? "#16A34A" : "#A3760E", display:"inline-block" }}/>
             {availabilityStatus.label}
           </div>
 
           <h1 className="gp-name" style={{ marginBottom:6 }}>{vendor.name}</h1>
 
-          <div style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", fontSize:12.5, color:"rgba(245,237,216,0.85)", marginBottom:8 }}>
+          <div style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", fontSize:12.5, color:CMUTED, marginBottom:8 }}>
             {vendor.profileVerified && (
-              <span style={{ color:"#4ADE80", fontWeight:700 }}>✓ Verified</span>
+              <span style={{ color:"#16A34A", fontWeight:700 }}>✓ Verified</span>
             )}
             <span>Professional {vendor.serviceType || "Performer"}</span>
             {city && (
@@ -559,13 +549,13 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           {rating > 0 && (
             <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
               <Stars r={rating} sz={13}/>
-              <span style={{ fontSize:13.5, fontWeight:700, color:INK }}>{rating.toFixed(1)}</span>
-              {reviews.length > 0 && <span style={{ fontSize:12, color:"rgba(245,237,216,0.65)" }}>({reviews.length} reviews)</span>}
+              <span style={{ fontSize:13.5, fontWeight:700, color:CINK }}>{rating.toFixed(1)}</span>
+              {reviews.length > 0 && <span style={{ fontSize:12, color:CDIM }}>({reviews.length} reviews)</span>}
             </div>
           )}
 
           {vendor.tagline && (
-            <p className="gp-tagline-quote" style={{ fontFamily:serif, fontStyle:"italic", color:"rgba(245,237,216,0.85)", margin:0 }}>
+            <p className="gp-tagline-quote" style={{ fontFamily:serif, fontStyle:"italic", color:"#6B4B2A", margin:0 }}>
               "{vendor.tagline}"
             </p>
           )}
@@ -580,20 +570,10 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         )}
         <div className="gp-ctas" style={{ maxWidth:"none" }}>
           <button className="gp-btn-book" onClick={onBook || onChat}>
-            <CalendarCheck size={15} strokeWidth={2}/>
-            Book Now
+            <MessageCircle size={15} strokeWidth={2}/>
+            Chat to Book
           </button>
           <div className="gp-cta-row">
-            <button className="gp-btn-secondary-light" onClick={onChat}>
-              <MessageCircle size={14} strokeWidth={2}/>
-              Chat
-            </button>
-            {vendor.phoneNumber && (
-              <a className="gp-btn-secondary-light" href={`tel:${vendor.phoneNumber}`}>
-                <Phone size={14} strokeWidth={2}/>
-                Call
-              </a>
-            )}
             <button className="gp-btn-secondary-light" onClick={handleShare}>
               <Share2 size={14} strokeWidth={2}/>
               {shareCopied ? "Link copied!" : "Share"}

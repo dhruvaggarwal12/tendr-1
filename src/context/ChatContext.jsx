@@ -153,13 +153,19 @@ export function ChatProvider({ children }) {
   }, [token, role]);
 
   // Open a NEW chat (with bot flow)
-  // All vendor enquiries route into the unified My Order chat
-  const openVendorChat = (vendor, extraEventDetails = {}) =>
-    openAllBookingsChat(
-      `I'd like to enquire about ${vendor.name} (${vendor.serviceType}) for my event.`,
+  // All vendor enquiries route into the unified My Order chat. A package chosen via
+  // Chat to Book (see GigPackageCheckout) is named right in the opening message so
+  // the vendor sees exactly what the customer picked, instead of a bare enquiry.
+  const openVendorChat = (vendor, extraEventDetails = {}) => {
+    const pkgLine = extraEventDetails.selectedPackage
+      ? ` I'd like to book the "${extraEventDetails.selectedPackage}" package${extraEventDetails.selectedPackagePrice ? ` (₹${Number(extraEventDetails.selectedPackagePrice).toLocaleString('en-IN')})` : ''}.`
+      : '';
+    return openAllBookingsChat(
+      `I'd like to enquire about ${vendor.name} (${vendor.serviceType}) for my event.${pkgLine}`,
       'vendor-enquiry',
       { vendorId: vendor._id, vendorName: vendor.name, serviceType: vendor.serviceType, ...extraEventDetails }
     );
+  };
 
   // Browse Vendors — "chat with this vendor" CTAs on a vendor's own profile page.
   // Creates a real Request for that specific vendor (POST /event-plans/vendor-request),
@@ -198,7 +204,7 @@ export function ChatProvider({ children }) {
   // false keeps today's exact behavior (a real Request tied to this vendor).
   const requestOrChatWithVendor = (vendor, allowSubstitute, eventDetails = {}) => {
     if (allowSubstitute) {
-      openVendorChat(vendor, { openToAlternateVendor: true });
+      openVendorChat(vendor, { openToAlternateVendor: true, ...eventDetails });
       return Promise.resolve();
     }
     return openDirectVendorRequest(vendor, eventDetails);

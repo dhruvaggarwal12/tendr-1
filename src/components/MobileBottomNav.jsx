@@ -180,7 +180,7 @@ function BottomNavInner() {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--mobile-nav-clearance",
-      navCollapsed ? "calc(44px + env(safe-area-inset-bottom, 0px))" : "calc(82px + env(safe-area-inset-bottom, 0px))"
+      navCollapsed ? "calc(44px + env(safe-area-inset-bottom, 0px))" : "calc(72px + env(safe-area-inset-bottom, 0px))"
     );
   }, [navCollapsed]);
 
@@ -666,8 +666,8 @@ function BottomNavInner() {
           position: "fixed",
           bottom: "calc(14px + env(safe-area-inset-bottom, 0px))", left: 16, right: 16,
           zIndex: 99990,
-          height: 58,
-          borderRadius: 30,
+          height: 48,
+          borderRadius: 26,
           background: "rgba(26,15,6,0.55)",
           backdropFilter: "blur(20px) saturate(160%)",
           WebkitBackdropFilter: "blur(20px) saturate(160%)",
@@ -675,7 +675,7 @@ function BottomNavInner() {
           boxShadow: "0 12px 32px rgba(10,6,2,0.35)",
           display: "flex",
           alignItems: "center",
-          transform: (visible && !navCollapsed) ? "translateY(0)" : "translateY(150%)",
+          transform: (visible && !navCollapsed) ? "translateX(0)" : "translateX(130%)",
           transition: "transform 0.22s ease",
           pointerEvents: (visible && !navCollapsed) ? "auto" : "none",
           fontFamily: font,
@@ -721,7 +721,7 @@ function BottomNavInner() {
                 alignItems: "center", justifyContent: "center",
                 gap: 1, border: "none",
                 background: isOn ? navColor.bg : "transparent",
-                cursor: "pointer", padding: "3px 0 2px",
+                cursor: "pointer", padding: "2px 0 1px",
                 position: "relative",
                 WebkitTapHighlightColor: "transparent",
                 outline: "none", fontFamily: font,
@@ -744,7 +744,7 @@ function BottomNavInner() {
                 borderRadius: 8,
                 background: isOn ? `${navColor.active}18` : "transparent",
                 transition: "all 0.18s",
-                transform: "scale(0.66)",
+                transform: "scale(0.56)",
               }}>
                 {Icon(isOn, navColor.active)}
                 {hasProductsSaved && (
@@ -755,11 +755,11 @@ function BottomNavInner() {
                 )}
               </div>
               <span style={{
-                fontSize: 8.5, fontWeight: isOn ? 700 : 500,
+                fontSize: 7.8, fontWeight: isOn ? 700 : 500,
                 color: isOn ? navColor.active : "rgba(255,247,237,0.72)",
                 lineHeight: 1.15, letterSpacing: "0.01em",
                 transition: "color 0.18s, font-weight 0.18s",
-                minHeight: 15, display: "flex", alignItems: "center", justifyContent: "center",
+                minHeight: 12, display: "flex", alignItems: "center", justifyContent: "center",
                 textAlign: "center", maxWidth: "100%", padding: "0 2px",
               }}>
                 {label}

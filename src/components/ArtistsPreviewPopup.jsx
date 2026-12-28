@@ -45,10 +45,10 @@ export default function ArtistsPreviewPopup({ open, onClose }) {
   return (
     <>
       <div onClick={onClose}
-        style={{ position: 'fixed', inset: 0, background: 'rgba(10,4,0,0.62)', zIndex: 9000, backdropFilter: 'blur(4px)' }} />
+        style={{ position: 'fixed', inset: 0, background: 'rgba(10,4,0,0.62)', zIndex: 999995, backdropFilter: 'blur(4px)', pointerEvents: 'auto' }} />
       <div style={{
         position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)',
-        zIndex: 9001, background: '#0E0A06', borderRadius: 24, padding: '26px 20px 22px',
+        zIndex: 999996, pointerEvents: 'auto', background: '#0E0A06', borderRadius: 24, padding: '26px 20px 22px',
         width: '92%', maxWidth: 460, maxHeight: '86vh', overflowY: 'auto',
         boxShadow: '0 24px 64px rgba(28,10,4,0.3)', border: '1px solid rgba(255,252,245,0.08)',
         fontFamily: font,
