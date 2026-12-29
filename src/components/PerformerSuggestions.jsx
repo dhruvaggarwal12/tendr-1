@@ -8,12 +8,16 @@ const _up = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=cro
 export const PERFORMER_FALLBACK_PHOTO = _up('1516280440614-37939bbacd81');
 
 export const PERFORMER_TYPES = [
-  { type: 'Singer',        label: 'Singer',        emoji: '🎤', photo: _up('1767376133594-cf14a1f0f174') },
-  { type: 'Band',          label: 'Live Band',      emoji: '🎸', photo: _up('1575672913784-11a7cd4f25f4') },
-  { type: 'Anchor',        label: 'Anchor / MC',    emoji: '🎙️', photo: _up('1730875647697-eace28e2a77e') },
-  { type: 'Choreographer', label: 'Choreographer',  emoji: '💃', photo: _up('1547106510-6aec13ee41ff') },
-  { type: 'Musician',      label: 'Musician',       emoji: '🎹', photo: _up('1565841841721-30611974537f') },
-  { type: 'Emcee',         label: 'Emcee',          emoji: '🎭', photo: _up('1742558068736-004a2cb80221') },
+  { type: 'Singer',             label: 'Singer',             emoji: '🎤', photo: _up('1767376133594-cf14a1f0f174') },
+  { type: 'Band',               label: 'Live Band',          emoji: '🎸', photo: _up('1575672913784-11a7cd4f25f4') },
+  { type: 'Anchor',             label: 'Anchor / MC',        emoji: '🎙️', photo: _up('1730875647697-eace28e2a77e') },
+  { type: 'Choreographer',      label: 'Choreographer',      emoji: '💃', photo: _up('1547106510-6aec13ee41ff') },
+  { type: 'Musician',           label: 'Musician',           emoji: '🎹', photo: _up('1565841841721-30611974537f') },
+  { type: 'Emcee',              label: 'Emcee',              emoji: '🎭', photo: _up('1742558068736-004a2cb80221') },
+  { type: 'DJ',                 label: 'DJ',                 emoji: '🎧', photo: _up('1670880016281-b3f74cdd7ddc') },
+  { type: 'Performer',          label: 'Solo Performer',     emoji: '🎪', photo: _up('1571726656333-2640ca759d22') },
+  { type: 'Stand-up Comedian',  label: 'Stand-up Comedian',  emoji: '😂', photo: _up('1550755375-73584cff528c') },
+  { type: 'Magician',           label: 'Magician',           emoji: '🪄', photo: _up('1529480384838-c1681c84aca5') },
 ];
 
 const CACHE_KEY = 'tendr_perf_avail_v1';

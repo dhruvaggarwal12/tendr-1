@@ -97,10 +97,10 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 6, flexDirection: 'column', alignItems: 'flex-end' }}>
           {rating && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#fff', borderRadius: 100, padding: '4px 10px', fontSize: 11, fontWeight: 800, color: '#2C1A0E', boxShadow: '0 2px 8px rgba(28,9,0,0.18)' }}>
-              <span style={{ color: '#F59E0B' }}>★</span> {rating}{vendor.reviewCount > 0 && ` (${vendor.reviewCount})`}
+              <span style={{ color: '#F59E0B' }}>★</span> {rating}{vendor.totalReviews > 0 && ` (${vendor.totalReviews})`}
             </span>
           )}
-          {vendor?.isPhoneVerified && (
+          {vendor?.phoneVerified && (
             <span style={{ background: '#16a34a', borderRadius: 100, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: '#fff' }}>✓ Verified</span>
           )}
           {vendor?.isTopRated && (

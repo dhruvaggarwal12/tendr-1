@@ -32,12 +32,16 @@ export const PERFORMER_ART_FORMS = [
 ];
 
 // Categories that get the GigPro profile layout + dashboard "Performance Details"/
-// "Setlist & Performance"/"Packages" tabs.
-export const GIG_PRO_TYPES = ["DJ", "Anchor", "Emcee/Host", "Band", "Choreographer", "Singer", "Musician", "Performer", "Stand-up Comedian", "Magician"];
+// "Setlist & Performance"/"Packages" tabs. Includes the bare "Emcee" value (in
+// addition to the canonical "Emcee/Host" real vendors register under) because the
+// public Artists-listing taxonomy (PERFORMER_TYPES in PerformerSuggestions.jsx)
+// still uses "Emcee" for its /artists/Emcee route — renaming that would put a
+// literal "/" in a single URL path segment, so the alias lives here instead.
+export const GIG_PRO_TYPES = ["DJ", "Anchor", "Emcee/Host", "Emcee", "Band", "Choreographer", "Singer", "Musician", "Performer", "Stand-up Comedian", "Magician"];
 
 // Categories that get the "Book Now" → Artist T&C → direct booking modal on the
 // customer-facing profile, instead of the generic chat flow.
-export const PERFORMER_SERVICE_TYPES = ["DJ", "Anchor", "Emcee/Host", "Band", "Choreographer", "Singer", "Musician", "Performer", "Stand-up Comedian", "Magician"];
+export const PERFORMER_SERVICE_TYPES = ["DJ", "Anchor", "Emcee/Host", "Emcee", "Band", "Choreographer", "Singer", "Musician", "Performer", "Stand-up Comedian", "Magician"];
 
 // Shared by Registration.jsx's "which areas do you travel to" picker and
 // Profile.jsx's "Service Areas" picker — same supported-cities list either way.

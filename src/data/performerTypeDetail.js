@@ -56,6 +56,42 @@ export const PERFORMER_DETAIL = {
     desc: 'Charismatic hosts who keep energy high and transitions smooth all evening.',
     icon: '🎭',
   },
+  DJ: {
+    subtitle: 'Open-format DJs for weddings, clubs & parties',
+    color: '#1E9BB8',
+    bg: 'linear-gradient(140deg, #041a20 0%, #0c3038 100%)',
+    occasions: ['Weddings', 'Corporate', 'Parties'],
+    price: '₹10K – ₹50K',
+    desc: 'From a lounge-y cocktail hour to a packed dance floor — DJs who read the room and keep it moving.',
+    icon: '🎧',
+  },
+  Performer: {
+    subtitle: 'Specialty acts — dancers, acrobats & circus performers',
+    color: '#C23F9E',
+    bg: 'linear-gradient(140deg, #280418 0%, #44082c 100%)',
+    occasions: ['Weddings', 'Corporate Launches', 'Festivals'],
+    price: '₹10K – ₹55K',
+    desc: 'Aerial silks, flash mobs, fire and stunt acts — signature performances that make an event unforgettable.',
+    icon: '🎪',
+  },
+  'Stand-up Comedian': {
+    subtitle: 'Stand-up comedians for a night of laughs',
+    color: '#D9A520',
+    bg: 'linear-gradient(140deg, #241800 0%, #3c2800 100%)',
+    occasions: ['Corporate Events', 'Private Parties', 'College Fests'],
+    price: '₹10K – ₹45K',
+    desc: 'Clean or edgy, scripted or crowd-work — comedians who know exactly how to own a room.',
+    icon: '😂',
+  },
+  Magician: {
+    subtitle: 'Close-up & stage magicians for any crowd',
+    color: '#4538B0',
+    bg: 'linear-gradient(140deg, #0c0a28 0%, #181454 100%)',
+    occasions: ['Birthdays', 'Corporate Events', 'Weddings'],
+    price: '₹8K – ₹40K',
+    desc: 'From table-to-table card tricks to full stage illusions — magic that gets everyone talking.',
+    icon: '🪄',
+  },
 };
 
 export const DEFAULT_PERFORMER_DETAIL = {
