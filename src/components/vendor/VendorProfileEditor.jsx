@@ -2,12 +2,12 @@ import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import useVendorPortfolioPhotos from "../../hooks/useVendorPortfolioPhotos";
 import {
-  GIG_PRO_TYPES, GIG_GENRE_OPTIONS, GIG_LANG_OPTIONS,
+  GIG_PRO_TYPES, GIG_GENRE_OPTIONS, GIG_LANG_OPTIONS, GIG_LANGUAGE_CATEGORIES,
   GIG_STYLE_OPTIONS, CONTENT_RATING_OPTIONS, performanceLabel, performanceFieldHints,
-  QUICK_PERFORMANCE_ITEMS, PERFORMER_CATEGORIES, eventTypeOptions,
+  QUICK_PERFORMANCE_ITEMS, PERFORMER_CATEGORIES, PERFORMER_ART_FORMS, eventTypeOptions,
   HOSTING_RESPONSIBILITY_OPTIONS, AUDIENCE_SIZE_OPTIONS, CAPABILITY_BADGE_OPTIONS,
   AUDIENCE_PARTICIPATION_OPTIONS, AGE_SUITABILITY_OPTIONS, EQUIPMENT_PROVIDED_OPTIONS,
-  PARTY_ENERGY_OPTIONS, SCRIPT_SOURCE_OPTIONS, REQUIREMENT_FIELD_CATEGORIES, SONG_REQUEST_CATEGORIES,
+  SCRIPT_SOURCE_OPTIONS, REQUIREMENT_FIELD_CATEGORIES, SONG_REQUEST_CATEGORIES,
   PERFORMANCE_ATMOSPHERE_OPTIONS, CUSTOM_MATERIAL_CATEGORIES, LOCATION_OPTIONS,
 } from "../../constants/performerCategories";
 
@@ -44,9 +44,9 @@ export default function VendorProfileEditor({ section, showToast }) {
   });
   const [gigForm, setGigForm] = useState({
     performingStyle: [], genres: [], languages: [],
-    instruments: [], danceStyles: [], eventTypes: [],
+    instruments: [], danceStyles: [], specialties: [],
     bandSize: "", bandType: "", bio: "", socialLink: "", showreel: "",
-    setupType: "", lightsIncluded: "",
+    performerArtForm: "",
     contentRating: "",
     highlights: [{ label: "", desc: "" }],
     performanceItems: [{ title: "", note: "" }],
@@ -57,6 +57,7 @@ export default function VendorProfileEditor({ section, showToast }) {
       powerRequirement: "", spaceRequirement: "", advanceBookingDays: "", customRequestsNote: "",
       scriptSource: "", rehearsalAvailable: false, outfitArrangement: "",
       micCount: "", lightingRequirement: "", floorRequirement: "", costumeArrangement: "",
+      setLength: "", groupSize: "",
     },
     technicalRiderUrl: "",
     mainPhotoIndex: -1,
@@ -134,7 +135,7 @@ export default function VendorProfileEditor({ section, showToast }) {
           languages:       v.languages || [],
           instruments:     v.instruments || [],
           danceStyles:     v.danceStyles || [],
-          eventTypes:      v.eventTypes || [],
+          specialties:     v.specialties || [],
           bandSize:        v.bandSize || "",
           bandType:        v.bandType || "",
           bio:             v.bio || "",
@@ -143,8 +144,7 @@ export default function VendorProfileEditor({ section, showToast }) {
           // never even showed back up after a page reload.
           socialLink:      v.social?.instagram || "",
           showreel:        v.social?.showreel || "",
-          setupType:       v.setupType || "",
-          lightsIncluded:  v.lightsIncluded || "",
+          performerArtForm: v.performerArtForm || "",
           contentRating:   v.contentRating || "",
           highlights:      v.highlights?.length ? v.highlights : [{ label: "", desc: "" }],
           performanceItems: v.performanceItems?.length ? v.performanceItems : [{ title: "", note: "" }],
@@ -176,6 +176,8 @@ export default function VendorProfileEditor({ section, showToast }) {
             lightingRequirement: v.requirements?.lightingRequirement || "",
             floorRequirement: v.requirements?.floorRequirement || "",
             costumeArrangement: v.requirements?.costumeArrangement || "",
+            setLength: v.requirements?.setLength || "",
+            groupSize: v.requirements?.groupSize || "",
           },
           mainPhotoIndex: Number.isInteger(v.mainPhotoIndex) ? v.mainPhotoIndex : -1,
           hostingResponsibilities: v.hostingResponsibilities || [],
@@ -293,13 +295,11 @@ export default function VendorProfileEditor({ section, showToast }) {
           languages:       gigForm.languages,
           instruments:     gigForm.instruments,
           danceStyles:     gigForm.danceStyles,
-          eventTypes:      gigForm.eventTypes,
+          specialties:     gigForm.specialties,
           bandSize:        gigForm.bandSize,
           bio:             gigForm.bio,
           socialLink:      gigForm.socialLink,
           showreel:        gigForm.showreel,
-          setupType:       gigForm.setupType,
-          lightsIncluded:  gigForm.lightsIncluded,
         } : {}),
         ...(isSvc ? { ...svcForm } : {}),
       };
@@ -331,7 +331,8 @@ export default function VendorProfileEditor({ section, showToast }) {
           // Nested to match the schema (`social.instagram`/`social.showreel`) —
           // sending these flat used to silently drop them on every save.
           social:         { instagram: gigForm.socialLink, showreel: gigForm.showreel },
-          eventTypes:     gigForm.eventTypes,
+          specialties:    gigForm.specialties,
+          performerArtForm: gigForm.performerArtForm,
           contentRating:  gigForm.contentRating,
           highlights:     gigForm.highlights.filter(h => h.label.trim()),
           performanceItems: gigForm.performanceItems.filter(it => it.title.trim()),
@@ -690,9 +691,9 @@ export default function VendorProfileEditor({ section, showToast }) {
                   <ChipPicker label="Dance Styles" field="danceStyles" options={['Bollywood', 'Classical', 'Contemporary', 'Hip-Hop', 'Salsa', 'Couple Dance', 'Group']} />
                 )}
 
-                {['Emcee/Host', 'Anchor', 'Singer', 'Stand-up Comedian'].some(c => activeCats.includes(c)) && <ChipPicker label="Languages" field="languages" options={GIG_LANG_OPTIONS} />}
+                {GIG_LANGUAGE_CATEGORIES.some(c => activeCats.includes(c)) && <ChipPicker label="Languages" field="languages" options={GIG_LANG_OPTIONS} />}
 
-                <ChipPicker label="Suitable For" field="eventTypes" options={eventTypeOptions(svc)} />
+                <ChipPicker label="Suitable For" field="specialties" options={eventTypeOptions(svc)} />
 
                 {['Emcee/Host', 'Anchor'].includes(svc) && (<>
                   <ChipPicker label="Hosting Responsibilities" field="hostingResponsibilities" options={HOSTING_RESPONSIBILITY_OPTIONS} />
@@ -708,32 +709,23 @@ export default function VendorProfileEditor({ section, showToast }) {
                   <ChipPicker label="Age Suitability" field="ageSuitability" options={AGE_SUITABILITY_OPTIONS} />
                 </>)}
 
-                {svc === 'DJ' && (<>
+                {svc === 'DJ' && (
                   <ChipPicker label="Equipment Provided" field="equipmentProvided" options={EQUIPMENT_PROVIDED_OPTIONS} />
-                  <ChipPicker label="Party Energy Levels" field="partyEnergyLevels" options={PARTY_ENERGY_OPTIONS} />
+                )}
+
+                {svc === 'Performer' && (
                   <div className="mb-5">
-                    <label className="block text-sm font-semibold text-gray-600 mb-2">Setup Type</label>
+                    <label className="block text-sm font-semibold text-gray-600 mb-2">Art Form</label>
                     <div className="flex gap-2 flex-wrap">
-                      {['Basic Setup','Full Production'].map(opt => (
-                        <button key={opt} type="button" onClick={() => setGig("setupType", gigForm.setupType === opt ? "" : opt)}
-                          className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${gigForm.setupType === opt ? "bg-yellow-500 text-white border-yellow-500" : "bg-white text-gray-600 border-gray-200 hover:border-yellow-400"}`}>
-                          {opt}
+                      {PERFORMER_ART_FORMS.map(f => (
+                        <button key={f.value} type="button" onClick={() => setGig("performerArtForm", gigForm.performerArtForm === f.value ? "" : f.value)}
+                          className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${gigForm.performerArtForm === f.value ? "bg-yellow-500 text-white border-yellow-500" : "bg-white text-gray-600 border-gray-200 hover:border-yellow-400"}`}>
+                          {f.emoji} {f.label}
                         </button>
                       ))}
                     </div>
                   </div>
-                  <div className="mb-5">
-                    <label className="block text-sm font-semibold text-gray-600 mb-2">Lights Included?</label>
-                    <div className="flex gap-2">
-                      {['Yes','No'].map(opt => (
-                        <button key={opt} type="button" onClick={() => setGig("lightsIncluded", gigForm.lightsIncluded === opt ? "" : opt)}
-                          className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${gigForm.lightsIncluded === opt ? "bg-yellow-500 text-white border-yellow-500" : "bg-white text-gray-600 border-gray-200 hover:border-yellow-400"}`}>
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </>)}
+                )}
 
                 {SONG_REQUEST_CATEGORIES.some(c => activeCats.includes(c)) && (
                   <div className="mb-5">
@@ -1006,6 +998,11 @@ export default function VendorProfileEditor({ section, showToast }) {
                     <input type="number" min="0" value={gigForm.requirements.advanceBookingDays} onChange={e => setReq("advanceBookingDays", e.target.value)}
                       placeholder="e.g. 7" className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
                   </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-600 mb-1.5">Typical Performance / Set Length <span className="text-gray-400 font-normal">(shown on your About tab)</span></label>
+                    <input value={gigForm.requirements.setLength} onChange={e => setReq("setLength", e.target.value)}
+                      placeholder="e.g. 45–90 min" className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
+                  </div>
                 </div>
                 <div className="flex gap-6 mb-5 flex-wrap">
                   <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
@@ -1031,7 +1028,8 @@ export default function VendorProfileEditor({ section, showToast }) {
                   || REQUIREMENT_FIELD_CATEGORIES.micCount.some(c => activeCats.includes(c))
                   || REQUIREMENT_FIELD_CATEGORIES.lightingRequirement.some(c => activeCats.includes(c))
                   || REQUIREMENT_FIELD_CATEGORIES.floorRequirement.some(c => activeCats.includes(c))
-                  || REQUIREMENT_FIELD_CATEGORIES.costumeArrangement.some(c => activeCats.includes(c))) && (
+                  || REQUIREMENT_FIELD_CATEGORIES.costumeArrangement.some(c => activeCats.includes(c))
+                  || REQUIREMENT_FIELD_CATEGORIES.groupSize.some(c => activeCats.includes(c))) && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                     {REQUIREMENT_FIELD_CATEGORIES.scriptSource.some(c => activeCats.includes(c)) && (
                       <div>
@@ -1079,6 +1077,13 @@ export default function VendorProfileEditor({ section, showToast }) {
                         <label className="block text-sm font-semibold text-gray-600 mb-1.5">Costume Arrangement</label>
                         <input value={gigForm.requirements.costumeArrangement} onChange={e => setReq("costumeArrangement", e.target.value)}
                           placeholder="e.g. Costumes included in package" className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
+                      </div>
+                    )}
+                    {REQUIREMENT_FIELD_CATEGORIES.groupSize.some(c => activeCats.includes(c)) && (
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-600 mb-1.5">Group Size You Handle <span className="text-gray-400 font-normal">(shown on your About tab)</span></label>
+                        <input value={gigForm.requirements.groupSize} onChange={e => setReq("groupSize", e.target.value)}
+                          placeholder="e.g. Up to 15 dancers" className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-yellow-400 text-sm" />
                       </div>
                     )}
                   </div>

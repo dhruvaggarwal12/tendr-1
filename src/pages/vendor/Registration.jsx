@@ -8,7 +8,7 @@ import {
   performanceLabel, performanceFieldHints, QUICK_PERFORMANCE_ITEMS,
   HOSTING_RESPONSIBILITY_OPTIONS, AUDIENCE_SIZE_OPTIONS, CAPABILITY_BADGE_OPTIONS,
   AUDIENCE_PARTICIPATION_OPTIONS, AGE_SUITABILITY_OPTIONS, EQUIPMENT_PROVIDED_OPTIONS,
-  PARTY_ENERGY_OPTIONS, SCRIPT_SOURCE_OPTIONS, REQUIREMENT_FIELD_CATEGORIES,
+  SCRIPT_SOURCE_OPTIONS, REQUIREMENT_FIELD_CATEGORIES,
   SONG_REQUEST_CATEGORIES, PERFORMANCE_ATMOSPHERE_OPTIONS, CUSTOM_MATERIAL_CATEGORIES,
   LOCATION_OPTIONS,
 } from "../../constants/performerCategories";
@@ -1743,10 +1743,7 @@ export default function VendorRegistration() {
                     {chipRow("Audience Participation", "audienceParticipation", AUDIENCE_PARTICIPATION_OPTIONS)}
                     {chipRow("Age Suitability", "ageSuitability", AGE_SUITABILITY_OPTIONS)}
                   </>)}
-                  {performerType === 'DJ' && (<>
-                    {chipRow("Equipment Provided", "equipmentProvided", EQUIPMENT_PROVIDED_OPTIONS)}
-                    {chipRow("Party Energy Levels", "partyEnergyLevels", PARTY_ENERGY_OPTIONS)}
-                  </>)}
+                  {performerType === 'DJ' && chipRow("Equipment Provided", "equipmentProvided", EQUIPMENT_PROVIDED_OPTIONS)}
                   {performerType === 'Musician' && chipRow("Performance Atmosphere", "performanceAtmosphere", PERFORMANCE_ATMOSPHERE_OPTIONS)}
                 </>
               );

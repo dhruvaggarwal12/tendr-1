@@ -55,17 +55,21 @@ export const GIG_LANG_OPTIONS = ['Hindi', 'English', 'Punjabi', 'Tamil', 'Telugu
 
 // Only these categories show a Languages picker — matches what's actually
 // relevant (a DJ's genre list matters more than "which language", etc.)
-export const GIG_LANGUAGE_CATEGORIES = ['Emcee/Host', 'Anchor', 'Singer', 'Stand-up Comedian'];
+export const GIG_LANGUAGE_CATEGORIES = ['Emcee/Host', 'Anchor', 'Singer', 'Stand-up Comedian', 'Magician', 'DJ', 'Band', 'Choreographer'];
 
 export const GIG_STYLE_OPTIONS = {
-  DJ:                  ['Indoor', 'Outdoor', 'Wedding', 'Corporate', 'Club', 'Festival'],
+  // 'Wedding'/'Corporate'/'Club' dropped — "Suitable For" (specialties) already
+  // covers event/venue types, so these repeated it instead of describing style.
+  DJ:                  ['Indoor', 'Outdoor', 'Festival'],
   'Emcee/Host':        ['Formal', 'Casual', 'Bilingual', 'Interactive', 'High-energy'],
   Anchor:              ['Formal', 'Casual', 'Bilingual', 'Scripted', 'Improvised'],
   Band:                ['Live Band', 'Cover Songs', 'Original Compositions', 'Jazz Set', 'Bollywood Night', 'Sufi Night'],
   Choreographer:       ['Bollywood', 'Contemporary', 'Hip-Hop', 'Classical', 'Wedding Sangeet', 'Couple Dance', 'Group Choreography'],
   Performer:           ['Stage Act', 'Walk Act', 'Flash Mob', 'Stunt', 'Dance', 'Comedy', 'Circus'],
   Musician:            ['Solo', 'Duo', 'Ensemble', 'Classical', 'Fusion', 'Acoustic'],
-  Singer:              ['Solo Vocals', 'Duet', 'Background Vocals', 'Live Looping', 'Classical', 'Ghazal'],
+  // 'Uses Backing Tracks'/'Live Accompanist' cover "backing track vs. live
+  // accompanist" without a dedicated field — it's just another performing style.
+  Singer:              ['Solo Vocals', 'Duet', 'Background Vocals', 'Live Looping', 'Classical', 'Ghazal', 'Uses Backing Tracks', 'Live Accompanist'],
   'Stand-up Comedian': ['Stand-Up', 'Roast', 'Mimicry', 'Improv', 'Corporate Safe', 'Open Mic'],
   Magician:            ['Close-up Magic', 'Table Magic', 'Stage Illusions', 'Mentalism', 'Comedy Magic', "Children's Show", 'Interactive Magic', 'Corporate Magic'],
 };
@@ -173,9 +177,8 @@ export const CAPABILITY_BADGE_OPTIONS = ['Teleprompter Experience', 'Script Read
 export const AUDIENCE_PARTICIPATION_OPTIONS = ['Individual Guests', 'Group Participation', 'Audience Volunteers', 'Table-to-Table', 'Stage Volunteers'];
 export const AGE_SUITABILITY_OPTIONS = ['Young Children', 'Families', 'Teenagers', 'Adults', 'Mixed-Age Audiences'];
 
-// DJ — equipment actually brought, and the energy range they can deliver.
+// DJ — equipment actually brought.
 export const EQUIPMENT_PROVIDED_OPTIONS = ['Controller/Decks', 'Speakers', 'Subwoofers', 'Lighting', 'Wireless Mics', 'Dance-floor Effects'];
-export const PARTY_ENERGY_OPTIONS = ['Lounge/Background', 'Relaxed Social', 'Dance-floor Build-up', 'High-Energy Party'];
 
 // Anchor/Emcee preparation.
 export const SCRIPT_SOURCE_OPTIONS = ['I write my own script', 'Need script from organiser', 'Either works'];
@@ -186,10 +189,14 @@ export const REQUIREMENT_FIELD_CATEGORIES = {
   scriptSource:        ['Anchor', 'Emcee/Host'],
   rehearsalAvailable:  ['Anchor', 'Emcee/Host', 'Choreographer'],
   outfitArrangement:   ['Anchor', 'Emcee/Host'],
-  micCount:            ['Band', 'Magician', 'DJ', 'Musician'],
+  // DJ dropped — Equipment Provided's "Wireless Mics" option already covers it,
+  // so DJ showed mic count twice.
+  micCount:            ['Band', 'Magician', 'Musician', 'Singer'],
   lightingRequirement: ['Band', 'Magician', 'DJ'],
   floorRequirement:    ['Choreographer'],
   costumeArrangement:  ['Choreographer'],
+  // Choreographer — the group/class size they can choreograph for.
+  groupSize:           ['Choreographer'],
 };
 
 // DJ's "custom playlists and requests" ask is really booking-time data the
@@ -201,6 +208,7 @@ export const SONG_REQUEST_CATEGORIES = ['Singer', 'Band', 'Musician', 'DJ'];
 // Musician/Instrumentalist — background vs. feature performance.
 export const PERFORMANCE_ATMOSPHERE_OPTIONS = ['Soft Background Music', 'Intimate Acoustic Performance', 'Feature Stage Performance', 'Interactive Music Sessions'];
 
-// Stand-up Comedian/Emcee — whether they prepare customised material, same
-// "declare the policy, not the live request" reasoning as SONG_REQUEST_CATEGORIES.
-export const CUSTOM_MATERIAL_CATEGORIES = ['Stand-up Comedian', 'Emcee/Host'];
+// Stand-up Comedian/Emcee/Choreographer — whether they prepare customised
+// material (a custom choreography policy for Choreographer), same "declare the
+// policy, not the live request" reasoning as SONG_REQUEST_CATEGORIES.
+export const CUSTOM_MATERIAL_CATEGORIES = ['Stand-up Comedian', 'Emcee/Host', 'Choreographer'];
