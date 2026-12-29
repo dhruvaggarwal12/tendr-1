@@ -7,6 +7,7 @@ import GigProProfileView from "../../components/GigProProfileView";
 import GigPackageCheckout from "../../components/GigPackageCheckout";
 import GigChatDetailsForm from "../../components/GigChatDetailsForm";
 import VendorAvailabilityPrompt from "../../components/VendorAvailabilityPrompt";
+import ProfilePopup from "../../components/ProfilePopup";
 
 import ListingsNav from "../../components/ListingsNav";
 import CompareModal from "../../components/CompareModal";
@@ -121,12 +122,22 @@ const VendorDetailsPage = () => {
       guests: form.guestCount,
       phone: form.phone,
       venueAddress: form.address,
+      ...(pendingPackage ? { selectedPackage: pendingPackage.name, selectedPackagePrice: pendingPackage.price } : {}),
     });
+    setPendingPackage(null);
   };
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { openDirectVendorRequest, requestOrChatWithVendor, openExistingChat, chatState } = useChatOverlay();
+
+  // Close the profile popup: a new tab opened from a listing card (desktop)
+  // has nothing to go "back" to, so close it; a same-tab client navigation
+  // (mobile) has the listing in its history, so go back to it there instead.
+  const handleClosePopup = () => {
+    if (window.opener && window.history.length <= 1) { window.close(); return; }
+    navigate(-1);
+  };
   const { id } = useParams();
   const location = useLocation();
 
@@ -184,6 +195,9 @@ const VendorDetailsPage = () => {
   // GigPro vendors get their own shared form (GigChatDetailsForm) instead.
   const [gigChatFormOpen, setGigChatFormOpen] = useState(false);
   const [gigChatFormSubmitting, setGigChatFormSubmitting] = useState(false);
+  // Package picked from GigPackageCheckout, carried through GigChatDetailsForm
+  // so a package pick still collects event details before reaching chat.
+  const [pendingPackage, setPendingPackage] = useState(null);
 
   // Selected Vendors modal state
   const [isSelectedModalOpen, setIsSelectedModalOpen] = useState(false);
@@ -455,14 +469,15 @@ const VendorDetailsPage = () => {
   // this component, see comment there).
   const startVendorChat = (eventDetails = {}) => setAvailabilityPrompt({ eventDetails });
 
-  // Chat to Book → pick a package: closes the picker and sends the choice
-  // straight into the vendor chat (same thread/mechanism as a custom-quote
-  // chat, so it works identically whether this vendor is a Tendr listing or
-  // one tracked as an outside order).
+  // Chat to Book → pick a package: closes the picker and opens the same
+  // event-details form as a plain chat start, carrying the picked package
+  // along so it reaches chat together with the event details (not skipping
+  // them) — see handleGigChatDetailsSubmit.
   const handlePickPackage = (pkg) => {
     setBookFlow(false);
     dispatch(setBookingType("you-do-it"));
-    startVendorChat({ selectedPackage: pkg.name, selectedPackagePrice: pkg.price });
+    setPendingPackage(pkg);
+    setGigChatFormOpen(true);
   };
   const handleAvailabilityAnswer = (allowSubstitute) => {
     const eventDetails = availabilityPrompt?.eventDetails || {};
@@ -501,7 +516,7 @@ const VendorDetailsPage = () => {
 
   if (isGigPro) {
     return (
-      <>
+      <ProfilePopup onClose={handleClosePopup}>
         <SEO
           title={vendorPageTitle(vendor)}
           description={vendorPageDescription(vendor)}
@@ -536,7 +551,7 @@ const VendorDetailsPage = () => {
             onSubmit={handleGigChatDetailsSubmit}
           />
         )}
-      </>
+      </ProfilePopup>
     );
   }
 
@@ -798,6 +813,7 @@ const VendorDetailsPage = () => {
   };
 
   return (
+    <ProfilePopup onClose={handleClosePopup}>
     <div style={{ minHeight: "100vh", background: "#F8F4EF", fontFamily: font }}>
       <style>{`
         @keyframes gig-scroll-bounce { 0%,100%{transform:translateY(0) translateX(-50%)} 50%{transform:translateY(6px) translateX(-50%)} }
@@ -1952,6 +1968,7 @@ const VendorDetailsPage = () => {
         onClose={() => setAvailabilityPrompt(null)}
       />
     </div>
+    </ProfilePopup>
   );
 };
 

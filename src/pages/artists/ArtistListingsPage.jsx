@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import HamburgerNav from '../../components/HamburgerNav';
 import SEO from '../../components/SEO';
 import BasicSpeedDial from '../../components/BasicSpeedDial';
+import { addToShortlist, removeFromShortlist, isInShortlist } from '../../components/ShortlistFloat';
 import { PERFORMER_TYPES, PERFORMER_FALLBACK_PHOTO } from '../../components/PerformerSuggestions';
 import { getVendors } from '../../apis/vendorApi';
 import { SERVICED_CITIES } from '../../data/indianCities';
@@ -31,6 +32,20 @@ const PERFORMER_INFO = Object.fromEntries(
 function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
   const [imgError, setImgError] = useState(false);
   const [fallbackImgError, setFallbackImgError] = useState(false);
+  const [hearted, setHearted] = useState(() => isInShortlist('Artist/Performer', vendor?._id));
+  useEffect(() => {
+    setHearted(isInShortlist('Artist/Performer', vendor?._id));
+  }, [vendor?._id]);
+  const toggleHeart = (e) => {
+    e.stopPropagation();
+    if (hearted) {
+      removeFromShortlist('Artist/Performer', vendor._id);
+      setHearted(false);
+    } else {
+      addToShortlist('Artist/Performer', vendor);
+      setHearted(true);
+    }
+  };
   const photoUrl = vendor?.portfolioPhotos?.[0] || vendor?.image || null;
   const showPhoto = photoUrl && !imgError;
   const categoryPhoto = activeType.photo || PERFORMER_FALLBACK_PHOTO;
@@ -94,6 +109,16 @@ function ArtistCard({ vendor, activeType, info, variant = 'hero', onProfile }) {
         <div style={{ position: 'absolute', top: 14, left: 14, background: info.color, borderRadius: 100, padding: '4px 12px', fontSize: 11, fontWeight: 700, color: '#fff', letterSpacing: '0.05em' }}>
           {activeType.emoji} {activeType.label}
         </div>
+        <button
+          onClick={toggleHeart}
+          aria-label={hearted ? 'Remove from shortlist' : 'Add to shortlist'}
+          title={hearted ? 'Remove from shortlist' : 'Add to shortlist'}
+          style={{ position: 'absolute', bottom: 14, right: 14, width: 34, height: 34, borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.92)', boxShadow: '0 2px 10px rgba(28,9,0,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 1 }}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill={hearted ? '#C47A2E' : 'none'} stroke={hearted ? '#C47A2E' : '#2C1A0E'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
         <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 6, flexDirection: 'column', alignItems: 'flex-end' }}>
           {rating && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#fff', borderRadius: 100, padding: '4px 10px', fontSize: 11, fontWeight: 800, color: '#2C1A0E', boxShadow: '0 2px 8px rgba(28,9,0,0.18)' }}>

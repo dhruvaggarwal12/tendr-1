@@ -10,7 +10,7 @@ import { setMultipleFormData, setBookingType } from "../redux/eventPlanningSlice
 import { EventIdeasPanel } from "../utils/eventIdeas";
 import VendorPhotoPlaceholder from "./VendorPhotoPlaceholder";
 import { getRecommendations } from "../utils/recommendationEngine";
-import { addToShortlist, isInShortlist } from "./ShortlistFloat";
+import { addToShortlist, removeFromShortlist, isInShortlist } from "./ShortlistFloat";
 import VendorAvailabilityPrompt from "./VendorAvailabilityPrompt";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -366,6 +366,27 @@ const VendorList_ListingPage = ({
                       <div style={{ position: "absolute", top: 10, right: 10, background: "rgba(20,10,4,0.58)", backdropFilter: "blur(8px)", color: "rgba(255,248,236,0.9)", borderRadius: 100, padding: "4px 10px", fontSize: 10, fontWeight: 600, display: "flex", alignItems: "center", gap: 4, border: "1px solid rgba(255,255,255,0.1)" }}>
                         📍 {vendor.locations?.[0] || vendor.city || "Delhi NCR"}
                       </div>
+                      {/* Universal shortlist heart — always visible, every category */}
+                      {(() => {
+                        void shortlistTick;
+                        const hearted = isInShortlist(vendor.serviceType, vendor._id);
+                        return (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (hearted) removeFromShortlist(vendor.serviceType, vendor._id);
+                              else addToShortlist(vendor.serviceType, vendor);
+                            }}
+                            aria-label={hearted ? "Remove from shortlist" : "Add to shortlist"}
+                            title={hearted ? "Remove from shortlist" : "Add to shortlist"}
+                            style={{ position: "absolute", bottom: 10, right: 10, width: 32, height: 32, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.92)", boxShadow: "0 2px 8px rgba(28,9,0,0.2)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill={hearted ? "#C47A2E" : "none"} stroke={hearted ? "#C47A2E" : "#2C1A0E"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                          </button>
+                        );
+                      })()}
                       {/* Mobile-only full-bleed text overlay */}
                       <div className="vendor-card-mobile-overlay" style={{
                         display: "none",

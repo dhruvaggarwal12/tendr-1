@@ -1,17 +1,39 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { confirmSmartPlan } from "../apis/vendorApi";
-import { selectFunCartItems } from "../redux/funActivitiesCartSlice";
-import { selectCartItems as selectGhCartItems } from "../redux/giftHamperCartSlice";
+import { selectFunCartItems, removeActivity, clearFunCart } from "../redux/funActivitiesCartSlice";
+import { selectCartItems as selectGhCartItems, selectGhPhotoItems, removeFromCart as removeGhItem, removePhoto as removeGhPhoto, clearCart as clearGhCart, clearPhotos as clearGhPhotos } from "../redux/giftHamperCartSlice";
+import { useStationeryCart } from "../context/StationeryCartContext";
 import { hasEventDatePassed, scheduleSyncToServer } from "../utils/progressSync";
 import AuthModal from "./AuthModal";
 import VendorAvailabilityPrompt from "./VendorAvailabilityPrompt";
+import GigChatDetailsForm from "./GigChatDetailsForm";
 
 const F = "'Outfit', sans-serif";
 const GOLD = "#C47A2E";
 const INK = "#2C1A0E";
 const CREAM = "#FFFCF5";
 const SHORTLIST_KEY = "tendr_shortlist";
+const LEGACY_SAVED_KEY = "tendr_saved_vendors";
+
+// One-time migration: fold the old, separate "Saved Vendors" heart-icon list
+// into this unified shortlist, then clear it, so there's only ever one
+// heart-backed list going forward.
+const migrateLegacySaved = (sl) => {
+  let raw;
+  try { raw = JSON.parse(localStorage.getItem(LEGACY_SAVED_KEY) || "[]"); } catch { raw = []; }
+  if (!Array.isArray(raw) || raw.length === 0) return sl;
+  raw.forEach(v => {
+    const cat = v.serviceType || "Saved";
+    if (!sl[cat]) sl[cat] = [];
+    if (!sl[cat].find(x => x._id === v._id)) {
+      sl[cat].push({ _id: v._id, name: v.name || "Vendor", serviceType: cat, price: v.price || null, image: v.image || null, city: v.city || "" });
+    }
+  });
+  try { localStorage.removeItem(LEGACY_SAVED_KEY); } catch { /* ignore */ }
+  localStorage.setItem(SHORTLIST_KEY, JSON.stringify(sl));
+  return sl;
+};
 
 // ── Shortlist helpers (exported so VendorList_ListingPage can import) ─────────
 // No time limit while the customer hasn't picked an event date yet — once
@@ -22,7 +44,9 @@ export const getShortlist = () => {
     try { localStorage.removeItem(SHORTLIST_KEY); } catch {}
     return {};
   }
-  try { return JSON.parse(localStorage.getItem(SHORTLIST_KEY) || "{}"); } catch { return {}; }
+  let sl;
+  try { sl = JSON.parse(localStorage.getItem(SHORTLIST_KEY) || "{}"); } catch { sl = {}; }
+  return migrateLegacySaved(sl);
 };
 
 export const addToShortlist = (serviceType, vendor) => {
@@ -129,11 +153,13 @@ function buildRequirementsString(cat, answers) {
 // ── Shared hook — owns all shortlist state/behavior; FloatingLauncher renders
 // the actual trigger button/chip and calls `open()` from its own UI. ─────────
 export function useShortlistFloat() {
-  const bookingType        = useSelector(s => s.eventPlanning?.bookingType || "");
+  const dispatch           = useDispatch();
   const formData           = useSelector(s => s.eventPlanning?.formData || {});
   const authUser           = useSelector(s => s.auth?.user);
   const funActivitiesItems = useSelector(selectFunCartItems);
   const giftHamperItems    = useSelector(selectGhCartItems);
+  const giftHamperPhotos   = useSelector(selectGhPhotoItems);
+  const { cart: stationeryCart, removeFromCart: removeStationeryItem, clearCart: clearStationeryCart } = useStationeryCart();
 
   const [shortlist,    setShortlist]    = useState(() => getShortlist());
   const [panelOpen,    setPanelOpen]    = useState(false);
@@ -147,6 +173,15 @@ export function useShortlistFloat() {
   // asked once, right after "Send to Chat", before the per-category wizard.
   const [availabilityPromptOpen, setAvailabilityPromptOpen] = useState(false);
   const [allowSubstitute, setAllowSubstitute] = useState(null);
+
+  // Event-details step — asked once per send, for every category (Browse
+  // Vendors, Artist/Performer, Gift Hampers, Wedding Stationery, Fun
+  // Activities). Skipped when the "Get a Package"/"Build Your Package"
+  // flows already collected it (they populate formData.eventType/date as
+  // their own first step), so we don't ask twice.
+  const [eventDetailsOpen, setEventDetailsOpen] = useState(false);
+  const [collectedDetails, setCollectedDetails] = useState(null);
+  const needsEventDetails = !(formData?.eventType && formData?.date) && !collectedDetails;
 
   // Wizard state
   const [wizardOpen,    setWizardOpen]    = useState(false);
@@ -165,11 +200,15 @@ export function useShortlistFloat() {
     return () => window.removeEventListener("tendr:shortlist-update", refresh);
   }, [refresh]);
 
-  const categories   = Object.keys(shortlist);
-  const totalCount   = categories.reduce((s, c) => s + shortlist[c].length, 0);
+  const categories    = Object.keys(shortlist);
+  const vendorCount   = categories.reduce((s, c) => s + shortlist[c].length, 0);
+  const extrasCount   = funActivitiesItems.length + giftHamperItems.reduce((s, i) => s + i.quantity, 0) + giftHamperPhotos.length + stationeryCart.reduce((s, c) => s + c.quantity, 0);
+  const totalCount    = vendorCount + extrasCount;
 
-  // Active for the DIY flow with at least one shortlisted vendor
-  const active = bookingType === "you-do-it" && totalCount > 0;
+  // Universal — active across every flow (Browse, Search, Build/Get a Package,
+  // Artist/Performer, Gift Hampers, Wedding Stationery, Fun Activities) as soon
+  // as anything is hearted/shortlisted, not just the DIY "Build a Package" flow.
+  const active = totalCount > 0;
 
   // ── Handlers ─────────────────────────────────────────────────────────────
   const handleRemove = (cat, id) => removeFromShortlist(cat, id);
@@ -184,7 +223,7 @@ export function useShortlistFloat() {
           vendorId: v._id,
           vendorName: v.name,
           estimatedCost: v.price || 0,
-          percentage: Math.round(100 / Math.max(1, totalCount)),
+          percentage: Math.round(100 / Math.max(1, vendorCount)),
           status: "Pending",
           requirements: buildRequirementsString(cat, answers[cat] || {}),
         }))
@@ -192,15 +231,15 @@ export function useShortlistFloat() {
       const selectedPackages = (() => { try { return JSON.parse(sessionStorage.getItem("tendr_wiz_packages") || "{}"); } catch { return {}; } })();
       const result = await confirmSmartPlan({
         customerId:    authUser?._id || null,
-        customerName:  authUser?.name || "",
-        customerPhone: authUser?.phoneNumber || "",
+        customerName:  collectedDetails?.name || authUser?.name || "",
+        customerPhone: collectedDetails?.phone || authUser?.phoneNumber || "",
         eventDetails: {
-          eventType:         formData?.eventType,
-          guests:            Number(formData?.guests) || 0,
-          location:          formData?.location,
-          date:              formData?.date,
+          eventType:         collectedDetails?.eventType || formData?.eventType,
+          guests:            Number(collectedDetails?.guestCount || formData?.guests) || 0,
+          location:          collectedDetails?.address || formData?.location,
+          date:              collectedDetails?.eventDate || formData?.date,
           budget:            formData?.budget,
-          extraRequirements: formData?.extraRequirements || [],
+          extraRequirements: [...(formData?.extraRequirements || []), ...(collectedDetails?.message ? [collectedDetails.message] : [])],
         },
         vendorSlots,
         bookingType: "you-do-it",
@@ -209,14 +248,20 @@ export function useShortlistFloat() {
         selectedPackages,
         funActivities: funActivitiesItems.map(a => ({ id: a.id, name: a.name, emoji: a.emoji, totalPrice: a.totalPrice || 0 })),
         giftHampers: giftHamperItems.map(h => ({ name: h.name, quantity: h.quantity, pricePerUnit: h.pricePerUnit, subtotal: h.subtotal })),
+        stationery: stationeryCart.map(({ item, quantity }) => ({ name: item.name, quantity, price: item.startingPrice ? item.startingPrice * quantity : 0 })),
       });
       const planData = { ...result.plan, conversationId: result.conversationId || null, _savedAt: Date.now() };
       localStorage.setItem("tendr_smart_plan", JSON.stringify(planData));
       window.dispatchEvent(new CustomEvent("tendr:plan-confirmed"));
       localStorage.removeItem(SHORTLIST_KEY);
+      if (funActivitiesItems.length) dispatch(clearFunCart());
+      if (giftHamperItems.length) dispatch(clearGhCart());
+      if (giftHamperPhotos.length) dispatch(clearGhPhotos());
+      if (stationeryCart.length) clearStationeryCart();
       window.dispatchEvent(new CustomEvent("tendr:shortlist-update"));
       setConvId(result.conversationId);
       setSubmitted(true);
+      setCollectedDetails(null);
       window.dispatchEvent(new CustomEvent("tendr:chat-started"));
     } catch (e) {
       console.error("Shortlist request failed:", e);
@@ -224,7 +269,14 @@ export function useShortlistFloat() {
     setSubmitting(false);
   };
 
-  // "Send to Chat" footer button → availability prompt → (this) → wizard/send
+  // "Send to Chat" footer button → event details (if needed) → availability
+  // prompt (vendors only) → wizard/send.
+  const continueSendFlow = () => {
+    if (needsEventDetails) { setEventDetailsOpen(true); return; }
+    if (vendorCount === 0) { openWizard(); return; }
+    setAvailabilityPromptOpen(true);
+  };
+
   const handleAvailabilityAnswer = (answer) => {
     setAllowSubstitute(answer);
     setAvailabilityPromptOpen(false);
@@ -388,7 +440,7 @@ export function useShortlistFloat() {
             <div style={{ padding: "18px 20px 14px", borderBottom: "1px solid rgba(196,122,46,0.12)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
               <div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: INK }}>Your Shortlist</div>
-                <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{totalCount} vendor{totalCount !== 1 ? "s" : ""} across {categories.length} categor{categories.length !== 1 ? "ies" : "y"}</div>
+                <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)" }}>{totalCount} item{totalCount !== 1 ? "s" : ""} shortlisted</div>
               </div>
               <button className="tap-target" onClick={() => setPanelOpen(false)} style={{ ...btnBase, width: 30, height: 30, borderRadius: "50%", background: "rgba(196,122,46,0.1)", color: "rgba(107, 58, 31, 0.7)", fontSize: 16 }}>✕</button>
             </div>
@@ -420,6 +472,67 @@ export function useShortlistFloat() {
                   ))}
                 </div>
               ))}
+
+              {/* Gift Hampers — real products with quantity/price */}
+              {giftHamperItems.length > 0 && (
+                <div>
+                  <div style={{ padding: "6px 20px 4px", fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.14em" }}>🎁 Gift Hampers</div>
+                  {giftHamperItems.map(h => (
+                    <div key={h.productId} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 20px", borderBottom: "1px solid rgba(196,122,46,0.07)" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: INK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{h.name} × {h.quantity}</div>
+                        <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>₹{Number(h.subtotal).toLocaleString("en-IN")}</div>
+                      </div>
+                      <button className="tap-target" onClick={() => dispatch(removeGhItem(h.productId))} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Gift Hamper inspiration photos — no price/qty, shortlisted for Talk to Team */}
+              {giftHamperPhotos.length > 0 && (
+                <div>
+                  <div style={{ padding: "6px 20px 4px", fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.14em" }}>🎁 Gift Hamper Ideas</div>
+                  {giftHamperPhotos.map(p => (
+                    <div key={p._id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 20px", borderBottom: "1px solid rgba(196,122,46,0.07)" }}>
+                      {p.url ? <img src={p.url} alt="" style={{ width: 40, height: 36, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} /> : null}
+                      <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: INK }}>Shortlisted inspiration photo</div>
+                      <button className="tap-target" onClick={() => dispatch(removeGhPhoto(p._id))} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Wedding Stationery */}
+              {stationeryCart.length > 0 && (
+                <div>
+                  <div style={{ padding: "6px 20px 4px", fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.14em" }}>💌 Wedding Stationery</div>
+                  {stationeryCart.map(({ item, quantity }) => (
+                    <div key={item._id || item.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 20px", borderBottom: "1px solid rgba(196,122,46,0.07)" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: INK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name} × {quantity}</div>
+                      </div>
+                      <button className="tap-target" onClick={() => removeStationeryItem(item)} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Fun Activities */}
+              {funActivitiesItems.length > 0 && (
+                <div>
+                  <div style={{ padding: "6px 20px 4px", fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.14em" }}>🎭 Fun Activities</div>
+                  {funActivitiesItems.map(a => (
+                    <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 20px", borderBottom: "1px solid rgba(196,122,46,0.07)" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: INK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.emoji} {a.name}</div>
+                        {a.totalPrice > 0 && <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>₹{Number(a.totalPrice).toLocaleString("en-IN")}</div>}
+                      </div>
+                      <button className="tap-target" onClick={() => dispatch(removeActivity(a.id))} style={{ ...btnBase, width: 28, height: 28, borderRadius: "50%", background: "rgba(239,68,68,0.08)", color: "#ef4444", fontSize: 15, flexShrink: 0 }}>✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Panel footer */}
@@ -427,7 +540,8 @@ export function useShortlistFloat() {
               <button
                 onClick={() => {
                   if (!authUser) { setAuthModalOpen(true); return; }
-                  setAvailabilityPromptOpen(true);
+                  setPanelOpen(false);
+                  continueSendFlow();
                 }}
                 disabled={submitting}
                 style={{ ...btnBase, width: "100%", padding: "14px", borderRadius: 12, background: submitting ? "rgba(196,122,46,0.4)" : `linear-gradient(135deg,${GOLD},#CCAB4A)`, color: "#fff", fontSize: 14, fontWeight: 800, boxShadow: submitting ? "none" : "0 4px 16px rgba(196,122,46,0.35)", cursor: submitting ? "not-allowed" : "pointer" }}>
@@ -448,20 +562,34 @@ export function useShortlistFloat() {
         @keyframes sl-chip { from{opacity:0;transform:translateX(12px)} to{opacity:1;transform:translateX(0)} }
       `}</style>
 
+      {/* Event details — asked once per send, for any category, unless the
+          "Get a Package"/"Build Your Package" flow already collected it. */}
+      {eventDetailsOpen && (
+        <GigChatDetailsForm
+          onClose={() => setEventDetailsOpen(false)}
+          onSubmit={(data) => {
+            setCollectedDetails(data);
+            setEventDetailsOpen(false);
+            if (vendorCount === 0) { openWizard(); return; }
+            setAvailabilityPromptOpen(true);
+          }}
+        />
+      )}
+
       {/* Auth gate — shown when unauthenticated user taps Send to Chat */}
       <AuthModal
         open={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         onSuccess={() => {
           setAuthModalOpen(false);
-          setAvailabilityPromptOpen(true);
+          continueSendFlow();
         }}
         defaultMode="login"
       />
 
       <VendorAvailabilityPrompt
         open={availabilityPromptOpen}
-        vendorLabel={totalCount === 1 ? categories.flatMap(c => shortlist[c])[0]?.name : "one of these vendors"}
+        vendorLabel={vendorCount === 1 ? categories.flatMap(c => shortlist[c])[0]?.name : "one of these vendors"}
         onAnswer={handleAvailabilityAnswer}
         onClose={() => setAvailabilityPromptOpen(false)}
       />

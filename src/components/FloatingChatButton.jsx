@@ -1,27 +1,16 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { X, MessageCircle, MapPin, IndianRupee, Trophy, Gift, Scale, Heart, Drama, Sparkles, User, Phone, Package, Calendar, Clock, Users, FileText, PartyPopper, Frown, Search, Store, Handshake, Star, Zap, Hourglass, Check } from "lucide-react";
+import { X, MessageCircle, MapPin, IndianRupee, Trophy, Scale, PartyPopper, Frown, Search, Store, Handshake, Star, Zap, Hourglass, Check } from "lucide-react";
 import tendrLogo from "../assets/logos/tendr.png";
 import { removeVendorFromCompare, clearVendorCompare, setFinalisedVendor } from "../redux/listingFiltersSlice";
-import { selectFunConfirmed, setFunConfirmed, clearFunCart, selectFunCartItems, selectFunCartTotal } from "../redux/funActivitiesCartSlice";
 import router from "../router";
 import MiniChatWidget from "./MiniChatWidget";
 import CompareModal from "./CompareModal";
 import { useChatOverlay } from "../context/ChatContext";
 import { loadPlan } from "./PlanSummaryModal";
-import { selectCartItems as selectGhCartItems, selectGhConfirmed, setGhConfirmed, clearCart as clearGhCart, selectGhDeliveryForm } from "../redux/giftHamperCartSlice";
-import { selectStConfirmed, selectStForm, selectStCartSnapshot, selectStCustomizations, clearStBooking } from "../redux/stationeryBookingSlice";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 const font = "'Outfit', sans-serif";
-const SAVED_KEY = "tendr_saved_vendors";
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-const getSavedVendors = () => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
-    return raw.filter(v => !v.__savedAt || Date.now() - v.__savedAt < SEVEN_DAYS_MS);
-  } catch { return []; }
-};
 
 export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", "/login", "/signup", "/otp"] }) {
   const { user, token }      = useSelector((s) => s.auth);
@@ -29,18 +18,7 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const finalisedVendors     = useSelector((s) => s.listingFilters.finalisedVendors || {});
   const compareSelected      = useSelector((s) => s.listingFilters.compareSelected || []);
   const activeServiceType    = useSelector((s) => s.listingFilters.serviceType);
-  const ghCartItems          = useSelector(selectGhCartItems);
-  const ghDeliveryForm       = useSelector(selectGhDeliveryForm);
-  const funConfirmed         = useSelector(selectFunConfirmed);
-  const ghConfirmed          = useSelector(selectGhConfirmed);
-  const stConfirmed          = useSelector(selectStConfirmed);
-  const stForm               = useSelector(selectStForm);
-  const stCartSnapshot       = useSelector(selectStCartSnapshot);
-  const stCustomizations     = useSelector(selectStCustomizations);
-  const faItems              = useSelector(selectFunCartItems);
-  const faTotal              = useSelector(selectFunCartTotal);
   const [anyDrawerOpen, setAnyDrawerOpen] = useState(false);
-  const [addOnsOpen, setAddOnsOpen] = useState(false);
   const [showPayPopup, setShowPayPopup] = useState(false);
   const [showPayHint, setShowPayHint] = useState(false);
   const dispatch = useDispatch();
@@ -48,7 +26,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const hasMinimizedChat = chatState?.minimized && chatState?.vendor;
   const [open, setOpen] = useState(false);
   const [launcherOpen, setLauncherOpen] = useState(false);
-  const [savedOpen, setSavedOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [compareCategory, setCompareCategory] = useState("");
   const [activeCompare, setActiveCompare] = useState([]);
@@ -64,7 +41,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
   const [rejectedPanel, setRejectedPanel] = useState(null); // { convo, vendors, serviceType, eventDetails } | null
   const [rejectedPanelLoading, setRejectedPanelLoading] = useState(false);
   const [rejectedQv, setRejectedQv] = useState(null); // vendor for quick-view side panel
-  const [savedVendors, setSavedVendors] = useState(() => getSavedVendors());
   const [newlyAdded, setNewlyAdded] = useState(null); // 'compare' — drives fly-in animation
   const prevCompareLen  = useRef(compareSelected.length);
   const [path, setPath]     = useState(() => router.state.location.pathname);
@@ -82,15 +58,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
       setLauncherOpen(false);
     });
     return unsub;
-  }, []);
-
-
-  // Refresh saved vendors when listing page saves/unsaves
-  useEffect(() => {
-    const refresh = () => setSavedVendors(getSavedVendors());
-    window.addEventListener("tendr:saved-vendors-changed", refresh);
-    window.addEventListener("storage", refresh);
-    return () => { window.removeEventListener("tendr:saved-vendors-changed", refresh); window.removeEventListener("storage", refresh); };
   }, []);
 
   // Auto-open launcher whenever a vendor is added to compare (gives immediate feedback)
@@ -116,13 +83,6 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
     window.addEventListener('tendr:drawer', h);
     return () => window.removeEventListener('tendr:drawer', h);
   }, []);
-
-  const removeSaved = (id) => {
-    const list = getSavedVendors().filter(v => v._id !== id);
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {}
-    setSavedVendors(list);
-    window.dispatchEvent(new CustomEvent("tendr:saved-vendors-changed"));
-  };
 
   const showDecorChip = !decorDismissed &&
     path === "/listings" &&
@@ -686,37 +646,14 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
       )}
       */}
 
-      {/* ── Backdrop: closes launcher + saved/compare popups on outside tap ── */}
-      {(savedOpen || compareOpen || launcherOpen) && (
-        <div onClick={() => { setSavedOpen(false); setCompareOpen(false); setLauncherOpen(false); }} style={{ position: "fixed", inset: 0, zIndex: 99993 }} />
+      {/* ── Backdrop: closes launcher + compare popup on outside tap ── */}
+      {(compareOpen || launcherOpen) && (
+        <div onClick={() => { setCompareOpen(false); setLauncherOpen(false); }} style={{ position: "fixed", inset: 0, zIndex: 99993 }} />
       )}
 
-      {/* ── Saved / Compare popups (unchanged) ── */}
-      {(savedVendors.length > 0 || compareSelected.length > 0 || Object.keys(finalisedVendors).length > 0) && (
+      {/* ── Compare popup (unchanged) ── */}
+      {(compareSelected.length > 0 || Object.keys(finalisedVendors).length > 0) && (
         <>
-          {(savedOpen || compareOpen) && (
-            <div style={{ display: "none" }} />
-          )}
-          {/* Saved popup */}
-          {savedOpen && (
-            <div className="mobile-saved-popup" style={{ position: "fixed", bottom: 190, right: 12, zIndex: 99996, background: "#FFFCF5", borderRadius: 16, boxShadow: "0 10px 40px rgba(196,122,46,0.22)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "10px", minWidth: 240, maxWidth: 300, fontFamily: font, animation: "chatPop 0.18s ease" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", textTransform: "uppercase", letterSpacing: "0.07em", padding: "2px 8px 8px", display: "flex", alignItems: "center", gap: 4 }}><Heart size={11} /> Saved Vendors</div>
-              {savedVendors.map(v => (
-                <div key={v._id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 8px", borderRadius: 10 }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.name || "Vendor"}</div>
-                    <div style={{ fontSize: 11, color: "rgba(107, 58, 31, 0.7)" }}>{v.serviceType || ""}{v.city ? ` · ${v.city}` : ""}</div>
-                  </div>
-                  <button
-                    onClick={() => { setSavedOpen(false); router.navigate(`/vendor/${v._id}`); }}
-                    style={{ flexShrink: 0, padding: "4px 10px", borderRadius: 8, border: "1.5px solid rgba(196,122,46,0.35)", background: "rgba(196,122,46,0.06)", color: "#C47A2E", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, whiteSpace: "nowrap" }}>
-                    View Profile
-                  </button>
-                  <button onClick={() => removeSaved(v._id)} style={{ flexShrink: 0, width: 28, height: 28, borderRadius: "50%", border: "1.5px solid rgba(192,57,43,0.25)", background: "rgba(192,57,43,0.06)", color: "#c0392b", fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={13} /></button>
-                </div>
-              ))}
-            </div>
-          )}
           {/* Compare popup — category dropdown + per-vendor Add/Remove toggle */}
           {compareOpen && (
             <div className="mobile-compare-popup" style={{ position: "fixed", bottom: 190, right: 12, zIndex: 99996, background: "#FFFCF5", borderRadius: 16, boxShadow: "0 10px 40px rgba(196,122,46,0.22)", border: "1.5px solid rgba(196,122,46,0.18)", padding: "12px", minWidth: 280, maxWidth: 320, fontFamily: font, animation: "chatPop 0.18s ease" }}>
@@ -778,21 +715,9 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           {/* ── Launcher stack — expands upward when launcher is tapped ── */}
           {launcherOpen && (
             <div className="launcher-stack">
-              {savedVendors.length > 0 && (
-                <div className="launcher-saved-btn" style={{ position: "relative" }}>
-                  <button className="lstack-btn" onClick={() => { setLauncherOpen(false); setSavedOpen(v => !v); setCompareOpen(false); }}
-                    title="Saved Vendors"
-                    style={{ position: "relative", width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#2C1A0E,#4A2810)", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#CCAB4A", boxShadow: "0 4px 14px rgba(44,26,14,0.45)", flexShrink: 0 }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#CCAB4A" stroke="#CCAB4A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    <span style={{ position: "absolute", top: -3, right: -3, minWidth: 16, height: 16, borderRadius: 8, background: "#CCAB4A", color: "#2C1A0E", fontSize: 9, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 3px", border: "2px solid #fff" }}>{savedVendors.length}</span>
-                  </button>
-                  <button onClick={(e) => { e.stopPropagation(); const list = []; try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {} setSavedVendors(list); window.dispatchEvent(new CustomEvent("tendr:saved-vendors-changed")); setSavedOpen(false); }}
-                    style={{ position: "absolute", top: -4, left: -4, width: 18, height: 18, borderRadius: "50%", border: "2px solid #fff", background: "#c0392b", color: "#fff", fontSize: 9, fontWeight: 900, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1, padding: 0, lineHeight: 1 }}><X size={10} /></button>
-                </div>
-              )}
               {compareSelected.length > 0 && (
                 <div className={`launcher-compare-btn${newlyAdded === 'compare' ? ' lstack-new-item' : ''}`} style={{ position: "relative" }}>
-                  <button className="lstack-btn btn-primary btn-pill" onClick={() => { setLauncherOpen(false); const opening = !compareOpen; setCompareOpen(v => !v); setSavedOpen(false); if (opening) { setCompareCategory(""); setActiveCompare([]); } }}
+                  <button className="lstack-btn btn-primary btn-pill" onClick={() => { setLauncherOpen(false); const opening = !compareOpen; setCompareOpen(v => !v); if (opening) { setCompareCategory(""); setActiveCompare([]); } }}
                     title="Compare Vendors"
                     style={{ position: "relative", width: 44, height: 44, boxShadow: "0 4px 14px rgba(196,122,46,0.4)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -807,45 +732,26 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
         </>
       )}
 
-      {/* ── Launcher FAB — saved/compare cluster, shown on both mobile and desktop ── */}
-      {(() => {
-        const hasSaved = savedVendors.length > 0;
-        const hasCompare = compareSelected.length > 0;
-        if (!hasSaved && !hasCompare) return null;
-        const count = [hasSaved, hasCompare].filter(Boolean).length;
-        const handleLauncherClick = () => {
-          // If only one item type exists, skip the stack and open that popup directly
-          if (hasCompare && !hasSaved) {
-            setCompareCategory(""); setActiveCompare([]);
-            setCompareOpen(v => !v); setSavedOpen(false); setLauncherOpen(false);
-            return;
-          }
-          if (hasSaved && !hasCompare) {
-            setSavedOpen(v => !v); setCompareOpen(false); setLauncherOpen(false);
-            return;
-          }
-          setLauncherOpen(v => !v);
-        };
-        return (
-          <button
-            className="launcher-fab"
-            onClick={handleLauncherClick}
-            aria-label="Open activity tray"
-            title="Your activity"
-          >
-            <img src={tendrLogo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
-            <span className="launcher-badge">{count}</span>
-          </button>
-        );
-      })()}
+      {/* ── Launcher FAB — compare cluster, shown on both mobile and desktop ── */}
+      {compareSelected.length > 0 && (
+        <button
+          className="launcher-fab"
+          onClick={() => { setCompareCategory(""); setActiveCompare([]); setCompareOpen(v => !v); setLauncherOpen(false); }}
+          aria-label="Open compare tray"
+          title="Compare Vendors"
+        >
+          <img src={tendrLogo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
+          <span className="launcher-badge">{compareSelected.length}</span>
+        </button>
+      )}
 
-      {/* ── Chat-row-left: Pay + Gift FAB — horizontal row to the left of chat button ── */}
+      {/* ── Chat-row-left: Pay FAB — horizontal row to the left of chat button ── */}
       {(() => {
         const hasLocalPay = path !== "/booking/review" && Object.keys(finalisedVendors).length > 0;
         const hasBackendPrice = vendorChats.some(c => (c.vendorPrice?.amount > 0) && c.chatApproved);
         const myOrderFinalised = path !== "/booking/review" && !!localStorage.getItem('tendr:my-order-finalised');
         const showPay = hasLocalPay || (path !== "/booking/review" && hasBackendPrice) || myOrderFinalised;
-        return ((showPay || ghConfirmed || stConfirmed || funConfirmed) && (
+        return (showPay && (
           <div className="chat-row-left">
             {showPay && (
               <div style={{ position: "relative", flexShrink: 0 }}>
@@ -891,237 +797,9 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
                 </button>
               </div>
             )}
-            {(ghConfirmed || stConfirmed || funConfirmed) && (
-            <button
-              onClick={() => setAddOnsOpen(true)}
-              aria-label="View Add-on Orders"
-              title="View your add-on orders"
-              className="btn-primary btn-pill"
-              style={{ position: "relative", width: 50, height: 50, fontFamily: font, boxShadow: "0 6px 24px rgba(196,122,46,0.55)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, transition: "transform 0.2s, box-shadow 0.2s" }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px) scale(1.04)"; e.currentTarget.style.boxShadow = "0 10px 30px rgba(196,122,46,0.65)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0) scale(1)"; e.currentTarget.style.boxShadow = "0 6px 24px rgba(196,122,46,0.55)"; }}
-            >
-              <Gift size={22} />
-              <span style={{ position: "absolute", top: -4, right: -4, minWidth: 18, height: 18, borderRadius: 9, background: "#2C1A0E", color: "#CCAB4A", fontSize: 10, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 4px", border: "2px solid #fff" }}>
-                {(ghConfirmed ? 1 : 0) + (stConfirmed ? 1 : 0) + (funConfirmed ? 1 : 0)}
-              </span>
-            </button>
-          )}
         </div>
         ));
       })()}
-
-      {/* Add-ons panel */}
-      {addOnsOpen && (() => {
-        const buildWaMsg = () => {
-          const lines = ["🌸 *Order Summary — Tendr*", ""];
-          if (ghConfirmed && ghCartItems.length > 0) {
-            lines.push("🎁 *GIFT HAMPERS*");
-            ghCartItems.forEach(item => {
-              lines.push(`• ${item.name} × ${item.quantity} — ₹${item.subtotal.toLocaleString("en-IN")}`);
-            });
-            const total = ghCartItems.reduce((s, i) => s + i.subtotal, 0);
-            lines.push(`*Total: ₹${total.toLocaleString("en-IN")}*`);
-            if (ghDeliveryForm) {
-              lines.push("");
-              lines.push("*Delivery Details:*");
-              if (ghDeliveryForm.name)         lines.push(`👤 ${ghDeliveryForm.name}`);
-              if (ghDeliveryForm.phone)        lines.push(`📞 ${ghDeliveryForm.phone}`);
-              if (ghDeliveryForm.address)      lines.push(`📦 ${ghDeliveryForm.address}${ghDeliveryForm.city ? `, ${ghDeliveryForm.city}` : ""}${ghDeliveryForm.pincode ? ` - ${ghDeliveryForm.pincode}` : ""}`);
-              if (ghDeliveryForm.deliveryDate) lines.push(`🗓 Delivery Date: ${ghDeliveryForm.deliveryDate}`);
-              if (ghDeliveryForm.instructions) lines.push(`📝 ${ghDeliveryForm.instructions}`);
-            }
-            lines.push("");
-          }
-          if (stConfirmed && stCartSnapshot.length > 0) {
-            lines.push("✦ *STATIONERY BY TENDR*");
-            stCartSnapshot.forEach(({ item, quantity }, i) => {
-              const price = item.priceOnRequest ? "Price on request" : item.priceRange || (item.startingPrice ? `₹${(item.startingPrice * quantity).toLocaleString("en-IN")}` : "—");
-              lines.push(`${i + 1}. ${item.name} × ${quantity} ${item.unit || "pcs"} — ${price}`);
-            });
-            if (stCustomizations) {
-              const custLines = [];
-              stCartSnapshot.forEach(({ item }) => {
-                const key = item._id || item.id;
-                const c = stCustomizations[key] || {};
-                const filled = Object.entries(c).filter(([, v]) => v?.trim());
-                if (filled.length > 0) {
-                  custLines.push(`_${item.name}:_`);
-                  filled.forEach(([k, v]) => custLines.push(`  • ${v}`));
-                }
-              });
-              if (custLines.length > 0) {
-                lines.push("");
-                lines.push("*✦ Customisation Details:*");
-                custLines.forEach(l => lines.push(l));
-              }
-            }
-            if (stForm) {
-              lines.push("");
-              lines.push("*Event Details:*");
-              if (stForm.name)    lines.push(`👤 ${stForm.name}`);
-              if (stForm.phone)   lines.push(`📞 ${stForm.phone}`);
-              if (stForm.address) lines.push(`📍 ${stForm.address}`);
-              if (stForm.date)    lines.push(`📅 Event Date: ${stForm.date}`);
-            }
-            lines.push("");
-          }
-          if (funConfirmed && faItems.length > 0) {
-            lines.push("🎭 *FUN ACTIVITIES*");
-            faItems.forEach((item, i) => {
-              lines.push(`${i + 1}. ${item.emoji || ""} ${item.name}${item.totalPrice ? ` — ₹${Number(item.totalPrice).toLocaleString("en-IN")}` : ""}`);
-              if (item.form) {
-                if (item.form.eventType) lines.push(`   Event: ${item.form.eventType}`);
-                if (item.form.date)      lines.push(`   📅 ${item.form.date}${item.form.time ? ` · ⏰ ${item.form.time}` : ""}`);
-                if (item.form.address)   lines.push(`   📍 ${item.form.address}`);
-                if (item.form.guests)    lines.push(`   👥 ${item.form.guests} guests`);
-                if (item.form.name)      lines.push(`   👤 ${item.form.name}${item.form.phone ? ` · ${item.form.phone}` : ""}`);
-                if (item.form.notes)     lines.push(`   📝 ${item.form.notes}`);
-              }
-            });
-            if (faTotal > 0) lines.push(`*Total: ₹${faTotal.toLocaleString("en-IN")}*`);
-            lines.push("");
-          }
-          lines.push("📌 *Note:* Design prices shown. Final pricing will be confirmed by Tendr team.");
-          lines.push("");
-          lines.push("_Sent via tendr.co.in_");
-          return lines.join("\n");
-        };
-
-        const handleProceedWhatsApp = () => {
-          const url = `https://wa.me/919211668427?text=${encodeURIComponent(buildWaMsg())}`;
-          window.open(url, "_blank");
-          dispatch(clearGhCart());
-          dispatch(clearStBooking());
-          dispatch(clearFunCart());
-          dispatch(setFunConfirmed(false));
-          setAddOnsOpen(false);
-        };
-
-        return (
-          <>
-            <div onClick={() => setAddOnsOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 100000, backdropFilter: "blur(3px)" }} />
-            <div style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: "min(82vw,420px)", background: "#FFFCF5", zIndex: 100001, display: "flex", flexDirection: "column", boxShadow: "-8px 0 40px rgba(0,0,0,0.18)", fontFamily: font, animation: "chatPop 0.2s cubic-bezier(0.4,0,0.2,1)" }}>
-              {/* Header */}
-              <div style={{ background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <button className="tap-target" onClick={() => setAddOnsOpen(false)} style={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(255,255,255,0.2)", border: "none", cursor: "pointer", fontSize: 16, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>←</button>
-                  <div>
-                    <h2 style={{ fontSize: 18, fontWeight: 900, color: "#fff", margin: "0 0 2px", display: "flex", alignItems: "center", gap: 8 }}><Gift size={18} /> Your Orders</h2>
-                    <p style={{ fontSize: 12, color: "rgba(255,255,255,0.85)", margin: 0 }}>Review and send to Tendr on WhatsApp</p>
-                  </div>
-                </div>
-                <button className="tap-target" onClick={() => setAddOnsOpen(false)} style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,0.2)", border: "none", cursor: "pointer", fontSize: 18, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
-              </div>
-
-              {/* Scrollable content */}
-              <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px" }}>
-                {/* Gift Hampers section */}
-                {ghConfirmed && ghCartItems.length > 0 && (
-                  <div style={{ marginBottom: 20, padding: 16, background: "rgba(196,122,46,0.06)", borderRadius: 14, border: "1.5px solid rgba(196,122,46,0.15)" }}>
-                    <div style={{ fontSize: 12, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}><Gift size={13} /> Gift Hampers</div>
-                    {ghCartItems.map(item => (
-                      <div key={item.productId} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F", marginBottom: 6 }}>
-                        <span style={{ flex: 1 }}>{item.name} × {item.quantity}</span>
-                        <span style={{ fontWeight: 700, color: "#2C1A0E" }}>₹{item.subtotal.toLocaleString("en-IN")}</span>
-                      </div>
-                    ))}
-                    <div style={{ borderTop: "1px solid rgba(196,122,46,0.15)", marginTop: 8, paddingTop: 8, display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 800, color: "#2C1A0E" }}>
-                      <span>Total</span>
-                      <span>₹{ghCartItems.reduce((s, i) => s + i.subtotal, 0).toLocaleString("en-IN")}</span>
-                    </div>
-                    {ghDeliveryForm && (
-                      <div style={{ marginTop: 10, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
-                        <div style={{ fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Delivery Details</div>
-                        {ghDeliveryForm.name && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><User size={12} /> {ghDeliveryForm.name}</div>}
-                        {ghDeliveryForm.phone && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Phone size={12} /> {ghDeliveryForm.phone}</div>}
-                        {ghDeliveryForm.address && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Package size={12} /> {ghDeliveryForm.address}{ghDeliveryForm.city ? `, ${ghDeliveryForm.city}` : ""}</div>}
-                        {ghDeliveryForm.deliveryDate && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Calendar size={12} /> {ghDeliveryForm.deliveryDate}</div>}
-                        {ghDeliveryForm.instructions && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><FileText size={12} /> {ghDeliveryForm.instructions}</div>}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Stationery section */}
-                {stConfirmed && stCartSnapshot.length > 0 && (
-                  <div style={{ marginBottom: 20, padding: 16, background: "rgba(122,58,30,0.06)", borderRadius: 14, border: "1.5px solid rgba(122,58,30,0.15)" }}>
-                    <div style={{ fontSize: 12, fontWeight: 800, color: "#7A3A1E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}><Sparkles size={13} /> Stationery by Tendr</div>
-                    {stCartSnapshot.map(({ item, quantity }) => (
-                      <div key={item._id || item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#6B3A1F", marginBottom: 6 }}>
-                        <span style={{ flex: 1 }}>{item.name} × {quantity} {item.unit || "pcs"}</span>
-                        <span style={{ fontWeight: 700, color: "#C47A2E" }}>
-                          {item.priceOnRequest ? "On request" : item.priceRange || (item.startingPrice ? `₹${(item.startingPrice * quantity).toLocaleString("en-IN")}` : "—")}
-                        </span>
-                      </div>
-                    ))}
-                    {stCustomizations && stCartSnapshot.some(({ item }) => {
-                      const c = stCustomizations[item._id || item.id] || {};
-                      return Object.values(c).some(v => v?.trim());
-                    }) && (
-                      <div style={{ marginTop: 10, fontSize: 11, color: "#7A3A1E", background: "rgba(122,58,30,0.05)", borderRadius: 8, padding: "7px 12px", lineHeight: 1.5, border: "1px solid rgba(122,58,30,0.12)" }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Sparkles size={11} /> Customisation details shared</span>
-                      </div>
-                    )}
-                    {stForm && (
-                      <div style={{ marginTop: 10, fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "8px 12px", lineHeight: 1.6 }}>
-                        <div style={{ fontWeight: 700, color: "#6B3A1F", marginBottom: 4 }}>Event Details</div>
-                        {stForm.name && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><User size={12} /> {stForm.name}</div>}
-                        {stForm.phone && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Phone size={12} /> {stForm.phone}</div>}
-                        {stForm.address && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><MapPin size={12} /> {stForm.address}</div>}
-                        {stForm.date && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Calendar size={12} /> {stForm.date}</div>}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Fun Activities section */}
-                {funConfirmed && faItems.length > 0 && (
-                  <div style={{ marginBottom: 20, padding: 16, background: "rgba(91,33,182,0.05)", borderRadius: 14, border: "1.5px solid rgba(91,33,182,0.15)" }}>
-                    <div style={{ fontSize: 12, fontWeight: 800, color: "#5b21b6", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}><Drama size={13} /> Fun Activities</div>
-                    {faItems.map((item, idx) => (
-                      <div key={item.id || idx} style={{ marginBottom: idx < faItems.length - 1 ? 12 : 0, paddingBottom: idx < faItems.length - 1 ? 12 : 0, borderBottom: idx < faItems.length - 1 ? "1px solid rgba(91,33,182,0.1)" : "none" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                          <span style={{ fontSize: 13, fontWeight: 700, color: "#2C1A0E" }}>{item.emoji} {item.name}</span>
-                          {item.totalPrice > 0 && <span style={{ fontSize: 13, fontWeight: 800, color: "#5b21b6" }}>₹{Number(item.totalPrice).toLocaleString("en-IN")}</span>}
-                        </div>
-                        {item.form && (
-                          <div style={{ fontSize: 12, color: "rgba(107, 58, 31, 0.7)", background: "#fff", borderRadius: 8, padding: "6px 10px", lineHeight: 1.6 }}>
-                            {item.form.eventType && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><PartyPopper size={12} /> {item.form.eventType}</div>}
-                            {item.form.date && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Calendar size={12} /> {item.form.date}{item.form.time ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}> · <Clock size={12} /> {item.form.time}</span> : ""}</div>}
-                            {item.form.address && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><MapPin size={12} /> {item.form.address}</div>}
-                            {item.form.guests && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><Users size={12} /> {item.form.guests} guests</div>}
-                            {item.form.name && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><User size={12} /> {item.form.name}{item.form.phone ? ` · ${item.form.phone}` : ""}</div>}
-                            {item.form.notes && <div style={{ display: "flex", alignItems: "center", gap: 5 }}><FileText size={12} /> {item.form.notes}</div>}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                    {faTotal > 0 && faItems.length > 1 && (
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 800, color: "#5b21b6", borderTop: "1px solid rgba(91,33,182,0.15)", paddingTop: 8, marginTop: 8 }}>
-                        <span>Activities Total</span>
-                        <span>₹{faTotal.toLocaleString("en-IN")}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Fixed bottom — Proceed on WhatsApp */}
-              <div style={{ padding: "16px 24px", paddingBottom: "max(16px, calc(env(safe-area-inset-bottom, 0px) + 70px))", borderTop: "1.5px solid rgba(196,122,46,0.15)", background: "#FFFCF5", flexShrink: 0 }}>
-                <button
-                  onClick={handleProceedWhatsApp}
-                  style={{ width: "100%", padding: "14px", borderRadius: 13, border: "none", background: "linear-gradient(135deg,#25D366,#128C7E)", color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, boxShadow: "0 4px 16px rgba(37,211,102,0.4)" }}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                  Proceed on WhatsApp
-                </button>
-              </div>
-            </div>
-          </>
-        );
-      })()}
-
 
       {/* Floating button */}
       <button

@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MapPin, Clock, CalendarCheck, Share2, CheckCircle2, MessageCircle } from "lucide-react";
 import { performanceItemNoun, performanceTabName } from "../constants/performerCategories";
+import { addToShortlist, removeFromShortlist, isInShortlist } from "./ShortlistFloat";
 
 // ── Tokens ────────────────────────────────────────────────────────────────────
 const BG      = "#2E1F12";   // warm sienna — lighter, less AI-brown
@@ -146,6 +147,24 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
   const [reviewIdx, setReviewIdx] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const [shareCopied, setShareCopied] = useState(false);
+  const [hearted, setHearted] = useState(() => isInShortlist("Artist/Performer", vendor?._id));
+  useEffect(() => { setHearted(isInShortlist("Artist/Performer", vendor?._id)); }, [vendor?._id]);
+  const toggleHeart = () => {
+    if (hearted) { removeFromShortlist("Artist/Performer", vendor._id); setHearted(false); }
+    else { addToShortlist("Artist/Performer", vendor); setHearted(true); }
+  };
+  const HeartToggle = ({ size = 34 }) => (
+    <button
+      onClick={toggleHeart}
+      aria-label={hearted ? "Remove from shortlist" : "Add to shortlist"}
+      title={hearted ? "Remove from shortlist" : "Add to shortlist"}
+      style={{ width: size, height: size, borderRadius: "50%", border: "1px solid rgba(196,122,46,0.25)", background: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0, boxShadow: "0 2px 8px rgba(28,9,0,0.1)" }}
+    >
+      <svg width={size * 0.48} height={size * 0.48} viewBox="0 0 24 24" fill={hearted ? "#C47A2E" : "none"} stroke={hearted ? "#C47A2E" : "#2C1A0E"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </button>
+  );
 
   const handleShare = async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -194,7 +213,6 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
   const audienceParticipation   = vendor.audienceParticipation   || [];
   const ageSuitability          = vendor.ageSuitability          || [];
   const equipmentProvided       = vendor.equipmentProvided       || [];
-  const partyEnergyLevels       = vendor.partyEnergyLevels       || [];
   const songRequestPolicy       = vendor.songRequestPolicy || {};
   const performanceAtmosphere   = vendor.performanceAtmosphere || [];
   const customMaterialPolicy    = vendor.customMaterialPolicy || {};
@@ -230,6 +248,70 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
     { ar:"16/9", col:"span 2" }, { ar:"3/4",  col:"span 1" },
     { ar:"1/1",  col:"span 1" }, { ar:"4/3",  col:"span 1" },
   ];
+
+  // Rendered once in the desktop sidebar and, since .gp-sidebar is hidden
+  // entirely on mobile, a second time inside the About tab (mobile-only via
+  // .gp-goodtoknow-mobile) so phone users can see it at all.
+  const renderGoodToKnow = () => (
+    <div className="gp-sb-card">
+      <div style={{ fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:CMUTED, marginBottom:14 }}>Good to Know</div>
+      {requirements.travelAreas?.length > 0 ? (
+        <div className="gp-sb-row"><span className="gp-sb-icon"><MapPin size={12} color={GOLD} strokeWidth={1.8}/></span>Travels to: {requirements.travelAreas.join(", ")}</div>
+      ) : requirements.travel && (
+        <div className="gp-sb-row"><span className="gp-sb-icon"><MapPin size={12} color={GOLD} strokeWidth={1.8}/></span>Travel: {requirements.travel}</div>
+      )}
+      {requirements.travelAreas?.length > 0 && requirements.travel && (
+        <div className="gp-sb-row" style={{ paddingLeft:20, fontSize:12, color:CDIM }}>{requirements.travel}</div>
+      )}
+      {!!requirements.setupTimeMinutes && (
+        <div className="gp-sb-row"><span className="gp-sb-icon"><Clock size={13} color={GOLD} strokeWidth={1.8}/></span>Setup time: {requirements.setupTimeMinutes} min</div>
+      )}
+      {requirements.soundSystemProvided && (
+        <div className="gp-sb-row">✓ Sound system provided</div>
+      )}
+      {requirements.stageRequired && (
+        <div className="gp-sb-row">⚠ Needs a stage/performance area</div>
+      )}
+      {requirements.powerRequirement && (
+        <div className="gp-sb-row">Power: {requirements.powerRequirement}</div>
+      )}
+      {requirements.spaceRequirement && (
+        <div className="gp-sb-row">Space needed: {requirements.spaceRequirement}</div>
+      )}
+      {!!requirements.advanceBookingDays && (
+        <div className="gp-sb-row">Book at least {requirements.advanceBookingDays} days ahead</div>
+      )}
+      {requirements.scriptSource && (
+        <div className="gp-sb-row">Script: {requirements.scriptSource}</div>
+      )}
+      {requirements.rehearsalAvailable && (
+        <div className="gp-sb-row">✓ Rehearsal availability</div>
+      )}
+      {requirements.outfitArrangement && (
+        <div className="gp-sb-row">Outfit: {requirements.outfitArrangement}</div>
+      )}
+      {!!requirements.micCount && (
+        <div className="gp-sb-row">Microphones needed: {requirements.micCount}</div>
+      )}
+      {requirements.lightingRequirement && (
+        <div className="gp-sb-row">Lighting: {requirements.lightingRequirement}</div>
+      )}
+      {requirements.floorRequirement && (
+        <div className="gp-sb-row">Floor: {requirements.floorRequirement}</div>
+      )}
+      {requirements.costumeArrangement && (
+        <div className="gp-sb-row">Costumes: {requirements.costumeArrangement}</div>
+      )}
+      {requirements.customRequestsNote && (
+        <div style={{ fontSize:12.5, color:CMUTED, marginTop:8, lineHeight:1.6 }}>{requirements.customRequestsNote}</div>
+      )}
+      {vendor.technicalRiderUrl && (
+        <div className="gp-sb-row">
+          <a href={vendor.technicalRiderUrl} target="_blank" rel="noopener noreferrer" style={{ color:GOLD, textDecoration:"none" }}>📄 Download technical rider</a>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div className="gp-page" style={{ minHeight:"100vh", background:`linear-gradient(165deg, #3A2515 0%, ${BG} 38%, #261608 100%)`, fontFamily:font, color:INK, overflowX:"hidden" }}>
@@ -299,6 +381,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
         .gp-port-tile{animation:gpTileIn .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0) * 55ms)}
         .gp-content-grid{display:grid;grid-template-columns:1fr 296px;gap:48px;align-items:start}
         .gp-sidebar{position:sticky;top:80px;display:flex;flex-direction:column;gap:16px}
+        .gp-goodtoknow-mobile{display:none}
         .gp-sb-card{background:${CSURF};border:1px solid ${CGOLD_D};border-radius:14px;padding:26px 24px}
         .gp-sb-btn-book{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px;border-radius:100px;background:linear-gradient(135deg,#D4A940,#B07E1A);color:#1A1209;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:10px;transition:filter .15s}
         .gp-sb-btn-book:hover{filter:brightness(1.07)}
@@ -347,6 +430,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           .gp-content{padding:28px 24px 80px}
           .gp-content-grid{grid-template-columns:1fr;gap:28px}
           .gp-sidebar{position:static;display:none}
+          .gp-goodtoknow-mobile{display:block}
           .gp-port-grid{grid-template-columns:repeat(2,1fr)}
           /* These two are designed for the desktop side-column layout — a
              giant disconnected stat number and a photo-corner suggestion
@@ -415,6 +499,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           <h1 className="gp-name">
             {vendor.name}
             {vendor.profileVerified && <VerifiedBadge/>}
+            <HeartToggle size={32}/>
           </h1>
 
           {/* Gold accent rule */}
@@ -541,7 +626,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
             {availabilityStatus.label}
           </div>
 
-          <h1 className="gp-name" style={{ marginBottom:6 }}>{vendor.name}</h1>
+          <h1 className="gp-name" style={{ marginBottom:6 }}>{vendor.name}<HeartToggle size={28}/></h1>
 
           <div style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", fontSize:12.5, color:CMUTED, marginBottom:8 }}>
             {vendor.profileVerified && (
@@ -754,12 +839,14 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
             <div style={{ marginBottom:52 }}>
               <div style={{ fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:CDIM, marginBottom:8 }}>{PERFORMANCE_TAB_LABEL}</div>
               <div style={{ fontFamily:serif, fontSize:"clamp(1.15rem,5vw,1.5rem)", fontWeight:700, color:CINK, marginBottom:8 }}>The Experience</div>
-              <p style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.75, marginBottom:performanceItems.length > 0 ? 8 : 44, fontWeight:400, maxWidth:460 }}>
+              <p style={{ fontSize:"clamp(13.5px,3.8vw,15px)", color:CMUTED, lineHeight:1.75, marginBottom:(performanceItems.length > 0 || requirements.setLength) ? 8 : 44, fontWeight:400, maxWidth:460 }}>
                 Here's how the performance unfolds — from setting the tone to leaving the room energised.
               </p>
-              {performanceItems.length > 0 && (
+              {(performanceItems.length > 0 || requirements.setLength) && (
                 <p style={{ fontSize:12.5, color:CDIM, marginBottom:36, fontWeight:600 }}>
-                  {performanceItems.length}+ {performanceItemNoun(vendor.serviceType)} in repertoire
+                  {performanceItems.length > 0 && `${performanceItems.length}+ ${performanceItemNoun(vendor.serviceType)} in repertoire`}
+                  {performanceItems.length > 0 && requirements.setLength && "  ·  "}
+                  {requirements.setLength && `Typical length: ${requirements.setLength}`}
                 </p>
               )}
 
@@ -866,16 +953,16 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
               const languages   = vendor.languages || [];
               const danceStyles = vendor.danceStyles || [];
               const perfStyle   = vendor.performingStyle ? [vendor.performingStyle] : (Array.isArray(vendor.performingStyle) ? vendor.performingStyle : []);
-              const suitableFor = vendor.eventTypes || vendor.suitableFor || vendor.specialties || [];
+              const suitableFor = vendor.specialties || vendor.eventTypes || vendor.suitableFor || [];
               const bandSize    = vendor.bandSize;
-              const setupType   = vendor.setupType;
-              const lightsIncl  = vendor.lightsIncluded;
+              const artForm     = vendor.performerArtForm;
 
               return (
                 <div>
                   <ChipGroup label="Music Genres" items={genres2} />
                   <ChipGroup label="Instruments" items={instr2} />
                   <ChipGroup label="Dance Styles" items={danceStyles} />
+                  <ChipGroup label="Art Form" items={artForm ? [artForm] : []} />
                   <ChipGroup label="Performing Style" items={Array.isArray(vendor.performingStyle) ? vendor.performingStyle : (vendor.performingStyle ? [vendor.performingStyle] : [])} />
                   <ChipGroup label="Languages" items={languages} />
                   <ChipGroup label="Suitable For" items={suitableFor} />
@@ -885,23 +972,22 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                       <span style={chipStyle}>{bandSize} members</span>
                     </div>
                   )}
-                  {(setupType || lightsIncl) && (
+                  {requirements.groupSize && (
                     <div style={sectionStyle}>
-                      <div style={labelStyle}>Setup</div>
-                      <div style={chipsStyle}>
-                        {setupType && <span style={chipStyle}>{setupType}</span>}
-                        {lightsIncl === 'Yes' && <span style={chipStyle}>Lights Included</span>}
-                        {lightsIncl === 'No' && <span style={{ ...chipStyle, opacity:0.6 }}>Lights Not Included</span>}
-                      </div>
+                      <div style={labelStyle}>Group Size Handled</div>
+                      <span style={chipStyle}>{requirements.groupSize}</span>
                     </div>
                   )}
-                  <ChipGroup label="Hosting Responsibilities" items={hostingResponsibilities} />
+                  {svc === 'Anchor' ? (
+                    <ChipGroup label="Hosting Responsibilities & Capabilities" items={[...hostingResponsibilities, ...capabilityBadges]} />
+                  ) : (<>
+                    <ChipGroup label="Hosting Responsibilities" items={hostingResponsibilities} />
+                    <ChipGroup label="Capabilities" items={capabilityBadges} />
+                  </>)}
                   <ChipGroup label="Audience Size Experience" items={audienceSizeExperience} />
-                  <ChipGroup label="Capabilities" items={capabilityBadges} />
                   <ChipGroup label="Audience Participation" items={audienceParticipation} />
                   <ChipGroup label="Age Suitability" items={ageSuitability} />
                   <ChipGroup label="Equipment Provided" items={equipmentProvided} />
-                  <ChipGroup label="Party Energy" items={partyEnergyLevels} />
                   <ChipGroup label="Performance Atmosphere" items={performanceAtmosphere} />
                   {songRequestPolicy.accepted && (
                     <div style={sectionStyle}>
@@ -947,6 +1033,15 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
                     YouTube
                   </a>
                 )}
+              </div>
+            )}
+
+            {/* Good to Know — desktop shows this in the sticky sidebar, which is
+                hidden entirely on mobile, so it never reached phone users on any
+                tab. This mobile-only copy lives inside the About tab instead. */}
+            {hasRequirements && (
+              <div className="gp-goodtoknow-mobile" style={{ marginTop:44 }}>
+                {renderGoodToKnow()}
               </div>
             )}
           </div>
@@ -1199,66 +1294,7 @@ export default function GigProProfileView({ vendor, reviews = [], onBook, onChat
           </div>
 
           {/* What to arrange before booking — compact checklist, not read as an essay */}
-          {hasRequirements && (
-            <div className="gp-sb-card">
-              <div style={{ fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:CMUTED, marginBottom:14 }}>Good to Know</div>
-              {requirements.travelAreas?.length > 0 ? (
-                <div className="gp-sb-row"><span className="gp-sb-icon"><MapPin size={12} color={GOLD} strokeWidth={1.8}/></span>Travels to: {requirements.travelAreas.join(", ")}</div>
-              ) : requirements.travel && (
-                <div className="gp-sb-row"><span className="gp-sb-icon"><MapPin size={12} color={GOLD} strokeWidth={1.8}/></span>Travel: {requirements.travel}</div>
-              )}
-              {requirements.travelAreas?.length > 0 && requirements.travel && (
-                <div className="gp-sb-row" style={{ paddingLeft:20, fontSize:12, color:CDIM }}>{requirements.travel}</div>
-              )}
-              {!!requirements.setupTimeMinutes && (
-                <div className="gp-sb-row"><span className="gp-sb-icon"><Clock size={13} color={GOLD} strokeWidth={1.8}/></span>Setup time: {requirements.setupTimeMinutes} min</div>
-              )}
-              {requirements.soundSystemProvided && (
-                <div className="gp-sb-row">✓ Sound system provided</div>
-              )}
-              {requirements.stageRequired && (
-                <div className="gp-sb-row">⚠ Needs a stage/performance area</div>
-              )}
-              {requirements.powerRequirement && (
-                <div className="gp-sb-row">Power: {requirements.powerRequirement}</div>
-              )}
-              {requirements.spaceRequirement && (
-                <div className="gp-sb-row">Space needed: {requirements.spaceRequirement}</div>
-              )}
-              {!!requirements.advanceBookingDays && (
-                <div className="gp-sb-row">Book at least {requirements.advanceBookingDays} days ahead</div>
-              )}
-              {requirements.scriptSource && (
-                <div className="gp-sb-row">Script: {requirements.scriptSource}</div>
-              )}
-              {requirements.rehearsalAvailable && (
-                <div className="gp-sb-row">✓ Rehearsal availability</div>
-              )}
-              {requirements.outfitArrangement && (
-                <div className="gp-sb-row">Outfit: {requirements.outfitArrangement}</div>
-              )}
-              {!!requirements.micCount && (
-                <div className="gp-sb-row">Microphones needed: {requirements.micCount}</div>
-              )}
-              {requirements.lightingRequirement && (
-                <div className="gp-sb-row">Lighting: {requirements.lightingRequirement}</div>
-              )}
-              {requirements.floorRequirement && (
-                <div className="gp-sb-row">Floor: {requirements.floorRequirement}</div>
-              )}
-              {requirements.costumeArrangement && (
-                <div className="gp-sb-row">Costumes: {requirements.costumeArrangement}</div>
-              )}
-              {requirements.customRequestsNote && (
-                <div style={{ fontSize:12.5, color:CMUTED, marginTop:8, lineHeight:1.6 }}>{requirements.customRequestsNote}</div>
-              )}
-              {vendor.technicalRiderUrl && (
-                <div className="gp-sb-row">
-                  <a href={vendor.technicalRiderUrl} target="_blank" rel="noopener noreferrer" style={{ color:GOLD, textDecoration:"none" }}>📄 Download technical rider</a>
-                </div>
-              )}
-            </div>
-          )}
+          {hasRequirements && renderGoodToKnow()}
 
           {/* Quick share */}
           <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:10 }}>
