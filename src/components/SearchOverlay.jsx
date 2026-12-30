@@ -33,7 +33,7 @@ const ALL_PAGES = [
   { text: "Browse All Vendors",     href: "/listings",           icon: "🔍" },
   { text: "Plan by Occasion",       href: "/occasions",          icon: "🎉" },
   { text: "Corporate Events",       href: "/corporate",          icon: "🏢" },
-  { text: "Gift Hampers & Cakes",   href: "/gift-hampers-cakes", icon: "🎁" },
+  { text: "Gift Hampers",           href: "/gifting",            icon: "🎁" },
   { text: "Fun Activities",         href: "/fun-activities",     icon: "🎭" },
   { text: "Wedding Stationeries",   href: "/stationery",         icon: "💒" },
   { text: "Budget Allocator",       href: "/budget-picker",      icon: "💰" },
@@ -53,8 +53,8 @@ const SVC_KW = { caterer:"Caterer", catering:"Caterer", food:"Caterer", decorato
 const LOC_KW = { delhi:"Delhi", noida:"Noida", gurgaon:"Gurgaon", gurugram:"Gurgaon", ghaziabad:"Ghaziabad", "greater noida":"Greater Noida" };
 const PAGE_KW = {
   budget: "/budget-picker",
-  "gift hamper": "/gift-hampers-cakes", "gift hampers": "/gift-hampers-cakes",
-  hampers: "/gift-hampers-cakes", cakes: "/gift-hampers-cakes",
+  "gift hamper": "/gifting", "gift hampers": "/gifting",
+  hampers: "/gifting", cakes: "/gift-hampers-cakes",
   timeline: "/timeline-picker",
   invitation: "/invitation", flyer: "/invitation", invite: "/invitation",
   stationery: "/stationery", "wedding card": "/stationery",

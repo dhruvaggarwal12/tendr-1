@@ -73,7 +73,7 @@ const SERVICE_WORDS = {
 // their own dedicated page, regardless of which city was in the slug (matches
 // the previous behaviour of this file).
 const FIXED_REDIRECT_SLUGS = {
-  "gift-hamper":        "/gift-hampers-cakes",
+  "gift-hamper":        "/gifting",
   "fun-activities":     "/fun-activities",
   "wedding-stationery": "/stationery",
 };

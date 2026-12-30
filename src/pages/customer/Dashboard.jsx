@@ -1918,7 +1918,7 @@ export default function CustomerDashboard() {
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(107, 58, 31, 0.7)", letterSpacing: 0.5 }}>YOUR ORDERS</span>
-                <button onClick={() => navigate("/gift-hampers-cakes")}
+                <button onClick={() => navigate("/gifting")}
                   style={{ padding: "7px 16px", borderRadius: 8, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font }}>
                   + New Order
                 </button>
@@ -1931,7 +1931,7 @@ export default function CustomerDashboard() {
                   icon={<Gift size={40} color="#C47A2E" />}
                   title="No orders yet"
                   description="Browse our gift hampers and place your first order."
-                  action={{ label: "Browse Gift Hampers →", onClick: () => navigate("/gift-hampers-cakes") }}
+                  action={{ label: "Browse Gift Hampers →", onClick: () => navigate("/gifting") }}
                 />
               ) : (
                 ghOrders.map(order => {

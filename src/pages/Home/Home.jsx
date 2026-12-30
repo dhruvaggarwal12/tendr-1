@@ -112,7 +112,7 @@ const HERO_FEATURES = [
     headline: "Custom gift hampers delivered to your door",
     desc: "Order personalised gift hampers and curated kits for birthdays, anniversaries and every occasion.",
     where: "Gift Hampers",
-    href: "/gift-hampers-cakes",
+    href: "/gifting",
     emoji: "🎁",
   },
   {
@@ -904,7 +904,7 @@ const Home = () => {
     { id: "timeline",       tag: "Event Timeline",        icon: "⏱️", iconBg: "linear-gradient(135deg,#2C1A0E,#7A4A1E)",  headline: "Every milestone, perfectly timed",                        desc: "Build a day-by-day countdown. Download a timeline slip you can share with every vendor on your list.", where: "Our Products → Timeline", href: "/timeline-picker",  accent: "#2C1A0E" },
     // { id: "decor-finder", tag: "Decor Finder", icon: "🎨", href: "/decor-finder", accent: "#C47A2E" }, // disabled
     { id: "budget",         tag: "Budget Allocator",      icon: "💰", iconBg: "linear-gradient(135deg,#7A4A1E,#CCAB4A)",  headline: "Know exactly what you can afford — before you start",     desc: "Set your budget per service. We filter and sort vendors so every option you see is within reach.", where: "Our Products → Budget Allocator", href: "/budget-picker",    accent: "#7A4A1E" },
-    { id: "gift-hampers",   tag: "Gift Hampers",           icon: "🎁", iconBg: "linear-gradient(135deg,#C47A2E,#CCAB4A)",  headline: "The perfect gift, delivered to the door",                 desc: "Curated hampers for birthdays, anniversaries and corporate celebrations.", where: "Gift Hampers", href: "/gift-hampers-cakes",  accent: "#C47A2E" },
+    { id: "gift-hampers",   tag: "Gift Hampers",           icon: "🎁", iconBg: "linear-gradient(135deg,#C47A2E,#CCAB4A)",  headline: "The perfect gift, delivered to the door",                 desc: "Curated hampers for birthdays, anniversaries and corporate celebrations.", where: "Gift Hampers", href: "/gifting",  accent: "#C47A2E" },
     { id: "fun-activities",  tag: "Fun Activities",        icon: "🎭", iconBg: "linear-gradient(135deg,#C47A2E,#E8A84A)",  headline: "Add magic, games & live entertainment to any event",     desc: "Magic shows, game coordinators, dhol players, live teddy, stone art and more — fixed prices, confirmed in 2 hours.", where: "Fun Activities", href: "/fun-activities", accent: "#C47A2E" },
     { id: "stationery",      tag: "Wedding Stationeries",  icon: "💒", iconBg: "linear-gradient(135deg,#7A3A1E,#C47A2E)",  headline: "Your wedding, beautifully told — no templates, ever",    desc: "Itineraries, invitations, money envelopes, hashtag packages, coffee table booklets and more — each piece crafted exclusively for you.", where: "Wedding Stationeries", href: "/stationery", accent: "#7A3A1E" },
     { id: "baat-karo",      tag: "Baat Karo",             icon: "💬", iconBg: "linear-gradient(135deg,#25D366,#128C7E)",  headline: "Just tell us — Tendr team will handle the rest",          desc: "Write your requirements in Hindi, English or Hinglish. Our team replies on WhatsApp with vendor options, pricing and availability — no forms, no hassle.", where: "Booking → Baat Karo", href: "/baat-karo", accent: "#128C7E" },
@@ -1101,7 +1101,7 @@ const Home = () => {
 
   const handleGiftHampersClick = (e) => {
     e.preventDefault();
-    navigate("/gift-hampers-cakes");
+    navigate("/gifting");
   };
 
   const handlePartnerClick = (e) => {
@@ -1598,7 +1598,7 @@ const Home = () => {
               { label: "Decorator",      type: "Decorator",    href: null,          photoMob: "/occasions/mobile/Decorator.png",            photoDesk: "/occasions/desktop/Decorator.png" },
               { label: "Photographer",   type: "Photographer", href: null,          photoMob: "/occasions/mobile/Photographer.png",         photoDesk: "/occasions/desktop/Photographer.png" },
               { label: "DJ Setup",       type: "DJ Setup",     href: null,          photoMob: "/occasions/mobile/DJ.png",                   photoDesk: "/occasions/desktop/DJ.png" },
-              { label: "Gift Hampers",   type: null,           href: "/gift-hampers-cakes", photoMob: "/occasions/mobile/Gift%20hampers.png", photoDesk: "/occasions/desktop/Gift_hampers.png" },
+              { label: "Gift Hampers",   type: null,           href: "/gifting", photoMob: "/occasions/mobile/Gift%20hampers.png", photoDesk: "/occasions/desktop/Gift_hampers.png" },
               { label: "Stationery",     type: null,           href: "/stationery", photoMob: "/occasions/mobile/Event_stationaries.png",   photoDesk: "/occasions/desktop/Event_stationaries.png" },
               { label: "Fun Activities", type: null,           href: "/fun-activities", photoMob: "/occasions/mobile/Fun_activities.png",   photoDesk: "/occasions/desktop/Fun_activities.png" },
             ].map(({ label, type, href, photoMob, photoDesk }) => (
@@ -2089,7 +2089,7 @@ const Home = () => {
                 icon: <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> },
               { label: "Find by Style",        desc: "Upload a photo, match your vibe",            href: "/find-by-style", span: 1,
                 icon: <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> },
-              { label: "Gift Hampers",         desc: "Curated hampers delivered to your door",     href: "/gift-hampers-cakes", span: 2,
+              { label: "Gift Hampers",         desc: "Curated hampers delivered to your door",     href: "/gifting", span: 2,
                 icon: <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M20 12v10H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C10 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C14 2 12 7 12 7z"/></svg> },
               { label: "Upcoming Events",      desc: "See your confirmed bookings & documents",    href: "__upcoming__", span: 1,
                 icon: <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
@@ -2320,7 +2320,7 @@ const Home = () => {
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
               <button
-                onClick={() => navigate("/gift-hampers-cakes")}
+                onClick={() => navigate("/gifting")}
                 style={{ background: "#C47A2E", color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 28px", borderRadius: 8, border: "none", cursor: "pointer", fontFamily: "'Outfit',sans-serif", letterSpacing: "0.01em" }}
               >Browse Hampers →</button>
               <button onClick={() => navigate("/gift-hampers-cakes?quiz=true")}

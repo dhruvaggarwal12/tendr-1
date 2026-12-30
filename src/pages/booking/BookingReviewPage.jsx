@@ -267,7 +267,7 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
             <div style={{ padding: "9px 10px 10px" }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: "#1C0A04", marginBottom: 2, lineHeight: 1.3 }}>{g.name}</div>
               <div style={{ fontSize: 11.5, fontWeight: 800, color: "#C9873A", marginBottom: 6 }}>{g.price}</div>
-              <button onClick={e => { e.stopPropagation(); navigate("/gift-hampers-cakes"); }}
+              <button onClick={e => { e.stopPropagation(); navigate("/gifting"); }}
                 style={{ width: "100%", padding: "6px 0", borderRadius: 8, border: "none", background: "linear-gradient(135deg,#C9873A,#CCAB4A)", color: "#fff", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: font, touchAction: "manipulation" }}>
                 Browse →
               </button>
@@ -351,7 +351,7 @@ function PeopleAlsoGet({ faItems, dispatch, navigate, addActivity }) {
                   </div>
                 );
               })() : (
-                <button onClick={() => { setPaxModal(null); navigate("/gift-hampers-cakes"); }}
+                <button onClick={() => { setPaxModal(null); navigate("/gifting"); }}
                   style={{ width: "100%", padding: "13px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C9873A,#CCAB4A)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: font, touchAction: "manipulation" }}>
                   Browse Gift Hampers →
                 </button>

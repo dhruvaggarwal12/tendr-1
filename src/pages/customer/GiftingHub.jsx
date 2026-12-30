@@ -7,12 +7,9 @@ import Footer from "../../components/Footer";
 import { useChatOverlay } from "../../context/ChatContext";
 import {
   OCCASIONS, RECIPIENTS, INTERESTS, CATALOG_ITEMS, CATALOG_CATS,
-  COLLECTIONS, BULK_COLLECTIONS, suggestHampers, fmt,
+  suggestHampers, fmt,
 } from "../../data/giftingData";
-import {
-  Bot, ShoppingBag, Palette, Package, ShoppingBasket, Cake, Gem, Briefcase,
-  Flame, Home as HomeIcon, Flower2, Plane, HandHeart, Heart, Gift,
-} from "lucide-react";
+import { Bot, ShoppingBag, Palette, ShoppingBasket } from "lucide-react";
 
 const font = "'Outfit', 'Inter', sans-serif";
 const GOLD = "#C47A2E";
@@ -115,13 +112,13 @@ function openBaatKaro(onSubmit, message) {
 // ════════════════════════════════════════════════════════════════════════════
 // HOME VIEW
 // ════════════════════════════════════════════════════════════════════════════
-function HomeView({ setView, setBulk }) {
+function HomeView({ setView }) {
   const [hoveredFlow, setHoveredFlow] = React.useState(null);
   const navigate = useNavigate();
 
   const FLOWS = [
     { id: "ai",          emoji: <Bot size={24} />,        label: "AI Creates My Gift",   sub: "Tell us who & why — we suggest the perfect hamper", badge: "Smart Pick", badgeColor: "#7C3AED" },
-    { id: "collections", emoji: <ShoppingBag size={24} />, label: "Browse Collections",    sub: "12+ curated hampers for every occasion" },
+    { id: "collections", emoji: <ShoppingBag size={24} />, label: "Browse Hampers",        sub: "Real samples & bulk return gifts from local vendors", navigateTo: "/gift-hampers-cakes" },
     { id: "builder",     emoji: <Palette size={24} />,     label: "Build From Scratch",    sub: "Pick items one by one and we'll box it beautifully" },
   ];
 
@@ -195,36 +192,9 @@ function HomeView({ setView, setBulk }) {
               hovered={hoveredFlow === f.id}
               onHover={() => setHoveredFlow(f.id)}
               onLeave={() => setHoveredFlow(null)}
-              onClick={() => setView(f.id)}
+              onClick={() => f.navigateTo ? navigate(f.navigateTo) : setView(f.id)}
             />
           ))}
-        </div>
-
-        {/* Bulk CTA */}
-        <div
-          onClick={() => { setBulk(true); setView("collections"); }}
-          style={{
-            marginTop: 16,
-            background: "linear-gradient(135deg,#1C0A04,#3A1808)",
-            borderRadius: 18, padding: "22px 22px", cursor: "pointer",
-            border: "1.5px solid rgba(204,171,74,0.18)",
-            transition: "opacity 0.2s",
-          }}
-          onMouseEnter={e => e.currentTarget.style.opacity = "0.9"}
-          onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ color: "#CCAB4A", flexShrink: 0, display: "flex" }}><Package size={28} /></div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: "#CCAB4A", marginBottom: 4 }}>
-                Bulk Return Gifts
-              </div>
-              <div style={{ fontSize: 12.5, color: "rgba(255,255,255,0.6)", lineHeight: 1.55 }}>
-                Wedding favors · Diwali corporate gifts · Starting ₹100/pc · Min 30 pieces
-              </div>
-            </div>
-            <div style={{ color: GOLD, fontSize: 18, flexShrink: 0 }}>›</div>
-          </div>
         </div>
 
         {/* How it works */}
@@ -496,139 +466,6 @@ function AIView({ setView, onSubmit }) {
 }
 
 // ════════════════════════════════════════════════════════════════════════════
-// COLLECTIONS VIEW (single + bulk)
-// ════════════════════════════════════════════════════════════════════════════
-function CollectionsView({ setView, onSubmit, isBulk, setBulk }) {
-  const [filter, setFilter] = useState("all");
-
-  const occasionFilters = [
-    { id: "all", label: "All" },
-    { id: "birthday", label: <><Cake size={13} style={{ verticalAlign: "-2px" }} /> Birthday</> },
-    { id: "anniversary", label: <><Gem size={13} style={{ verticalAlign: "-2px" }} /> Anniversary</> },
-    { id: "corporate", label: <><Briefcase size={13} style={{ verticalAlign: "-2px" }} /> Corporate</> },
-    { id: "festival", label: <><Flame size={13} style={{ verticalAlign: "-2px" }} /> Festival</> },
-    { id: "housewarming", label: <><HomeIcon size={13} style={{ verticalAlign: "-2px" }} /> Housewarming</> },
-    { id: "wellness", label: <><Flower2 size={13} style={{ verticalAlign: "-2px" }} /> Wellness</> },
-    { id: "farewell", label: <><Plane size={13} style={{ verticalAlign: "-2px" }} /> Farewell</> },
-    { id: "thank_you", label: <><HandHeart size={13} style={{ verticalAlign: "-2px" }} /> Thank You</> },
-    { id: "just_because", label: <><Heart size={13} style={{ verticalAlign: "-2px" }} /> Just Because</> },
-  ];
-
-  const filtered = COLLECTIONS.filter(c =>
-    filter === "all"
-      ? true
-      : c.filterTags.includes(filter) || c.interestTags.includes(filter)
-  );
-
-  const handleGet = (col) => {
-    openBaatKaro(onSubmit,`Hi! I'm interested in the "${col.name}" gift hamper.\n\nItems: ${col.items.join(", ")}\nBudget range: ${fmt(col.priceRange[0])} – ${fmt(col.priceRange[1])}\n\nCan you confirm price and availability for delivery?`);
-  };
-
-  const handleBulkGet = (col) => {
-    openBaatKaro(onSubmit,`Hi! I'm interested in bulk return gifts — "${col.name}".\n\nItems: ${col.items.join(", ")}\nPrice per piece: ${fmt(col.pricePerUnit[0])} – ${fmt(col.pricePerUnit[1])}\n\nPlease confirm minimum quantity, customization options, and delivery timeline.`);
-  };
-
-  return (
-    <div style={{ padding: "0 0 48px" }}>
-      {/* Toggle: Single vs Bulk */}
-      <div style={{ padding: "0 16px 16px", maxWidth: 560, margin: "0 auto" }}>
-        <BackBtn onClick={() => setView("home")} />
-        <div style={{ display: "flex", gap: 0, marginTop: 14, background: "rgba(196,122,46,0.08)", borderRadius: 14, padding: 4 }}>
-          {[
-            { label: <><Gift size={13} style={{ verticalAlign: "-2px" }} /> Single Hamper</>, val: false },
-            { label: <><Package size={13} style={{ verticalAlign: "-2px" }} /> Bulk Return Gifts</>, val: true },
-          ].map(t => (
-            <button key={String(t.val)} onClick={() => setBulk(t.val)} style={{
-              flex: 1, padding: "10px", borderRadius: 11, border: "none",
-              background: isBulk === t.val ? "#fff" : "transparent",
-              color: isBulk === t.val ? DARK : "rgba(107, 58, 31, 0.7)",
-              fontSize: 13, fontWeight: isBulk === t.val ? 800 : 500, cursor: "pointer",
-              fontFamily: font, boxShadow: isBulk === t.val ? "0 2px 8px rgba(44,26,14,0.1)" : "none",
-              transition: "all 0.18s",
-            }}>{t.label}</button>
-          ))}
-        </div>
-      </div>
-
-      {!isBulk ? (
-        <>
-          {/* Occasion filter chips */}
-          <div style={{ overflowX: "auto", padding: "4px 16px 16px", display: "flex", gap: 8, scrollbarWidth: "none" }}>
-            {occasionFilters.map(f => (
-              <Chip key={f.id} label={f.label} active={filter === f.id} onClick={() => setFilter(f.id)} style={{ flexShrink: 0 }} />
-            ))}
-          </div>
-
-          {/* Grid */}
-          <div style={{ padding: "0 16px", maxWidth: 560, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-            {filtered.map(col => (
-              <CollectionCard key={col.id} col={col} onGet={() => handleGet(col)} />
-            ))}
-          </div>
-
-          {filtered.length === 0 && (
-            <div style={{ textAlign: "center", padding: "32px 16px", color: "rgba(107, 58, 31, 0.7)", fontFamily: font, fontSize: 14 }}>
-              No hampers found for this filter. Try "All"!
-            </div>
-          )}
-        </>
-      ) : (
-        /* Bulk collections */
-        <div style={{ padding: "0 16px", maxWidth: 560, margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 13, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, marginBottom: 4 }}>
-            Minimum 30–50 pieces per order · Customizable labels · Pan-India delivery
-          </div>
-          {BULK_COLLECTIONS.map(col => (
-            <BulkCard key={col.id} col={col} onGet={() => handleBulkGet(col)} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function BulkCard({ col, onGet }) {
-  const [imgErr, setImgErr] = useState(false);
-  return (
-    <div style={{
-      background: "#fff", borderRadius: 18, overflow: "hidden",
-      boxShadow: "0 2px 16px rgba(44,26,14,0.09)", border: "1.5px solid rgba(196,122,46,0.12)",
-      display: "flex", gap: 0,
-    }}>
-      <div style={{ width: 100, flexShrink: 0, background: "#f5ede0", overflow: "hidden" }}>
-        {!imgErr
-          ? <img src={col.photo} alt={col.name} onError={() => setImgErr(true)}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          : <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", fontSize: 36 }}>{col.emoji}</div>
-        }
-      </div>
-      <div style={{ padding: "14px 16px", flex: 1 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: DARK, fontFamily: font }}>{col.name}</div>
-          <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: GOLD, fontFamily: font }}>{fmt(col.pricePerUnit[0])}–{fmt(col.pricePerUnit[1])}/pc</div>
-            <div style={{ fontSize: 10, color: "rgba(107, 58, 31, 0.7)", fontFamily: font }}>min {col.minQty} pcs</div>
-          </div>
-        </div>
-        <div style={{ fontSize: 11.5, color: "rgba(107, 58, 31, 0.7)", fontFamily: font, margin: "4px 0 8px" }}>{col.tagline}</div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 10 }}>
-          {col.items.map((item, i) => (
-            <span key={i} style={{ fontSize: 10, background: "rgba(196,122,46,0.09)", color: "#7A5020", padding: "2px 7px", borderRadius: 20, fontFamily: font }}>
-              {item}
-            </span>
-          ))}
-        </div>
-        <button onClick={onGet} style={{
-          padding: "9px 16px", borderRadius: 10, border: "none",
-          background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff",
-          fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: font,
-        }}>Get a Quote →</button>
-      </div>
-    </div>
-  );
-}
-
-// ════════════════════════════════════════════════════════════════════════════
 // BUILDER VIEW — Build From Scratch
 // ════════════════════════════════════════════════════════════════════════════
 function BuilderView({ setView, onSubmit }) {
@@ -780,7 +617,6 @@ export default function GiftingHub() {
   const { token } = useSelector(s => s.auth);
   const { openExistingChat } = useChatOverlay();
   const [view, setView] = useState("home");
-  const [isBulk, setIsBulk] = useState(false);
 
   const handleSetView = useCallback((v) => setView(v), []);
 
@@ -845,9 +681,8 @@ export default function GiftingHub() {
         }}>
           <div style={{ maxWidth: 560, margin: "0 auto", display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: DARK }}>
-              {view === "ai"          && <><Bot size={15} style={{ verticalAlign: "-3px" }} /> AI Gift Suggester</>}
-              {view === "collections" && (isBulk ? <><Package size={15} style={{ verticalAlign: "-3px" }} /> Bulk Return Gifts</> : <><ShoppingBag size={15} style={{ verticalAlign: "-3px" }} /> Browse Collections</>)}
-              {view === "builder"     && <><Palette size={15} style={{ verticalAlign: "-3px" }} /> Build From Scratch</>}
+              {view === "ai"      && <><Bot size={15} style={{ verticalAlign: "-3px" }} /> AI Gift Suggester</>}
+              {view === "builder" && <><Palette size={15} style={{ verticalAlign: "-3px" }} /> Build From Scratch</>}
             </div>
             <button onClick={() => setView("home")} style={{
               marginLeft: "auto", fontSize: 11, color: "rgba(107, 58, 31, 0.7)",
@@ -861,14 +696,8 @@ export default function GiftingHub() {
 
       {/* Views */}
       <div>
-        {view === "home" && <HomeView setView={handleSetView} setBulk={setIsBulk} />}
+        {view === "home" && <HomeView setView={handleSetView} />}
         {view === "ai" && <AIView setView={handleSetView} onSubmit={submitGiftChat} />}
-        {view === "collections" && (
-          <CollectionsView
-            setView={handleSetView} onSubmit={submitGiftChat}
-            isBulk={isBulk} setBulk={setIsBulk}
-          />
-        )}
         {view === "builder" && <BuilderView setView={handleSetView} onSubmit={submitGiftChat} />}
       </div>
 

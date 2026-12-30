@@ -427,7 +427,7 @@ const PaymentSuccessPage = () => {
                     eventTime: eventSummary.eventTime,
                     personName: eventSummary.personName,
                     venueAddress: eventSummary.venueAddress,
-                    giftHamperUrl: `${window.location.origin}/gift-hampers-cakes`,
+                    giftHamperUrl: `${window.location.origin}/gifting`,
                   });
                 } finally { setPdfGenerating(false); }
               }}

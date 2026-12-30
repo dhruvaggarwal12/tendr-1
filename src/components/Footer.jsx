@@ -23,7 +23,7 @@ const COLS = [
       { label: "Catering",           href: "/listings" },
       { label: "Decoration",         href: "/listings" },
       { label: "DJ & Entertainment", href: "/listings" },
-      { label: "Gift Hampers",       href: "/gift-hampers-cakes" },
+      { label: "Gift Hampers",       href: "/gifting" },
       { label: "Wedding Stationery", href: "/stationery" },
     ],
   },
