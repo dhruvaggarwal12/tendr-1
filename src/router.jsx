@@ -92,7 +92,7 @@ const slideVariants = {
 // back-to-Tendr link) — entering/leaving it plays a camera-shutter iris
 // wipe (see ShutterOverlay) instead of the ordinary slide/fade, so the page
 // content itself just needs a plain cross-fade underneath that wipe.
-const SHEET_ROUTES = ["/brand-connect"];
+const SHEET_ROUTES = ["/brand-connect", "/tendr-shop"];
 const isSheetPath = (p) => SHEET_ROUTES.some((r) => p.startsWith(r));
 
 // A full-screen iris wipe: a circular mask closes in from the edges to fully

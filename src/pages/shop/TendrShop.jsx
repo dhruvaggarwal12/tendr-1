@@ -1,8 +1,10 @@
 import React, { useState, useMemo, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import HamburgerNav from "../../components/HamburgerNav";
+import { ArrowLeft, Menu, X, Package, Cookie, CupSoda, Gem, Sparkles, Gift, ShoppingCart } from "lucide-react";
 import Footer from "../../components/Footer";
 import SEO from "../../components/SEO";
+import tendrLogo from "../../assets/logos/tendr-logo-secondary.png";
 
 /* ─── design tokens — same Tendr identity as Puja Kits / Fun Activities ──── */
 const GOLD   = "#C47A2E";
@@ -21,6 +23,8 @@ const CATEGORIES = [
   { id: "decor",     label: "Decor",        emoji: "🎈" },
   { id: "favors",    label: "Party Favors", emoji: "🎁" },
 ];
+
+const SHOP_ICONS = { packs: Package, snacks: Cookie, beverages: CupSoda, jewellery: Gem, decor: Sparkles, favors: Gift };
 
 const PRODUCTS = [
   // Curated party packs — the bundled option most guests reach for first
@@ -221,6 +225,114 @@ function CheckoutForm({ total, onBack, onPlace, placing }) {
   );
 }
 
+/* ─── own standalone nav — Tendr Shop gets the same treatment as Brand
+   Connect: its own sticky header (logo + back-to-Tendr, centered wordmark,
+   category nav row, cart button) instead of the generic HamburgerNav sub-
+   page chrome, so it reads as its own destination rather than a buried
+   catalog screen. ──────────────────────────────────────────────────────── */
+function ShopNav({ activeCategory, onCategoryClick, onHome, itemCount, onCartClick }) {
+  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const back = () => navigate("/");
+  const goCategory = (id) => { setMobileOpen(false); onCategoryClick(id); };
+
+  return (
+    <div style={{ position: "sticky", top: 0, zIndex: 500 }}>
+      {/* Row 1: back + wordmark on the left, cart on the right */}
+      <div style={{ background: "rgba(20,10,3,0.97)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(204,171,74,0.22)" }}>
+        <div className="shop-nav-row1" style={{ maxWidth: 1280, margin: "0 auto", padding: "13px 24px", display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 16 }}>
+          {/* Desktop left: logo + back-to-Tendr — hidden below 860px */}
+          <div className="shop-desktop-links" style={{ display: "flex", alignItems: "center", gap: 10, justifySelf: "start" }}>
+            <img src={tendrLogo} alt="Tendr" style={{ height: 22, objectFit: "contain", flexShrink: 0, filter: "brightness(0) invert(1)" }} />
+            <button onClick={back}
+              style={{ display: "flex", alignItems: "center", gap: 5, background: "transparent", border: "none", color: GOLDLT, fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: F, whiteSpace: "nowrap" }}>
+              <ArrowLeft size={14} /> Back to Tendr
+            </button>
+          </div>
+
+          {/* Desktop center: "Tendr Shop" wordmark — hidden below 860px */}
+          <div className="shop-desktop-links" style={{ display: "flex", alignItems: "center", cursor: "pointer", justifySelf: "center" }} onClick={onHome}>
+            <span style={{ fontFamily: SER, fontSize: 22, color: CREAM, fontWeight: 600 }}>Tendr Shop</span>
+          </div>
+
+          {/* Mobile back button — shown only below 860px */}
+          <button className="shop-mobile-back" onClick={back}
+            style={{ display: "none", alignItems: "center", gap: 5, background: "transparent", border: "none", color: GOLDLT, fontSize: 13, fontWeight: 700, padding: "8px 2px", cursor: "pointer", fontFamily: F, whiteSpace: "nowrap", flexShrink: 0 }}>
+            <ArrowLeft size={14} /> Back
+          </button>
+
+          {/* Desktop right: cart button */}
+          <div className="shop-desktop-links" style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0, justifySelf: "end" }}>
+            <button onClick={onCartClick} aria-label="View cart"
+              style={{ position: "relative", display: "flex", alignItems: "center", gap: 7, background: `linear-gradient(135deg,${GOLD},${GOLDLT})`, color: "#fff", fontSize: 13, fontWeight: 700, padding: "9px 16px", borderRadius: 100, border: "none", cursor: "pointer", fontFamily: F }}>
+              <ShoppingCart size={15} /> Cart
+              {itemCount > 0 && (
+                <span style={{ position: "absolute", top: -6, right: -6, width: 18, height: 18, borderRadius: "50%", background: INK, border: "1.5px solid #FFFCF5", color: "#FFFCF5", fontSize: 9.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{itemCount}</span>
+              )}
+            </button>
+          </div>
+
+          {/* Mobile right group: cart + hamburger — shown only below 860px */}
+          <div className="shop-mobile-right" style={{ display: "none", alignItems: "center", gap: 10, marginLeft: "auto", flexShrink: 0 }}>
+            <button onClick={onCartClick} aria-label="View cart"
+              style={{ position: "relative", background: "rgba(255,255,255,0.1)", border: "none", borderRadius: 10, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: CREAM, flexShrink: 0 }}>
+              <ShoppingCart size={16} />
+              {itemCount > 0 && (
+                <span style={{ position: "absolute", top: -4, right: -4, width: 16, height: 16, borderRadius: "50%", background: GOLD, color: "#fff", fontSize: 8.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{itemCount}</span>
+              )}
+            </button>
+            <button onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu"
+              style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: 10, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: CREAM, flexShrink: 0 }}>
+              {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: category nav, desktop only */}
+      <div className="shop-desktop-links" style={{ background: "rgba(20,10,3,0.88)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(204,171,74,0.16)" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "7px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, flexWrap: "wrap" }}>
+          {CATEGORIES.map((cat) => {
+            const Icon = SHOP_ICONS[cat.id];
+            const active = activeCategory === cat.id;
+            return (
+              <button key={cat.id} className="shop-nav-link" onClick={() => goCategory(cat.id)}
+                style={{ display: "flex", alignItems: "center", gap: 7, background: active ? "rgba(196,122,46,0.22)" : "transparent", border: "none", borderRadius: 10, color: active ? GOLDLT : "rgba(255,248,236,0.72)", fontWeight: active ? 700 : 500, fontSize: 13.5, padding: "8px 13px", cursor: "pointer", fontFamily: F, whiteSpace: "nowrap", transition: "background 0.15s, color 0.15s" }}>
+                <Icon size={14} /> {cat.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="shop-mobile-panel" style={{ borderTop: "1px solid rgba(204,171,74,0.22)", background: "#1C0E04", padding: "10px 16px 16px", display: "flex", flexDirection: "column", gap: 2 }}>
+          {CATEGORIES.map((cat) => {
+            const Icon = SHOP_ICONS[cat.id];
+            const active = activeCategory === cat.id;
+            return (
+              <button key={cat.id} onClick={() => goCategory(cat.id)}
+                style={{ display: "flex", alignItems: "center", gap: 10, textAlign: "left", background: "transparent", borderLeft: active ? `3px solid ${GOLD}` : "3px solid transparent", borderTop: "none", borderRight: "none", borderBottom: "none", color: active ? GOLDLT : "rgba(255,248,236,0.78)", fontSize: 15, fontWeight: active ? 700 : 500, padding: "12px 9px", cursor: "pointer", fontFamily: F }}>
+                <Icon size={17} /> {cat.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <style>{`
+        .shop-nav-link:hover { background: rgba(196,122,46,0.16) !important; }
+        @media (max-width: 860px) {
+          .shop-desktop-links { display: none !important; }
+          .shop-mobile-back { display: flex !important; }
+          .shop-mobile-right { display: flex !important; }
+          .shop-nav-row1 { display: flex !important; justify-content: space-between !important; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 /* ─── main export ──────────────────────────────────────────────────────── */
 export default function TendrShop() {
   const [activeCategory, setActiveCategory] = useState("packs");
@@ -280,7 +392,7 @@ export default function TendrShop() {
     return (
       <div style={{ minHeight: "100vh", background: CREAM, fontFamily: F }}>
         <SEO title="Tendr Shop — Order Confirmed" description="Your Tendr Shop order has been placed." path="/tendr-shop" />
-        <HamburgerNav title="Tendr Shop" showBack />
+        <ShopNav activeCategory={activeCategory} onCategoryClick={(id) => setActiveCategory(id)} onHome={() => {}} itemCount={0} onCartClick={() => {}} />
         <div style={{ maxWidth: 480, margin: "0 auto", padding: "110px 24px 80px", textAlign: "center" }}>
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
             <div style={{ fontSize: 60, marginBottom: 16 }}>🎉</div>
@@ -304,10 +416,16 @@ export default function TendrShop() {
         description="Order party packs, snacks, beverages and jewellery for your next celebration — fixed pricing, fast delivery across NCR."
         path="/tendr-shop"
       />
-      <HamburgerNav title="Tendr Shop" showBack />
+      <ShopNav
+        activeCategory={activeCategory}
+        onCategoryClick={(id) => { setActiveCategory(id); scrollToShop(); }}
+        onHome={() => document.getElementById("shop-hero")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        itemCount={itemCount}
+        onCartClick={() => setCartOpen(true)}
+      />
 
       {/* Hero */}
-      <div style={{ position: "relative", overflow: "hidden", background: INK, padding: "88px 24px 56px", textAlign: "center" }}>
+      <div id="shop-hero" style={{ position: "relative", overflow: "hidden", background: INK, padding: "64px 24px 56px", textAlign: "center" }}>
         <div aria-hidden style={{ position: "absolute", top: -100, left: "50%", transform: "translateX(-50%)", width: 560, height: 360, borderRadius: "50%", background: `radial-gradient(ellipse, ${GOLD}22 0%, transparent 65%)`, pointerEvents: "none" }} />
         <div style={{ position: "relative", maxWidth: 560, margin: "0 auto" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: `${GOLD}18`, border: `1px solid ${GOLD}40`, borderRadius: 100, padding: "5px 16px", marginBottom: 18 }}>

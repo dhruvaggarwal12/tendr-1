@@ -883,7 +883,10 @@ const Navbar = ({
           </button>
         </div>{/* end navbar-main-bar */}
 
-        {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled ── */}
+        {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled.
+            Each pill gets its own dark tone (ink vs terracotta) so they read as two
+            distinct destinations rather than a repeated shape, with a curvy wayfinding
+            divider between them instead of a plain gap. ── */}
         {!scrolled && (
           <div
             className="navbar-promo-row"
@@ -891,39 +894,56 @@ const Navbar = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: 10,
-              padding: "9px 16px",
-              borderTop: `1px solid ${transparentHero ? "rgba(255,255,255,0.18)" : "rgba(196,122,46,0.12)"}`,
+              gap: 2,
+              padding: "10px 16px 12px",
             }}
           >
             <button
               onClick={() => navigate("/brand-connect")}
               aria-label="Tendr Brand Connect"
               title="Tendr Brand Connect"
-              className="navbar-promo-btn"
+              className="navbar-promo-btn navbar-promo-btn-ink"
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 16px", borderRadius: 100,
-                background: transparentHero ? "rgba(255,255,255,0.16)" : BC.accentPale,
-                border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : BC.accentBorder}`,
-                color: transparentHero ? "#fff" : BC.accent,
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px 9px 14px",
+                borderRadius: "100px 10px 10px 100px",
+                background: "linear-gradient(135deg, #1C0E04 0%, #3A2414 100%)",
+                border: "1.5px solid rgba(204,171,74,0.4)",
+                color: "#E8C98A",
                 fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+                cursor: "pointer", boxShadow: "0 3px 10px rgba(0,0,0,0.28)",
+                transition: "transform 0.2s ease, box-shadow 0.2s ease",
               }}
             >
               <Handshake size={14} /> Brand Connect
             </button>
+
+            {/* Curvy divider — a small S-wave with a gold spark, standing in for a plain gap */}
+            <svg aria-hidden width="20" height="32" viewBox="0 0 20 32" fill="none" style={{ flexShrink: 0, position: "relative", zIndex: 1 }}>
+              <path d="M10 1C15 6 5 10 10 16C15 22 5 26 10 31" stroke="url(#navPromoDividerGrad)" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+              <circle cx="10" cy="16" r="2" fill="#CCAB4A" />
+              <defs>
+                <linearGradient id="navPromoDividerGrad" x1="10" y1="1" x2="10" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#CCAB4A" stopOpacity="0.15" />
+                  <stop offset="0.5" stopColor="#CCAB4A" stopOpacity="0.9" />
+                  <stop offset="1" stopColor="#CCAB4A" stopOpacity="0.15" />
+                </linearGradient>
+              </defs>
+            </svg>
+
             <button
               onClick={() => navigate("/tendr-shop")}
               aria-label="Tendr Party Shop"
               title="Tendr Party Shop"
-              className="navbar-promo-btn"
+              className="navbar-promo-btn navbar-promo-btn-terracotta"
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 16px", borderRadius: 100,
-                background: transparentHero ? "rgba(255,255,255,0.16)" : "rgba(196,122,46,0.08)",
-                border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : "rgba(196,122,46,0.25)"}`,
-                color: transparentHero ? "#fff" : "#C47A2E",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px 9px 16px",
+                borderRadius: "10px 100px 100px 10px",
+                background: "linear-gradient(135deg, #6B2A14 0%, #9A4A1E 100%)",
+                border: "1.5px solid rgba(255,232,209,0.3)",
+                color: "#FFE8D1",
                 fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+                cursor: "pointer", boxShadow: "0 3px 10px rgba(0,0,0,0.28)",
+                transition: "transform 0.2s ease, box-shadow 0.2s ease",
               }}
             >
               <PartyPopper size={14} /> Party Shop
@@ -1181,6 +1201,8 @@ const Navbar = ({
           0%   { transform: translateX(0%); }
           100% { transform: translateX(-50%); }
         }
+        .navbar-promo-btn-ink:hover, .navbar-promo-btn-ink:active { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,0.34); }
+        .navbar-promo-btn-terracotta:hover, .navbar-promo-btn-terracotta:active { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,0.34); }
         @media (min-width: 768px) {
           .burger-btn-custom { display: none !important; }
           .desktop-nav { display: flex !important; }

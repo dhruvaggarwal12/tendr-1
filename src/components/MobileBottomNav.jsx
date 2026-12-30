@@ -232,7 +232,7 @@ function BottomNavInner() {
 
   const items = [
     { label: "Home",     paths: ["/"],                                onTap: () => navigate("/") },
-    { label: "Book Vendors", paths: ["/booking","/plan-event","/listings","/search","/baat-karo"], onTap: () => {
+    { label: "Book Vendors", displayLabel: "Book", paths: ["/booking","/plan-event","/listings","/search","/baat-karo"], onTap: () => {
         setProductsOpen(false); setTipsOpen(false);
         setBrowseOpen(o => !o);
       }},
@@ -688,8 +688,8 @@ function BottomNavInner() {
           aria-label="Hide navigation bar"
           title="Hide navigation bar"
           style={{
-            position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)",
-            width: 44, height: 18, borderRadius: "10px 10px 0 0",
+            position: "absolute", top: -16, right: 8,
+            width: 44, height: 18, borderRadius: "10px 10px 0 10px",
             background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)",
             border: "1.5px solid rgba(196,122,46,0.28)", borderBottom: "none",
             display: "flex", alignItems: "center", justifyContent: "center",
@@ -698,7 +698,7 @@ function BottomNavInner() {
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        {items.map(({ label, paths, onTap }) => {
+        {items.map(({ label, displayLabel, paths, onTap }) => {
           const active = isActive(paths, label);
           const Icon = NAV_ICONS[label];
           const isBrowseActive = label === "Browse" && browseOpen;
@@ -762,7 +762,7 @@ function BottomNavInner() {
                 minHeight: 12, display: "flex", alignItems: "center", justifyContent: "center",
                 textAlign: "center", maxWidth: "100%", padding: "0 2px",
               }}>
-                {label}
+                {displayLabel || label}
               </span>
               {/* Active dot below label */}
               <div style={{
@@ -786,7 +786,7 @@ function BottomNavInner() {
           aria-label="Show navigation bar"
           title="Show navigation bar"
           style={{
-            position: "fixed", bottom: "calc(6px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)",
+            position: "fixed", bottom: "calc(6px + env(safe-area-inset-bottom, 0px))", right: 24,
             zIndex: 999999, width: 64, height: 32, borderRadius: 100,
             background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
             border: "1.5px solid rgba(196,122,46,0.28)",
