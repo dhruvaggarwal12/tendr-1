@@ -1256,7 +1256,7 @@ const Home = () => {
         style={{
           height: "92vh",
           minHeight: "auto",
-          paddingTop: 74,
+          paddingTop: 128,
           background: "#1C0E04",
           display: "flex",
           alignItems: "stretch",

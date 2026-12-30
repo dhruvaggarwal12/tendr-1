@@ -14,7 +14,7 @@ import SearchOverlay from "./SearchOverlay";
 import DeleteAccountModal from "./DeleteAccountModal";
 import tendrLogo from "../assets/logos/tendr-logo-secondary.png";
 import tendrIcon from "../assets/logos/tendr.png";
-import { Handshake } from "lucide-react";
+import { Handshake, PartyPopper } from "lucide-react";
 import { BC } from "../data/brandConnectTheme";
 
 const SEARCH_SUGGESTIONS = [
@@ -679,41 +679,12 @@ const Navbar = ({
             <span style={{ fontSize: 12, fontFamily: font, color: transparentHero ? "rgba(255,255,255,0.92)" : "rgba(107, 58, 31, 0.7)", whiteSpace: "nowrap" }}>Search vendors, tools...</span>
           </button>
 
-          {/* Brand Connect — mobile labeled pill, sits on the right */}
-          <button
-            onClick={() => navigate("/brand-connect")}
-            aria-label="Tendr Brand Connect"
-            title="Tendr Brand Connect"
-            className="mobile-brand-connect-btn"
-            style={{
-              display: "none", alignItems: "center", justifyContent: "center", gap: 6, padding: "7px 12px", borderRadius: 100,
-              background: transparentHero ? "rgba(255,255,255,0.16)" : BC.accentPale,
-              border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : BC.accentBorder}`,
-              color: transparentHero ? "#fff" : BC.accent,
-              fontSize: 12, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-              cursor: "pointer", flexShrink: 0, transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
-            }}
-          >
-            <Handshake size={14} /> Brand Connect
-          </button>
-
           {/* ── Right action cluster (desktop) ── */}
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }} className="desktop-nav">
           <div style={{ width: 1, height: 20, background: "rgba(139,69,19,0.16)", flexShrink: 0 }} />
 
           {/* Right cluster: conditional buttons + profile — always together */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-
-            {/* Brand Connect — prominent entry point to the Brand Connect sub-platform */}
-            <button
-              onClick={() => navigate("/brand-connect")}
-              title="Tendr Brand Connect"
-              style={{ display: "flex", alignItems: "center", gap: 6, background: BC.accentPale, border: `1.5px solid ${BC.accentBorder}`, color: BC.accent, fontSize: 12.5, fontWeight: 700, padding: "8px 13px", borderRadius: 100, cursor: "pointer", fontFamily: font, flexShrink: 0, whiteSpace: "nowrap", transition: "background 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(31,111,92,0.14)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = BC.accentPale)}
-            >
-              <Handshake size={14} /> Brand Connect
-            </button>
 
             {/* Auth area */}
             {token && user ? (
@@ -911,6 +882,54 @@ const Navbar = ({
             {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
           </button>
         </div>{/* end navbar-main-bar */}
+
+        {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled ── */}
+        {!scrolled && (
+          <div
+            className="navbar-promo-row"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: "9px 16px",
+              borderTop: `1px solid ${transparentHero ? "rgba(255,255,255,0.18)" : "rgba(196,122,46,0.12)"}`,
+            }}
+          >
+            <button
+              onClick={() => navigate("/brand-connect")}
+              aria-label="Tendr Brand Connect"
+              title="Tendr Brand Connect"
+              className="navbar-promo-btn"
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 16px", borderRadius: 100,
+                background: transparentHero ? "rgba(255,255,255,0.16)" : BC.accentPale,
+                border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : BC.accentBorder}`,
+                color: transparentHero ? "#fff" : BC.accent,
+                fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+                cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+              }}
+            >
+              <Handshake size={14} /> Brand Connect
+            </button>
+            <button
+              onClick={() => navigate("/tendr-shop")}
+              aria-label="Tendr Party Shop"
+              title="Tendr Party Shop"
+              className="navbar-promo-btn"
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px 16px", borderRadius: 100,
+                background: transparentHero ? "rgba(255,255,255,0.16)" : "rgba(196,122,46,0.08)",
+                border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : "rgba(196,122,46,0.25)"}`,
+                color: transparentHero ? "#fff" : "#C47A2E",
+                fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+                cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+              }}
+            >
+              <PartyPopper size={14} /> Party Shop
+            </button>
+          </div>
+        )}
       </div>{/* end main bar wrapper */}
 
       {/* ── Mobile menu ── */}
@@ -1168,7 +1187,7 @@ const Navbar = ({
           .desktop-search { display: block !important; }
           .mobile-search-bar { display: none !important; }
           .mobile-plan-btn { display: none !important; }
-          .mobile-brand-connect-btn { display: none !important; }
+          .navbar-promo-btn { flex: 0 0 auto; }
         }
         @media (max-width: 767px) {
           .desktop-nav { display: none !important; }
@@ -1178,11 +1197,12 @@ const Navbar = ({
           .navbar-bar-transparent { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: none !important; box-shadow: none !important; }
           .mobile-search-bar { display: flex !important; }
           .mobile-plan-btn { display: flex !important; align-items: center; }
-          .mobile-brand-connect-btn { display: flex !important; }
           .nav-announcement { display: none !important; }
           .navbar-main-bar img { height: 28px !important; }
           .navbar-main-bar { padding: 0 12px !important; height: 60px !important; }
           .mobile-menu-content { padding: 6px 14px 20px !important; }
+          .navbar-promo-row { padding: 8px 12px !important; }
+          .navbar-promo-btn { flex: 1; }
         }
         @media (max-width: 380px) {
           .navbar-main-bar { padding: 0 8px !important; }
