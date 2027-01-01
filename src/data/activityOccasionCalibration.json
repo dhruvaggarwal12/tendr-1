@@ -2,7 +2,7 @@
   "_meta": {
     "generatedAt": "2026-12-18",
     "lastUpdated": "2026-12-26",
-    "note": "Real Delhi NCR vendor/event evidence for Fun Activities occasion fit, merged from Tendr_Fun_Activities_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 8-activity evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (45 of 136 pairs). Keyed by activity id (matching ACTIVITY_OCCASION_MAP's keys in OccasionDetail.jsx) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of the hand-picked ACTIVITY_OCCASION_MAP, never a replacement — an activity/occasion pair already in the hand-picked list stays even if this research scored it Partial or lower (absence of fresh corroboration isn't disproof), and every pair confirmed here that wasn't already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Fun_Activities_Evidence_Delhi_NCR.pdf, a targeted follow-up for the 4 occasions that previously had zero confirmed pairings (Housewarming, Graduation Celebration, Farewell Party, Bachelorette/Bachelor Party): 11 of their 32 combinations scored High/Medium and are merged here (Housewarming 3/8, Graduation Celebration 1/8, Farewell Party 4/8, Bachelorette/Bachelor Party 3/8). Live Teddy, Stone Art and Bouncy Castle still have no High/Medium evidence for any of these 4 occasions — that specific gap remains open."
+    "note": "Real Delhi NCR vendor/event evidence for Fun Activities occasion fit, merged from Tendr_Fun_Activities_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 8-activity evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (45 of 136 pairs). Keyed by activity id (matching ACTIVITY_OCCASION_MAP's keys in OccasionDetail.jsx) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of the hand-picked ACTIVITY_OCCASION_MAP, never a replacement — an activity/occasion pair already in the hand-picked list stays even if this research scored it Partial or lower (absence of fresh corroboration isn't disproof), and every pair confirmed here that wasn't already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Fun_Activities_Evidence_Delhi_NCR.pdf, a targeted follow-up for the 4 occasions that previously had zero confirmed pairings (Housewarming, Graduation Celebration, Farewell Party, Bachelorette/Bachelor Party): 11 of their 32 combinations scored High/Medium and are merged here (Housewarming 3/8, Graduation Celebration 1/8, Farewell Party 4/8, Bachelorette/Bachelor Party 3/8). Live Teddy, Stone Art and Bouncy Castle still have no High/Medium evidence for any of these 4 occasions — that specific gap remains open. Widened 1 Jan 2027 with Tendr_Activity_Occasion_Evidence.pdf, an 80-pair audit across all 8 activities (14 High + 13 Medium + 36 Low + 17 Not-found): all 27 High/Medium pairs not already present are merged below (Game Coordinator +3, Magic Show +1, Live Teddy +6, Name Plate Making +1, Stone Art +2, Dhol +4, Bouncy Castle +4, Tattoo Artist +6); the 36 Low and 17 Not-found rows were excluded per this file's own High/Medium-only merge rule."
   },
   "game-coordinator": {
     "birthday-party": { "confidence": "High", "sources": ["S01", "S02"] },
@@ -16,7 +16,10 @@
     "holi-party": { "confidence": "Medium", "sources": ["S71"] },
     "kitty-party": { "confidence": "High", "sources": ["S16", "S81"] },
     "farewell": { "confidence": "Medium", "sources": ["S101", "S102"] },
-    "bachelorette": { "confidence": "High", "sources": ["S103", "S104", "S105"] }
+    "bachelorette": { "confidence": "High", "sources": ["S103", "S104", "S105"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["https://www.youtube.com/watch?v=OIupCzGSNAQ"] },
+    "diwali-party": { "confidence": "High", "sources": ["https://engage4more.com/diwali-celebration/activities/festive-fun-games-engagement", "https://mytribe.in/anchor.kaushik/social-special-event-hosting/festive-community-celebrations"] },
+    "navratri-garba": { "confidence": "High", "sources": ["https://anumanocha.com/services/festivals-cultural-events/", "https://mytribe.in/jatin_ancor_official/community-cultural-event-hosting/your-energetic-host"] }
   },
   "magic-show": {
     "birthday-party": { "confidence": "High", "sources": ["S02", "S03"] },
@@ -31,22 +34,32 @@
     "holi-party": { "confidence": "Medium", "sources": ["S72"] },
     "navratri-garba": { "confidence": "Medium", "sources": ["S77"] },
     "housewarming": { "confidence": "Medium", "sources": ["S82"] },
-    "farewell": { "confidence": "Medium", "sources": ["S83", "S84"] }
+    "farewell": { "confidence": "Medium", "sources": ["S83", "S84"] },
+    "kitty-party": { "confidence": "Medium", "sources": ["https://www.ovalstars.com/Vinay_Kapri"] }
   },
   "live-teddy": {
     "birthday-party": { "confidence": "High", "sources": ["S04", "S05"] },
     "first-birthday": { "confidence": "High", "sources": ["S04", "S05"] },
     "newborn-welcome": { "confidence": "Medium", "sources": ["S24"] },
-    "anniversary": { "confidence": "Medium", "sources": ["S24"] }
+    "anniversary": { "confidence": "Medium", "sources": ["S24"] },
+    "baby-shower": { "confidence": "High", "sources": ["https://partycraz.com/partycraz/shop/mascots-rent/giant-teddy-bear-mascot-rent-delhi-ncr", "https://www.booktheparty.in/kids_party-planner/entertainment/Ng/mascots"] },
+    "naming-ceremony": { "confidence": "High", "sources": ["https://meetkalakar.com/Artipedia/Barse-Naming-Cermony-Program", "https://www.youtube.com/watch?v=dUdAG4593hM"] },
+    "office-party": { "confidence": "High", "sources": ["https://vu.linkedin.com/company/bigbeeexperience", "https://www.7delights.in/shows-entertainment/live-cartoon-mascots/index.php"] },
+    "get-together": { "confidence": "High", "sources": ["https://www.indiamart.com/proddetail/mascot-on-rent-in-noida-2855773562412.html?pos=4", "https://mytribe.in/kidzandbigz/kids-party-event-planning/we-bring-the-party-to-you"] },
+    "navratri-garba": { "confidence": "High", "sources": ["https://balloonexhibit.com/product/gorilla-for-dandiya-night/", "https://www.hindustantimes.com/pune-news/celebrating-navratri-pune-steeped-in-tradition-with-a-hint-of-fusion/story-t9c0QXriiXBxDyuJtCKrvK_amp.html"] },
+    "holi-party": { "confidence": "Medium", "sources": ["https://in.bookmyshow.com/events/holi-celebration/ET00434929"] }
   },
   "name-plate-making": {
     "birthday-party": { "confidence": "High", "sources": ["S06", "S07"] },
     "office-party": { "confidence": "Medium", "sources": ["S06"] },
-    "housewarming": { "confidence": "Medium", "sources": ["S85"] }
+    "housewarming": { "confidence": "Medium", "sources": ["S85"] },
+    "baby-shower": { "confidence": "Medium", "sources": ["https://www.qreative.in/blogs/qreative-blog/baby-shower-ideas-india-regional-traditions"] }
   },
   "stone-art": {
     "birthday-party": { "confidence": "High", "sources": ["S08", "S09"] },
-    "office-party": { "confidence": "High", "sources": ["S08", "S50"] }
+    "office-party": { "confidence": "High", "sources": ["S08", "S50"] },
+    "baby-shower": { "confidence": "Medium", "sources": ["https://artistvibes.in/artist/live-pebble-stone-art-bangalore/"] },
+    "housewarming": { "confidence": "Medium", "sources": ["https://artistvibes.in/artist/live-pebble-stone-art-bangalore/"] }
   },
   "dhol": {
     "birthday-party": { "confidence": "High", "sources": ["S10", "S11"] },
@@ -59,12 +72,20 @@
     "housewarming": { "confidence": "High", "sources": ["S86", "S87", "S88"] },
     "graduation": { "confidence": "Medium", "sources": ["S89", "S90", "S91"] },
     "farewell": { "confidence": "High", "sources": ["S92", "S93", "S94"] },
-    "bachelorette": { "confidence": "High", "sources": ["S95", "S96"] }
+    "bachelorette": { "confidence": "High", "sources": ["S95", "S96"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["https://bookdholwala.in/birthday-dhol-in-delhi/"] },
+    "naming-ceremony": { "confidence": "Medium", "sources": ["https://bookdholwala.in/dhol-wala-in-vadodara/"] },
+    "anniversary": { "confidence": "High", "sources": ["https://www.harithamevents.com/25thweddinganniversaryeventplanner", "https://bookdholwala.in/dhol-for-anniversary/"] },
+    "get-together": { "confidence": "Medium", "sources": ["https://golmej.com/services/dj-music-sound"] }
   },
   "bouncy-castle": {
     "birthday-party": { "confidence": "High", "sources": ["S12", "S13"] },
     "diwali-party": { "confidence": "Medium", "sources": ["S68"] },
-    "navratri-garba": { "confidence": "High", "sources": ["S77", "S68"] }
+    "navratri-garba": { "confidence": "High", "sources": ["S77", "S68"] },
+    "first-birthday": { "confidence": "High", "sources": ["https://www.booktheparty.in/event-details/ENTERTAINMENT/1/450", "https://mytribe.in/kidsplayareaindia/soft-play-area-rental/bouncy-castles-inflatables"] },
+    "housewarming": { "confidence": "Medium", "sources": ["https://www.chandamamaworld.com/blog/indoor-party-game-toys/"] },
+    "office-party": { "confidence": "High", "sources": ["https://partycraz.com/bouncy-castle-on-rent-delhi-ncr", "https://devikaevents.com/bouncy-castle-on-rent-in-lucknow/"] },
+    "get-together": { "confidence": "Medium", "sources": ["https://partycraz.com/partycraz/services/bouncy-castle/noida"] }
   },
   "tattoo-artist": {
     "birthday-party": { "confidence": "High", "sources": ["S14", "S02"] },
@@ -74,6 +95,12 @@
     "holi-party": { "confidence": "Medium", "sources": ["S75"] },
     "navratri-garba": { "confidence": "High", "sources": ["S77", "S79"] },
     "farewell": { "confidence": "High", "sources": ["S97", "S98"] },
-    "bachelorette": { "confidence": "Medium", "sources": ["S99", "S100"] }
+    "bachelorette": { "confidence": "Medium", "sources": ["S99", "S100"] },
+    "baby-shower": { "confidence": "High", "sources": ["https://www.anukritiarts.com/events/", "https://mytribe.in/%20jinalgada_mehendi_artist/mehendi-for-events-festivals"] },
+    "naming-ceremony": { "confidence": "High", "sources": ["https://meetkalakar.com/Artipedia/Barse-Naming-Cermony-Program", "https://in.linkedin.com/in/shilpa-hr-mehandi-mane-events"] },
+    "anniversary": { "confidence": "High", "sources": ["https://mehndidesign.online/mehndi-artist/jodhpur/raja-mehndi-studio-jodhpur/", "https://mytribe.in/deepika_mehndi_designerscorner"] },
+    "housewarming": { "confidence": "Medium", "sources": ["https://mytribe.in/deepika_mehndi_designerscorner"] },
+    "get-together": { "confidence": "Medium", "sources": ["https://www.kavyaeventz.in/service/games-and-activities/tattoo-artist"] },
+    "kitty-party": { "confidence": "High", "sources": ["https://utsavmart.in/mehndi-artist/ghaziabad", "https://www.anukritiarts.com/events/"] }
   }
 }
