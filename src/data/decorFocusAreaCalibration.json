@@ -2,23 +2,14 @@
   "_meta": {
     "generatedAt": "2026-12-17",
     "lastUpdated": "2026-12-26",
-    "note": "Real Delhi NCR vendor evidence for Decorator focus-area items, merged from Tendr_Decor_Focus_Area_Research_Delhi_NCR.pdf (17-occasion x 8-focus-area evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence rows are merged here (94 of 98 retained rows — the PDF's own 4 'Engagement' rows were dropped since Tendr has no 'engagement' occasion; it has 'graduation' instead, which this research round never covered). Keyed by occasion id (not display name) to match getDecorAreaItems(areaId, occasionId)'s existing signature. This is an ADDITIVE layer on top of decorFocusAreas.js's generic items, never a replacement — an occasion/area combo with no entry here keeps showing today's unchanged generic list. tierNote is set only where the source names a real vendor's own tier structure (never a synthesized Essential/Standard/Premium ladder across different vendors). Partial/Low/Not-found rows are intentionally excluded from merge and tracked below as a checklist for the next research round. Extended 26 Dec 2026 with Tendr_Graduation_Celebration_Decor_Research_Delhi_NCR.pdf, a dedicated 8-focus-area pass for Graduation Celebration (previously zero coverage): 6 of 8 areas scored High and are merged below (Entrance, Stage & Backdrop, Space Accents, Photo Booth, Personalised Props, Lighting); Ceiling & Draping and Table & Seating both scored only Partial (related items exist — foil fringe curtains, graduation glassware — but no verified overhead-drape installation or itemized guest-table package) and remain excluded, tracked below.",
+    "note": "Real Delhi NCR vendor evidence for Decorator focus-area items, merged from Tendr_Decor_Focus_Area_Research_Delhi_NCR.pdf (17-occasion x 8-focus-area evidence audit, 136 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence rows are merged here (94 of 98 retained rows — the PDF's own 4 'Engagement' rows were dropped since Tendr has no 'engagement' occasion; it has 'graduation' instead, which this research round never covered). Keyed by occasion id (not display name) to match getDecorAreaItems(areaId, occasionId)'s existing signature. This is an ADDITIVE layer on top of decorFocusAreas.js's generic items, never a replacement — an occasion/area combo with no entry here keeps showing today's unchanged generic list. tierNote is set only where the source names a real vendor's own tier structure (never a synthesized Essential/Standard/Premium ladder across different vendors). Partial/Low/Not-found rows are intentionally excluded from merge and tracked below as a checklist for the next research round. Extended 26 Dec 2026 with Tendr_Graduation_Celebration_Decor_Research_Delhi_NCR.pdf, a dedicated 8-focus-area pass for Graduation Celebration (previously zero coverage): 6 of 8 areas scored High and are merged below (Entrance, Stage & Backdrop, Space Accents, Photo Booth, Personalised Props, Lighting); Ceiling & Draping and Table & Seating both scored only Partial (related items exist — foil fringe curtains, graduation glassware — but no verified overhead-drape installation or itemized guest-table package) and remain excluded, tracked below. Widened 1 Jan 2027 with Tendr_Decor_Focus_Area_Evidence.pdf, a dedicated follow-up pass targeting exactly this file's own researchGaps checklist (36 requested pairs, 30 Medium + 6 Low, 0 unresolved): 30 Medium-confidence rows merged below across Entrance (6/6), Ceiling & Draping (4/7), Hall & Space (4/4), Table & Seating (9/9), Photo Booth (4/6) and Lighting (3/3); the pass's 6 Low-confidence rows (First Birthday/Retirement Party/Kitty Party Ceiling & Draping, Retirement Party/Get-Together Photo Booth, Kitty Party Personalised Props) were excluded per this file's own High/Medium-only merge rule and are now the narrowed researchGaps list below.",
     "researchGaps": [
-      "Graduation Celebration: Ceiling & Draping, Table & Seating (Partial evidence only — no verified overhead/canopy install or itemized guest-table package found; see Tendr_Graduation_Celebration_Decor_Research_Delhi_NCR.pdf next-pass notes)",
-      "Baby Shower: Entrance, Photo Booth",
-      "Housewarming: Ceiling & Draping, Table & Seating, Photo Booth, Lighting",
-      "Office Party: Ceiling & Draping",
-      "Diwali Party: Table & Seating",
-      "Navratri/Garba Night: Entrance, Table & Seating, Photo Booth",
-      "Holi Party: Table & Seating, Lighting",
-      "Kitty Party: Entrance, Ceiling & Draping, Hall & Space, Table & Seating, Personalised Props, Lighting",
-      "Retirement Party: Ceiling & Draping, Hall & Space, Table & Seating, Photo Booth",
-      "Naming Ceremony: Hall & Space, Photo Booth",
-      "Newborn Welcome: Table & Seating",
-      "First Birthday: Ceiling & Draping",
-      "Get-Together/House Party: Entrance, Table & Seating, Photo Booth",
-      "Bachelorette/Bachelor Party: Entrance",
-      "Anniversary Celebration: Entrance, Ceiling & Draping, Hall & Space"
+      "Kitty Party: Ceiling & Draping (Low evidence only — suspended Rajasthani umbrellas and a tulle/crepe-streamer theme guide, not confirmed fabric draping)",
+      "Kitty Party: Personalised Props (Low evidence only — a Bollywood-theme guide for name cards/chair labels/signage, execution unverified)",
+      "Retirement Party: Ceiling & Draping (Low evidence only — balloon ceiling coverage with hanging ribbons, not fabric draping)",
+      "Retirement Party: Photo Booth (Low evidence only — a retirement décor listing adapted into a flex/placard, a retail prop rather than a confirmed installed backdrop)",
+      "First Birthday: Ceiling & Draping (Low evidence only — overhead balloons confirmed for first birthday, but the fabric-canopy reference is a general birthday listing, not first-birthday-specific)",
+      "Get-Together/House Party: Photo Booth (Low evidence only — a general party portfolio and a generic house-party listing, not an occasion-specific confirmation)"
     ]
   },
   "birthday-party": {
@@ -32,22 +23,29 @@
     "lighting": { "confidence": "High", "items": ["Fairy-light accents", "LED fixtures (2/4/8 by tier)", "Birthday neon and lit number (Standard/Premium)"], "tierNote": "Born To Party mapped E/S/P LED fixture counts as listed.", "sources": ["S02", "S01"] }
   },
   "baby-shower": {
+    "entrance": { "confidence": "Medium", "items": ["Sage, white and metallic-gold balloon gateway", "Printed welcome sign on an easel"], "tierNote": "Use a small doorway garland at budget level; expand to a full arch with coordinated welcome signage.", "sources": ["https://decorzaevents.com/package/gate-e9"] },
     "stage-backdrop": { "confidence": "High", "items": ["Pastel balloon garland or flower-accented feature wall", "Shower message signage"], "tierNote": "Family tiers: Basic balloon backdrop / Premium designed backdrop / Luxury full stage.", "sources": ["S05", "S04"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Ceiling balloon treatment (~50 balloons)"], "tierNote": null, "sources": ["S06"] },
     "hall-space": { "confidence": "Medium", "items": ["Wall balloon bunches and baby-themed foil elements"], "tierNote": null, "sources": ["S06"] },
     "table-seating": { "confidence": "High", "items": ["Decorated chair for the expectant mother", "Cake-table surface treatment", "Lounge seating (Luxury package)"], "tierNote": null, "sources": ["S05", "S04"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Theme-matched balloon and floral photo corner", "Baby-shower photo props"], "tierNote": "Offer one framed selfie corner; increase backdrop coverage and add coordinated props.", "sources": ["https://infantacystudio.com/services/baby-shower-decoration-kanpur", "https://www.birthday-bazaar.com/party/baby-shower-decoration-noida"] },
     "personalised": { "confidence": "High", "items": ["Shower wording", "Baby bottle, footprint, cradle and star foil shapes", "Game accessories", "Signage and props (Premium)"], "tierNote": null, "sources": ["S05", "S06"] },
     "lighting": { "confidence": "Medium", "items": ["Feature accent lamp/light", "Decorative illumination (Premium/Luxury)"], "tierNote": null, "sources": ["S06", "S04"] }
   },
   "housewarming": {
     "entrance": { "confidence": "High", "items": ["Fresh flower door dressing", "Marigold strings", "Toran and rangoli"], "tierNote": null, "sources": ["S07", "S08"] },
     "stage-backdrop": { "confidence": "Medium", "items": ["Flower-strand backdrop with suspended floral accents"], "tierNote": null, "sources": ["S07"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Colourful fabric drapes overhead and along the hall walls", "Traditional suspended decorative hangings"], "tierNote": "Drape a single puja-facing section first; extend overhead and perimeter coverage for a full hall.", "sources": ["https://mytribe.in/chawladecors/social-religious-event-decoration/indoor-home-event-styling"] },
     "hall-space": { "confidence": "Medium", "items": ["Rangoli and flower arrangements at the home welcome zone"], "tierNote": null, "sources": ["S07", "S08"] },
-    "personalised": { "confidence": "Medium", "items": ["Traditional toran, rangoli and decorative props"], "tierNote": null, "sources": ["S07"] }
+    "table-seating": { "confidence": "Medium", "items": ["Round tables dressed in peach or red-and-white linen", "White-covered floor mattresses around the hawan area", "Covered chairs arranged against the wall"], "tierNote": "Dress existing seats and one table; expand to coordinated linen and additional seating zones.", "sources": ["https://mytribe.in/aakartenthouse/religious-cultural-events/housewarming-grah-pravesh"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Balloon-framed housewarming photo backdrop", "Dedicated housewarming selfie or photo station"], "tierNote": "Use a small balloon backdrop; expand to a freestanding portrait station with wider photo coverage.", "sources": ["https://www.youtube.com/watch?v=b4THBmvqACI", "https://himanshuevents.com/house-warming-decoration/"] },
+    "personalised": { "confidence": "Medium", "items": ["Traditional toran, rangoli and decorative props"], "tierNote": null, "sources": ["S07"] },
+    "lighting": { "confidence": "Medium", "items": ["Warm fairy lights outlining the entrance gate", "Fairy-light strings alongside the staircase floral garlands"], "tierNote": "Outline a single doorway; extend lighting along stairs and the arrival route.", "sources": ["https://evibes.in/product/beautiful-housewarming-bloom-decor/"] }
   },
   "office-party": {
     "entrance": { "confidence": "High", "items": ["Branded arrival zone", "Entry arch", "Red carpet (gala format)", "Company display boards"], "tierNote": null, "sources": ["S11", "S12"] },
     "stage-backdrop": { "confidence": "High", "items": ["Company-branded stage wall", "Large backdrop with corporate neon (gala)", "Smaller backdrop (team lunches)"], "tierNote": null, "sources": ["S11", "S12"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Multicoloured fabric strips radiating across the ceiling above a corporate lounge"], "tierNote": "Cover one lounge zone at entry level; continue the radial fabric treatment across the event hall for premium coverage.", "sources": ["https://mytribe.in/partysolutionsrekha/corporate-event-decor"] },
     "hall-space": { "confidence": "Medium", "items": ["Theme styling and cake corner (team celebrations)", "Company identity boards (launches)"], "tierNote": null, "sources": ["S11"] },
     "table-seating": { "confidence": "Medium", "items": ["Awards display table and seat styling (annual day)", "Table dressing (team lunch)"], "tierNote": null, "sources": ["S11"] },
     "photo-booth": { "confidence": "Medium", "items": ["Photo wall (year-end party)"], "tierNote": null, "sources": ["S11"] },
@@ -59,14 +57,18 @@
     "stage-backdrop": { "confidence": "Medium", "items": ["Festival focal wall with floral vessels", "Decorative pearl strings and candle-style LEDs", "Society mela stage backdrop"], "tierNote": null, "sources": ["S14", "S16"] },
     "ceiling-draping": { "confidence": "High", "items": ["Suspended garlands, colourful tassels and crochet ornaments", "Kandil lanterns"], "tierNote": null, "sources": ["S15", "S14"] },
     "hall-space": { "confidence": "High", "items": ["Garlands on walls", "Puja-zone treatment", "Rangoli", "Floral-dressed workstations (office)"], "tierNote": null, "sources": ["S14", "S15"] },
+    "table-seating": { "confidence": "Medium", "items": ["Ivory floral centrepieces along a long dining table", "Candles and coordinated ivory tableware", "Terracotta vessels and diya accents"], "tierNote": "Use a few centrepieces and safe candle alternatives; extend to continuous floral styling and matching tableware.", "sources": ["https://riggerhousexp.com/events/valentino-diwali-dinner/"] },
     "photo-booth": { "confidence": "High", "items": ["Festival-themed photo wall", "Traditional-artwork photo backdrop with florals, banana planters or brass-pot accents"], "tierNote": null, "sources": ["S17", "S18", "S15"] },
     "personalised": { "confidence": "High", "items": ["Diyas, rangoli, marigold strings, lanterns and festival ornaments"], "tierNote": null, "sources": ["S14", "S15"] },
     "lighting": { "confidence": "High", "items": ["Diya arrangements", "LED accents and warm string lights", "Balcony lighting (home format)"], "tierNote": null, "sources": ["S14", "S15"] }
   },
   "navratri-garba": {
+    "entrance": { "confidence": "Medium", "items": ["Marigold torans framing entry openings", "Garland-covered entrance arch"], "tierNote": "Use a single toran doorway or extend garlands across multiple entry arches.", "sources": ["https://dflevents.com/portfolio/garba-nights", "https://eventswala.in/product/navratri-dussehra-garba-night-decoration/"] },
     "stage-backdrop": { "confidence": "High", "items": ["Performance stage with brightly coloured fabric wall", "String-light accents"], "tierNote": null, "sources": ["S19", "S20"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Radiating coloured fabric strips with interwoven light strings (canopy)", "Weather-resistant gazebos"], "tierNote": null, "sources": ["S20"] },
     "hall-space": { "confidence": "Medium", "items": ["Dance-area lighting", "Traditional flower, lantern and mirror-work decoration"], "tierNote": null, "sources": ["S19"] },
+    "table-seating": { "confidence": "Medium", "items": ["Wicker chairs with embroidered heart cushions", "Wooden coffee table with a pink runner and petal trays", "Four-poster seating nook with pink-and-gold quilt"], "tierNote": "Use one colourful seating nook; expand into multiple styled lounges with matched textiles.", "sources": ["https://mytribe.in/the.decor.company/festival-celebration-decor/vibrant-playful-celebrations"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Dedicated dandiya selfie corner", "Dandiya-themed handheld photo props"], "tierNote": "Offer a compact prop corner; enlarge the scene with the vendor's coordinated Garba styling.", "sources": ["https://eventswala.in/product/navratri-dussehra-garba-night-decoration/"] },
     "personalised": { "confidence": "Medium", "items": ["Marigold accents, lanterns and mirror-work"], "tierNote": null, "sources": ["S19"] },
     "lighting": { "confidence": "High", "items": ["String illumination along canopy fabric and performance wall"], "tierNote": null, "sources": ["S19", "S20"] }
   },
@@ -75,8 +77,10 @@
     "stage-backdrop": { "confidence": "High", "items": ["Holi printed wall/banner", "Vivid artificial flowers", "Triangular streamers", "Customised printed panel (add-on)"], "tierNote": null, "sources": ["S22", "S23"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Vibrantly coloured roof draping"], "tierNote": null, "sources": ["S21"] },
     "hall-space": { "confidence": "Medium", "items": ["Wall paper fans, bright fabrics and flower accents"], "tierNote": null, "sources": ["S21"] },
+    "table-seating": { "confidence": "Medium", "items": ["Pastel-coloured lounge seating", "Floral-print fabric and suspended flower strings framing the seating area", "Floral pillars beside guest seating", "Fresh-flower table runner and yellow fabric chair ties at an outdoor Holi lunch"], "tierNote": "Style a single lounge grouping; repeat coordinated seating clusters and floral accents across the venue.", "sources": ["https://mytribe.in/decor_duniya/religious-festive-decoration/vibrant-holi-parties", "https://www.floodlightz.com/case-studies-past-events/holi-event-planner-stonex-holi-celebration-by-floodlightz-events/", "https://mytribe.in/thepartvel/themed-parties-intimate-gatherings/gallery"] },
     "photo-booth": { "confidence": "High", "items": ["Colourful photo arch", "Printed Holi frame", "Fan backdrop and umbrella details"], "tierNote": null, "sources": ["S21", "S22"] },
-    "personalised": { "confidence": "High", "items": ["Holi-themed cutouts and signage", "Embroidered umbrellas and marigold accents", "Optional personalised banner text"], "tierNote": null, "sources": ["S22", "S21"] }
+    "personalised": { "confidence": "High", "items": ["Holi-themed cutouts and signage", "Embroidered umbrellas and marigold accents", "Optional personalised banner text"], "tierNote": null, "sources": ["S22", "S21"] },
+    "lighting": { "confidence": "Medium", "items": ["Eight warm-white fairy-light strands beneath colourful criss-cross Holi bunting", "Fairy lights framing a gold-fringe Holi backdrop"], "tierNote": "Light a single backdrop; add overhead strands over the dry celebration zone with suitable venue-safe equipment.", "sources": ["https://cherishx.com/experience/5924/delhi-ncr/holi-ceiling-decoration", "https://www.togetherv.com/lucknow/transform-your-home-with-balloon-decoration-by-togetherv/pop-up-colourful-holi-decor"] }
   },
   "farewell": {
     "entrance": { "confidence": "Medium", "items": ["Carpeted arrival with gold posts and velvet ropes", "Named welcome sign", "Organic balloon arrival tunnel (higher tier)"], "tierNote": "Lux Events Executive (P) vs Grand-above-P tier as listed.", "sources": ["S24"] },
@@ -89,12 +93,18 @@
     "lighting": { "confidence": "High", "items": ["Lit memory wall", "Send-off neon", "RGB uplighters and illuminated walkway", "Strings of lights"], "tierNote": "Lux Events S/P/Grand tiers as listed.", "sources": ["S24", "S25"] }
   },
   "kitty-party": {
+    "entrance": { "confidence": "Medium", "items": ["Colourful rangoli at the entrance", "Diyas along the approach (Diwali-themed kitty)", "Balloon arch for clubhouse entrance"], "tierNote": "Use a rangoli or a small balloon gateway; increase coverage and coordinate both entry and hall at premium level.", "sources": ["https://hizoopy.com/diwali-theme-kitty-party/", "https://www.bookmydeco.in/pages/kitty-party-decoration.html"] },
     "stage-backdrop": { "confidence": "Medium", "items": ["Colour/festival-themed balloon focal backdrop"], "tierNote": null, "sources": ["S27"] },
-    "photo-booth": { "confidence": "Medium", "items": ["Photo-corner zone"], "tierNote": null, "sources": ["S27", "S26"] }
+    "hall-space": { "confidence": "Medium", "items": ["Themed sofa lounge with balloon clusters", "Floral wall and coordinated room colours", "Prop-based photo corner within the hall"], "tierNote": "Decorate the sitting zone first; expand to a clubhouse or hall with separate themed areas.", "sources": ["https://www.hkweddinge.in/services/kitty-party-decoration/", "https://www.bookmydeco.in/pages/kitty-party-decoration.html"] },
+    "table-seating": { "confidence": "Medium", "items": ["Themed table settings and centrepieces", "Sofa or lounge seating", "Black, gold and ivory table styling"], "tierNote": "Style one shared table; expand to matched place settings and coordinated lounge furniture.", "sources": ["https://www.bookmydeco.in/pages/kitty-party-decoration.html", "https://www.hkweddinge.in/services/kitty-party-decoration/"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Photo-corner zone"], "tierNote": null, "sources": ["S27", "S26"] },
+    "lighting": { "confidence": "Medium", "items": ["LED fairy lights for a small home kitty party", "Neon signage and soft lighting for a floral-themed kitty setup"], "tierNote": "Start with fairy lights; add a themed illuminated sign and wider room coverage.", "sources": ["https://www.bookmydeco.in/pages/kitty-party-decoration.html", "https://confettipartyco.in/kitty-party-decoration-in-noida/"] }
   },
   "retirement": {
     "entrance": { "confidence": "Medium", "items": ["Black-and-gold balloon gateway", "Welcome sign", "Patterned carpet approach"], "tierNote": null, "sources": ["S28"] },
     "stage-backdrop": { "confidence": "High", "items": ["Retirement message or custom photo-and-name backdrop", "Black, metallic gold or silver balloon accents"], "tierNote": null, "sources": ["S28", "S29", "S30"] },
+    "hall-space": { "confidence": "Medium", "items": ["Coordinated black, silver or gold floor balloon clusters", "Decorative balloon accents on tables", "Round personalised tribute display as the room focal point"], "tierNote": "Begin with tabletop and floor accents; add a larger tribute focal point and broader room coverage.", "sources": ["https://balloondekor.com/product/retirement-party-hall-decoration"] },
+    "table-seating": { "confidence": "Medium", "items": ["Retirement-themed balloon accents on tabletops", "Guest chair, table and sofa rental options"], "tierNote": "Apply accents to existing tables; add hired coordinated seating according to guest count.", "sources": ["https://balloondekor.com/product/retirement-party-hall-decoration", "https://vqueuevent.com/cities/delhi-ncr/retirement-party"] },
     "personalised": { "confidence": "High", "items": ["Custom retiree name and portrait", "Service-year marquee digits"], "tierNote": null, "sources": ["S28", "S29"] },
     "lighting": { "confidence": "Medium", "items": ["Illuminated service-year number on the stage"], "tierNote": null, "sources": ["S28"] }
   },
@@ -102,7 +112,9 @@
     "entrance": { "confidence": "Medium", "items": ["Main-gate balloon arch (optional)", "Personal welcome sign"], "tierNote": null, "sources": ["S31"] },
     "stage-backdrop": { "confidence": "High", "items": ["Flower-and-balloon focal wall", "Pastel/gold arch", "Name-unveiling board"], "tierNote": null, "sources": ["S31", "S04"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Ceiling balloons (optional add-on, not base)"], "tierNote": null, "sources": ["S31"] },
+    "hall-space": { "confidence": "Medium", "items": ["Floral arrangements along the ceremony aisle", "Tabletop floral centrepieces across the ceremony hall", "Floor covering around the cradle or ritual area"], "tierNote": "Style the ceremony aisle and one table first; extend to guest areas and additional hall surfaces.", "sources": ["https://7eventzz.com/ceremony-decorations/naming", "https://mytribe.in/mj_event_management_/family-function-decoration"] },
     "table-seating": { "confidence": "High", "items": ["Low ceremonial seats with cushions and fabric accents", "Decorated cake/prasad table", "Cradle decor (optional)"], "tierNote": null, "sources": ["S31", "S04"] },
+    "photo-booth": { "confidence": "Medium", "items": ["Family portrait booth for Namkaran", "Name-personalised photo backdrop"], "tierNote": "Use a compact family portrait corner; upgrade to a larger personalised background for group photographs.", "sources": ["https://rajdecoration.in/our-services/", "https://partyone.com/delhi/decorations-naming-ceremony-decorations-476"] },
     "personalised": { "confidence": "High", "items": ["Covered name-reveal sign", "Baby-name cutout (optional)", "Floral cradle dressing (optional)"], "tierNote": null, "sources": ["S31", "S04"] },
     "lighting": { "confidence": "Medium", "items": ["Fairy-light upgrade (optional add-on)"], "tierNote": null, "sources": ["S31"] }
   },
@@ -111,6 +123,7 @@
     "stage-backdrop": { "confidence": "High", "items": ["Living-room feature wall with welcome wording and star foils", "Personalised baby name"], "tierNote": null, "sources": ["S32", "S33"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["50-70 overhead balloons (home room package)"], "tierNote": null, "sources": ["S33"] },
     "hall-space": { "confidence": "High", "items": ["Bedroom/living-room wall foils and bunting", "Floral path into the home", "Accent walls"], "tierNote": null, "sources": ["S32", "S33"] },
+    "table-seating": { "confidence": "Medium", "items": ["Baby's name spelled out in flower petals on a table", "Decorative baby-block props and balloon accents near the central display table"], "tierNote": "Use a single personalised table; enlarge the display with matched block props and balloon arrangements.", "sources": ["https://mytribe.in/dreamy_balloon_decor/baby-celebration-decoration/grand-welcome-home-setups", "https://mytribe.in/birthday.decoration_delhi/baby-celebration-decoration/welcome-home-setups"] },
     "photo-booth": { "confidence": "Medium", "items": ["Dedicated photo corner"], "tierNote": null, "sources": ["S04"] },
     "personalised": { "confidence": "High", "items": ["Newborn's name and welcome text", "Star shapes or gender-announcement foils"], "tierNote": null, "sources": ["S32", "S04"] },
     "lighting": { "confidence": "Medium", "items": ["Fairy-light accents on the welcome wall"], "tierNote": null, "sources": ["S32"] }
@@ -125,13 +138,16 @@
     "lighting": { "confidence": "Medium", "items": ["Lit numeral '1'", "Fairy lights and name marquee (optional)"], "tierNote": null, "sources": ["S37", "S35"] }
   },
   "get-together": {
+    "entrance": { "confidence": "Medium", "items": ["Pink-and-white fabric draped at the home entrance", "Tall floral stands and suspended flower strings", "Rose-petal pathway leading into the house"], "tierNote": "Use one decorated doorway first; extend the same flower-and-fabric scheme through the arrival passage.", "sources": ["https://mytribe.in/shivamflowerdecorators/home-private-party-decoration/grand-welcome-kothi-decorations"] },
     "stage-backdrop": { "confidence": "Medium", "items": ["Floral/balloon focal wall"], "tierNote": null, "sources": ["S10"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Card-themed hanging arrangement with lanterns and string lights (optional)"], "tierNote": null, "sources": ["S38"] },
     "hall-space": { "confidence": "Medium", "items": ["Balloons and themed touches / modern styling"], "tierNote": null, "sources": ["S39"] },
+    "table-seating": { "confidence": "Medium", "items": ["Low pallet table with soft rugs and cushions for an intimate picnic", "Rustic baskets and vases of colourful flowers on the low picnic table", "Pink linen on standing cocktail tables"], "tierNote": "Start with centrepieces on existing furniture; offer full low-seating styling for a larger intimate gathering.", "sources": ["https://mytribe.in/thepartvel/themed-parties-intimate-gatherings/gallery"] },
     "personalised": { "confidence": "Medium", "items": ["Oversized card shapes (poker-night/game-themed option)"], "tierNote": null, "sources": ["S38"] },
     "lighting": { "confidence": "High", "items": ["Fairy-light ambiance", "Lit overhead card/lantern arrangement (optional)"], "tierNote": null, "sources": ["S39", "S38"] }
   },
   "bachelorette": {
+    "entrance": { "confidence": "Medium", "items": ["White balloon arch at arrival", "Personalised bridal-party welcome board", "Oversized statement bow with white balloon clusters"], "tierNote": "Start with sign and cluster; upgrade to the complete bow-and-arch entrance.", "sources": ["https://funzoop.com/products/the-bride-era-signature-bachelorette-event-styling"] },
     "stage-backdrop": { "confidence": "High", "items": ["Bride-to-be foil wording", "Balloon arch/focal wall", "Cake/photo area", "Frame and bride neon (Premium home)"], "tierNote": null, "sources": ["S40", "S41", "S42"] },
     "ceiling-draping": { "confidence": "Medium", "items": ["Overhead balloons and ribbon accents", "Paper lanterns"], "tierNote": null, "sources": ["S43"] },
     "hall-space": { "confidence": "High", "items": ["Loose floor balloons and artificial vines/flower accents", "Grouped balloons with decorative foliage and vases (rooftop)"], "tierNote": null, "sources": ["S41", "S42"] },
@@ -143,13 +159,18 @@
   "graduation": {
     "entrance": { "confidence": "High", "items": ["Organic balloon entry columns", "Custom printed entrance arch", "Carpet walkway (premium tier)", "Class-year foil numerals"], "tierNote": "PartyOne Black & Gold (entry columns) vs Royal (full printed structure + carpet + platform) tiers as listed.", "sources": ["S46", "S47"] },
     "stage-backdrop": { "confidence": "High", "items": ["Printed graduation backdrop", "Black/silver balloon arch", "Star balloons", "Cake/display cylinder stands", "Class-year arched panel"], "tierNote": "PartyOne full backdrop package vs Cheery's compact balloon wall + foil curtain tiers as listed.", "sources": ["S48", "S49", "S50"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["White and pink fabric ceiling lining", "Red and yellow suspended ornamental accents"], "tierNote": "Use one overhead fabric zone; extend to full tent or hall ceiling for a larger graduation event.", "sources": ["https://kitsw.ac.in/homepage_pages/AGD-2019%20ECE%20Graduands%20Photos.pdf#page=44"] },
     "hall-space": { "confidence": "High", "items": ["Balloon floor clusters", "Artificial floral pillars", "Staircase balloon garland extension"], "tierNote": "PartyOne Lavender/White vs Pink Floral packages as listed.", "sources": ["S51", "S52"] },
+    "table-seating": { "confidence": "Medium", "items": ["Flower arrangements on the formal ceremony table", "Rows of white guest chairs", "Styled tables and chair arrangements offered for private graduation parties"], "tierNote": "Start with dressed tables and basic seating; add coordinated linen, chairs and a distinct honouree lounge.", "sources": ["https://indiandecorationeventsservices.com/graduation-party", "https://www.cssm.in/wp-content/uploads/2025/05/Convocation_ceremony.pdf#page=3"] },
     "photo-booth": { "confidence": "High", "items": ["Graduation photo wall with mixed balloons", "Gold fringe curtains", "Printed GRAD banner", "Cap/star paper accents", "Neon and sequin photo panels (premium)"], "tierNote": "Cheery's compact photo spot vs PartyOne's luxury neon/sequin tiers as listed.", "sources": ["S53", "S54"] },
     "personalised": { "confidence": "High", "items": ["Graduate name and class-year print", "Cap and diploma-scroll cutouts", "3D batch-year numerals", "Illuminated year numerals (premium)"], "tierNote": "PartyOne Sage Green/Emerald vs Navy/Silver vs Mocsicka tiers as listed.", "sources": ["S55", "S56", "S57"] },
     "lighting": { "confidence": "High", "items": ["Warm fairy lights", "Congratulatory LED neon sign", "Illuminated year digits", "Warm LED border lighting"], "tierNote": "Cheery's compact fairy lights vs PartyOne's luxury neon/LED tiers as listed.", "sources": ["S58", "S59"] }
   },
   "anniversary": {
+    "entrance": { "confidence": "Medium", "items": ["White fabric entrance drapes", "Pink floral arrangements framing the entrance"], "tierNote": "Scale a fabric-and-flower doorway to a wider floral-framed anniversary gateway.", "sources": ["https://arvdecor.in/themes/25th-anniversary-floral-entrance-decoration-white-drapes-pink-flowers"] },
     "stage-backdrop": { "confidence": "High", "items": ["Balloon and anniversary-tag focal wall (Essential)", "Balloon arch with neon or circular ring (Standard)", "White fabric curtain with light strings (Premium)", "Names/years focal wall"], "tierNote": "Dark Sutra mapped E/S/P named packages as listed.", "sources": ["S44", "S45"] },
+    "ceiling-draping": { "confidence": "Medium", "items": ["Suspended net-fabric canopy", "Fairy-light strands following canopy fabric"], "tierNote": "Use a compact canopy above a seating area; expand the fabric and light coverage with venue-approved supports.", "sources": ["https://loviesta.com/packages/romantic-canopy-decoration-in-delhi-ncr/"] },
+    "hall-space": { "confidence": "Medium", "items": ["Balloon clusters across walls, floor and ceiling", "Trailing decorative frill ribbons", "Anniversary greeting foil letters"], "tierNote": "Style a single room with clusters; increase distribution throughout the hall at higher tiers.", "sources": ["https://balloondekor.com/product/anniversary-decoration-setup-for-hall"] },
     "table-seating": { "confidence": "High", "items": ["Decorated cake display"], "tierNote": null, "sources": ["S44", "S45"] },
     "photo-booth": { "confidence": "Medium", "items": ["Photo corner (younger anniversaries)", "Family photo wall (golden jubilees)"], "tierNote": null, "sources": ["S45"] },
     "personalised": { "confidence": "High", "items": ["Year tags, age-of-marriage number balloons or LED digits", "Personalised names and heart shapes"], "tierNote": null, "sources": ["S44", "S45"] },
