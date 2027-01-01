@@ -882,20 +882,34 @@ const Navbar = ({
             {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
           </button>
         </div>{/* end navbar-main-bar */}
+      </div>{/* end navbar-bar-wrap — its borderBottom is the line separating the
+                main bar from the promo pill below */}
 
-        {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled.
-            Each pill gets its own dark tone (ink vs terracotta) so they read as two
-            distinct destinations rather than a repeated shape, with a curvy wayfinding
-            divider between them instead of a plain gap. ── */}
-        {!scrolled && (
+      {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled.
+          Sits outside navbar-bar-wrap so it never paints a full-width bar: the row
+          itself stays transparent (showing whatever's behind the navbar, same as
+          before) and only a tight pill hugging the two buttons gets a background.
+          The buttons are now attached directly to each other (no gap), split by a
+          single straight line instead of the old curvy divider. ── */}
+      {!scrolled && (
+        <div
+          className="navbar-promo-row"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            padding: "10px 16px 12px",
+          }}
+        >
           <div
-            className="navbar-promo-row"
+            className="navbar-promo-pill"
             style={{
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 2,
-              padding: "10px 16px 12px",
+              alignItems: "stretch",
+              borderRadius: 100,
+              overflow: "hidden",
+              background: "rgba(255,252,247,0.97)",
+              border: "1px solid rgba(196,122,46,0.22)",
+              boxShadow: "0 3px 10px rgba(0,0,0,0.18)",
             }}
           >
             <button
@@ -904,31 +918,20 @@ const Navbar = ({
               title="Tendr Brand Connect"
               className="navbar-promo-btn navbar-promo-btn-ink"
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px 9px 14px",
-                borderRadius: "100px 10px 10px 100px",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
                 background: "linear-gradient(135deg, #1C0E04 0%, #3A2414 100%)",
-                border: "1.5px solid rgba(204,171,74,0.4)",
+                border: "none",
                 color: "#E8C98A",
                 fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer", boxShadow: "0 3px 10px rgba(0,0,0,0.28)",
-                transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                cursor: "pointer",
+                transition: "transform 0.2s ease",
               }}
             >
               <Handshake size={14} /> Brand Connect
             </button>
 
-            {/* Curvy divider — a small S-wave with a gold spark, standing in for a plain gap */}
-            <svg aria-hidden width="20" height="32" viewBox="0 0 20 32" fill="none" style={{ flexShrink: 0, position: "relative", zIndex: 1 }}>
-              <path d="M10 1C15 6 5 10 10 16C15 22 5 26 10 31" stroke="url(#navPromoDividerGrad)" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-              <circle cx="10" cy="16" r="2" fill="#CCAB4A" />
-              <defs>
-                <linearGradient id="navPromoDividerGrad" x1="10" y1="1" x2="10" y2="31" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#CCAB4A" stopOpacity="0.15" />
-                  <stop offset="0.5" stopColor="#CCAB4A" stopOpacity="0.9" />
-                  <stop offset="1" stopColor="#CCAB4A" stopOpacity="0.15" />
-                </linearGradient>
-              </defs>
-            </svg>
+            {/* Straight seam between the two attached halves */}
+            <div aria-hidden style={{ width: 1.5, alignSelf: "stretch", background: "rgba(204,171,74,0.55)", flexShrink: 0 }} />
 
             <button
               onClick={() => navigate("/tendr-shop")}
@@ -936,21 +939,20 @@ const Navbar = ({
               title="Tendr Party Shop"
               className="navbar-promo-btn navbar-promo-btn-terracotta"
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px 9px 16px",
-                borderRadius: "10px 100px 100px 10px",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
                 background: "linear-gradient(135deg, #6B2A14 0%, #9A4A1E 100%)",
-                border: "1.5px solid rgba(255,232,209,0.3)",
+                border: "none",
                 color: "#FFE8D1",
                 fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer", boxShadow: "0 3px 10px rgba(0,0,0,0.28)",
-                transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                cursor: "pointer",
+                transition: "transform 0.2s ease",
               }}
             >
               <PartyPopper size={14} /> Party Shop
             </button>
           </div>
-        )}
-      </div>{/* end main bar wrapper */}
+        </div>
+      )}
 
       {/* ── Mobile menu ── */}
       <div
@@ -1224,7 +1226,8 @@ const Navbar = ({
           .navbar-main-bar { padding: 0 12px !important; height: 60px !important; }
           .mobile-menu-content { padding: 6px 14px 20px !important; }
           .navbar-promo-row { padding: 8px 12px !important; }
-          .navbar-promo-btn { flex: 1; }
+          .navbar-promo-btn { flex: 0 0 auto; font-size: 11px !important; padding: 7px 12px !important; gap: 4px !important; }
+          .navbar-promo-btn svg { width: 12px !important; height: 12px !important; }
         }
         @media (max-width: 380px) {
           .navbar-main-bar { padding: 0 8px !important; }

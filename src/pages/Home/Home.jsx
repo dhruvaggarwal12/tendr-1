@@ -1679,7 +1679,11 @@ const Home = () => {
             padding: 36px 24px 52px !important;
             display: flex !important;
             flex-direction: column !important;
-            justify-content: center !important;
+            /* flex-start (not center) so the headline always starts at a fixed
+               offset below the navbar/promo-pills overlay — centering let tall
+               content overflow upward past the column's own top edge and under
+               the pills when there wasn't enough vertical room to center it. */
+            justify-content: flex-start !important;
           }
           .home-hero-h1 { font-size: clamp(2.25rem, 8vw, 3rem) !important; line-height: 1.1 !important; margin-bottom: 18px !important; }
           .home-hero-para { font-size: 14.5px !important; max-width: 420px !important; }
@@ -1837,7 +1841,7 @@ const Home = () => {
                   </motion.div>
 
                   {/* Dark occasion-specific footer — bottom 38% */}
-                  <div style={{
+                  <div className="occ-strip-footer" style={{
                     flex: "0 0 38%",
                     display: "flex",
                     flexDirection: "column",
@@ -1848,7 +1852,7 @@ const Home = () => {
                     position: "relative",
                     gap: 6,
                   }}>
-                    <span style={{
+                    <span className="occ-strip-title" style={{
                       fontFamily: "'Cormorant Garamond', Georgia, serif",
                       fontWeight: 700,
                       fontStyle: "italic",
@@ -1861,6 +1865,7 @@ const Home = () => {
                       {label}
                     </span>
                     <motion.div
+                      className="occ-strip-explore"
                       animate={{ opacity: isHovered ? 1 : 0.6, x: isHovered ? 2 : 0 }}
                       transition={{ duration: 0.18 }}
                       style={{
@@ -1889,6 +1894,13 @@ const Home = () => {
             .occ-strip::-webkit-scrollbar { display: none; }
             @media (max-width: 480px) {
               .occ-strip-card { width: 108px !important; height: 152px !important; border-radius: 13px !important; }
+              /* Footer padding/type shrink along with the card so "Explore →" always
+                 has room — at the unshrunk sizes above, it could run past the
+                 smaller card's footer and get clipped by the card's overflow:hidden. */
+              .occ-strip-footer { padding: 6px 8px 8px !important; gap: 3px !important; }
+              .occ-strip-title { font-size: 11.5px !important; line-height: 1.1 !important; }
+              .occ-strip-explore span:first-child { font-size: 7px !important; }
+              .occ-strip-explore span:last-child { font-size: 8.5px !important; }
             }
           `}</style>
         </div>

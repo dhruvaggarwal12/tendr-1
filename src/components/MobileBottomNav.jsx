@@ -682,21 +682,21 @@ function BottomNavInner() {
           boxSizing: "border-box",
         }}
       >
-        {/* Collapse handle — small tab overlapping the top edge of the bar */}
+        {/* Collapse handle — small tab on the side edge of the bar, not overlapping its top */}
         <button
           onClick={() => setNavCollapsed(true)}
           aria-label="Hide navigation bar"
           title="Hide navigation bar"
           style={{
-            position: "absolute", top: -16, right: 8,
-            width: 44, height: 18, borderRadius: "10px 10px 0 10px",
+            position: "absolute", top: "50%", right: -14, transform: "translateY(-50%)",
+            width: 16, height: 40, borderRadius: "0 10px 10px 0",
             background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)",
-            border: "1.5px solid rgba(196,122,46,0.28)", borderBottom: "none",
+            border: "1.5px solid rgba(196,122,46,0.28)", borderLeft: "none",
             display: "flex", alignItems: "center", justifyContent: "center",
             cursor: "pointer", pointerEvents: "auto", WebkitTapHighlightColor: "transparent",
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
         </button>
         {items.map(({ label, displayLabel, paths, onTap }) => {
           const active = isActive(paths, label);
@@ -787,7 +787,7 @@ function BottomNavInner() {
           title="Show navigation bar"
           style={{
             position: "fixed", bottom: "calc(6px + env(safe-area-inset-bottom, 0px))", right: 24,
-            zIndex: 999999, width: 64, height: 32, borderRadius: 100,
+            zIndex: 999999, width: 44, height: 68, borderRadius: 100,
             background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
             border: "1.5px solid rgba(196,122,46,0.28)",
             boxShadow: "0 2px 12px rgba(139,69,19,0.22)",
