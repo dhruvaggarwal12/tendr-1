@@ -1,12 +1,12 @@
 {
   "_meta": {
     "generatedAt": "2026-12-18",
-    "lastUpdated": "2026-12-26",
-    "note": "Real Delhi NCR vendor/event evidence for Grand Entrance (Entry Experience) occasion fit, merged from Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 10-concept evidence audit, 170 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (32 of 170 pairs). Keyed by entry-experience id (matching ENTRY_EXPERIENCES' ids in entryExperiences.js) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of each entry's hand-picked suitableOccasions array, never a replacement — an occasion already hand-picked for a concept stays even if this research pass didn't re-confirm it, and every High/Medium-confirmed pair not already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Grand_Entrance_Evidence_Delhi_NCR.pdf, a targeted follow-up covering 82 unique pairs: all 10 concepts re-screened for the 6 previously-zero occasions (Gap A), plus the 2 previously-zero concepts (Family Photo-Reveal Entrance, Corporate Team Entrance) re-screened against every other occasion in the catalogue (Gap B). Only 6 of the 82 pairs scored High/Medium and are merged here: Traditional Festive Welcome now confirmed for Graduation Celebration (Medium), Farewell Party (High), Retirement Party (Medium) and Holi Party (High); Family Photo-Reveal Entrance confirmed for Birthday Party (Medium, portrait variant only — a 60th-birthday precedent, no group-family picture documented); Corporate Team Entrance confirmed for Office Party (Medium, corporate sports-day/annual-day variant only, not a normal office party — precedent drawn from dedicated corporate sports-day events, mapped to the closest catalogue occasion).",
+    "lastUpdated": "2027-01-01",
+    "note": "Real Delhi NCR vendor/event evidence for Grand Entrance (Entry Experience) occasion fit, merged from Tendr_Grand_Entrance_Occasion_Fit_Delhi_NCR.pdf (17-occasion x 10-concept evidence audit, 170 combinations scored High/Medium/Partial/Low/Not-found). Only High/Medium-confidence pairings are merged here (32 of 170 pairs). Keyed by entry-experience id (matching ENTRY_EXPERIENCES' ids in entryExperiences.js) then occasion id (matching occasions.js ids). This is an ADDITIVE layer on top of each entry's hand-picked suitableOccasions array, never a replacement — an occasion already hand-picked for a concept stays even if this research pass didn't re-confirm it, and every High/Medium-confirmed pair not already hand-picked gets added. Extended 26 Dec 2026 with Tendr_Grand_Entrance_Evidence_Delhi_NCR.pdf, a targeted follow-up covering 82 unique pairs: all 10 concepts re-screened for the 6 previously-zero occasions (Gap A), plus the 2 previously-zero concepts (Family Photo-Reveal Entrance, Corporate Team Entrance) re-screened against every other occasion in the catalogue (Gap B). Only 6 of the 82 pairs scored High/Medium and are merged here: Traditional Festive Welcome now confirmed for Graduation Celebration (Medium), Farewell Party (High), Retirement Party (Medium) and Holi Party (High); Family Photo-Reveal Entrance confirmed for Birthday Party (Medium, portrait variant only — a 60th-birthday precedent, no group-family picture documented); Corporate Team Entrance confirmed for Office Party (Medium, corporate sports-day/annual-day variant only, not a normal office party — precedent drawn from dedicated corporate sports-day events, mapped to the closest catalogue occasion). Extended 1 Jan 2027 with Tendr_Grand_Entrance_Evidence.pdf, a 132-pair audit across all 10 concepts (2 High + 5 Medium + 75 Low + 50 Not-found); only the 7 High/Medium pairs are merged here: Balloon Tunnel Entrance confirmed for Office Party (Medium, corporate awards-night walkway variant); Name/Message Reveal Entrance confirmed for Bachelorette/Bachelor Party (Medium, blindfolded-bride-reveal variant — both source URLs describe the same Lucknow operator, not independent); Traditional Festive Welcome confirmed for Newborn Welcome (High), First Birthday (Medium), Birthday Party (Medium) and Anniversary Celebration (Medium), and confirmed for Diwali Party (High, upgraded from no prior evidence). The pass's own priority note flags that Bachelorette/Bachelor Party has exactly one directly-supported concept (this Name/Message Reveal pairing) and that Kitty Party still has zero directly-supported concepts even after this pass; its 75 Low and 50 Not-found rows were excluded per this file's own High/Medium-only merge rule.",
     "zeroConfirmedConcepts": [],
     "zeroConfirmedConceptsNote": "Resolved 26 Dec 2026 follow-up: Family Photo-Reveal Entrance and Corporate Team Entrance each now have exactly one Medium-confidence occasion pairing (Birthday Party and Office Party respectively), both narrowly-scoped variants rather than general confirmations — treat as a thin first foothold, not a settled fit.",
-    "zeroConfirmedOccasions": ["bachelorette", "kitty-party"],
-    "zeroConfirmedOccasionsNote": "Graduation Celebration, Farewell Party, Retirement Party and Holi Party were resolved by the 26 Dec 2026 follow-up (all via Traditional Festive Welcome). Bachelorette/Bachelor Party and Kitty Party still had no High/Medium evidence for any of the 10 entry concepts even after that dedicated follow-up pass — a deeper gap than the others."
+    "zeroConfirmedOccasions": ["kitty-party"],
+    "zeroConfirmedOccasionsNote": "Graduation Celebration, Farewell Party, Retirement Party and Holi Party were resolved by the 26 Dec 2026 follow-up (all via Traditional Festive Welcome). Bachelorette/Bachelor Party was resolved by the 1 Jan 2027 follow-up via Name/Message Reveal Entrance (Medium, one narrowly-scoped variant — the pass's own priority note flags this as its only directly-supported concept for this occasion). Kitty Party still has no High/Medium evidence for any of the 10 entry concepts even after both follow-up passes — a deeper gap than the others."
   },
   "ride-on-car": {
     "birthday-party": { "confidence": "High", "sources": ["S01", "S02"] },
@@ -18,7 +18,8 @@
     "birthday-party": { "confidence": "High", "sources": ["S03", "S04", "S05"] },
     "first-birthday": { "confidence": "High", "sources": ["S14", "S07"] },
     "newborn-welcome": { "confidence": "Medium", "sources": ["S24"] },
-    "naming-ceremony": { "confidence": "Medium", "sources": ["S07"] }
+    "naming-ceremony": { "confidence": "Medium", "sources": ["S07"] },
+    "office-party": { "confidence": "Medium", "sources": ["https://mytribe.in/aadhyasdecorationhub/corporate-event-decoration/grand-structures-entrances"] }
   },
   "red-carpet-spotlight": {
     "birthday-party": { "confidence": "High", "sources": ["S06", "S07"] },
@@ -35,7 +36,8 @@
   "name-message-reveal": {
     "birthday-party": { "confidence": "Medium", "sources": ["S09"] },
     "naming-ceremony": { "confidence": "High", "sources": ["S27", "S21"] },
-    "anniversary": { "confidence": "Medium", "sources": ["S09"] }
+    "anniversary": { "confidence": "Medium", "sources": ["S09"] },
+    "bachelorette": { "confidence": "Medium", "sources": ["https://www.privatepartytheater.com/bride-to-be-party-lucknow", "https://bsltheaters.com/bachelorette-party-lucknow"] }
   },
   "memory-tunnel": {
     "birthday-party": { "confidence": "Medium", "sources": ["S07"] },
@@ -58,7 +60,12 @@
     "graduation": { "confidence": "Medium", "sources": ["S78"] },
     "farewell": { "confidence": "High", "sources": ["S79", "S80", "S81"] },
     "retirement": { "confidence": "Medium", "sources": ["S82", "S83"] },
-    "holi-party": { "confidence": "High", "sources": ["S84", "S85"] }
+    "holi-party": { "confidence": "High", "sources": ["S84", "S85"] },
+    "newborn-welcome": { "confidence": "High", "sources": ["https://www.ancientartmidwifery.com/wp-content/uploads/2017/08/Hindu-Birth-Traditions.pdf#page=2", "https://www.freepressjournal.in/bhopal/mp-news-chhatarpur-family-celebrates-daughters-birth-with-wedding-like-procession-sends-social-message-video"] },
+    "first-birthday": { "confidence": "Medium", "sources": ["https://bookdholwala.in/birthday-dhol-in-delhi/"] },
+    "birthday-party": { "confidence": "Medium", "sources": ["https://bookdholwala.in/birthday-dhol-in-delhi/"] },
+    "anniversary": { "confidence": "Medium", "sources": ["https://bookdholwala.in/anniversary-dhol-in-delhi/"] },
+    "diwali-party": { "confidence": "High", "sources": ["https://locality.in/events/ahmedabads-diwali-party", "https://timesofindia.indiatimes.com/entertainment/events/delhi/german-embassys-green-diwali-no-crackers-here-only-diwali-cheer/articleshow/66524631.cms"] }
   },
   "family-photo-reveal": {
     "birthday-party": { "confidence": "Medium", "sources": ["S86"] }
