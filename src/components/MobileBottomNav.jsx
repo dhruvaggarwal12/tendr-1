@@ -146,9 +146,6 @@ function BottomNavInner() {
   }, [location.pathname]);
 
   const [visible, setVisible] = useState(true);
-  // Manually collapsed via the arrow handle — independent of the scroll-based
-  // auto-hide above; stays down until the user taps the handle again.
-  const [navCollapsed, setNavCollapsed] = useState(false);
   const [browseOpen, setBrowseOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
@@ -173,16 +170,14 @@ function BottomNavInner() {
     return () => { window.removeEventListener("scroll", onScroll); clearTimeout(scrollTimer.current); };
   }, []);
 
-  // Publish how much bottom clearance the nav currently needs as a CSS var, so a
-  // page's own fixed/sticky footer (e.g. OccasionDetail's step footer) can track
-  // it and close the gap the collapsed handle leaves behind instead of always
-  // reserving room for the full-height bar.
+  // Publish how much bottom clearance the nav needs as a CSS var, so a page's
+  // own fixed/sticky footer (e.g. OccasionDetail's step footer) can track it.
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--mobile-nav-clearance",
-      navCollapsed ? "calc(44px + env(safe-area-inset-bottom, 0px))" : "calc(72px + env(safe-area-inset-bottom, 0px))"
+      "calc(64px + env(safe-area-inset-bottom, 0px))"
     );
-  }, [navCollapsed]);
+  }, []);
 
   // Close sheets + reset visible on route change
   useEffect(() => {
@@ -666,38 +661,23 @@ function BottomNavInner() {
           position: "fixed",
           bottom: "calc(14px + env(safe-area-inset-bottom, 0px))", left: 16, right: 16,
           zIndex: 99990,
-          height: 48,
-          borderRadius: 26,
-          background: "rgba(26,15,6,0.55)",
-          backdropFilter: "blur(20px) saturate(160%)",
-          WebkitBackdropFilter: "blur(20px) saturate(160%)",
+          height: 42,
+          borderRadius: 21,
+          overflow: "hidden",
+          background: "rgba(26,15,6,0.32)",
+          backdropFilter: "blur(22px) saturate(160%)",
+          WebkitBackdropFilter: "blur(22px) saturate(160%)",
           border: "1px solid rgba(255,255,255,0.08)",
-          boxShadow: "0 12px 32px rgba(10,6,2,0.35)",
+          boxShadow: "0 12px 32px rgba(10,6,2,0.3)",
           display: "flex",
           alignItems: "center",
-          transform: (visible && !navCollapsed) ? "translateX(0)" : "translateX(130%)",
+          transform: visible ? "translateX(0)" : "translateX(130%)",
           transition: "transform 0.22s ease",
-          pointerEvents: (visible && !navCollapsed) ? "auto" : "none",
+          pointerEvents: visible ? "auto" : "none",
           fontFamily: font,
           boxSizing: "border-box",
         }}
       >
-        {/* Collapse handle — small tab on the side edge of the bar, not overlapping its top */}
-        <button
-          onClick={() => setNavCollapsed(true)}
-          aria-label="Hide navigation bar"
-          title="Hide navigation bar"
-          style={{
-            position: "absolute", top: "50%", right: -14, transform: "translateY(-50%)",
-            width: 16, height: 40, borderRadius: "0 10px 10px 0",
-            background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)",
-            border: "1.5px solid rgba(196,122,46,0.28)", borderLeft: "none",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            cursor: "pointer", pointerEvents: "auto", WebkitTapHighlightColor: "transparent",
-          }}
-        >
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
-        </button>
         {items.map(({ label, displayLabel, paths, onTap }) => {
           const active = isActive(paths, label);
           const Icon = NAV_ICONS[label];
@@ -775,30 +755,6 @@ function BottomNavInner() {
           );
         })}
       </nav>
-
-      {/* Re-expand handle — only shown once the bar has been manually collapsed. Kept well
-          clear of the absolute screen edge and above every other floating element's z-index,
-          since some embedded in-app browsers (e.g. WhatsApp's) don't report safe-area-inset
-          reliably, which could otherwise push a flush-to-edge tap target off-screen. */}
-      {navCollapsed && (
-        <button
-          onClick={() => setNavCollapsed(false)}
-          aria-label="Show navigation bar"
-          title="Show navigation bar"
-          style={{
-            position: "fixed", bottom: "calc(6px + env(safe-area-inset-bottom, 0px))", right: 24,
-            zIndex: 999999, width: 44, height: 68, borderRadius: 100,
-            background: "rgba(255,252,245,0.96)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
-            border: "1.5px solid rgba(196,122,46,0.28)",
-            boxShadow: "0 2px 12px rgba(139,69,19,0.22)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            cursor: "pointer", WebkitTapHighlightColor: "transparent", pointerEvents: "auto",
-            touchAction: "manipulation",
-          }}
-        >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(107, 58, 31, 0.7)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-        </button>
-      )}
 
       <style>{`
         @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
