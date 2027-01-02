@@ -1227,6 +1227,8 @@ const Navbar = ({
         }
         .navbar-promo-btn-ink:hover, .navbar-promo-btn-ink:active { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,0.34); }
         .navbar-promo-btn-terracotta:hover, .navbar-promo-btn-terracotta:active { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,0.34); }
+        .navbar-promo-btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(196,139,53,0.45); }
+        .navbar-promo-btn-home:active, .navbar-promo-btn-ink:active, .navbar-promo-btn-terracotta:active { transform: scale(0.95) !important; box-shadow: none !important; }
         @media (min-width: 768px) {
           .burger-btn-custom { display: none !important; }
           .desktop-nav { display: flex !important; }

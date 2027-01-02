@@ -41,6 +41,8 @@ import { setBookingType } from "../../redux/eventPlanningSlice";
 import { clearVendorCompare } from "../../redux/listingFiltersSlice";
 import { usePriceEstimator } from "../../context/PriceEstimatorContext";
 import { FUN_ACTIVITIES } from "../../data/funActivitiesData";
+import { addActivity } from "../../redux/funActivitiesCartSlice";
+import { syncCartToBackend } from "../../utils/cartBookingSync";
 import { OCCASIONS } from "../../data/occasions";
 import { PARTY_PLACES } from "../../data/partyPlaces";
 import { Gift, PartyPopper, Star, X, Check, Gamepad2, Zap, Handshake } from "lucide-react";
@@ -1313,7 +1315,7 @@ const Home = () => {
 
 
             {/* Headline block — stagger entrance (ui-ux-pro-max: stagger-sequence, spring-physics) */}
-            <div style={{ marginBottom: 28 }}>
+            <div className="home-hero-text-block" style={{ marginBottom: 28 }}>
 
               <motion.h1
                 className="home-hero-h1"
@@ -1701,13 +1703,20 @@ const Home = () => {
           .hero-mobile-cats::-webkit-scrollbar { display: none; }
           .hero-desktop-search { display: none !important; }
           .home-hero-cta-wrap { flex-wrap: nowrap !important; gap: 8px !important; }
-          .home-hero-cta { flex: 1 !important; padding: 11px 6px !important; font-size: 13px !important; text-align: center !important; justify-content: center !important; white-space: normal !important; }
+          /* Slightly more breathing room above the CTAs — there was unused
+             empty photo space below them, so the gap moves up here instead. */
+          .home-hero-text-block { margin-bottom: 40px !important; }
+          /* Smaller CTAs, styled to echo the search bar's glass treatment so
+             they read as part of the same family rather than a separate pair
+             of buttons. */
+          .home-hero-cta { flex: 1 !important; padding: 9px 6px !important; font-size: 12px !important; border-radius: 10px !important; text-align: center !important; justify-content: center !important; white-space: normal !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+          .home-hero-cta:active { transform: scale(0.95) !important; }
           /* Plainer, photo-led mobile hero per spec: drop the ambient glow/grid/
              watermark decoration and the multi-stop gradient-clip headline text. */
           .hero-decor-fx { display: none !important; }
           .home-hero-oneplace { background: none !important; -webkit-text-fill-color: #D4AA56 !important; color: #D4AA56 !important; }
-          .home-hero-cta-primary { background: linear-gradient(135deg, #C28B35 0%, #E0BC65 100%) !important; color: #2C1A0E !important; }
-          .home-hero-cta-secondary { background: rgba(28,14,4,0.55) !important; border-color: rgba(212,170,86,0.55) !important; color: #F8F3E8 !important; }
+          .home-hero-cta-primary { background: linear-gradient(135deg, #C28B35 0%, #E0BC65 100%) !important; color: #2C1A0E !important; border: 1px solid rgba(248,243,232,0.35) !important; }
+          .home-hero-cta-secondary { background: rgba(28,14,4,0.5) !important; border: 1px solid rgba(248,243,232,0.35) !important; color: #F8F3E8 !important; }
           .occ-strip-label { font-size: 13px !important; }
         }
         /* Narrow phones (360-380px) — both CTAs must still sit side by side,
@@ -2198,6 +2207,9 @@ const Home = () => {
             .fa-cov-outer { height:272px; }
             .fa-cov-card { width:198px; height:254px; }
           }
+          .fa-cov-view-btn { transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), background 0.2s, box-shadow 0.2s; }
+          .fa-cov-view-btn:hover { transform: translateY(-1px) scale(1.04); background:#D4893A; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+          .fa-cov-view-btn:active { transform: scale(0.94); }
         `}</style>
 
         {/* Header */}
@@ -2270,7 +2282,11 @@ const Home = () => {
                           <div style={{ position:"absolute", bottom:0, left:0, right:0, padding:"18px 16px" }}>
                             <div style={{ fontSize:15, fontWeight:800, color:"#FFF8EC", marginBottom:4, lineHeight:1.2 }}>{act.name}</div>
                             <div style={{ fontSize:13, fontWeight:700, color:"#CCAB4A", marginBottom:10, fontVariantNumeric:"tabular-nums" }}>from ₹{act.price.toLocaleString()}</div>
-                            <span style={{ display:"inline-block", background:"#C47A2E", color:"#fff", fontSize:11, fontWeight:800, padding:"7px 16px", borderRadius:7, letterSpacing:"0.05em" }}>BOOK NOW</span>
+                            <button
+                              className="fa-cov-view-btn"
+                              onClick={(e) => { e.stopPropagation(); setFaModal(act); }}
+                              style={{ display:"inline-block", background:"#C47A2E", color:"#fff", fontSize:11, fontWeight:800, padding:"7px 16px", borderRadius:7, letterSpacing:"0.05em", border:"none", cursor:"pointer", fontFamily:"inherit" }}
+                            >View Details</button>
                           </div>
                         )}
                         {!isC && (
@@ -2979,7 +2995,7 @@ const Home = () => {
             <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px 8px" }}>
               <p style={{ fontSize: 13.5, color: "#4A2810", lineHeight: 1.65, margin: "0 0 16px" }}>{faModal.desc}</p>
               {faModal.includes?.length > 0 && (
-                <div style={{ marginBottom: 8 }}>
+                <div style={{ marginBottom: 16 }}>
                   <div style={{ fontSize: 11, fontWeight: 800, color: "#C47A2E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>What's Included</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {faModal.includes.map((item, idx) => (
@@ -2988,13 +3004,35 @@ const Home = () => {
                   </div>
                 </div>
               )}
+              {faModal.perfectFor?.length > 0 && (
+                <div style={{ marginBottom: 12 }}>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: "#2C1A0E", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>Perfect For</div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                    {faModal.perfectFor.map((p, idx) => (
+                      <span key={idx} style={{ fontSize: 12, color: "#6B3A1F", background: "rgba(196,122,46,0.08)", borderRadius: 100, padding: "4px 11px", fontFamily: "'Outfit',sans-serif" }}>✨ {p}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {faModal.tags?.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                  {faModal.tags.map((t, idx) => (
+                    <span key={idx} style={{ fontSize: 10, color: "#C47A2E", background: "rgba(196,122,46,0.12)", padding: "2px 8px", borderRadius: 100, fontWeight: 700 }}>#{t}</span>
+                  ))}
+                </div>
+              )}
             </div>
-            {/* Sticky footer — Book Now always visible */}
+            {/* Sticky footer — Save to Cart always visible */}
             <div style={{ flexShrink: 0, padding: "12px 24px 20px", borderTop: "1px solid rgba(196,122,46,0.12)", background: "#FFFCF5" }}>
               <button
-                onClick={() => { setFaModal(null); navigate("/fun-activities"); }}
+                className="fa-cov-view-btn"
+                onClick={() => {
+                  dispatch(addActivity({ id: faModal.id, name: faModal.name, emoji: faModal.emoji, price: faModal.price, perUnit: faModal.perUnit, unitLabel: faModal.unitLabel }));
+                  syncCartToBackend(localStorage.getItem('tendr_token'), 'fun-activities');
+                  setFaModal(null);
+                }}
                 style={{ width: "100%", padding: "13px", borderRadius: 14, border: "none", background: "linear-gradient(135deg,#C47A2E,#CCAB4A)", color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: "'Outfit',sans-serif", boxShadow: "0 4px 16px rgba(196,122,46,0.35)", letterSpacing: "0.01em" }}>
-                Book Now →
+                🛒 Save to Cart
               </button>
             </div>
           </div>
