@@ -884,18 +884,19 @@ const Navbar = ({
         </div>{/* end navbar-main-bar */}
       </div>{/* end navbar-bar-wrap */}
 
-      {/* ── Brand Connect & Party Shop — a small floating pill pinned to the
-          navbar's own right edge, sitting just below it. Because it's part of
-          this fixed nav (not a row inside the page), it stays put and scrolls
-          with the navbar instead of collapsing away, and it overlaps whatever
-          is directly underneath it (the hero photo on the home page) rather
-          than painting its own backdrop behind it. ── */}
+      {/* ── Brand Connect & Party Shop — centered, attached flush to the
+          navbar's bottom edge (no gap, no hovering shadow-over-navbar look).
+          Because it's part of this fixed nav (not a row inside the page), it
+          stays put and scrolls with the navbar instead of collapsing away,
+          and it overlaps whatever is directly underneath it (the hero photo
+          on the home page) rather than painting its own backdrop behind it. ── */}
       <div
         className="navbar-promo-float"
         style={{
           position: "absolute",
-          top: "calc(100% - 14px)",
-          right: 40,
+          top: "100%",
+          left: "50%",
+          transform: "translateX(-50%)",
         }}
       >
         <div
@@ -1222,7 +1223,7 @@ const Navbar = ({
           .navbar-main-bar img { height: 28px !important; }
           .navbar-main-bar { padding: 0 12px !important; height: 60px !important; }
           .mobile-menu-content { padding: 6px 14px 20px !important; }
-          .navbar-promo-float { right: 12px !important; top: calc(100% - 10px) !important; }
+          .navbar-promo-float { top: 100% !important; }
           .navbar-promo-btn { flex: 0 0 auto; font-size: 11px !important; padding: 7px 12px !important; gap: 4px !important; }
           .navbar-promo-btn svg { width: 12px !important; height: 12px !important; }
         }
