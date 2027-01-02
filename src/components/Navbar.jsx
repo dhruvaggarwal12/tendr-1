@@ -882,77 +882,74 @@ const Navbar = ({
             {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
           </button>
         </div>{/* end navbar-main-bar */}
-      </div>{/* end navbar-bar-wrap — its borderBottom is the line separating the
-                main bar from the promo pill below */}
+      </div>{/* end navbar-bar-wrap */}
 
-      {/* ── Secondary promo row — Brand Connect & Party Shop, collapses once scrolled.
-          Sits outside navbar-bar-wrap so it never paints a full-width bar: the row
-          itself stays transparent (showing whatever's behind the navbar, same as
-          before) and only a tight pill hugging the two buttons gets a background.
-          The buttons are now attached directly to each other (no gap), split by a
-          single straight line instead of the old curvy divider. ── */}
-      {!scrolled && (
+      {/* ── Brand Connect & Party Shop — a small floating pill pinned to the
+          navbar's own right edge, sitting just below it. Because it's part of
+          this fixed nav (not a row inside the page), it stays put and scrolls
+          with the navbar instead of collapsing away, and it overlaps whatever
+          is directly underneath it (the hero photo on the home page) rather
+          than painting its own backdrop behind it. ── */}
+      <div
+        className="navbar-promo-float"
+        style={{
+          position: "absolute",
+          top: "calc(100% - 14px)",
+          right: 40,
+        }}
+      >
         <div
-          className="navbar-promo-row"
+          className="navbar-promo-pill"
           style={{
             display: "flex",
-            justifyContent: "center",
-            padding: "10px 16px 12px",
+            alignItems: "stretch",
+            borderRadius: 100,
+            overflow: "hidden",
+            background: "rgba(255,252,247,0.97)",
+            border: "1px solid rgba(196,122,46,0.22)",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.28)",
           }}
         >
-          <div
-            className="navbar-promo-pill"
+          <button
+            onClick={() => navigate("/brand-connect")}
+            aria-label="Tendr Brand Connect"
+            title="Tendr Brand Connect"
+            className="navbar-promo-btn navbar-promo-btn-ink"
             style={{
-              display: "flex",
-              alignItems: "stretch",
-              borderRadius: 100,
-              overflow: "hidden",
-              background: "rgba(255,252,247,0.97)",
-              border: "1px solid rgba(196,122,46,0.22)",
-              boxShadow: "0 3px 10px rgba(0,0,0,0.18)",
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
+              background: "linear-gradient(135deg, #1C0E04 0%, #3A2414 100%)",
+              border: "none",
+              color: "#E8C98A",
+              fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+              cursor: "pointer",
+              transition: "transform 0.2s ease",
             }}
           >
-            <button
-              onClick={() => navigate("/brand-connect")}
-              aria-label="Tendr Brand Connect"
-              title="Tendr Brand Connect"
-              className="navbar-promo-btn navbar-promo-btn-ink"
-              style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-                background: "linear-gradient(135deg, #1C0E04 0%, #3A2414 100%)",
-                border: "none",
-                color: "#E8C98A",
-                fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer",
-                transition: "transform 0.2s ease",
-              }}
-            >
-              <Handshake size={14} /> Brand Connect
-            </button>
+            <Handshake size={14} /> Brand Connect
+          </button>
 
-            {/* Straight seam between the two attached halves */}
-            <div aria-hidden style={{ width: 1.5, alignSelf: "stretch", background: "rgba(204,171,74,0.55)", flexShrink: 0 }} />
+          {/* Straight seam between the two attached halves */}
+          <div aria-hidden style={{ width: 1.5, alignSelf: "stretch", background: "rgba(204,171,74,0.55)", flexShrink: 0 }} />
 
-            <button
-              onClick={() => navigate("/tendr-shop")}
-              aria-label="Tendr Party Shop"
-              title="Tendr Party Shop"
-              className="navbar-promo-btn navbar-promo-btn-terracotta"
-              style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-                background: "linear-gradient(135deg, #6B2A14 0%, #9A4A1E 100%)",
-                border: "none",
-                color: "#FFE8D1",
-                fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
-                cursor: "pointer",
-                transition: "transform 0.2s ease",
-              }}
-            >
-              <PartyPopper size={14} /> Party Shop
-            </button>
-          </div>
+          <button
+            onClick={() => navigate("/tendr-shop")}
+            aria-label="Tendr Party Shop"
+            title="Tendr Party Shop"
+            className="navbar-promo-btn navbar-promo-btn-terracotta"
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
+              background: "linear-gradient(135deg, #6B2A14 0%, #9A4A1E 100%)",
+              border: "none",
+              color: "#FFE8D1",
+              fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+              cursor: "pointer",
+              transition: "transform 0.2s ease",
+            }}
+          >
+            <PartyPopper size={14} /> Party Shop
+          </button>
         </div>
-      )}
+      </div>
 
       {/* ── Mobile menu ── */}
       <div
@@ -1225,7 +1222,7 @@ const Navbar = ({
           .navbar-main-bar img { height: 28px !important; }
           .navbar-main-bar { padding: 0 12px !important; height: 60px !important; }
           .mobile-menu-content { padding: 6px 14px 20px !important; }
-          .navbar-promo-row { padding: 8px 12px !important; }
+          .navbar-promo-float { right: 12px !important; top: calc(100% - 10px) !important; }
           .navbar-promo-btn { flex: 0 0 auto; font-size: 11px !important; padding: 7px 12px !important; gap: 4px !important; }
           .navbar-promo-btn svg { width: 12px !important; height: 12px !important; }
         }
