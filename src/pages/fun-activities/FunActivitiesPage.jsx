@@ -43,8 +43,8 @@ export default function FunActivitiesPage() {
           .fa-in-0, .fa-in-1, .fa-in-2, .fa-in-3 { animation: none; opacity: 1; }
         }
         @media (max-width: 640px) {
-          .fa-hero   { padding: 56px 18px 44px !important; }
-          .fa-hero h1 { font-size: 2.6rem !important; }
+          .fa-hero   { padding: 34px 18px 26px !important; }
+          .fa-hero h1 { font-size: 2rem !important; }
         }
       `}</style>
 
@@ -53,7 +53,7 @@ export default function FunActivitiesPage() {
         position: "relative",
         background: "#1C0E04",
         borderBottom: "1.5px solid rgba(196,122,46,0.12)",
-        padding: "72px 24px 60px",
+        padding: "40px 24px 32px",
         textAlign: "center",
         overflow: "hidden",
       }}>
@@ -62,31 +62,31 @@ export default function FunActivitiesPage() {
 
         <div style={{ position: "relative", maxWidth: 620, margin: "0 auto" }}>
           <p className="fa-in-0" style={{
-            fontSize: 10, fontWeight: 700, color: "#CCAB4A",
-            letterSpacing: "0.28em", textTransform: "uppercase",
-            margin: "0 0 20px",
+            fontSize: 9.5, fontWeight: 700, color: "#CCAB4A",
+            letterSpacing: "0.26em", textTransform: "uppercase",
+            margin: "0 0 12px",
           }}>Live Entertainment</p>
 
           <h1 className="fa-in-1" style={{
-            fontFamily: FD, fontSize: "clamp(2.6rem,6vw,4.4rem)",
+            fontFamily: FD, fontSize: "clamp(2rem,4.6vw,3.2rem)",
             fontWeight: 300, color: "#FFF8EC",
-            margin: "0 0 20px", lineHeight: 1.08,
+            margin: "0 0 12px", lineHeight: 1.08,
           }}>
             Fun <em style={{ color: "#C47A2E", fontStyle: "italic" }}>Activities</em>
           </h1>
 
           <p className="fa-in-2" style={{
-            fontSize: 15, color: "rgba(255,248,236,0.62)",
-            margin: "0 auto 36px", lineHeight: 1.72, maxWidth: 420,
+            fontSize: 13.5, color: "rgba(255,248,236,0.62)",
+            margin: "0 auto 22px", lineHeight: 1.65, maxWidth: 420,
           }}>
             Fixed-price entertainment add-ons for your event — confirmed within 2 hours across all NCR locations.
           </p>
 
-          <div className="fa-in-3" style={{ display: "flex", gap: 20, flexWrap: "wrap", justifyContent: "center" }}>
+          <div className="fa-in-3" style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
             {TRUST.map(({ icon, label }) => (
               <span key={label} style={{
-                fontSize: 12, fontWeight: 600, color: "rgba(255,248,236,0.55)",
-                display: "inline-flex", alignItems: "center", gap: 6,
+                fontSize: 11, fontWeight: 600, color: "rgba(255,248,236,0.55)",
+                display: "inline-flex", alignItems: "center", gap: 5,
               }}>
                 <span style={{ color: "#CCAB4A" }}>{icon}</span> {label}
               </span>
@@ -96,7 +96,7 @@ export default function FunActivitiesPage() {
       </div>
 
       {/* Activities grid */}
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "44px 20px 64px" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "28px 20px 48px" }}>
         <FunActivitiesSection grid={true} />
       </div>
     </div>

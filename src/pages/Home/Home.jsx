@@ -1279,7 +1279,7 @@ const Home = () => {
         <div
           className="hero-mobile-photo-overlay"
           aria-hidden
-          style={{ display: "none", position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,10,3,0.42) 0%, rgba(20,10,3,0.7) 42%, rgba(20,10,3,0.52) 75%, rgba(20,10,3,0.62) 100%)", zIndex: 1 }}
+          style={{ display: "none", position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,10,3,0.2) 0%, rgba(20,10,3,0.32) 45%, rgba(20,10,3,0.58) 100%)", zIndex: 1 }}
         />
         <div
           style={{
@@ -1294,20 +1294,22 @@ const Home = () => {
         >
           {/* ── Left: fixed hero headline + CTA ── */}
           <div style={{ flex: "0 0 48%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 56px 0 64px", position: "relative", overflow: "hidden" }}>
-            {/* Primary ambient orb — top right (Apple Glow Hero pattern) */}
-            <div aria-hidden style={{ position: "absolute", top: "-22%", right: "-16%", width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(circle, rgba(196,122,46,0.28) 0%, rgba(196,122,46,0.1) 40%, transparent 70%)", pointerEvents: "none" }} />
+            {/* Primary ambient orb — top right (Apple Glow Hero pattern). Hidden on
+                the mobile hero (hero-decor-fx): spec asks for a plainer, photo-led
+                look there with no extra decorative gradients. */}
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", top: "-22%", right: "-16%", width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(circle, rgba(196,122,46,0.28) 0%, rgba(196,122,46,0.1) 40%, transparent 70%)", pointerEvents: "none" }} />
             {/* Secondary ambient orb — bottom left */}
-            <div aria-hidden style={{ position: "absolute", bottom: "-18%", left: "-14%", width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(204,171,74,0.16) 0%, transparent 65%)", pointerEvents: "none" }} />
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", bottom: "-18%", left: "-14%", width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(204,171,74,0.16) 0%, transparent 65%)", pointerEvents: "none" }} />
             {/* Centre warmth — mid-depth glow */}
-            <div aria-hidden style={{ position: "absolute", top: "38%", left: "42%", transform: "translate(-50%,-50%)", width: 480, height: 360, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(196,122,46,0.07) 0%, transparent 72%)", pointerEvents: "none" }} />
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", top: "38%", left: "42%", transform: "translate(-50%,-50%)", width: 480, height: 360, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(196,122,46,0.07) 0%, transparent 72%)", pointerEvents: "none" }} />
             {/* Fine grid texture — replaces dot grid for more editorial feel */}
-            <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(204,171,74,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(204,171,74,0.04) 1px, transparent 1px)", backgroundSize: "44px 44px", pointerEvents: "none" }} />
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(204,171,74,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(204,171,74,0.04) 1px, transparent 1px)", backgroundSize: "44px 44px", pointerEvents: "none" }} />
             {/* Large decorative "T" lettermark — watermark behind content */}
-            <div aria-hidden style={{ position: "absolute", top: "-8%", left: "-12%", fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: "min(50vw, 480px)", fontWeight: 700, fontStyle: "italic", color: "rgba(196,122,46,0.042)", lineHeight: 1, pointerEvents: "none", userSelect: "none", WebkitUserSelect: "none", letterSpacing: "-0.03em", zIndex: 0 }}>T</div>
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", top: "-8%", left: "-12%", fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: "min(50vw, 480px)", fontWeight: 700, fontStyle: "italic", color: "rgba(196,122,46,0.042)", lineHeight: 1, pointerEvents: "none", userSelect: "none", WebkitUserSelect: "none", letterSpacing: "-0.03em", zIndex: 0 }}>T</div>
             {/* Top horizontal hairline accent */}
-            <div aria-hidden style={{ position: "absolute", top: 0, left: "18%", right: "18%", height: 1, background: "linear-gradient(90deg, transparent, rgba(196,122,46,0.32), transparent)", pointerEvents: "none" }} />
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", top: 0, left: "18%", right: "18%", height: 1, background: "linear-gradient(90deg, transparent, rgba(196,122,46,0.32), transparent)", pointerEvents: "none" }} />
             {/* Right-edge gold hairline separator */}
-            <div aria-hidden style={{ position: "absolute", top: "6%", bottom: "6%", right: 0, width: 1, background: "linear-gradient(180deg, transparent, rgba(196,122,46,0.4) 28%, rgba(204,171,74,0.48) 72%, transparent)", pointerEvents: "none" }} />
+            <div aria-hidden className="hero-decor-fx" style={{ position: "absolute", top: "6%", bottom: "6%", right: 0, width: 1, background: "linear-gradient(180deg, transparent, rgba(196,122,46,0.4) 28%, rgba(204,171,74,0.48) 72%, transparent)", pointerEvents: "none" }} />
 
 
             {/* Headline block — stagger entrance (ui-ux-pro-max: stagger-sequence, spring-physics) */}
@@ -1318,13 +1320,14 @@ const Home = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.08 }}
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.3rem, 3.8vw, 3.6rem)", fontWeight: 800, lineHeight: 1.04, color: "#FFF8EC", marginBottom: 16, letterSpacing: "-0.03em", position: "relative", zIndex: 1, textShadow: "0 4px 24px rgba(0,0,0,0.65)" }}
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.3rem, 3.8vw, 3.6rem)", fontWeight: 800, lineHeight: 1.04, color: "#F8F3E8", marginBottom: 16, letterSpacing: "-0.03em", position: "relative", zIndex: 1, textShadow: "0 4px 24px rgba(0,0,0,0.65)" }}
               >
                 Everything your<br />event needs.&nbsp;
                 <span style={{ position: "relative", display: "inline-block" }}>
-                  {/* Glow halo behind gradient text — Apple Glow Hero pattern */}
-                  <span aria-hidden style={{ position: "absolute", inset: "-8px -12px", borderRadius: 12, background: "radial-gradient(ellipse, rgba(196,122,46,0.38) 0%, transparent 72%)", filter: "blur(12px)", pointerEvents: "none" }} />
-                  <em style={{ fontStyle: "italic", fontWeight: 700, background: "linear-gradient(135deg,#C47A2E 0%,#D4A848 50%,#CCAB4A 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", position: "relative" }}>
+                  {/* Glow halo behind gradient text — Apple Glow Hero pattern. Hidden
+                      on the mobile hero (hero-decor-fx) for a plainer, on-spec look. */}
+                  <span aria-hidden className="hero-decor-fx" style={{ position: "absolute", inset: "-8px -12px", borderRadius: 12, background: "radial-gradient(ellipse, rgba(196,122,46,0.38) 0%, transparent 72%)", filter: "blur(12px)", pointerEvents: "none" }} />
+                  <em className="home-hero-oneplace" style={{ fontStyle: "italic", fontWeight: 700, background: "linear-gradient(135deg,#C47A2E 0%,#D4A848 50%,#CCAB4A 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", position: "relative" }}>
                     One place.
                   </em>
                 </span>
@@ -1353,7 +1356,7 @@ const Home = () => {
               {/* Primary CTA */}
               <button
                 onClick={openBookVendors}
-                className="home-hero-cta"
+                className="home-hero-cta home-hero-cta-primary"
                 style={{ background: "linear-gradient(135deg, #C47A2E 0%, #D4A848 100%)", color: "#fff", fontSize: 14.5, fontWeight: 600, letterSpacing: "0.02em", padding: "11px 28px", borderRadius: 11, border: "none", cursor: "pointer", boxShadow: "0 4px 22px rgba(196,122,46,0.5)", transition: "transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap" }}
                 onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 12px 36px rgba(196,122,46,0.65)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 22px rgba(196,122,46,0.5)"; }}
@@ -1364,7 +1367,7 @@ const Home = () => {
               {/* Plan an Occasion — secondary CTA */}
               <button
                 onClick={() => { setOccasionFlow("grid"); setOccasionSearch(""); }}
-                className="home-hero-cta"
+                className="home-hero-cta home-hero-cta-secondary"
                 style={{ background: "rgba(196,122,46,0.12)", color: "#FFF8EC", fontSize: 14.5, fontWeight: 600, letterSpacing: "0.02em", padding: "10px 22px", borderRadius: 11, border: "1.5px solid rgba(204,171,74,0.55)", cursor: "pointer", transition: "all 0.2s", fontFamily: "'Outfit', sans-serif", whiteSpace: "nowrap", boxShadow: "0 2px 12px rgba(0,0,0,0.18)" }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(196,122,46,0.85)"; e.currentTarget.style.background = "rgba(196,122,46,0.2)"; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(204,171,74,0.55)"; e.currentTarget.style.background = "rgba(196,122,46,0.12)"; }}
@@ -1699,6 +1702,12 @@ const Home = () => {
           .hero-desktop-search { display: none !important; }
           .home-hero-cta-wrap { flex-wrap: nowrap !important; gap: 8px !important; }
           .home-hero-cta { flex: 1 !important; padding: 11px 6px !important; font-size: 13px !important; text-align: center !important; justify-content: center !important; white-space: normal !important; }
+          /* Plainer, photo-led mobile hero per spec: drop the ambient glow/grid/
+             watermark decoration and the multi-stop gradient-clip headline text. */
+          .hero-decor-fx { display: none !important; }
+          .home-hero-oneplace { background: none !important; -webkit-text-fill-color: #D4AA56 !important; color: #D4AA56 !important; }
+          .home-hero-cta-primary { background: linear-gradient(135deg, #C28B35 0%, #E0BC65 100%) !important; color: #2C1A0E !important; }
+          .home-hero-cta-secondary { background: rgba(28,14,4,0.55) !important; border-color: rgba(212,170,86,0.55) !important; color: #F8F3E8 !important; }
           .occ-strip-label { font-size: 13px !important; }
         }
         /* Narrow phones (360-380px) — both CTAs must still sit side by side,
@@ -2241,7 +2250,7 @@ const Home = () => {
                       <div
                         key={act.id}
                         className="fa-cov-card"
-                        onClick={() => isC ? setFaModal(act) : setFaCarouselActive(i)}
+                        onClick={() => setFaModal(act)}
                         style={{
                           transform: `scale(${scale})`,
                           opacity,

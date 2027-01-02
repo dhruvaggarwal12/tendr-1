@@ -574,7 +574,7 @@ const OCCASION_DECOR_DEFAULTS = {
   "diwali-party":     ["lighting","entrance","photo-booth"],
   "holi-party":       ["entrance","photo-booth","personalised"],
   "navratri-garba":   ["stage-backdrop","lighting","entrance"],
-  "kitty-party":      ["table-seating","personalised","photo-booth"],
+  "kitty-party":      ["table-seating","entrance","photo-booth"], // personalised swapped for entrance 1 Jan 2027: Tendr_Decor_Focus_Area_Evidence.pdf confirms entrance at Medium but only Low evidence for personalised props here
 };
 
 /* ── Suggest 3 of the 8 focus areas based on occasion/venue/guest count,
@@ -1704,15 +1704,21 @@ function getVendorPackagesRaw(type, {guests=20, venueType="", theme=null, ageGro
       note:"Showstopper — every detail custom-matched"},
   ]);
 
+  // Recalibrated 2 Jan 2027 from Tendr_Delhi_NCR_Catering_Research.pdf: prior ranges
+  // (₹350-450 / ₹550-750 / ₹850-1,200) matched unstaffed drop-off pricing, well below
+  // real staffed-buffet vendors (Negi Catering, Catering Company House). Premium's
+  // "Custom menu cards" swapped for "Dedicated event captain" — the research flagged
+  // printed cards as Low-confidence as a tier differentiator; event captain/bar
+  // assistance at this price point is High-confidence (Negi Premium, Captain Joe).
   if(type==="Caterer") return [
-    {label:"Essential",price:"₹350–450/head",
-      items:["Buffet service","1 veg + 1 non-veg main","Dal, rice & bread","Basic dessert",hasKids?"Kids-friendly options":"Water station"],
+    {label:"Essential",price:"₹550–750/head",
+      items:["Staffed buffet service, basic tableware","1 veg + 1 non-veg main","Dal, rice & bread","Basic dessert",hasKids?"Kids-friendly options":"Water station"],
       note:"Simple & reliable for any occasion"},
-    {label:"Standard",price:"₹550–750/head",popular:true,
+    {label:"Standard",price:"₹950–1,300/head",popular:true,
       items:["Buffet + waiter service","2–3 main options","Live starters counter","Salad bar & dessert station",hasKids?"Kids corner (mini pizza, fries)":(themedCateringTouch(tags)||"Custom beverage station")],
       note:"Covers all tastes — most popular"},
-    {label:"Premium",price:"₹850–1,200/head",
-      items:["Full waiter service","4+ mains + live counters","Cocktail starter round","Curated dessert table","Custom menu cards"],
+    {label:"Premium",price:"₹1,650–2,400/head",
+      items:["Full waiter service","4+ mains + live counters","Cocktail starter round","Curated dessert table","Dedicated event captain"],
       note:"Full-service dining experience"},
   ];
 
@@ -2509,6 +2515,57 @@ function scoreGift(g, {theme, ageGroups=[], budget=null, guests=20, occasionId=n
   const OFFICE_STATIONERY_PATTERN=/diary|planner|pen set|desk organi[sz]er|branding|stationery/i;
   if(occasionId && KID_FOCUSED_OCCASIONS.includes(occasionId) && OFFICE_STATIONERY_PATTERN.test(catText)) sc-=6;
   if(occasionId==="office-party" && /baby|newborn|kid|child/i.test(catText)) sc-=4;
+
+  // Gift-category-occasion fit — additive only, per Tendr_Delhi_NCR_Gifting_Research.pdf
+  // (merged 2 Jan 2027): High/Medium findings give a positive boost when this gift's
+  // category matches what's actually given for this occasion; Partial/Not-found rows
+  // were excluded from the merge per the research's own instruction ("no ranking boost"),
+  // so absence of a match here is neutral, never a penalty. "Gift hampers" itself is
+  // deliberately left out of every occasion's list below — nearly all of ghProducts are
+  // hampers, so matching on the format would boost almost everything uniformly instead of
+  // differentiating (the research's own "no hamper double-counting" guardrail: score the
+  // components, not the format). Preserves the existing KID_FOCUSED_OCCASIONS/
+  // OFFICE_STATIONERY_PATTERN and GIFT_BUDGET_SHARE_BY_OCCASION rules verbatim, per the
+  // research's explicit "budget preservation" note that no existing calibration was found
+  // to replace.
+  const GIFT_CATEGORY_PATTERNS={
+    chocolate:/chocolate/i, books:/\bbook/i, cakes:/\bcake/i,
+    toys:/toy|creative kit|craft kit|play ?set/i, keepsakes:/personali[sz]ed|keepsake|engraved|custom/i,
+    coffee:/coffee/i, candles:/candle|fragrance|scent|diffuser/i, wellness:/\bspa\b|bath|wellness|pamper/i,
+    stationery:/stationery|diary|planner|pen set|notebook/i, plants:/plant|succulent|bonsai/i,
+    snacks:/snack|namkeen|savo[u]?ry/i, dryFruits:/dry ?fruit|\bnuts?\b|almond|cashew/i,
+    flowers:/flower|bouquet|\brose\b/i, drinkware:/\bmug\b|drinkware|tableware|cup set|glass set/i,
+    homeDecor:/decor|d[ée]cor|showpiece|wall art/i, babyEssentials:/\bbaby\b|infant|onesie|swaddle|rattle/i,
+    sweets:/sweet|mithai|ladoo|barfi/i, ritual:/festival|ritual|\bpuja\b|\bdiya\b|rangoli/i,
+    skincare:/skincare|moisturi[sz]er|serum|face wash/i, jewellery:/jewell?ery|accessor(y|ies)|earring|bracelet/i,
+    beverages:/mocktail|\bjuice\b|beverage|drink mix/i, tea:/\btea\b/i, freshFruit:/fresh fruit|fruit basket/i,
+  };
+  const GIFT_CATEGORY_FIT_BY_OCCASION={
+    "birthday-party":{high:["chocolate","books","cakes","toys","keepsakes"],medium:["coffee","candles","wellness","stationery","plants","snacks","dryFruits","flowers","drinkware"]},
+    "first-birthday":{high:["chocolate","snacks","cakes"],medium:["candles","books","plants","babyEssentials","toys"]},
+    "anniversary":{high:["snacks","keepsakes"],medium:["coffee","chocolate","candles","wellness","plants","cakes","dryFruits","flowers","drinkware"]},
+    "baby-shower":{high:["candles","wellness","homeDecor","babyEssentials"],medium:["chocolate","skincare","snacks","sweets","dryFruits"]},
+    "newborn-welcome":{high:["snacks","cakes"],medium:["chocolate","babyEssentials","toys","keepsakes"]},
+    "naming-ceremony":{high:[],medium:["chocolate","candles","homeDecor","sweets","babyEssentials","keepsakes"]},
+    "housewarming":{high:["candles","homeDecor","plants"],medium:["snacks","sweets","keepsakes","flowers","drinkware","ritual"]},
+    "get-together":{high:[],medium:["snacks","freshFruit"]},
+    "office-party":{high:["keepsakes"],medium:["stationery"]},
+    "farewell":{high:["coffee","chocolate","stationery"],medium:["candles","wellness","homeDecor","plants","dryFruits","keepsakes","drinkware","beverages"]},
+    "retirement":{high:["chocolate","candles","stationery","keepsakes"],medium:["coffee","tea","homeDecor","cakes","dryFruits","drinkware","beverages"]},
+    "graduation":{high:["stationery","cakes","drinkware"],medium:["chocolate","candles","books","snacks","keepsakes"]},
+    "bachelorette":{high:[],medium:["chocolate","skincare","candles","wellness","keepsakes","jewellery"]},
+    "kitty-party":{high:["homeDecor","drinkware","jewellery"],medium:["skincare","candles","dryFruits"]},
+    "diwali-party":{high:["coffee","tea","chocolate","candles","homeDecor","snacks","sweets","dryFruits","ritual"],medium:["plants","drinkware"]},
+    "holi-party":{high:["snacks","sweets","ritual","beverages"],medium:["chocolate","skincare","dryFruits"]},
+    "navratri-garba":{high:["stationery","jewellery"],medium:["chocolate","dryFruits","ritual","freshFruit"]},
+  };
+  const fit=occasionId&&GIFT_CATEGORY_FIT_BY_OCCASION[occasionId];
+  if(fit){
+    const matchText=catText||text;
+    const hitsAny=(keys)=>keys.some(k=>GIFT_CATEGORY_PATTERNS[k].test(matchText));
+    if(hitsAny(fit.high)){sc+=4;if(!reason)reason="A popular pick for this occasion";}
+    else if(hitsAny(fit.medium)){sc+=2;}
+  }
 
   // Budget fit — real Delhi NCR vendor planning guides (same research pass) found this
   // varies by occasion: Birthday 10-35% (two guides disagree; midpoint of the narrower,

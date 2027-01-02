@@ -191,7 +191,7 @@ export default function FunActivitiesSection({ heading, subheading, activities =
         )}
 
         {grid ? (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(175px,1fr))", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(145px,1fr))", gap: 11 }}>
             {(pickedActivities.length > 0 ? otherActivities : activities).map(renderCard)}
           </div>
         ) : (

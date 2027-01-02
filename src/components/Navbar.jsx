@@ -14,7 +14,7 @@ import SearchOverlay from "./SearchOverlay";
 import DeleteAccountModal from "./DeleteAccountModal";
 import tendrLogo from "../assets/logos/tendr-logo-secondary.png";
 import tendrIcon from "../assets/logos/tendr.png";
-import { Handshake, PartyPopper } from "lucide-react";
+import { Handshake, PartyPopper, Home as HomeIcon } from "lucide-react";
 import { BC } from "../data/brandConnectTheme";
 
 const SEARCH_SUGGESTIONS = [
@@ -911,6 +911,30 @@ const Navbar = ({
             boxShadow: "0 4px 16px rgba(0,0,0,0.28)",
           }}
         >
+          {/* Home — selected tab (gold), since this pill only renders on the
+              home page. Brand Connect/Party Shop share one "unselected" look
+              (translucent dark chocolate + ivory text) so all three read as
+              one connected three-segment control, on desktop and mobile. */}
+          <button
+            onClick={handleLogoClick}
+            aria-label="Home"
+            title="Home"
+            className="navbar-promo-btn navbar-promo-btn-home"
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
+              background: "linear-gradient(135deg, #C28B35 0%, #E0BC65 100%)",
+              border: "none",
+              color: "#2C1A0E",
+              fontSize: 12.5, fontWeight: 800, fontFamily: font, whiteSpace: "nowrap",
+              cursor: "pointer",
+              transition: "transform 0.2s ease",
+            }}
+          >
+            <HomeIcon size={14} /> Home
+          </button>
+
+          <div aria-hidden className="navbar-promo-seam-home" style={{ width: 1.5, alignSelf: "stretch", background: "rgba(204,171,74,0.55)", flexShrink: 0 }} />
+
           <button
             onClick={() => navigate("/brand-connect")}
             aria-label="Tendr Brand Connect"
@@ -918,9 +942,9 @@ const Navbar = ({
             className="navbar-promo-btn navbar-promo-btn-ink"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-              background: "linear-gradient(135deg, #1C0E04 0%, #3A2414 100%)",
+              background: "rgba(28,14,4,0.55)",
               border: "none",
-              color: "#E8C98A",
+              color: "#F8F3E8",
               fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
               cursor: "pointer",
               transition: "transform 0.2s ease",
@@ -939,9 +963,9 @@ const Navbar = ({
             className="navbar-promo-btn navbar-promo-btn-terracotta"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-              background: "linear-gradient(135deg, #6B2A14 0%, #9A4A1E 100%)",
+              background: "rgba(28,14,4,0.55)",
               border: "none",
-              color: "#FFE8D1",
+              color: "#F8F3E8",
               fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
               cursor: "pointer",
               transition: "transform 0.2s ease",
@@ -1226,6 +1250,8 @@ const Navbar = ({
           .navbar-promo-float { top: 100% !important; }
           .navbar-promo-btn { flex: 0 0 auto; font-size: 11px !important; padding: 7px 12px !important; gap: 4px !important; }
           .navbar-promo-btn svg { width: 12px !important; height: 12px !important; }
+          /* Mobile home hero: search bar becomes a glass pill. */
+          .mobile-search-bar { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border-color: rgba(248,243,232,0.4) !important; }
         }
         @media (max-width: 380px) {
           .navbar-main-bar { padding: 0 8px !important; }

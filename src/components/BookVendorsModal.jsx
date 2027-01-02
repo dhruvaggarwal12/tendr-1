@@ -145,22 +145,12 @@ export default function BookVendorsModal() {
                   position: "relative",
                 }}
               >
-                {c.type === "let-us-do-it" && (
-                  <div className="bvm-card-tag" style={{ alignSelf: "flex-start", background: `linear-gradient(135deg,${gold},${goldLt})`, borderRadius: 100, padding: "3px 10px", marginBottom: 10 }}>
-                    <span style={{ fontSize: 8.5, fontWeight: 800, color: "#fff", letterSpacing: "0.08em", textTransform: "uppercase" }}>Recommended</span>
-                  </div>
-                )}
                 <div className="bvm-card-icon" style={{ width: 44, height: 44, borderRadius: 13, background: c.iconBg, border: `1.5px solid ${c.borderColor}`, display: "flex", alignItems: "center", justifyContent: "center", color: isDark ? goldLt : c.accent, marginBottom: 14 }}>
                   <Icon />
                 </div>
                 <div className="bvm-card-body" style={{ flex: 1 }}>
                   <div className="bvm-card-title-row" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
                     <div className="bvm-card-title" style={{ fontSize: 15.5, fontWeight: 800, color: textColor }}>{c.title}</div>
-                    {c.type === "let-us-do-it" && (
-                      <span className="bvm-card-tag-inline" style={{ display: "none", background: `linear-gradient(135deg,${gold},${goldLt})`, borderRadius: 100, padding: "2px 8px", flexShrink: 0 }}>
-                        <span style={{ fontSize: 8, fontWeight: 800, color: "#fff", letterSpacing: "0.06em", textTransform: "uppercase" }}>Recommended</span>
-                      </span>
-                    )}
                   </div>
                   <div className="bvm-card-desc" style={{ fontSize: 12.5, color: subColor, lineHeight: 1.5, marginBottom: 16 }}>{c.subtitle}</div>
                 </div>
@@ -189,8 +179,6 @@ export default function BookVendorsModal() {
             .bvm-card-title { font-size: 13.5px !important; margin-bottom: 2px !important; }
             .bvm-card-desc { display: none !important; }
             .bvm-card-cta { width: auto !important; padding: 8px 14px !important; font-size: 11.5px !important; flex-shrink: 0 !important; }
-            .bvm-card-tag { display: none !important; }
-            .bvm-card-tag-inline { display: inline-flex !important; }
           }
         `}</style>
       </div>

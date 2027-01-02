@@ -29,7 +29,7 @@ const HeartIcon = ({ size = 22 }) => (
 // heart) never overlap.
 function StackIcon({ bottomOffset, iconBg, icon, badge, label, chipVisible, dismissChip, onClick }) {
   return (
-    <div style={{ position: "fixed", bottom: `calc(${bottomOffset}px + env(safe-area-inset-bottom, 0px))`, right: 20, zIndex: 890, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
+    <div style={{ position: "fixed", bottom: `calc(${bottomOffset}px + env(safe-area-inset-bottom, 0px))`, right: 20, zIndex: 910, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
       {chipVisible && (
         <div style={{ display: "flex", alignItems: "center", gap: 6, background: INK, borderRadius: 100, padding: "6px 12px 6px 10px", boxShadow: "0 4px 16px rgba(44,26,14,0.35)", animation: "fl-chip 0.25s cubic-bezier(0.34,1.56,0.64,1)" }}>
           <span style={{ fontSize: 12, color: "rgba(255,255,255,0.9)", fontFamily: F, fontWeight: 600, whiteSpace: "nowrap", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis" }}>
