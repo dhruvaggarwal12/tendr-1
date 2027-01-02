@@ -200,6 +200,15 @@ export function useShortlistFloat() {
     return () => window.removeEventListener("tendr:shortlist-update", refresh);
   }, [refresh]);
 
+  // Shortlist notifications are temporary — auto-hide the chip a few seconds
+  // after it appears (re-showing is handled by refresh() above on the next
+  // add/remove) instead of leaving it up indefinitely until manually closed.
+  useEffect(() => {
+    if (!chipVisible) return;
+    const t = setTimeout(() => setChipVisible(false), 4000);
+    return () => clearTimeout(t);
+  }, [chipVisible]);
+
   const categories    = Object.keys(shortlist);
   const vendorCount   = categories.reduce((s, c) => s + shortlist[c].length, 0);
   const extrasCount   = funActivitiesItems.length + giftHamperItems.reduce((s, i) => s + i.quantity, 0) + giftHamperPhotos.length + stationeryCart.reduce((s, c) => s + c.quantity, 0);

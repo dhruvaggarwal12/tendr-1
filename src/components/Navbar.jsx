@@ -670,8 +670,8 @@ const Navbar = ({
             onClick={() => setSearchOverlay(true)}
             style={{
               flex: 1, minWidth: 0, margin: 0, display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 6,
-              background: transparentHero ? "rgba(255,255,255,0.16)" : "rgba(196,122,46,0.05)",
-              border: `1.5px solid ${transparentHero ? "rgba(255,255,255,0.35)" : "rgba(196,122,46,0.2)"}`,
+              background: transparentHero ? "rgba(255,255,255,0.13)" : "rgba(196,122,46,0.05)",
+              border: `1px solid ${transparentHero ? "rgba(255,255,255,0.28)" : "rgba(196,122,46,0.2)"}`,
               borderRadius: 100, padding: "7px 12px", cursor: "pointer", transition: "background 0.3s ease, border-color 0.3s ease",
             }}
           >
@@ -907,7 +907,7 @@ const Navbar = ({
             borderRadius: 100,
             overflow: "hidden",
             background: "rgba(255,252,247,0.97)",
-            border: "1px solid rgba(196,122,46,0.22)",
+            border: "1px solid rgba(196,122,46,0.14)",
             boxShadow: "0 4px 16px rgba(0,0,0,0.28)",
           }}
         >
@@ -942,10 +942,10 @@ const Navbar = ({
             className="navbar-promo-btn navbar-promo-btn-ink"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-              background: "rgba(28,14,4,0.55)",
+              background: "rgba(28,14,4,0.34)",
               border: "none",
               color: "#F8F3E8",
-              fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+              fontSize: 12.5, fontWeight: 600, fontFamily: font, whiteSpace: "nowrap",
               cursor: "pointer",
               transition: "transform 0.2s ease",
             }}
@@ -963,10 +963,10 @@ const Navbar = ({
             className="navbar-promo-btn navbar-promo-btn-terracotta"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 16px",
-              background: "rgba(28,14,4,0.55)",
+              background: "rgba(28,14,4,0.34)",
               border: "none",
               color: "#F8F3E8",
-              fontSize: 12.5, fontWeight: 700, fontFamily: font, whiteSpace: "nowrap",
+              fontSize: 12.5, fontWeight: 600, fontFamily: font, whiteSpace: "nowrap",
               cursor: "pointer",
               transition: "transform 0.2s ease",
             }}
@@ -1252,8 +1252,10 @@ const Navbar = ({
           .navbar-promo-float { top: 100% !important; }
           .navbar-promo-btn { flex: 0 0 auto; font-size: 11px !important; padding: 7px 12px !important; gap: 4px !important; }
           .navbar-promo-btn svg { width: 12px !important; height: 12px !important; }
-          /* Mobile home hero: search bar becomes a glass pill. */
-          .mobile-search-bar { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border-color: rgba(248,243,232,0.4) !important; }
+          /* Mobile home hero: search bar becomes a natural, lightly-frosted
+             glass pill — less saturation boost and a thinner, softer border
+             than the first pass so it doesn't read as a strong gradient sheen. */
+          .mobile-search-bar { backdrop-filter: blur(11px) saturate(115%); -webkit-backdrop-filter: blur(11px) saturate(115%); border-width: 1px !important; border-color: rgba(248,243,232,0.28) !important; }
         }
         @media (max-width: 380px) {
           .navbar-main-bar { padding: 0 8px !important; }

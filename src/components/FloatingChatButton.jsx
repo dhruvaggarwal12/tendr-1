@@ -973,10 +973,11 @@ export default function FloatingChatButton({ hideOnRoutes = ["/chat", "/chats", 
           .floating-chat-btn {
             bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
             right: 14px !important;
-            padding: 12px !important;
-            width: 50px !important;
-            height: 50px !important;
+            padding: 10px !important;
+            width: 44px !important;
+            height: 44px !important;
           }
+          .floating-chat-btn svg { width: 17px !important; height: 17px !important; }
           /* Clears both the global bottom nav AND the wizard's own step-footer bar */
           .floating-chat-btn-wizard {
             bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;

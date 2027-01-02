@@ -1272,7 +1272,7 @@ const Home = () => {
           src="/hero-mobile-bg.png"
           alt=""
           aria-hidden
-          style={{ display: "none", position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", zIndex: 0 }}
+          style={{ display: "none", position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", zIndex: 0, filter: "brightness(1.12)" }}
         />
         {/* Dark overlay so cream text stays readable over the bright photo — a
             warm brown tint (matching the brand ink, not flat black) plus a
@@ -1281,7 +1281,7 @@ const Home = () => {
         <div
           className="hero-mobile-photo-overlay"
           aria-hidden
-          style={{ display: "none", position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,10,3,0.2) 0%, rgba(20,10,3,0.32) 45%, rgba(20,10,3,0.58) 100%)", zIndex: 1 }}
+          style={{ display: "none", position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,10,3,0.14) 0%, rgba(20,10,3,0.24) 45%, rgba(20,10,3,0.46) 100%)", zIndex: 1 }}
         />
         <div
           style={{
@@ -1676,7 +1676,11 @@ const Home = () => {
         @media (max-width: 900px) {
           .hero-mobile-photo-bg { display: block !important; animation: heroPhotoDrift 22s ease-in-out infinite; }
           .hero-mobile-photo-overlay { display: block !important; }
-          .hero-section-wrap { height: 100dvh !important; min-height: 600px !important; position: relative !important; overflow: hidden !important; }
+          /* Shorter than a full screen so the category strip comes into view
+             sooner without scrolling, and so the space-between gap below the
+             trust bar (see div:first-child below) shrinks along with it
+             instead of stretching to fill a full 100dvh. */
+          .hero-section-wrap { height: 84dvh !important; min-height: 560px !important; position: relative !important; overflow: hidden !important; }
           .hero-split { min-height: 0 !important; flex: 1 !important; }
           .hero-split { flex-direction: column !important; }
           .hero-split > div:first-child {
@@ -1718,7 +1722,7 @@ const Home = () => {
           /* Plainer, photo-led mobile hero per spec: drop the ambient glow/grid/
              watermark decoration and the multi-stop gradient-clip headline text. */
           .hero-decor-fx { display: none !important; }
-          .home-hero-oneplace { background: none !important; -webkit-text-fill-color: #D4AA56 !important; color: #D4AA56 !important; }
+          .home-hero-oneplace { background: none !important; -webkit-text-fill-color: #E0BC65 !important; color: #E0BC65 !important; }
           .home-hero-cta-primary { background: linear-gradient(135deg, #C28B35 0%, #E0BC65 100%) !important; color: #2C1A0E !important; border: 1px solid rgba(248,243,232,0.35) !important; }
           .home-hero-cta-secondary { background: rgba(28,14,4,0.5) !important; border: 1px solid rgba(248,243,232,0.35) !important; color: #F8F3E8 !important; }
           .occ-strip-label { font-size: 13px !important; }
