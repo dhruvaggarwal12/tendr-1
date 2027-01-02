@@ -1681,14 +1681,17 @@ const Home = () => {
           .hero-split { flex-direction: column !important; }
           .hero-split > div:first-child {
             flex: 1 !important;
-            padding: 36px 24px 52px !important;
+            padding: 60px 24px 52px !important;
             display: flex !important;
             flex-direction: column !important;
-            /* flex-start (not center) so the headline always starts at a fixed
+            /* space-between (not center) so the headline still starts at a fixed
                offset below the navbar/promo-pills overlay — centering let tall
                content overflow upward past the column's own top edge and under
-               the pills when there wasn't enough vertical room to center it. */
-            justify-content: flex-start !important;
+               the pills when there wasn't enough vertical room to center it.
+               space-between keeps that same fixed top offset but spreads the
+               headline/CTA/trust-bar blocks across the rest of the column's
+               height instead of leaving it empty below the trust bar. */
+            justify-content: space-between !important;
           }
           .home-hero-h1 { font-size: clamp(2.25rem, 8vw, 3rem) !important; line-height: 1.1 !important; margin-bottom: 18px !important; }
           .home-hero-para { font-size: 14.5px !important; max-width: 420px !important; }
@@ -1703,9 +1706,10 @@ const Home = () => {
           .hero-mobile-cats::-webkit-scrollbar { display: none; }
           .hero-desktop-search { display: none !important; }
           .home-hero-cta-wrap { flex-wrap: nowrap !important; gap: 8px !important; }
-          /* Slightly more breathing room above the CTAs — there was unused
-             empty photo space below them, so the gap moves up here instead. */
-          .home-hero-text-block { margin-bottom: 40px !important; }
+          /* The column now uses space-between (see .hero-split > div:first-child
+             above) to spread its own gaps across the available height, so this
+             only needs a modest base margin rather than the full gap itself. */
+          .home-hero-text-block { margin-bottom: 20px !important; }
           /* Smaller CTAs, styled to echo the search bar's glass treatment so
              they read as part of the same family rather than a separate pair
              of buttons. */
